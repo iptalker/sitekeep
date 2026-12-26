@@ -1,177 +1,185 @@
 {
   "page": {
-    "title": "",
+    "title": "Формы",
     "tabs": {
-      "forms": "",
-      "templates": ""
+      "forms": "Формы",
+      "templates": "Шаблоны"
     },
     "actions": {
-      "report": ""
+      "report": "Отчёт"
     }
   },
   "list": {
     "messages": {
-      "draftsSent_one": "",
-      "draftsSent_other": ""
+      "draftsSent_one": "Отправлен {{count}} черновик.",
+      "draftsSent_few": "Отправлено {{count}} черновика.",
+      "draftsSent_many": "Отправлено {{count}} черновиков.",
+      "draftsSent_other": "Отправлено {{count}} черновика."
     },
     "actions": {
-      "syncNow": "",
-      "newForm": ""
+      "syncNow": "Синхронизировать",
+      "newForm": "+ Новая форма"
     },
     "options": {
-      "allStatuses": "",
-      "openOnly": ""
+      "allStatuses": "Все статусы",
+      "openOnly": "Открытые (не закрытые)"
     },
     "fields": {
-      "from": "",
-      "to": ""
+      "from": "С",
+      "to": "По"
     },
-    "empty": "",
+    "empty": "Форм пока нет. Начните с «+ Новая форма»; если шаблона нет, добавьте готовый на вкладке «Шаблоны».",
     "columns": {
-      "number": ""
+      "number": "№"
     }
   },
   "newForm": {
-    "title": ""
+    "title": "Новая форма"
   },
   "templates": {
     "messages": {
-      "draftReady": "",
-      "draftReadyRepaired": ""
+      "draftReady": "{{provider}} ({{model}}): черновик готов. Проверьте его и сохраните.",
+      "draftReadyRepaired": "{{provider}} ({{model}}): черновик готов (исправлен один раз). Проверьте его и сохраните."
     },
     "fromPdf": {
-      "heading": "",
-      "description": "",
+      "heading": "Создать шаблон из PDF",
+      "description": "Загрузите PDF официальной формы, которой пользуетесь: поля определятся автоматически, вы опишете маршрут согласования, а заполненная форма будет выведена в том же макете PDF.",
       "actions": {
-        "create": ""
+        "create": "Создать шаблон из PDF"
       }
     },
     "fromText": {
-      "heading": "",
-      "description": "",
-      "placeholder": "",
-      "generating": "",
+      "heading": "Создать шаблон из описания",
+      "description": "Опишите форму одним-двумя предложениями; локальный ИИ подготовит черновик, который вы отредактируете и сохраните. Например: «Проверка перед заливкой стяжки: уровень, влажность, чистота поверхности, швы; фото и подпись».",
+      "placeholder": "Опишите форму…",
+      "generating": "Создание…",
       "actions": {
-        "generate": ""
+        "generate": "Создать черновик"
       }
     },
     "actions": {
-      "library": "",
-      "blank": "",
-      "workflow": "",
-      "archive": ""
+      "library": "Готовые шаблоны",
+      "blank": "+ Пустой шаблон",
+      "workflow": "Маршрут согласования",
+      "archive": "Архивировать"
     },
     "similar": {
-      "heading": "",
-      "description": "",
-      "mergeTitle": "",
-      "confirm": "",
+      "heading": "Похожие шаблоны",
+      "description": "Используйте один шаблон с версиями вместо копий для периода / «CURRENT» / «OLD». При объединении старый шаблон уходит в архив; заполненные формы остаются со своими версиями.",
+      "mergeTitle": "Объединить шаблоны",
+      "confirm": "Архивировать «{{from}}» и объединить его с «{{into}}»?",
       "actions": {
-        "merge": ""
+        "merge": "Объединить"
       },
-      "differences": ""
+      "differences": "Различия: {{list}}"
     },
-    "itemCount_one": "",
-    "itemCount_other": "",
-    "formCount_one": "",
-    "formCount_other": "",
-    "withWorkflow": "",
-    "archiveTitle": "",
-    "archiveConfirm": "",
-    "empty": "",
-    "emptyAdmin": "",
-    "workflowTitle": ""
+    "itemCount_one": "{{count}} пункт",
+    "itemCount_few": "{{count}} пункта",
+    "itemCount_many": "{{count}} пунктов",
+    "itemCount_other": "{{count}} пункта",
+    "formCount_one": "{{count}} форма",
+    "formCount_few": "{{count}} формы",
+    "formCount_many": "{{count}} форм",
+    "formCount_other": "{{count}} формы",
+    "withWorkflow": "с маршрутом согласования",
+    "archiveTitle": "Архивировать шаблон",
+    "archiveConfirm": "Архивировать «{{name}}»? Заполненные формы сохранятся.",
+    "empty": "Шаблонов пока нет.",
+    "emptyAdmin": "Шаблонов пока нет. Добавьте готовый шаблон или создайте шаблон из описания.",
+    "workflowTitle": "Маршрут согласования · {{name}}"
   },
   "library": {
-    "title": "",
-    "itemCount_one": "",
-    "itemCount_other": "",
+    "title": "Готовые шаблоны",
+    "itemCount_one": "{{count}} пункт.",
+    "itemCount_few": "{{count}} пункта.",
+    "itemCount_many": "{{count}} пунктов.",
+    "itemCount_other": "{{count}} пункта.",
     "actions": {
-      "add": ""
+      "add": "Добавить в проект"
     }
   },
   "editor": {
-    "defaultSection": "",
-    "newSection": "",
+    "defaultSection": "Общее",
+    "newSection": "Новый раздел",
     "messages": {
-      "savedNewVersion": "",
-      "saved": "",
-      "created": ""
+      "savedNewVersion": "Сохранено: использованная версия осталась, создана версия v{{version}}.",
+      "saved": "Сохранено (v{{version}}).",
+      "created": "Создан шаблон «{{name}}»."
     },
-    "editTitle": "",
-    "newTitle": "",
-    "hint": "",
-    "categoryPlaceholder": "",
+    "editTitle": "Редактировать шаблон",
+    "newTitle": "Новый шаблон формы",
+    "hint": "Версия, используемая в заполненных формах, не меняется: при сохранении создаётся новая версия, а старые формы остаются со своей версией.",
+    "categoryPlaceholder": "Качество, охрана труда…",
     "fields": {
-      "numberPattern": "",
-      "workflow": ""
+      "numberPattern": "Формат номера ({{tokens}})",
+      "workflow": "Маршрут согласования при отправке"
     },
     "options": {
-      "noWorkflow": ""
+      "noWorkflow": "— Нет (закрывает администратор) —"
     },
-    "sectionUp": "",
-    "sectionDown": "",
+    "sectionUp": "Переместить раздел выше",
+    "sectionDown": "Переместить раздел ниже",
     "actions": {
-      "deleteSection": "",
-      "addItem": "",
-      "addSection": ""
+      "deleteSection": "Удалить раздел",
+      "addItem": "+ Пункт",
+      "addSection": "+ Раздел"
     }
   },
   "item": {
-    "dragHint": "",
-    "labelPlaceholder": "",
-    "moveUp": "",
-    "moveDown": "",
+    "dragHint": "Перетащите, чтобы переместить",
+    "labelPlaceholder": "Текст пункта",
+    "moveUp": "Вверх",
+    "moveDown": "Вниз",
     "options": {
-      "allowNa": "",
-      "multiline": ""
+      "allowNa": "Можно выбрать «Не применимо»",
+      "multiline": "Многострочный текст"
     },
-    "unitPlaceholder": "",
-    "minPlaceholder": "",
-    "maxPlaceholder": "",
-    "optionsPlaceholder": "",
-    "failOptions": "",
-    "maxPhotosBefore": "",
-    "maxPhotosAfter": "",
-    "scoreHelp": ""
+    "unitPlaceholder": "Единица измерения",
+    "minPlaceholder": "Мин.",
+    "maxPlaceholder": "Макс.",
+    "optionsPlaceholder": "По одному варианту в строке",
+    "failOptions": "Считается несоответствием:",
+    "maxPhotosBefore": "Не более",
+    "maxPhotosAfter": "фото",
+    "scoreHelp": "Доля ответов «Да» в пунктах «Да / Нет» (без учёта «Не применимо») рассчитывается автоматически."
   },
   "media": {
     "actions": {
-      "addPhoto": "",
-      "resign": "",
-      "saveSignature": ""
+      "addPhoto": "Добавить фото",
+      "resign": "Подписать заново",
+      "saveSignature": "Сохранить подпись"
     },
-    "signature": "",
-    "pendingHint": "",
-    "pending": ""
+    "signature": "Подпись",
+    "pendingHint": "Загрузится, когда появится сеть",
+    "pending": "ожидает"
   },
   "workflow": {
-    "issue": "",
-    "issueOnRow": "",
+    "issue": "Замечание № {{number}}",
+    "issueOnRow": "Замечание № {{number}} (строка {{row}})",
     "actions": {
-      "createIssue": "",
-      "createIssueOnRow": ""
+      "createIssue": "Создать замечание",
+      "createIssueOnRow": "Создать замечание (строка {{row}})"
     },
-    "step": "",
-    "stepWithDue": "",
-    "notePlaceholder": ""
+    "step": "Шаг согласования {{index}}/{{total}}: {{name}}",
+    "stepWithDue": "Шаг согласования {{index}}/{{total}}: {{name}} · срок {{due}}",
+    "notePlaceholder": "Примечание (необязательно)"
   },
   "inputs": {
-    "outOfRange": "",
-    "deleteRow": "",
+    "outOfRange": "Вне диапазона ({{min}} – {{max}})",
+    "deleteRow": "Удалить строку",
     "actions": {
-      "addRow": ""
+      "addRow": "+ Строка"
     }
   },
   "filePicker": {
-    "placeholder": ""
+    "placeholder": "Поиск по имени файла…"
   },
   "flow": {
     "steps": {
-      "heading": "",
+      "heading": "Шаги",
       "badges": {
-        "saved": "",
-        "unsaved": ""
+        "saved": "Сохранено",
+        "unsaved": "Не сохранено"
       }
     }
   }

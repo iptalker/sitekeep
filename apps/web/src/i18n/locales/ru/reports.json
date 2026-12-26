@@ -1,102 +1,110 @@
 {
   "lists": {
-    "title": "",
+    "title": "Отчёты",
     "tabs": {
-      "lists": "",
-      "dashboards": ""
+      "lists": "Списки",
+      "dashboards": "Панели мониторинга"
     },
-    "intro": "",
-    "module": "",
-    "allModules": "",
-    "dataset": "",
-    "choose": "",
-    "empty": "",
-    "none": "",
-    "rows_one": "",
-    "rows_other": "",
-    "shown": "",
-    "capped": "",
-    "yes": "",
-    "no": "",
+    "intro": "Каждый список показывает доступные вам записи с теми же правами, что и на странице соответствующего модуля. Скачайте список в формате CSV, чтобы работать с ним в электронной таблице.",
+    "module": "Раздел",
+    "allModules": "Все разделы",
+    "dataset": "Список",
+    "choose": "Выберите список.",
+    "empty": "Записей нет.",
+    "none": "В этом проекте нет ни одного доступного вам списка.",
+    "rows_one": "{{count}} запись",
+    "rows_few": "{{count}} записи",
+    "rows_many": "{{count}} записей",
+    "rows_other": "{{count}} записи",
+    "shown": "Показаны первые {{shown}} записей; всего записей: {{count}}. В CSV-файле — все (не более {{max}}).",
+    "capped": "Показаны только первые {{max}} записей.",
+    "yes": "Да",
+    "no": "Нет",
     "actions": {
-      "csv": "",
-      "refresh": ""
+      "csv": "Скачать CSV",
+      "refresh": "Обновить"
     },
-    "enterprise": ""
+    "enterprise": "Панели мониторинга отчётов (диаграммы, шаблоны, ИИ, общий доступ, версии) доступны в SiteKeep Enterprise (модуль Platform)."
   },
   "spec": {
-    "title": "",
+    "title": "Анализ спецификации",
     "actions": {
-      "backToDocuments": "",
-      "newAnalysis": "",
-      "report": ""
+      "backToDocuments": "← Документы",
+      "newAnalysis": "+ Начать анализ спецификации",
+      "report": "Отчёт"
     },
     "picker": {
-      "title": "",
-      "placeholder": "",
-      "empty": "",
-      "analysed": "",
-      "uploadPdf": "",
-      "start": "",
-      "running": ""
+      "title": "Выбор PDF спецификации",
+      "placeholder": "Поиск PDF (имя файла, папка)…",
+      "empty": "Подходящих PDF не найдено.",
+      "analysed": "Проанализировано",
+      "uploadPdf": "Загрузить новый PDF",
+      "start": "Проанализировать",
+      "running": "Идёт анализ…"
     },
-    "intro": "",
-    "empty": "",
+    "intro": "Черновики реестров технических согласований, извлечённые из PDF спецификаций. Для нового анализа выберите PDF с помощью кнопки <strong>+ Начать анализ спецификации</strong> выше или нажмите <strong>Извлечь реестр технических согласований из спецификации</strong> в разделе «Основная надпись» панели файла в модуле «Документы».",
+    "empty": "Анализов пока нет.",
     "columns": {
-      "specification": "",
-      "version": "",
-      "items": "",
-      "updated": ""
+      "specification": "Спецификация",
+      "version": "Версия",
+      "items": "Позиции",
+      "updated": "Обновлено"
     }
   },
   "specView": {
     "actions": {
-      "back": "",
-      "viewPdf": "",
-      "import": "",
-      "aiClassify": "",
-      "rebuild": ""
+      "back": "← Анализ спецификации",
+      "viewPdf": "Открыть PDF",
+      "import": "Импортировать как позиции технического согласования",
+      "aiClassify": "Классифицировать нераспределённые позиции с помощью ИИ",
+      "rebuild": "Проанализировать заново"
     },
     "badges": {
-      "aiAssisted": "",
-      "ai": ""
+      "aiAssisted": "С помощью ИИ",
+      "ai": "ИИ"
     },
     "status": {
-      "aiRunning": "",
-      "unclassified": ""
+      "aiRunning": "ИИ работает…",
+      "unclassified": "Без классификации"
     },
     "options": {
-      "allTypes": "",
-      "allDisciplines": "",
-      "noDiscipline": "",
-      "showExcluded": ""
+      "allTypes": "Все типы",
+      "allDisciplines": "Все дисциплины",
+      "noDiscipline": "Без дисциплины",
+      "showExcluded": "Показать исключённые"
     },
     "messages": {
-      "saveFirst": "",
-      "saveChangesFirst": ""
+      "saveFirst": "Сначала сохраните",
+      "saveChangesFirst": "Сначала сохраните изменения"
     },
-    "importHint": "",
-    "jsonHint": "",
-    "aiClassifyHint": "",
-    "rebuildHint": "",
-    "pages_one": "",
-    "pages_other": "",
-    "sections_one": "",
-    "sections_other": "",
-    "items_one": "",
-    "items_other": "",
-    "summary": "",
-    "placeholder": "",
+    "importHint": "Создаёт позиции технического согласования из строк, которые не исключены",
+    "jsonHint": "Для передачи в модуль технических согласований",
+    "aiClassifyHint": "Нераспределённые позиции классифицируются моделью ИИ; правки позиций сбрасываются.",
+    "rebuildHint": "Снова читает спецификацию; правки позиций сбрасываются.",
+    "pages_one": "{{count}} страница",
+    "pages_few": "{{count}} страницы",
+    "pages_many": "{{count}} страниц",
+    "pages_other": "{{count}} страницы",
+    "sections_one": "{{count}} раздел",
+    "sections_few": "{{count}} раздела",
+    "sections_many": "{{count}} разделов",
+    "sections_other": "{{count}} раздела",
+    "items_one": "{{count}} позиция",
+    "items_few": "{{count}} позиции",
+    "items_many": "{{count}} позиций",
+    "items_other": "{{count}} позиции",
+    "summary": "{{pages}}, {{sections}}, {{items}} · Это черновик: исправьте тип и дисциплину, удалите лишние позиции из списка, затем сохраните. Исключённые позиции не попадают в выгрузки.",
+    "placeholder": "Поиск (раздел, текст)",
     "columns": {
-      "no": "",
-      "section": "",
-      "page": "",
-      "type": "",
-      "discipline": "",
-      "requirement": "",
-      "included": ""
+      "no": "№",
+      "section": "Раздел",
+      "page": "Страница",
+      "type": "Тип",
+      "discipline": "Дисциплина",
+      "requirement": "Требование",
+      "included": "Включено"
     },
-    "keywords": "",
-    "empty": ""
+    "keywords": "Ключевые слова: {{list}}",
+    "empty": "Ни одна позиция не соответствует фильтру."
   }
 }

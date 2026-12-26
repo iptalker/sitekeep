@@ -1,147 +1,149 @@
 {
   "actions": {
-    "cancel": ""
+    "cancel": "Отмена"
   },
   "mode": {
     "options": {
-      "off": "",
-      "localOnly": "",
-      "allowExternal": ""
+      "off": "Отключён",
+      "localOnly": "Полностью локальный",
+      "allowExternal": "Разрешить внешних поставщиков"
     },
     "badges": {
-      "off": "",
-      "localOnly": "",
-      "allowExternal": ""
+      "off": "ИИ отключён",
+      "localOnly": "Полностью локальный режим",
+      "allowExternal": "Внешние поставщики разрешены"
     },
-    "localOnlyHint": "",
-    "allowExternalHint": ""
+    "localOnlyHint": "Запросы ИИ не выходят за пределы сети",
+    "allowExternalHint": "В проектах, где это разрешено, данные могут передаваться облачному поставщику"
   },
   "presets": {
-    "localName": "",
+    "localName": "{{label}} (локально)",
     "custom": {
-      "label": "",
-      "dataLocation": ""
+      "label": "Свой поставщик (совместим с OpenAI)",
+      "dataLocation": "На сервере по указанному вами адресу."
     },
     "cost": {
-      "low": "",
-      "medium": "",
-      "high": ""
+      "low": "низкая",
+      "medium": "средняя",
+      "high": "высокая"
     }
   },
   "tasks": {
-    "defaultClient": "",
+    "defaultClient": "Клиент ИИ",
     "messages": {
-      "working": "",
-      "waiting": ""
+      "working": "{{client}} работает над этим…",
+      "waiting": "Ожидает в клиенте ИИ — сообщите подключённому клиенту (Claude, ChatGPT…): «выполни ожидающие задачи SiteKeep»."
     }
   },
   "provider": {
     "aria": {
-      "provider": "",
-      "model": ""
+      "provider": "Поставщик ИИ",
+      "model": "Модель для ответов"
     },
-    "project": "",
-    "projectWith": "",
-    "keyNeeded": "",
-    "notAllowed": "",
-    "useOwnKey": ""
+    "project": "Поставщик проекта",
+    "projectWith": "Поставщик проекта · {{name}}",
+    "keyNeeded": "{{name}} · нужен ключ",
+    "notAllowed": "{{name}} · не разрешён",
+    "useOwnKey": "Использовать свой ключ API"
   },
   "ask": {
     "actions": {
-      "ask": ""
+      "ask": "Спросить"
     }
   },
   "modelAsk": {
-    "title": "",
-    "compareTitle": "",
+    "title": "Спросить модель",
+    "compareTitle": "Спросить об изменениях",
     "aria": {
-      "model": "",
-      "question": "",
-      "display": "",
-      "remove": ""
+      "model": "Модель",
+      "question": "Вопрос",
+      "display": "Отображение",
+      "remove": "Удалить {{text}}"
     },
-    "placeholder": "",
-    "placeholderCompare": "",
+    "placeholder": "Например: противопожарные двери на 2-м этаже",
+    "placeholderCompare": "Например: какие двери изменились?",
     "examples": {
-      "notEi60": "",
-      "slabArea": "",
-      "wallsByStorey": "",
-      "fireDoors": ""
+      "notEi60": "Двери, не соответствующие EI60",
+      "slabArea": "Сколько м² плиты?",
+      "wallsByStorey": "Стены по этажам",
+      "fireDoors": "Противопожарные двери на 1-м этаже"
     },
     "compareExamples": {
-      "changedDoors": "",
-      "deletedWalls": "",
-      "addedByStorey": ""
+      "changedDoors": "Какие двери изменились?",
+      "deletedWalls": "Удалённые стены",
+      "addedByStorey": "Добавления по этажам"
     },
     "messages": {
-      "searching": "",
-      "aiWorking": "",
-      "keywordAnswer": "",
-      "aiFailed": "",
-      "reportSaved": "",
-      "more_one": "",
-      "more_other": ""
+      "searching": "Поиск…",
+      "aiWorking": "ИИ анализирует запрос… {{seconds}} с",
+      "keywordAnswer": "Ответ получен по ключевым словам; вы можете исправить фильтры.",
+      "aiFailed": "(Не удалось воспользоваться ИИ: {{error}})",
+      "reportSaved": "Панель мониторинга отчёта сохранена (видна только вам).",
+      "more_one": "… и ещё {{count}} элемент (выделен в модели)",
+      "more_few": "… и ещё {{count}} элемента (выделены в модели)",
+      "more_many": "… и ещё {{count}} элементов (выделены в модели)",
+      "more_other": "… и ещё {{count}} элемента (выделено в модели)"
     },
     "errors": {
-      "waitCurrent": "",
-      "tooShort": ""
+      "waitCurrent": "Дождитесь завершения текущего запроса.",
+      "tooShort": "Сначала введите вопрос не короче двух символов."
     },
     "badges": {
-      "ai": "",
-      "quick": "",
-      "filter": ""
+      "ai": "ИИ",
+      "quick": "Быстрый результат",
+      "filter": "Фильтр"
     },
-    "cached": "",
-    "allModels": "",
-    "matchCount": "",
-    "empty": "",
-    "unnamed": "",
-    "firstElementsHint": "",
-    "defaultIssueTitle": "",
+    "cached": "из кэша",
+    "allModels": "Все открытые модели ({{count}})",
+    "matchCount": "Элементов: {{n}} / {{total}}",
+    "empty": "Без фильтра: все элементы.",
+    "unnamed": "(без названия)",
+    "firstElementsHint": "Выбраны первые 5000 элементов",
+    "defaultIssueTitle": "Запрос к модели",
     "actions": {
-      "addFilter": "",
-      "closeBuilder": "",
-      "buildWithoutAi": "",
-      "saveReport": "",
-      "createIssue": ""
+      "addFilter": "+ Фильтр",
+      "closeBuilder": "Закрыть конструктор",
+      "buildWithoutAi": "Собрать фильтр без ИИ",
+      "saveReport": "Сохранить как отчёт",
+      "createIssue": "Создать замечание"
     },
     "display": {
       "options": {
-        "color": "",
-        "isolate": "",
-        "none": ""
+        "color": "Цвет",
+        "isolate": "Изолировать",
+        "none": "Скрыть"
       }
     },
     "fields": {
-      "type": "",
-      "name": "",
-      "material": "",
-      "storey": "",
-      "class": ""
+      "type": "Тип",
+      "name": "Название",
+      "material": "Материал",
+      "storey": "Этаж",
+      "class": "Класс"
     }
   },
   "filterBuilder": {
-    "loading": "",
+    "loading": "Загрузка словаря модели…",
     "aria": {
-      "addClass": "",
-      "addStorey": "",
-      "changeKind": "",
-      "field": "",
-      "condition": "",
-      "value": "",
-      "groupBy": "",
-      "total": ""
+      "addClass": "Добавить класс",
+      "addStorey": "Добавить этаж",
+      "changeKind": "Изменить тип",
+      "field": "Поле",
+      "condition": "Условие",
+      "value": "Значение",
+      "groupBy": "Группировать по",
+      "total": "Итог"
     },
     "options": {
-      "addClass": "",
-      "addStorey": "",
-      "addChange": "",
-      "property": "",
-      "noGrouping": "",
-      "groupByField": "",
-      "countOnly": "",
-      "aggregate": ""
+      "addClass": "+ Класс",
+      "addStorey": "+ Этаж",
+      "addChange": "+ Изменение",
+      "property": "Свойство…",
+      "noGrouping": "Без группировки",
+      "groupByField": "По {{field}}",
+      "countOnly": "Только количество",
+      "aggregate": "{{op}} {{field}}"
     },
-    "placeholder": ""
+    "placeholder": "Значение"
   }
 }

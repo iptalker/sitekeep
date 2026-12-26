@@ -1,80 +1,88 @@
 {
   "page": {
     "badges": {
-      "baseline": ""
+      "baseline": "Базовый план"
     },
     "actions": {
-      "import": "",
-      "more": "",
-      "compare": "",
-      "summary": "",
-      "sCurve": "",
-      "sim4d": "",
-      "cost": "",
-      "makeBaseline": ""
+      "import": "Импортировать",
+      "more": "Действия",
+      "compare": "Сравнить",
+      "summary": "Сводка",
+      "sCurve": "S-кривая",
+      "sim4d": "4D-симуляция",
+      "cost": "Стоимость (5D)",
+      "makeBaseline": "Сделать базовым планом"
     },
-    "costHint": "",
-    "empty": ""
+    "costHint": "Единичные расценки, правила расчёта стоимости, денежный поток",
+    "empty": "В этом проекте ещё нет графика работ. Администратор проекта может его импортировать."
   },
   "view": {
     "actions": {
-      "today": ""
+      "today": "Сегодня"
     }
   },
   "drawer": {
     "actions": {
-      "showInModel": ""
+      "showInModel": "Показать в модели"
     }
   },
   "import": {
-    "title": "",
-    "description": "",
-    "stats": "",
-    "mappingHeading": "",
-    "previewHeading": "",
+    "title": "Импорт графика работ",
+    "description": "MS Project XML (.xml), Primavera P6 (.xer), Excel (.xlsx) или CSV. Новая редакция того же графика работ становится новой версией выбранного графика работ; первая версия считается базовым планом.",
+    "stats": "Работ: {{activities}} · сводных работ WBS: {{summaries}} · зависимостей: {{dependencies}}",
+    "mappingHeading": "Сопоставление столбцов",
+    "previewHeading": "Предпросмотр",
     "options": {
-      "none": "",
-      "newSchedule": "",
-      "newVersion": "",
-      "makeBaseline": ""
+      "none": "— нет —",
+      "newSchedule": "Новый график работ",
+      "newVersion": "{{name}} — новая версия (v{{version}})",
+      "makeBaseline": "Сделать эту версию базовым планом"
     },
     "actions": {
-      "basicFields": "",
-      "otherFields": ""
+      "basicFields": "Только основные поля",
+      "otherFields": "Остальные поля (WBS, базовый план, фактические данные, критический путь, ресурсы…)"
     },
-    "warnings_one": "",
-    "warnings_other": "",
+    "warnings_one": "{{count}} предупреждение",
+    "warnings_few": "{{count}} предупреждения",
+    "warnings_many": "{{count}} предупреждений",
+    "warnings_other": "{{count}} предупреждения",
     "fields": {
-      "target": "",
-      "name": "",
-      "dataDate": ""
+      "target": "Назначение",
+      "name": "Название графика работ",
+      "dataDate": "Дата данных"
     }
   },
   "compare": {
-    "title": "",
+    "title": "Сравнение версий — {{name}} v{{version}}",
     "fields": {
-      "from": ""
+      "from": "Сравнить с"
     },
-    "empty": "",
-    "projectFinish": "",
-    "slipped_one": "",
-    "slipped_other": "",
-    "improved_one": "",
-    "improved_other": "",
-    "becameCritical_one": "",
-    "becameCritical_other": "",
-    "addedRemoved": "",
+    "empty": "Нет другой версии для сравнения.",
+    "projectFinish": "Окончание проекта: {{days}} дн.",
+    "slipped_one": "{{count}} работа сдвинулась на более поздний срок",
+    "slipped_few": "{{count}} работы сдвинулись на более поздний срок",
+    "slipped_many": "{{count}} работ сдвинулись на более поздний срок",
+    "slipped_other": "{{count}} работы сдвинулось на более поздний срок",
+    "improved_one": "{{count}} работа перенесена на более ранний срок",
+    "improved_few": "{{count}} работы перенесены на более ранний срок",
+    "improved_many": "{{count}} работ перенесены на более ранний срок",
+    "improved_other": "{{count}} работы перенесено на более ранний срок",
+    "becameCritical_one": "{{count}} работа стала критической",
+    "becameCritical_few": "{{count}} работы стали критическими",
+    "becameCritical_many": "{{count}} работ стали критическими",
+    "becameCritical_other": "{{count}} работы стали критическими",
+    "addedRemoved": "Добавлено: {{added}} · удалено: {{removed}}",
     "columns": {
-      "fromFinish": "",
-      "toFinish": "",
-      "startSlip": "",
-      "finishSlip": ""
+      "fromFinish": "Прежнее окончание",
+      "toFinish": "Новое окончание",
+      "startSlip": "Сдвиг начала",
+      "finishSlip": "Сдвиг окончания"
     },
-    "critical": "",
-    "becameCriticalList": "",
-    "noLongerCriticalList": ""
+    "critical": "критическая",
+    "becameCriticalList": "Стали критическими:",
+    "noLongerCriticalList": "Больше не критические:"
   },
   "summary": {
-    "title": ""
+    "title": "Сводка состояния — {{name}} v{{version}}"
   }
 }
