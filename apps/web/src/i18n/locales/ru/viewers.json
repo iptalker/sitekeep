@@ -1,433 +1,439 @@
 {
   "actions": {
-    "fit": "",
-    "zoomIn": "",
-    "zoomOut": "",
-    "previous": "",
-    "next": ""
+    "fit": "Вписать",
+    "zoomIn": "Увеличить",
+    "zoomOut": "Уменьшить",
+    "previous": "Предыдущее",
+    "next": "Следующее"
   },
   "messages": {
-    "notFound": ""
+    "notFound": "Не найдено"
   },
   "open": {
-    "loading": "",
+    "loading": "Загрузка просмотрщика…",
     "bar": {
-      "backHint": "",
+      "backHint": "Назад в папку",
       "actions": {
-        "folder": ""
+        "folder": "Папка"
       },
-      "breadcrumb": "",
-      "version": "",
-      "currentVersion": "",
-      "fullScreen": "",
-      "exitFullScreen": ""
+      "breadcrumb": "Путь к папке",
+      "version": "Версия",
+      "currentVersion": "V{{version}} (текущая)",
+      "fullScreen": "Полный экран",
+      "exitFullScreen": "Выйти из полноэкранного режима"
     },
     "badges": {
-      "oldVersion": ""
+      "oldVersion": "Старая версия"
     },
     "fields": {
-      "version": "",
-      "uploaded": ""
+      "version": "Версия",
+      "uploaded": "Загружено"
     },
-    "currentVersion": "",
+    "currentVersion": "(текущая: V{{version}})",
     "preview": {
       "messages": {
-        "queued": "",
-        "processing": "",
-        "unavailable": "",
-        "askAdmin": ""
+        "queued": "Предпросмотр в очереди…",
+        "processing": "Подготовка предпросмотра…",
+        "unavailable": "На этом сервере не установлен инструмент предпросмотра.",
+        "askAdmin": "Сообщите системному администратору."
       },
       "errors": {
-        "failed": "",
-        "failedWith": ""
+        "failed": "Не удалось подготовить предпросмотр.",
+        "failedWith": "Не удалось подготовить предпросмотр: {{error}}"
       }
     },
     "converter": {
-      "title": "",
-      "description": "",
-      "hintDocx": "",
-      "hintPptx": "",
-      "adminHint": "",
-      "userHint": "",
+      "title": "Для предпросмотра нужен конвертер",
+      "description": ".{{extension}} — старый двоичный формат, который нельзя показать в браузере напрямую. Вы можете скачать файл и открыть его.",
+      "hintDocx": "Новый формат (.docx) открывается в браузере.",
+      "hintPptx": "Новый формат (.pptx) открывается в браузере.",
+      "adminHint": "Администратору: подключите конвертер (ONLYOFFICE, Collabora или Gotenberg) в разделе «Администрирование» → «Интеграция с Office», и эти файлы тоже будут открываться.",
+      "userHint": "Если вы хотите открывать такие файлы здесь, сообщите системному администратору.",
       "errors": {
-        "failed": "",
-        "failedWith": ""
+        "failed": "Не удалось выполнить преобразование.",
+        "failedWith": "Не удалось выполнить преобразование: {{error}}"
       }
     },
     "noPreview": {
-      "title": "",
-      "description": ""
+      "title": "Предпросмотр недоступен — скачать файл",
+      "description": "Файлы .{{extension}} нельзя показать в браузере. Скачайте файл и откройте его подходящей программой."
     },
     "messages": {
-      "noDownload": ""
+      "noDownload": "У вас нет права скачать этот файл."
     }
   },
   "office": {
     "pdfLayout": {
-      "hint": "",
+      "hint": "PDF, созданный конвертером: точная разметка страницы, можно оставлять пометки",
       "actions": {
-        "open": "",
-        "retry": ""
+        "open": "Открыть в разметке страницы (PDF)",
+        "retry": "Повторить создание PDF"
       },
       "status": {
-        "preparing": ""
+        "preparing": "Подготовка PDF…"
       }
     },
     "print": {
-      "hint": "",
-      "title": "",
+      "hint": "Печать или сохранение в PDF",
+      "title": "Печать / сохранить как PDF",
       "actions": {
-        "menu": "",
-        "print": ""
+        "menu": "Печать / PDF",
+        "print": "Печать"
       },
-      "help": "",
-      "noExactPdf": "",
-      "exactPdf": ""
+      "help": "В окне печати выберите «Сохранить как PDF». Разметка страницы приблизительная.",
+      "noExactPdf": "Для точного PDF администратор может включить конвертер на сервере.",
+      "exactPdf": "<link>Открыть точный PDF</link> (создан конвертером)."
     },
     "zoom": {
       "fields": {
-        "zoom": ""
+        "zoom": "Масштаб"
       },
-      "fitHint": ""
+      "fitHint": "Вписать страницу в ширину окна"
     },
     "find": {
-      "placeholder": ""
+      "placeholder": "Поиск в документе"
     },
     "largeFile": {
-      "title": "",
-      "description": "",
+      "title": "Большой файл",
+      "description": "{{size}} МБ. Открытие в браузере может быть медленным и требует много памяти.",
       "actions": {
-        "openAnyway": ""
+        "openAnyway": "Всё равно открыть"
       }
     }
   },
   "document": {
-    "pagesHint": "",
-    "pages_one": "",
-    "pages_other": "",
-    "simpleViewHint": "",
+    "pagesHint": "По сохранённым в Word разрывам страниц; приблизительно",
+    "pages_one": "{{count}} страница",
+    "pages_few": "{{count}} страницы",
+    "pages_many": "{{count}} страниц",
+    "pages_other": "{{count}} страницы",
+    "simpleViewHint": "Простой вид: текст, заголовки, списки, таблицы и изображения. Не разметка страницы.",
     "badges": {
-      "simpleView": ""
+      "simpleView": "Простой вид"
     },
     "messages": {
-      "preparing": ""
+      "preparing": "Подготовка документа…"
     },
     "errors": {
-      "noContent": "",
-      "openFailed": ""
+      "noContent": "Файл content.xml отсутствует; файл не является OpenDocument.",
+      "openFailed": "Не удалось открыть документ."
     },
     "failed": {
-      "title": "",
-      "description": ""
+      "title": "Не удалось открыть документ в браузере",
+      "description": "Файл может быть повреждён или содержать неподдерживаемую функцию. Вы можете скачать его и открыть."
     },
-    "empty": "",
-    "pageBreak": ""
+    "empty": "Пустой документ.",
+    "pageBreak": "Разрыв страницы"
   },
   "sheet": {
     "messages": {
-      "loading": ""
+      "loading": "Загрузка таблицы…"
     },
-    "empty": "",
-    "hiddenSheet": "",
+    "empty": "Пустой файл.",
+    "hiddenSheet": "Скрытый лист",
     "find": {
-      "placeholder": ""
+      "placeholder": "Поиск на листе"
     },
-    "freezeHint": "",
+    "freezeHint": "Закрепить первую строку при прокрутке",
     "actions": {
-      "freeze": ""
+      "freeze": "Закрепить первую строку"
     },
-    "size": "",
-    "truncated": "",
+    "size": "Строк: {{rows}} × столбцов: {{cols}}",
+    "truncated": "(обрезано по лимиту)",
     "print": {
       "options": {
-        "thisSheet": "",
-        "allSheets": ""
+        "thisSheet": "Этот лист ({{name}})",
+        "allSheets": "Все листы ({{count}})"
       },
-      "help": "",
-      "rowLimit": "",
-      "moreRows": ""
+      "help": "A4; широкие таблицы печатаются в альбомной ориентации и уменьшаются до ширины страницы.",
+      "rowLimit": "Печатаются только первые {{rows}} строк каждого листа.",
+      "moreRows": "… ещё строк: {{rows}} (не напечатаны)."
     }
   },
   "slides": {
     "errors": {
-      "openFailed": "",
-      "browserFailed": "",
-      "slideFailed": ""
+      "openFailed": "Не удалось открыть презентацию: {{message}}",
+      "browserFailed": "Не удалось открыть презентацию в браузере: {{message}}",
+      "slideFailed": "Не удалось отрисовать этот слайд."
     },
     "messages": {
-      "loading": "",
-      "preparingBrowser": ""
+      "loading": "Загрузка презентации…",
+      "preparingBrowser": "Подготовка презентации в браузере…"
     },
-    "previousSlide": "",
-    "nextSlide": "",
-    "slideLabel": "",
-    "presentHint": "",
-    "browserViewHint": "",
-    "browserViewButtonHint": "",
-    "markupHint": "",
-    "exactPdfTab": "",
-    "presentExit": "",
+    "previousSlide": "Предыдущий слайд",
+    "nextSlide": "Следующий слайд",
+    "slideLabel": "Слайд {{n}}",
+    "presentHint": "Полный экран (F)",
+    "browserViewHint": "Отрисовано в браузере: текст, изображения, фигуры, таблицы и диаграммы. Без анимации; шрифты могут отличаться.",
+    "browserViewButtonHint": "Отрисовывать слайды в браузере (просмотр без конвертера)",
+    "markupHint": "Открыть в просмотрщике PDF (с пометками)",
+    "exactPdfTab": "Точный PDF откроется в новой вкладке; распечатайте или сохраните его оттуда.",
+    "presentExit": "{{slide}} / {{total}} · Esc — выход",
     "actions": {
-      "present": "",
-      "notes": "",
-      "browserView": "",
-      "markup": ""
+      "present": "Режим показа",
+      "notes": "Заметки",
+      "browserView": "Просмотр в браузере",
+      "markup": "Добавить пометки"
     },
     "badges": {
-      "browserView": ""
+      "browserView": "Просмотр в браузере"
     }
   },
   "simple": {
     "image": {
-      "error": ""
+      "error": "Не удалось показать изображение (возможно, браузер не поддерживает этот формат)."
     },
     "text": {
       "actions": {
-        "source": "",
-        "wrap": ""
+        "source": "Исходник",
+        "wrap": "Переносить строки"
       },
-      "summary": "",
-      "truncated": ""
+      "summary": "Строк: {{lines}} · {{size}}",
+      "truncated": "Показано начало файла; скачайте файл, чтобы увидеть остальное."
     },
     "media": {
-      "videoError": "",
-      "audioError": ""
+      "videoError": "Этот видеоформат нельзя воспроизвести в браузере. Скачайте файл и откройте его.",
+      "audioError": "Этот аудиоформат нельзя воспроизвести в браузере. Скачайте файл и откройте его."
     },
     "email": {
-      "noSubject": "",
-      "noBody": "",
-      "attachmentName": "",
-      "attachmentsHint": "",
+      "noSubject": "(без темы)",
+      "noBody": "(без текста)",
+      "attachmentName": "вложение",
+      "attachmentsHint": "Чтобы увидеть вложения, скачайте файл и откройте его в почтовой программе.",
       "fields": {
-        "from": "",
-        "to": "",
-        "cc": ""
+        "from": "От",
+        "to": "Кому",
+        "cc": "Копия"
       }
     }
   },
   "modelMore": {
     "actions": {
-      "pinIssue": "",
-      "viewIssue": "",
-      "fourD": ""
+      "pinIssue": "Замечание по метке",
+      "viewIssue": "Замечание по точке обзора",
+      "fourD": "График работ"
     }
   },
   "cad": {
     "messages": {
-      "loading": "",
-      "missingGlyphs": ""
+      "loading": "Загрузка чертежа…",
+      "missingGlyphs": "Некоторые символы отсутствуют в шрифте и могут отображаться как прямоугольники."
     },
     "errors": {
-      "webgl": "",
-      "openFailed": "",
-      "sceneUnknown": "",
-      "sceneFormat": "",
-      "sceneDownload": ""
+      "webgl": "Не удалось запустить WebGL: {{message}}",
+      "openFailed": "Не удалось открыть чертёж: {{message}}",
+      "sceneUnknown": "Файл сцены не распознан.",
+      "sceneFormat": "Формат сцены не поддерживается ({{version}}).",
+      "sceneDownload": "Не удалось скачать сцену (HTTP {{status}})."
     },
     "phases": {
-      "font": "",
-      "fetch": "",
-      "parse": "",
-      "prepare": ""
+      "font": "Шрифт",
+      "fetch": "Загрузка",
+      "parse": "Чтение",
+      "prepare": "Подготовка"
     },
-    "progress": "",
-    "progressPercent": "",
+    "progress": "{{phase}}…",
+    "progressPercent": "{{phase}} — {{percent}}…",
     "notices": {
-      "civil3dPartial": "",
-      "converterPartial_one": "",
-      "converterPartial_other": ""
+      "civil3dPartial": "Объекты Civil 3D (трассы, коридоры, поверхности) показать нельзя; видны только объекты AutoCAD.",
+      "converterPartial_one": "Конвертер не смог прочитать некоторые объекты на этом чертеже ({{count}} ошибка); чертёж может выглядеть неполным.",
+      "converterPartial_few": "Конвертер не смог прочитать некоторые объекты на этом чертеже ({{count}} ошибки); чертёж может выглядеть неполным.",
+      "converterPartial_many": "Конвертер не смог прочитать некоторые объекты на этом чертеже ({{count}} ошибок); чертёж может выглядеть неполным.",
+      "converterPartial_other": "Конвертер не смог прочитать некоторые объекты на этом чертеже ({{count}} ошибки); чертёж может выглядеть неполным."
     },
     "toolbar": {
-      "fitHint": "",
-      "fitAllHint": "",
-      "snapHint": "",
-      "backgroundHint": "",
-      "space": "",
-      "model": "",
-      "spaceHint": "",
-      "modelOnlyHint": "",
+      "fitHint": "Показать основную часть чертежа",
+      "fitAllHint": "Весь чертёж, включая удалённые объекты",
+      "snapHint": "Привязка к конечным и средним точкам, центрам и линиям",
+      "backgroundHint": "Фон",
+      "space": "Вид",
+      "model": "Модель",
+      "spaceHint": "Пространство модели или лист (основная надпись, примечания и таблицы; модель — через видовые экраны)",
+      "modelOnlyHint": "Скрыть объекты пространства листа",
       "actions": {
-        "fitAll": "",
-        "snap": "",
-        "lightBackground": "",
-        "darkBackground": "",
-        "modelSpaceOnly": "",
-        "layers": "",
-        "markups": ""
+        "fitAll": "Показать все",
+        "snap": "Привязка",
+        "lightBackground": "Светлый фон",
+        "darkBackground": "Тёмный фон",
+        "modelSpaceOnly": "Только пространство модели",
+        "layers": "Слои ({{count}})",
+        "markups": "Пометки ({{count}})"
       }
     },
     "layers": {
-      "placeholder": "",
+      "placeholder": "Поиск слоёв",
       "actions": {
-        "allOn": "",
-        "allOff": "",
-        "showFrozen": ""
+        "allOn": "Включить все",
+        "allOff": "Выключить все",
+        "showFrozen": "Показать замороженные и выключенные слои ({{count}})"
       },
-      "empty": "",
-      "noMatch": "",
-      "frozenHint": "",
+      "empty": "Слоёв нет.",
+      "noMatch": "Подходящих слоёв нет.",
+      "frozenHint": "Замороженные и выключенные на чертеже слои скрыты при открытии, как в AutoCAD.",
       "state": {
-        "frozen": "",
-        "off": "",
-        "locked": ""
+        "frozen": "Заморожен",
+        "off": "Выключен",
+        "locked": "Заблокирован"
       }
     },
     "tools": {
-      "length": "",
-      "chain": "",
-      "area": "",
-      "angle": "",
-      "coord": "",
-      "info": ""
+      "length": "Длина",
+      "chain": "Длина цепочки",
+      "area": "Площадь",
+      "angle": "Угол",
+      "coord": "Координаты",
+      "info": "Информация"
     },
     "hints": {
-      "lengthFirst": "",
-      "lengthSecond": "",
-      "chainStart": "",
-      "chainNext": "",
-      "chainNextOrFinish": "",
-      "areaCorners": "",
-      "areaNextOrClose": "",
-      "angleFirstArm": "",
-      "angleVertex": "",
-      "angleSecondArm": "",
-      "coord": "",
-      "info": ""
+      "lengthFirst": "Укажите первую точку.",
+      "lengthSecond": "Укажите вторую точку.",
+      "chainStart": "Укажите начальную точку.",
+      "chainNext": "Укажите следующую точку.",
+      "chainNextOrFinish": "Укажите следующую точку; чтобы завершить, щёлкните дважды или нажмите Enter.",
+      "areaCorners": "Поочерёдно укажите углы области.",
+      "areaNextOrClose": "Укажите следующий угол; чтобы замкнуть контур, щёлкните дважды или нажмите Enter.",
+      "angleFirstArm": "Укажите конец первой стороны угла.",
+      "angleVertex": "Укажите вершину угла.",
+      "angleSecondArm": "Укажите конец второй стороны угла.",
+      "coord": "Укажите точку.",
+      "info": "Щёлкните по линии: отобразятся её слой и тип."
     },
     "snapKinds": {
-      "end": "",
-      "mid": "",
-      "center": "",
-      "near": ""
+      "end": "Конечная точка",
+      "mid": "Середина",
+      "center": "Центр",
+      "near": "Ближайшая точка"
     },
     "shapes": {
-      "line": "",
-      "polyline": "",
-      "arc": "",
-      "circle": "",
-      "point": ""
+      "line": "Линия",
+      "polyline": "Полилиния",
+      "arc": "Дуга",
+      "circle": "Окружность",
+      "point": "Точка"
     },
     "units": {
-      "unknown": "",
-      "unitShort": "",
+      "unknown": "Неизвестно",
+      "unitShort": "ед. изм.",
       "names": {
-        "unitless": "",
-        "inch": "",
-        "foot": "",
-        "mile": "",
-        "millimetre": "",
-        "centimetre": "",
-        "metre": "",
-        "kilometre": "",
-        "microinch": "",
-        "mil": "",
-        "yard": "",
-        "angstrom": "",
-        "nanometre": "",
-        "micron": "",
-        "decimetre": "",
-        "decametre": "",
-        "hectometre": "",
-        "gigametre": "",
-        "astronomicalUnit": "",
-        "lightYear": "",
-        "parsec": "",
-        "usSurveyFoot": "",
-        "usSurveyInch": "",
-        "usSurveyYard": "",
-        "usSurveyMile": ""
+        "unitless": "Без единиц",
+        "inch": "Дюйм",
+        "foot": "Фут",
+        "mile": "Миля",
+        "millimetre": "Миллиметр",
+        "centimetre": "Сантиметр",
+        "metre": "Метр",
+        "kilometre": "Километр",
+        "microinch": "Микродюйм",
+        "mil": "Мил",
+        "yard": "Ярд",
+        "angstrom": "Ангстрем",
+        "nanometre": "Нанометр",
+        "micron": "Микрон",
+        "decimetre": "Дециметр",
+        "decametre": "Декаметр",
+        "hectometre": "Гектометр",
+        "gigametre": "Гигаметр",
+        "astronomicalUnit": "Астрономическая единица",
+        "lightYear": "Световой год",
+        "parsec": "Парсек",
+        "usSurveyFoot": "Американский геодезический фут",
+        "usSurveyInch": "Американский геодезический дюйм",
+        "usSurveyYard": "Американский геодезический ярд",
+        "usSurveyMile": "Американская геодезическая миля"
       }
     },
     "measure": {
-      "title": "",
-      "segments_one": "",
-      "segments_other": "",
-      "perimeter": "",
-      "unitManual": "",
-      "unitAssumed": "",
-      "clipboardHeading": "",
-      "unitSummary": "",
-      "infoHit": "",
-      "deleteLabel": "",
-      "empty": "",
+      "title": "Измерения",
+      "segments_one": "{{count}} сегмент",
+      "segments_few": "{{count}} сегмента",
+      "segments_many": "{{count}} сегментов",
+      "segments_other": "{{count}} сегмента",
+      "perimeter": "Периметр {{length}}",
+      "unitManual": "{{unit}} (выбрано вручную)",
+      "unitAssumed": "{{unit}} (приняты метры)",
+      "clipboardHeading": "Измерения — {{file}} (единица чертежа: {{unitNote}}; показано в: {{unit}})",
+      "unitSummary": "Единица чертежа: {{unit}}",
+      "infoHit": "Слой: <b>{{layer}}</b> · тип: {{shape}}",
+      "deleteLabel": "Удалить измерение {{n}}",
+      "empty": "Измерений пока нет.",
       "fields": {
-        "drawingUnit": "",
-        "displayUnit": ""
+        "drawingUnit": "Единица чертежа",
+        "displayUnit": "Единица отображения"
       },
       "options": {
-        "fromFile": ""
+        "fromFile": "Из файла ({{unit}})"
       },
       "messages": {
-        "copied": "",
-        "preparingSnap": "",
-        "noLineNearby": ""
+        "copied": "Скопировано в буфер обмена.",
+        "preparingSnap": "Подготовка привязки…",
+        "noLineNearby": "Рядом линия не найдена."
       },
       "errors": {
-        "copyFailed": ""
+        "copyFailed": "Не удалось скопировать: браузер не разрешил."
       },
       "actions": {
-        "finish": "",
-        "undo": "",
-        "copy": "",
-        "clearAll": ""
+        "finish": "Завершить",
+        "undo": "Отменить",
+        "copy": "Копировать в буфер обмена",
+        "clearAll": "Очистить измерения"
       },
       "takeoff": {
-        "add": "",
-        "addLabel": "",
-        "saved": "",
-        "open": ""
+        "add": "Добавить в подсчёт объёмов",
+        "addLabel": "Добавить измерение {{n}} в подсчёт объёмов",
+        "saved": "В подсчёте объёмов",
+        "open": "Открыть подсчёт объёмов (2D)"
       }
     },
     "gate": {
       "phases": {
-        "parse": "",
-        "build": "",
-        "compress": ""
+        "parse": "Чтение чертежа",
+        "build": "Построение сцены",
+        "compress": "Упаковка"
       },
       "civil3d": {
-        "title": "",
-        "description": ""
+        "title": "Чертёж Civil 3D",
+        "description": "Этот чертёж содержит объекты Civil 3D (трассы, коридоры, поверхности). Открытый конвертер не умеет их читать. Сохраните чертёж в Civil 3D командой «Экспорт в AutoCAD» (EXPORTTOAUTOCAD) и загрузите снова; для 3D-модели экспортируйте её как IFC 4.3."
       },
       "empty": {
-        "title": "",
-        "description": ""
+        "title": "Не удалось прочитать чертёж",
+        "description": "В чертеже не найдено объектов для показа. Возможно, конвертеру не удалось прочитать этот файл. Сохраните его в AutoCAD как DXF или DWG актуальной версии и загрузите снова."
       },
-      "tooBig": "",
-      "preparingLarge": "",
-      "openRawDxfHint": "",
+      "tooBig": "Этот чертёж слишком велик для открытия на телефоне ({{size}} DXF). Быстрый просмотр (2D-сцена) откроется здесь, когда будет готов; можно открыть на компьютере.",
+      "preparingLarge": "Большой чертёж ({{size}} DXF): сервер один раз готовит быстрый просмотр (2D-сцену); он откроется здесь, когда будет готов.",
+      "openRawDxfHint": "Читается в браузере; для больших чертежей это долго",
       "actions": {
-        "openRawDxf": ""
+        "openRawDxf": "Открыть исходный DXF"
       },
       "errors": {
-        "sceneFailed": "",
-        "sceneFailedWith": "",
-        "sceneUnavailable": ""
+        "sceneFailed": "Не удалось подготовить быстрый просмотр.",
+        "sceneFailedWith": "Не удалось подготовить быстрый просмотр: {{error}}",
+        "sceneUnavailable": "Быстрый просмотр нельзя подготовить на этом сервере."
       },
       "messages": {
-        "preparing": "",
-        "preparingQueued": "",
-        "preparingPhase": ""
+        "preparing": "Подготовка…",
+        "preparingQueued": "Подготовка (в очереди)…",
+        "preparingPhase": "Подготовка: {{phase}}…"
       },
       "fields": {
-        "objects": "",
-        "civil3dClasses": "",
-        "converterErrors": ""
+        "objects": "Объекты",
+        "civil3dClasses": "Классы Civil 3D",
+        "converterErrors": "Ошибки конвертера"
       }
     }
   },
   "pdf": {
-    "thumbnails": "",
-    "page": "",
+    "thumbnails": "Страницы",
+    "page": "Страница {{page}}",
     "find": {
-      "open": "",
-      "hint": "",
-      "placeholder": "",
-      "searching": "",
-      "count": "",
-      "none": "",
-      "previous": "",
-      "next": "",
-      "close": ""
+      "open": "Поиск",
+      "hint": "Поиск в документе (Ctrl+F)",
+      "placeholder": "Поиск в документе",
+      "searching": "Поиск…",
+      "count": "{{index}} из {{count}}",
+      "none": "Совпадений нет",
+      "previous": "Предыдущее совпадение",
+      "next": "Следующее совпадение",
+      "close": "Закрыть поиск"
     }
   }
 }

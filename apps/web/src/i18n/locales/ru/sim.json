@@ -1,210 +1,234 @@
 {
   "rule": {
     "fields": {
-      "storey": "",
-      "class": "",
-      "nameContains": "",
-      "property": ""
+      "storey": "Этаж",
+      "class": "Класс",
+      "nameContains": "Имя содержит",
+      "property": "Свойство"
     },
-    "noStoreys": "",
-    "classSearch": "",
-    "namePlaceholder": "",
-    "propertyCondition": "",
+    "noStoreys": "В модели нет данных об этажах.",
+    "classSearch": "Поиск классов",
+    "namePlaceholder": "напр., диафрагма жёсткости",
+    "propertyCondition": "Условие по свойству",
     "options": {
-      "noProperty": "",
-      "propertyValue": "",
-      "propertyItemCode": "",
-      "propertyActivity": "",
-      "contains": ""
+      "noProperty": "Без условия по свойству",
+      "propertyValue": "Свойство = значение",
+      "propertyItemCode": "Свойство = код позиции",
+      "propertyActivity": "Свойство = код работы / WBS",
+      "contains": "Содержит"
     },
-    "propertyPlaceholder": "",
-    "comparison": "",
-    "valuePlaceholder": "",
-    "matchedField": ""
+    "propertyPlaceholder": "Имя свойства (напр., WBS)",
+    "comparison": "Сравнение",
+    "valuePlaceholder": "Значение",
+    "matchedField": "Совпавшее поле"
   },
   "linkRules": {
     "errors": {
-      "failed": "",
-      "apply": "",
-      "suggest": "",
-      "add": "",
-      "remove": ""
+      "failed": "{{action}} — {{message}}",
+      "apply": "Не удалось применить",
+      "suggest": "Не удалось получить предложения",
+      "add": "Не удалось добавить",
+      "remove": "Не удалось удалить"
     },
     "messages": {
-      "applied": "",
-      "suggested_one": "",
-      "suggested_other": "",
-      "noSuggestions": "",
-      "added_one": "",
-      "added_other": "",
-      "removed": "",
-      "ruleAdded": ""
+      "applied": "Элементов: {{elements}}, работ: {{activities}}, связей: {{links}}.",
+      "suggested_one": "Предложено {{count}} правило.",
+      "suggested_few": "Предложено {{count}} правила.",
+      "suggested_many": "Предложено {{count}} правил.",
+      "suggested_other": "Предложено {{count}} правила.",
+      "noSuggestions": "По названиям работ не удалось вывести ни одного правила.",
+      "added_one": "{{count}} правило добавлено. Нажмите «Применить», чтобы записать связи.",
+      "added_few": "{{count}} правила добавлено. Нажмите «Применить», чтобы записать связи.",
+      "added_many": "{{count}} правил добавлено. Нажмите «Применить», чтобы записать связи.",
+      "added_other": "{{count}} правила добавлено. Нажмите «Применить», чтобы записать связи.",
+      "removed": "Правило и записанные им связи удалены.",
+      "ruleAdded": "Правило добавлено."
     },
-    "title": "",
-    "description": "",
+    "title": "Правила связывания",
+    "description": "Связывает работы с элементами модели по этажу, классу, свойству или имени. Правила выполняются по индексу элементов на сервере и автоматически применяются заново при поступлении новой версии модели. Элементы, связанные вручную, сохраняются.",
     "fields": {
-      "model": "",
-      "activity": ""
+      "model": "Модель",
+      "activity": "Работа"
     },
     "options": {
-      "noModel": "",
-      "chooseActivity": ""
+      "noModel": "Без модели IFC",
+      "chooseActivity": "Выберите работу"
     },
-    "previewStats": "",
-    "multiTarget_one": "",
-    "multiTarget_other": "",
-    "stale": "",
-    "empty": "",
-    "byProperty": "",
-    "unknownValues": "",
-    "matchedHint": "",
-    "elements_one": "",
-    "elements_other": "",
-    "removeRule": "",
-    "suggestedHeading": "",
-    "skipped_one": "",
-    "skipped_other": "",
+    "previewStats": "{{matched}} / {{total}} элементов · работ: {{activities}}",
+    "multiTarget_one": "{{count}} элемент входит более чем в одну работу",
+    "multiTarget_few": "{{count}} элемента входят более чем в одну работу",
+    "multiTarget_many": "{{count}} элементов входят более чем в одну работу",
+    "multiTarget_other": "{{count}} элемента входят более чем в одну работу",
+    "stale": "Есть новая версия модели; примените правила заново.",
+    "empty": "Для этой модели нет правил. Можно начать с команды «Предложить правила».",
+    "byProperty": "По значению свойства",
+    "unknownValues": "Несопоставленные значения: {{list}}",
+    "matchedHint": "Элементы, подходящие под правило",
+    "elements_one": "{{count}} элемент",
+    "elements_few": "{{count}} элемента",
+    "elements_many": "{{count}} элементов",
+    "elements_other": "{{count}} элемента",
+    "removeRule": "Удалить правило",
+    "suggestedHeading": "Предложенные правила",
+    "skipped_one": "В модели нет подходящих элементов для {{count}} работы.",
+    "skipped_few": "В модели нет подходящих элементов для {{count}} работ.",
+    "skipped_many": "В модели нет подходящих элементов для {{count}} работ.",
+    "skipped_other": "В модели нет подходящих элементов для {{count}} работы.",
     "actions": {
-      "addSelected": "",
-      "suggest": "",
-      "add": ""
+      "addSelected": "Добавить выбранные ({{count}})",
+      "suggest": "Предложить правила",
+      "add": "+ Добавить правило"
     },
-    "newRule": "",
-    "activitySearch": "",
-    "chooseCondition": ""
+    "newRule": "Новое правило",
+    "activitySearch": "Поиск работ",
+    "chooseCondition": "Выберите хотя бы одно условие."
   },
   "cost": {
-    "title": "",
+    "title": "Стоимость (5D)",
     "tabs": {
-      "summary": "",
-      "items": "",
-      "rules": "",
-      "learned": ""
+      "summary": "Сводка",
+      "items": "Единичные расценки",
+      "rules": "Правила стоимости",
+      "learned": "Изученные сопоставления"
     },
     "summary": {
-      "calculating": "",
+      "calculating": "Расчёт…",
       "kpis": {
-        "total": "",
-        "elements": "",
-        "lines": "",
-        "missing": ""
+        "total": "Общая стоимость",
+        "elements": "Элементы",
+        "lines": "Строки стоимости",
+        "missing": "Нет объёма"
       },
-      "models": "",
+      "models": "Модели: {{list}}",
       "groups": {
-        "category": "",
-        "storey": "",
-        "class": "",
-        "activity": ""
+        "category": "По категориям",
+        "storey": "По этажам",
+        "class": "По классам",
+        "activity": "По работам"
       },
-      "missingElements": ""
+      "missingElements": "Элементы без объёма ({{count}})"
     },
     "columns": {
-      "quantity": "",
-      "amount": "",
-      "element": "",
-      "rule": ""
+      "quantity": "Объём",
+      "amount": "Сумма",
+      "element": "Элемент",
+      "rule": "Правило"
     },
     "chart": {
-      "title": "",
-      "forecast": "",
-      "unscheduled": ""
+      "title": "Денежный поток",
+      "forecast": "Прогноз",
+      "unscheduled": "Сумма {{amount}}, не связанная ни с одной работой, не отражена на кривой."
     },
     "items": {
-      "deleteTitle": "",
-      "deleteConfirm": "",
-      "searchPlaceholder": "",
-      "count_one": "",
-      "count_other": "",
-      "empty": "",
-      "codePlaceholder": "",
-      "pricePlaceholder": "",
+      "deleteTitle": "Удалить расценку",
+      "deleteConfirm": "Удалить «{{code}}»? Правила стоимости, использующие эту расценку, также будут удалены.",
+      "searchPlaceholder": "Поиск по коду позиции или описанию",
+      "count_one": "{{count}} позиция",
+      "count_few": "{{count}} позиции",
+      "count_many": "{{count}} позиций",
+      "count_other": "{{count}} позиции",
+      "empty": "Расценок нет. Импортируйте список Excel или добавьте их ниже.",
+      "codePlaceholder": "Код позиции",
+      "pricePlaceholder": "Расценка (₺)",
       "actions": {
-        "add": ""
+        "add": "+ Добавить"
       }
     },
     "rules": {
-      "total": "",
-      "noItems": "",
-      "empty": "",
-      "codeFromProperty": "",
-      "activity": "",
-      "missing_one": "",
-      "missing_other": "",
-      "added": "",
+      "total": "Итого: {{amount}}",
+      "noItems": "Сначала добавьте или импортируйте расценки.",
+      "empty": "Для этой модели нет правил стоимости.",
+      "codeFromProperty": "Код позиции из свойства",
+      "activity": "работа {{code}}",
+      "missing_one": "{{count}} элемент без объёма",
+      "missing_few": "{{count}} элемента без объёма",
+      "missing_many": "{{count}} элементов без объёма",
+      "missing_other": "{{count}} элемента без объёма",
+      "added": "Правило стоимости добавлено.",
       "actions": {
-        "add": ""
+        "add": "+ Добавить правило стоимости"
       }
     },
     "newRule": {
-      "title": "",
-      "missing_one": "",
-      "missing_other": "",
+      "title": "Новое правило стоимости",
+      "missing_one": "{{count}} элемент не имеет объёма",
+      "missing_few": "{{count}} элемента не имеют объёма",
+      "missing_many": "{{count}} элементов не имеют объёма",
+      "missing_other": "{{count}} элемента не имеют объёма",
       "options": {
-        "chooseItem": "",
-        "otherProperty": "",
-        "from4d": ""
+        "chooseItem": "Выберите позицию",
+        "otherProperty": "Другое свойство",
+        "from4d": "Из связи 4D"
       },
-      "quantitySource": "",
-      "propertyName": "",
-      "multiplier": "",
-      "multiplierHint": ""
+      "quantitySource": "Источник объёма",
+      "propertyName": "Имя свойства",
+      "multiplier": "Множитель",
+      "multiplierHint": "Множитель (напр., 100 кг/м³ для арматуры)"
     }
   },
   "poz": {
-    "title": "",
-    "intro": "",
-    "useAi": "",
-    "aiUsed": "",
-    "aiNotUsed": "",
-    "aiError": "",
-    "loading": "",
-    "covered_one": "",
-    "covered_other": "",
-    "empty": "",
-    "elements_one": "",
-    "elements_other": "",
-    "badge": "",
-    "changed": "",
-    "confidence": "",
-    "selectedTotal": "",
-    "selectRow": "",
-    "itemFor": "",
-    "rejectRow": "",
-    "rejected": "",
-    "accepted_one": "",
-    "accepted_other": "",
-    "unmatched": "",
+    "title": "Предложить позиции",
+    "intro": "Предложения расценок для групп элементов модели {{model}}. Принятые строки становятся правилами стоимости и в первую очередь предлагаются в последующих проектах.",
+    "useAi": "Использовать ИИ",
+    "aiUsed": "ИИ: {{model}}",
+    "aiNotUsed": "ИИ не использовался.",
+    "aiError": "ИИ недоступен ({{error}}). Показаны изученные и ключевые предложения.",
+    "loading": "Подготовка предложений…",
+    "covered_one": "{{count}} группа уже оценена правилом стоимости.",
+    "covered_few": "{{count}} группы уже оценены правилом стоимости.",
+    "covered_many": "{{count}} групп уже оценены правилом стоимости.",
+    "covered_other": "{{count}} группы уже оценены правилом стоимости.",
+    "empty": "Не осталось групп, для которых можно предложить позиции.",
+    "elements_one": "{{count}} элемент",
+    "elements_few": "{{count}} элемента",
+    "elements_many": "{{count}} элементов",
+    "elements_other": "{{count}} элемента",
+    "badge": "Предложение",
+    "changed": "Позиция изменена; если принять её, этот выбор будет учтён при обучении.",
+    "confidence": "Уверенность: {{value}} %",
+    "selectedTotal": "Сумма выбранного: {{amount}}",
+    "selectRow": "Выбрать: {{group}}",
+    "itemFor": "Позиция для {{group}}",
+    "rejectRow": "Отклонить предложение для {{group}}",
+    "rejected": "{{code}} больше не будет предлагаться для этой группы.",
+    "accepted_one": "{{count}} правило стоимости добавлено.",
+    "accepted_few": "{{count}} правила стоимости добавлено.",
+    "accepted_many": "{{count}} правил стоимости добавлено.",
+    "accepted_other": "{{count}} правила стоимости добавлено.",
+    "unmatched": "Группы без предложения ({{count}})",
     "columns": {
-      "select": "",
-      "group": "",
-      "item": "",
-      "source": ""
+      "select": "Выбор",
+      "group": "Группа элементов",
+      "item": "Предложенная позиция",
+      "source": "Источник"
     },
     "source": {
-      "memory": "",
-      "ai": "",
-      "keywords": ""
+      "memory": "Изучено",
+      "ai": "ИИ",
+      "keywords": "Ключевые слова"
     },
     "actions": {
-      "open": "",
-      "refresh": "",
-      "reject": "",
-      "accept_one": "",
-      "accept_other": ""
+      "open": "Предложить позиции",
+      "refresh": "Предложить снова",
+      "reject": "Отклонить",
+      "accept_one": "Превратить выбранное в правило ({{count}})",
+      "accept_few": "Превратить выбранное в правила ({{count}})",
+      "accept_many": "Превратить выбранное в правила ({{count}})",
+      "accept_other": "Превратить выбранное в правила ({{count}})"
     },
     "learned": {
-      "intro": "",
-      "empty": "",
-      "decision": "",
-      "uses": "",
+      "intro": "Принятые и отклонённые сопоставления «группа элементов ↔ позиция», общие для всех проектов. Здесь можно удалить ошибочное сопоставление.",
+      "empty": "Пока ничего не изучено. Строки, принятые в разделе «Предложить позиции», появятся здесь.",
+      "decision": "Решение",
+      "uses": "Подтверждения",
       "decisions": {
-        "accepted": "",
-        "rejected": ""
+        "accepted": "Принято",
+        "rejected": "Отклонено"
       },
-      "remove": "",
-      "deleteTitle": "",
-      "deleteConfirm": ""
+      "remove": "Удалить сопоставление {{code}}",
+      "deleteTitle": "Удалить сопоставление",
+      "deleteConfirm": "Удалить сопоставление {{group}} ↔ {{code}}? Существующие правила стоимости останутся как есть."
     },
-    "noItems": ""
+    "noItems": "В этом проекте пока нет расценок. Добавьте их или импортируйте список Excel в разделе «График работ» → «Стоимость (5D)» → «Единичные расценки»."
   }
 }
