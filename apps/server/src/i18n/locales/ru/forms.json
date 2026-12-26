@@ -1,99 +1,107 @@
 {
   "entities": {
-    "form": ""
+    "form": "Форма"
   },
   "errors": {
-    "aiUnavailable": "",
-    "assigneeNotMember": "",
-    "editNotAllowed": "",
-    "multipartExpected": "",
-    "noFile": "",
-    "noRunningWorkflow": "",
-    "notInReview": "",
-    "numberFailed": "",
-    "outcomeNotAllowed": "",
-    "workflowTemplateNotFound": ""
+    "aiUnavailable": "ИИ недоступен: {{reason}}",
+    "assigneeNotMember": "Исполнитель не является участником проекта.",
+    "editNotAllowed": "Изменять форму может только тот, кто её подготовил, или администратор проекта.",
+    "multipartExpected": "Ожидается multipart/form-data.",
+    "noFile": "Файл не передан.",
+    "noRunningWorkflow": "У формы нет запущенного маршрута согласования.",
+    "notInReview": "Форма не на проверке.",
+    "numberFailed": "Не удалось сформировать номер формы.",
+    "outcomeNotAllowed": "Этот результат нельзя указать на этом шаге.",
+    "workflowTemplateNotFound": "Шаблон маршрута согласования не найден."
   },
   "messages": {
-    "issueDescription": "",
-    "issueDescriptionRow": "",
-    "mergeAlmostSame": "",
-    "mergeSimilar": "",
-    "records_one": "",
-    "records_other": "",
-    "reservedByStep": "",
-    "root": ""
+    "issueDescription": "Форма: {{number}} – {{template}}\nПункт: {{item}}\nОтвет: {{answer}}",
+    "issueDescriptionRow": "Форма: {{number}} – {{template}}\nПункт: {{item}} (строка {{row}})\nОтвет: {{answer}}",
+    "mergeAlmostSame": "«{{drop}}» почти совпадает с «{{keep}}»: объедините шаблоны в один, а дубликат архивируйте.",
+    "mergeSimilar": "«{{drop}}» похож на «{{keep}}»: перенесите различия в новую версию этого шаблона и объедините оба в один.",
+    "records_one": "{{count}} запись",
+    "records_few": "{{count}} записи",
+    "records_many": "{{count}} записей",
+    "records_other": "{{count}} записи",
+    "reservedByStep": "Шаг {{step}}: {{name}}",
+    "root": "корень"
   },
   "notifications": {
-    "approved": "",
-    "awaitingApproval": "",
-    "infoApproved": "",
-    "infoReturned": "",
-    "returnedForCorrection": "",
-    "returnedToYou": ""
+    "approved": "Форма {{number}} согласована",
+    "awaitingApproval": "Форма {{number}} ожидает вашего согласования",
+    "infoApproved": "К сведению: форма {{number}} согласована",
+    "infoReturned": "К сведению: форма {{number}} возвращена",
+    "returnedForCorrection": "Форма {{number}} возвращена на доработку",
+    "returnedToYou": "Форма {{number}} возвращена вам"
   },
   "pdf": {
-    "approvalRecords": "",
-    "deletedLocation": "",
+    "approvalRecords": "Записи о согласовании",
+    "deletedLocation": "(удалённая локация)",
     "errors": {
-      "encrypted": "",
-      "notPdf": "",
-      "password": "",
-      "timeout": "",
-      "unreadable": "",
-      "workerExit": ""
+      "encrypted": "Зашифрованный (защищённый паролем) PDF использовать нельзя. Загрузите незашифрованную копию.",
+      "notPdf": "Некорректный PDF.",
+      "password": "PDF защищён паролем.",
+      "timeout": "Превышено время чтения PDF.",
+      "unreadable": "Не удалось прочитать PDF.",
+      "workerExit": "Чтение PDF завершилось с кодом {{code}}."
     },
-    "extraPage": "",
-    "footer": "",
-    "formNo": "",
-    "issues": "",
+    "extraPage": "{{project}} · {{number}} · Дополнительная страница {{page}} / {{pages}}",
+    "footer": "{{footer}}  ·  SiteKeep  ·  Страница {{page}} / {{pages}}",
+    "formNo": "Номер формы: {{number}}",
+    "issues": "Замечание: {{refs}}",
     "messages": {
-      "acroForm_one": "",
-      "acroForm_other": "",
-      "textFound_one": "",
-      "textFound_other": "",
-      "textNone": "",
-      "tooManyPages": ""
+      "acroForm_one": "Заполняемый PDF: {{count}} поле прочитано из самого PDF.",
+      "acroForm_few": "Заполняемый PDF: {{count}} поля прочитано из самого PDF.",
+      "acroForm_many": "Заполняемый PDF: {{count}} полей прочитано из самого PDF.",
+      "acroForm_other": "Заполняемый PDF: {{count}} поля прочитано из самого PDF.",
+      "textFound_one": "В текстовом слое найдено {{count}} поле. Отметьте нужные; недостающее поле добавьте, нарисовав его на странице.",
+      "textFound_few": "В текстовом слое найдено {{count}} поля. Отметьте нужные; недостающие поля добавьте, нарисовав их на странице.",
+      "textFound_many": "В текстовом слое найдено {{count}} полей. Отметьте нужные; недостающие поля добавьте, нарисовав их на странице.",
+      "textFound_other": "В текстовом слое найдено {{count}} поля. Отметьте нужные; недостающие поля добавьте, нарисовав их на странице.",
+      "textNone": "В текстовом слое поля не найдены. Разместите поля на странице вручную.",
+      "tooManyPages": "В PDF страниц: {{count}}; для формы используются только первые страницы, максимум — {{max}}."
     },
     "meta": {
-      "date": "",
-      "location": "",
-      "preparedBy": "",
-      "score": "",
-      "submittedBy": ""
+      "date": "Дата",
+      "location": "Локация",
+      "preparedBy": "Подготовил",
+      "score": "Оценка",
+      "submittedBy": "Отправил"
     },
-    "noImage": "",
-    "percent": "",
-    "photoAppendix": "",
-    "photoNote_one": "",
-    "photoNote_other": "",
-    "scanned": "",
-    "signatures": "",
-    "signed": "",
+    "noImage": "нет изображения",
+    "percent": "{{value}} %",
+    "photoAppendix": "{{number}} · Приложение: фотографии",
+    "photoNote_one": "Вложение: {{label}} ({{count}} фотография)",
+    "photoNote_few": "Вложение: {{label}} ({{count}} фотографии)",
+    "photoNote_many": "Вложение: {{label}} ({{count}} фотографий)",
+    "photoNote_other": "Вложение: {{label}} ({{count}} фотографии)",
+    "scanned": "Похоже, этот PDF отсканирован: в нём нет текстового слоя и заполняемых полей. Для автоматического поиска полей нужна модель изображений (например, Qwen2.5-VL) или OCR, а на этом сервере они не установлены. Вы можете разместить поля на странице вручную.",
+    "signatures": "Подписи",
+    "signed": "{{label}}: подписано (см. раздел «Подписи»)",
     "stamp": {
-      "filled": "",
-      "step": "",
-      "stepUnnamed": "",
-      "submitted": ""
+      "filled": "1. Заполнил",
+      "step": "{{n}}. {{name}}",
+      "stepUnnamed": "{{n}}. Шаг",
+      "submitted": "Отправлено"
     },
-    "tableContinued": "",
-    "templateLine": "",
-    "unknownFile": "",
-    "visionNote": ""
+    "tableContinued": "{{number}} · {{label}} (продолжение, строки {{from}}–{{to}})",
+    "templateLine": "{{number}}  ·  Шаблон {{code}} v{{version}}  ·  {{status}}",
+    "unknownFile": "(файл)",
+    "visionNote": "Для сканированных PDF можно подключить модель изображений (например, Qwen2.5-VL); сейчас она не установлена."
   },
   "status": {
-    "closed": "",
-    "draft": "",
-    "inReview": "",
-    "submitted": ""
+    "closed": "Закрыто",
+    "draft": "Черновик",
+    "inReview": "На проверке",
+    "submitted": "Отправлено"
   },
   "warnings": {
-    "attributeMissing": "",
-    "fieldNotFound": ""
+    "attributeMissing": "Шаг {{step}}: в форме нет поля «{{field}}»; выберите исполнителя вручную.",
+    "fieldNotFound": "Шаг {{step}}: поле «{{field}}» не найдено."
   },
   "yesNo": {
-    "na": "",
-    "no": "",
-    "yes": ""
+    "na": "Не применимо",
+    "no": "Нет",
+    "yes": "Да"
   }
 }
