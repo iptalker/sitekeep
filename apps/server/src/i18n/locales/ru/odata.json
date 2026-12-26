@@ -1,11 +1,11 @@
 {
   "entities": {
-    "feed": "",
-    "set": ""
+    "feed": "Коннектор данных",
+    "set": "Набор сущностей"
   },
   "errors": {
-    "filter": "",
-    "unknownProperty": "",
-    "paging": ""
+    "filter": "Не удалось разобрать фильтр. Пример: ProjectId eq '…' and Status eq 'open'.",
+    "unknownProperty": "Свойство {{name}} не найдено.",
+    "paging": "$top и $skip должны быть неотрицательными целыми числами."
   }
 }

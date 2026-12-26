@@ -1,13 +1,13 @@
 {
   "entities": {
-    "template": ""
+    "template": "Шаблон"
   },
   "errors": {
-    "adminRequired": "",
-    "peopleFileUnreadable": "",
-    "peopleFileType": ""
+    "adminRequired": "Создавать проекты может только системный администратор.",
+    "peopleFileUnreadable": "Не удалось прочитать файл как книгу Excel (.xlsx).",
+    "peopleFileType": "Импортируйте пользователей из файла .csv или .xlsx."
   },
   "setup": {
-    "extensionUnavailable": ""
+    "extensionUnavailable": "В установленных модулях нет шага настройки {{id}}; он пропущен."
   }
 }

@@ -1,25 +1,25 @@
 {
   "errors": {
-    "invalidTime": ""
+    "invalidTime": "Недопустимые дата или время: {{value}}."
   },
   "csv": {
     "columns": {
-      "id": "",
-      "time": "",
-      "project": "",
-      "user": "",
-      "action": "",
-      "targetType": "",
-      "targetId": "",
-      "target": "",
-      "ip": "",
-      "userAgent": "",
-      "details": "",
-      "hash": ""
+      "id": "№",
+      "time": "Время (UTC)",
+      "project": "Проект",
+      "user": "Пользователь",
+      "action": "Действие",
+      "targetType": "Тип объекта",
+      "targetId": "ID объекта",
+      "target": "Объект",
+      "ip": "IP-адрес",
+      "userAgent": "Клиентское приложение (User-Agent)",
+      "details": "Подробности",
+      "hash": "Хеш"
     },
     "personalRemoved": {
-      "retention": "",
-      "erased": ""
+      "retention": "удалено (истёк срок хранения)",
+      "erased": "удалено (по запросу на удаление)"
     }
   }
 }

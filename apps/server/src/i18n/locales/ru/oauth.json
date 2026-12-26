@@ -1,34 +1,34 @@
 {
   "errors": {
-    "sessionRequired": "",
-    "adminRequired": "",
-    "redirectUriRequired": "",
-    "scopeRequired": "",
-    "invalidClientRequest": "",
-    "publicClientNoSecret": "",
-    "clientIdMissing": "",
-    "clientNotRegistered": "",
-    "clientDisabled": "",
-    "redirectRepeated": "",
-    "redirectMismatch": "",
-    "redirectMissing": "",
-    "redirectNotRegistered": "",
-    "bearerRequired": "",
-    "resourceNotFound": "",
-    "redirectTooLong": "",
-    "redirectInvalid": "",
-    "redirectFragment": "",
-    "redirectUserInfo": "",
-    "redirectHttpLoopback": "",
-    "redirectScheme": "",
-    "tooManyAttempts": ""
+    "sessionRequired": "Для этой операции нужен сеанс браузера.",
+    "adminRequired": "Для этой операции нужны права системного администратора.",
+    "redirectUriRequired": "Укажите хотя бы один адрес перенаправления.",
+    "scopeRequired": "Выберите хотя бы одно разрешение.",
+    "invalidClientRequest": "Некорректный запрос приложения.",
+    "publicClientNoSecret": "У публичных клиентов нет секрета.",
+    "clientIdMissing": "Не указан идентификатор приложения (client_id).",
+    "clientNotRegistered": "Это приложение не зарегистрировано в SiteKeep. Обратитесь к системному администратору.",
+    "clientDisabled": "Приложение «{{name}}» отключено системным администратором.",
+    "redirectRepeated": "Адрес перенаправления был передан более одного раза.",
+    "redirectMismatch": "redirect_uri и redirect_url указывают на разные адреса.",
+    "redirectMissing": "Не указан адрес перенаправления (redirect_uri).",
+    "redirectNotRegistered": "Адрес перенаправления не зарегистрирован для этого приложения. Он должен в точности совпадать с адресом, указанным на странице приложений OAuth.",
+    "bearerRequired": "Требуется действительный токен доступа (Bearer).",
+    "resourceNotFound": "Этот ресурс OpenCDE или его версия не существует.",
+    "redirectTooLong": "Адрес перенаправления слишком длинный.",
+    "redirectInvalid": "Недопустимый адрес «{{uri}}».",
+    "redirectFragment": "«{{uri}}»: адрес перенаправления не может содержать фрагмент после #.",
+    "redirectUserInfo": "«{{uri}}»: адрес не может содержать имя пользователя или пароль.",
+    "redirectHttpLoopback": "«{{uri}}»: http допускается только для локальных адресов (127.0.0.1, localhost); для остальных нужен https.",
+    "redirectScheme": "«{{uri}}»: допускается только https, локальный http или адрес приложения в обратном доменном формате (например, com.company.app:/callback).",
+    "tooManyAttempts": "Слишком много неудачных попыток. Попробуйте позже."
   },
   "entities": {
-    "connectedApp": "",
-    "client": ""
+    "connectedApp": "Подключённое приложение",
+    "client": "Приложение OAuth"
   },
   "errorPage": {
-    "title": "",
-    "heading": ""
+    "title": "Ошибка авторизации · SiteKeep",
+    "heading": "Приложению не удалось подключиться"
   }
 }

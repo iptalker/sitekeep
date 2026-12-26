@@ -1,38 +1,42 @@
 {
   "entities": {
-    "request": ""
+    "request": "Запрос на изменение"
   },
   "errors": {
-    "changedMeanwhile": ""
+    "changedMeanwhile": "Запрос изменился за это время; обновите страницу."
   },
   "warnings": {
-    "noElements": "",
-    "unknownSelected_one": "",
-    "unknownSelected_other": "",
-    "newProperty_one": "",
-    "newProperty_other": ""
+    "noElements": "Нет элементов, соответствующих выбору или запросу.",
+    "unknownSelected_one": "Пропущены выбранные элементы, отсутствующие в этой версии: {{count}} ({{list}}).",
+    "unknownSelected_few": "Пропущены выбранные элементы, отсутствующие в этой версии: {{count}} ({{list}}).",
+    "unknownSelected_many": "Пропущены выбранные элементы, отсутствующие в этой версии: {{count}} ({{list}}).",
+    "unknownSelected_other": "Пропущены выбранные элементы, отсутствующие в этой версии: {{count}} ({{list}}).",
+    "newProperty_one": "Свойства «{{field}}» нет в модели; оно будет добавлено как новое для выбранных элементов. Количество: {{count}}.",
+    "newProperty_few": "Свойства «{{field}}» нет в модели; оно будет добавлено как новое для выбранных элементов. Количество: {{count}}.",
+    "newProperty_many": "Свойства «{{field}}» нет в модели; оно будет добавлено как новое для выбранных элементов. Количество: {{count}}.",
+    "newProperty_other": "Свойства «{{field}}» нет в модели; оно будет добавлено как новое для выбранных элементов. Количество: {{count}}."
   },
   "guard": {
-    "classMissing": "",
-    "storeyMissing": "",
-    "propertyMissing": "",
-    "valueMissing": "",
-    "inventedProperty": "",
-    "noBoolean": "",
-    "newValueMissing": "",
-    "noScope": "",
-    "notJson": "",
-    "answer": ""
+    "classMissing": "Класса «{{name}}» нет в модели.",
+    "storeyMissing": "Этажа «{{name}}» нет в модели.",
+    "propertyMissing": "Свойства «{{name}}» нет в модели.",
+    "valueMissing": "Значения «{{value}}» нет ни в предложении, ни в модели.",
+    "inventedProperty": "Свойства «{{name}}» в модели нет (свойство выдумано).",
+    "noBoolean": "В предложении не указано значение «да» или «нет» для «{{name}}».",
+    "newValueMissing": "Нового значения «{{value}}» нет в предложении.",
+    "noScope": "Непонятно, какие элементы изменятся: не указаны класс, этаж или условие.",
+    "notJson": "Ответ не является JSON.",
+    "answer": "ответ"
   },
   "jobs": {
-    "timeout": "",
-    "workerExit": ""
+    "timeout": "Превышено время выполнения запроса на изменение параметра.",
+    "workerExit": "Процесс завершён с кодом {{code}}."
   },
   "notifications": {
-    "pending": "",
-    "approved": "",
-    "rejected": "",
-    "authoring": "",
-    "verified": ""
+    "pending": "Изменение параметра ожидает согласования: {{code}} {{title}}",
+    "approved": "Изменение параметра согласовано: {{code}} {{title}}",
+    "rejected": "Изменение параметра отклонено: {{code}} {{title}}",
+    "authoring": "Изменение параметра для применения в Revit: {{code}} {{title}}",
+    "verified": "Изменение параметра проверено в версии V{{version}}: {{title}}"
   }
 }

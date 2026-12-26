@@ -1,50 +1,50 @@
 {
   "entities": {
-    "sheet": "",
-    "set": "",
-    "issue": "",
-    "version": "",
-    "merge": "",
-    "thumbnail": ""
+    "sheet": "Лист",
+    "set": "Комплект листов",
+    "issue": "Выпуск комплекта",
+    "version": "Версия",
+    "merge": "Объединённый PDF",
+    "thumbnail": "Миниатюра листа"
   },
   "errors": {
-    "editDenied": "",
-    "setManageDenied": "",
-    "setNameTaken": "",
-    "emptySet": "",
-    "notDrawing": "",
-    "unknownFolder": "",
-    "notPdf": "",
-    "badTemplate": "",
-    "badFormat": "",
-    "downloadDenied": "",
-    "mergePdfOnly": ""
+    "editDenied": "Чтобы изменить этот лист, нужно право редактирования папки.",
+    "setManageDenied": "Менять комплект могут только его автор и администратор проекта.",
+    "setNameTaken": "Комплект листов с именем «{{name}}» уже существует.",
+    "emptySet": "В комплекте нет листов, доступных вам для просмотра.",
+    "notDrawing": "Листы извлекаются только из файлов PDF, DWG и DXF.",
+    "unknownFolder": "Выбранной папки нет в этом проекте.",
+    "notPdf": "Шаблоны основной надписи применяются только к листам PDF.",
+    "badTemplate": "Нарисуйте прямоугольник основной надписи на листе, прежде чем сохранять шаблон.",
+    "badFormat": "Формат должен быть csv или xlsx.",
+    "downloadDenied": "У вас нет права скачать этот лист.",
+    "mergePdfOnly": "{{name}} не является PDF; объединять можно только листы PDF."
   },
   "export": {
-    "listName": "",
-    "sheetName": ""
+    "listName": "список-листов",
+    "sheetName": "Список листов"
   },
   "columns": {
-    "no": "",
-    "number": "",
-    "title": "",
-    "discipline": "",
-    "revision": "",
-    "suitability": "",
-    "date": "",
-    "status": "",
-    "file": "",
-    "page": ""
+    "no": "№",
+    "number": "Номер листа",
+    "title": "Название",
+    "discipline": "Дисциплина",
+    "revision": "Редакция",
+    "suitability": "Пригодность",
+    "date": "Дата",
+    "status": "Статус",
+    "file": "Файл",
+    "page": "Страница"
   },
   "states": {
-    "wip": "",
-    "shared": "",
-    "published": "",
-    "archived": ""
+    "wip": "В работе",
+    "shared": "Общий доступ",
+    "published": "Опубликовано",
+    "archived": "Архив"
   },
   "flags": {
-    "returned": "",
-    "superseded": "",
-    "withdrawn": ""
+    "returned": "Возвращено",
+    "superseded": "Заменено новой версией",
+    "withdrawn": "Отозвано"
   }
 }

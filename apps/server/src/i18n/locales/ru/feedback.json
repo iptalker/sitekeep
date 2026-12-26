@@ -1,60 +1,60 @@
 {
-  "entity": "",
-  "attachmentEntity": "",
+  "entity": "Обратная связь",
+  "attachmentEntity": "Вложение",
   "errors": {
-    "adminOnly": "",
-    "tooMany": "",
-    "attachmentType": "",
-    "attachmentSize": "",
-    "attachmentCount": "",
-    "attachmentTotal": "",
-    "githubUrl": "",
-    "exportFormat": ""
+    "adminOnly": "Все сообщения обратной связи видят только системные администраторы.",
+    "tooMany": "За последний час вы отправили слишком много сообщений обратной связи. Попробуйте немного позже.",
+    "attachmentType": "Вложениями могут быть только изображения PNG, JPEG или WebP.",
+    "attachmentSize": "Изображение слишком большое: размер каждого — не более {{mb}} МБ.",
+    "attachmentCount": "Максимум изображений на одно сообщение: {{max}}.",
+    "attachmentTotal": "Суммарный размер изображений слишком велик (не более {{mb}} МБ).",
+    "githubUrl": "Укажите адрес issue на GitHub (https://github.com/…).",
+    "exportFormat": "Выберите csv или xlsx."
   },
   "notify": {
-    "problem": "",
-    "idea": ""
+    "problem": "{{ref}} Сообщение о проблеме от {{name}}",
+    "idea": "{{ref}} Отзыв от {{name}}"
   },
   "kind": {
-    "problem": "",
-    "idea": ""
+    "problem": "Сообщение о проблеме",
+    "idea": "Предложение или отзыв"
   },
   "category": {
-    "bug": "",
-    "idea": "",
-    "question": "",
-    "ux": "",
-    "other": ""
+    "bug": "Ошибка",
+    "idea": "Предложение",
+    "question": "Вопрос",
+    "ux": "Удобство использования / дизайн",
+    "other": "Другое"
   },
   "status": {
-    "new": "",
-    "reviewing": "",
-    "planned": "",
-    "done": "",
-    "closed": ""
+    "new": "Новое",
+    "reviewing": "На рассмотрении",
+    "planned": "Запланировано",
+    "done": "Выполнено",
+    "closed": "Закрыто / отклонено"
   },
   "export": {
-    "sheetName": "",
-    "fileName": "",
+    "sheetName": "Обратная связь",
+    "fileName": "обратная-связь",
     "columns": {
-      "ref": "",
-      "date": "",
-      "kind": "",
-      "category": "",
-      "status": "",
-      "title": "",
-      "message": "",
-      "user": "",
-      "email": "",
-      "company": "",
-      "project": "",
-      "page": "",
-      "browser": "",
-      "version": "",
-      "attachments": "",
-      "note": "",
-      "github": "",
-      "updated": ""
+      "ref": "Номер",
+      "date": "Дата",
+      "kind": "Тип",
+      "category": "Категория",
+      "status": "Статус",
+      "title": "Тема",
+      "message": "Описание",
+      "user": "Отправитель",
+      "email": "Эл. почта",
+      "company": "Компания",
+      "project": "Проект",
+      "page": "Страница",
+      "browser": "Браузер",
+      "version": "Версия",
+      "attachments": "Изображения",
+      "note": "Внутренняя заметка",
+      "github": "Issue на GitHub",
+      "updated": "Последнее изменение"
     }
   }
 }

@@ -1,36 +1,40 @@
 {
   "entities": {
-    "location": "",
-    "job": "",
-    "issue": "",
-    "form": "",
-    "file": ""
+    "location": "Локация",
+    "job": "Задание",
+    "issue": "Замечание",
+    "form": "Форма",
+    "file": "Файл"
   },
   "errors": {
-    "kmStartAfterEnd": "",
-    "moveUnderItself": "",
-    "linkedRecords_one": "",
-    "linkedRecords_other": "",
-    "csvErrors_one": "",
-    "csvErrors_other": "",
-    "parentCodesUnresolved": "",
-    "ifcOnly": "",
-    "locationOrTargetRequired": "",
-    "issueLinkForbidden": "",
-    "formLinkForbidden": ""
+    "kmStartAfterEnd": "Пикетаж начала не может превышать пикетаж конца.",
+    "moveUnderItself": "Локацию нельзя переместить внутрь самой себя.",
+    "linkedRecords_one": "С этой локацией (или вложенными в неё) связана {{count}} запись. Всё равно удалить?",
+    "linkedRecords_few": "С этой локацией (или вложенными в неё) связаны {{count}} записи. Всё равно удалить?",
+    "linkedRecords_many": "С этой локацией (или вложенными в неё) связано {{count}} записей. Всё равно удалить?",
+    "linkedRecords_other": "С этой локацией (или вложенными в неё) связано {{count}} записи. Всё равно удалить?",
+    "csvErrors_one": "В CSV обнаружена {{count}} ошибка; записи не изменены.",
+    "csvErrors_few": "В CSV обнаружены {{count}} ошибки; записи не изменены.",
+    "csvErrors_many": "В CSV обнаружено {{count}} ошибок; записи не изменены.",
+    "csvErrors_other": "В CSV обнаружено {{count}} ошибки; записи не изменены.",
+    "parentCodesUnresolved": "Не удалось определить родительские коды (обнаружен цикл).",
+    "ifcOnly": "Локации можно создавать только из файлов IFC.",
+    "locationOrTargetRequired": "Требуется locationId или targetId.",
+    "issueLinkForbidden": "Менять локацию замечания могут только его автор, исполнитель или администратор проекта.",
+    "formLinkForbidden": "Менять локацию формы могут только автор формы или администратор проекта."
   },
   "csv": {
-    "parentNotFound": "",
-    "ownParent": "",
-    "parentCycle": "",
-    "empty": "",
-    "noNameColumn": "",
-    "nameEmpty": "",
-    "nameTooLong": "",
-    "codeTooLong": "",
-    "duplicateCode": "",
-    "kmStartAfterEnd": "",
-    "orderNotInteger": "",
-    "noDataRows": ""
+    "parentNotFound": "Родительский код «{{code}}» не найден.",
+    "ownParent": "Локация не может быть собственным родителем.",
+    "parentCycle": "Циклическая ссылка на родительский код «{{code}}».",
+    "empty": "Файл CSV пуст.",
+    "noNameColumn": "В строке заголовков нет столбца «Name» (например: Code;Name;Type;Parent code;Km start;Km end).",
+    "nameEmpty": "Название не заполнено.",
+    "nameTooLong": "Название может содержать не более 200 символов.",
+    "codeTooLong": "Код может содержать не более 40 символов.",
+    "duplicateCode": "Код «{{code}}» встречается в файле дважды.",
+    "kmStartAfterEnd": "Пикетаж начала больше пикетажа конца.",
+    "orderNotInteger": "Порядок должен быть целым числом: «{{value}}».",
+    "noDataRows": "В CSV нет строк с данными."
   }
 }

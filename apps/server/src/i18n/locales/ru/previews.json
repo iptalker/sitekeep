@@ -1,31 +1,31 @@
 {
   "errors": {
-    "adminOnly": "",
-    "notForFile": "",
-    "notReady": "",
-    "noFile": "",
-    "pdfNotReady": "",
-    "unsupportedType": ""
+    "adminOnly": "Для этого действия нужны права системного администратора.",
+    "notForFile": "Для этого файла нельзя создать предпросмотр.",
+    "notReady": "Предпросмотр не готов ({{status}}).",
+    "noFile": "Файл предпросмотра отсутствует.",
+    "pdfNotReady": "Предпросмотр PDF не готов ({{status}}).",
+    "unsupportedType": "Этот тип файла нельзя показать в браузере."
   },
   "entities": {
-    "preview": "",
-    "pdfPreview": ""
+    "preview": "Предпросмотр",
+    "pdfPreview": "Предпросмотр PDF"
   },
   "status": {
-    "none": ""
+    "none": "нет"
   },
   "converter": {
-    "sofficeHint": "",
-    "dwg2dxfHint": "",
-    "timeout": "",
-    "libreofficeFailed": "",
-    "acadrustHint": "",
-    "dwgFailed": ""
+    "sofficeHint": "На сервере нет локального soffice (необязательный конвертер для крайних случаев). Офисные файлы всё равно открываются в браузере. Для получения точной копии PDF администратор может подключить ONLYOFFICE, Collabora или Gotenberg в разделе «Администрирование → Интеграция с Office» (docs/features/OFFICE_INTEGRATION.md).",
+    "dwg2dxfHint": "На сервере не найден LibreDWG (dwg2dxf). Администратору: установите LibreDWG или укажите путь к нему в CDE_DWG2DXF_PATH (docs/features/VIEWERS.md).",
+    "timeout": "Превышено время преобразования.",
+    "libreofficeFailed": "LibreOffice не смог создать PDF (код {{code}}). {{detail}}",
+    "acadrustHint": "На сервере не найден sitekeep-dwg (acadrust), но для CDE_DWG_CONVERTER=acadrust он требуется. Администратору: используйте образ SiteKeep (в него он входит), укажите путь к нему в CDE_ACADRUST_PATH или задайте CDE_DWG_CONVERTER=libredwg (docs/features/VIEWERS.md).",
+    "dwgFailed": "Не удалось преобразовать DWG (код {{code}}). {{detail}}"
   },
   "jobs": {
-    "timeout": "",
-    "workerExit": "",
-    "dxfFirst": "",
-    "nothingToShow": ""
+    "timeout": "Превышено время подготовки предпросмотра.",
+    "workerExit": "Процесс подготовки предпросмотра завершён с кодом {{code}}.",
+    "dxfFirst": "Сначала нужно подготовить предпросмотр DXF.",
+    "nothingToShow": "В этом чертеже нет объектов для отображения."
   }
 }

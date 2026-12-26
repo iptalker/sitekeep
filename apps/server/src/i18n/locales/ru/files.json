@@ -1,9 +1,9 @@
 {
   "errors": {
-    "noNewVersionPermission": "",
-    "noUploadPermission": "",
-    "editLocked": "",
-    "editLockedUnknown": "",
-    "nameNotStandard": ""
+    "noNewVersionPermission": "У вас нет права загружать новую версию этого файла.",
+    "noUploadPermission": "У вас нет права загружать файлы в эту папку.",
+    "editLocked": "Файл сейчас редактирует в браузере пользователь {{name}}. Загрузите новую версию после завершения сеанса редактирования.",
+    "editLockedUnknown": "Файл сейчас редактируется в браузере. Загрузите новую версию после завершения сеанса редактирования.",
+    "nameNotStandard": "Имя файла не соответствует стандарту именования папки: {{errors}}"
   }
 }
