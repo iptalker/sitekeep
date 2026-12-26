@@ -255,9 +255,9 @@
         "milestone_updated": "Веха поставки изменена",
         "milestone_deleted": "Веха поставки удалена",
         "lead_set": "Ведущий плана проекта назначен",
-        "deliverable_created": "Результат поставки добавлен",
-        "deliverable_updated": "Результат поставки изменён",
-        "deliverable_deleted": "Результат поставки удалён",
+        "deliverable_created": "Позиция плана добавлена",
+        "deliverable_updated": "Позиция плана изменена",
+        "deliverable_deleted": "Позиция плана удалена",
         "imported": "План проекта импортирован",
         "exported": "План проекта экспортирован"
       },
