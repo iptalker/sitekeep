@@ -1,665 +1,695 @@
 {
   "clash": {
-    "penetration": "",
-    "side": "",
-    "unnamed": "",
+    "penetration": "Проникновение {{mm}} мм",
+    "side": "{{side}}: {{name}}",
+    "unnamed": "(без имени)",
     "fields": {
-      "class": "",
-      "storey": "",
-      "system": ""
+      "class": "Класс",
+      "storey": "Этаж",
+      "system": "Система"
     },
-    "title": "",
-    "closeView": "",
+    "title": "⚠ Коллизия",
+    "closeView": "Закрыть вид коллизии",
     "options": {
-      "isolatePair": ""
+      "isolatePair": "Показать только эти два элемента"
     },
     "actions": {
-      "active": "",
-      "resolved": "",
-      "approve": "",
-      "createIssue": ""
+      "active": "Активна",
+      "resolved": "Устранена",
+      "approve": "Подтвердить",
+      "createIssue": "Создать замечание (с этой точкой обзора)"
     },
-    "approveHint": "",
-    "issueLink": "",
-    "assignedCompany": ""
+    "approveHint": "Не коллизия (подтверждено)",
+    "issueLink": "Замечание № {{number}} →",
+    "assignedCompany": "Назначенная компания: {{company}}"
   },
   "issueForms": {
-    "title": "",
-    "item": "",
-    "itemRow": ""
+    "title": "Связанные формы",
+    "item": "Пункт: {{item}}",
+    "itemRow": "Пункт: {{item}}, строка {{row}}"
   },
   "issueLinks": {
-    "title": "",
-    "clashGroup": "",
-    "clashGroupMeta": "",
-    "markupMeta": "",
-    "versionMeta": "",
-    "empty": "",
-    "remove": ""
+    "title": "Связанные документы",
+    "clashGroup": "Группа коллизий",
+    "clashGroupMeta": "Группа коллизий · {{file}} V{{version}}",
+    "markupMeta": "V{{version}} · стр. {{page}} · пометка",
+    "versionMeta": "V{{version}} · версия",
+    "empty": "Нет связанных документов.",
+    "remove": "Удалить связь с {{name}}"
   },
   "paramFile": {
-    "hint": "",
+    "hint": "Запросы на изменение данных элементов этой модели (новая версия IFC)",
     "actions": {
-      "open": ""
+      "open": "✎ Изменения параметров"
     },
-    "lostHint_one": "",
-    "lostHint_other": "",
-    "lost": ""
+    "lostHint_one": "В этой версии отсутствует {{count}} значение из прежних изменений параметров.",
+    "lostHint_few": "В этой версии отсутствуют {{count}} значения из прежних изменений параметров.",
+    "lostHint_many": "В этой версии отсутствует {{count}} значений из прежних изменений параметров.",
+    "lostHint_other": "В этой версии отсутствует {{count}} значения из прежних изменений параметров.",
+    "lost": "⚠ Потеряны значения: {{requests}}"
   },
   "setPanel": {
-    "closeSet": "",
-    "modelCount_one": "",
-    "modelCount_other": "",
-    "coordination": "",
+    "closeSet": "Закрыть набор моделей",
+    "modelCount_one": "{{count}} модель",
+    "modelCount_few": "{{count}} модели",
+    "modelCount_many": "{{count}} моделей",
+    "modelCount_other": "{{count}} модели",
+    "coordination": "Координация",
     "messages": {
-      "hiddenModel": "",
-      "missingFile": "",
-      "derivative": ""
+      "hiddenModel": "Модель, которую вам запрещено видеть, пропущена.",
+      "missingFile": "Файл или версия в наборе больше не существует.",
+      "derivative": "{{file}}: преобразование для просмотрщика — {{status}}."
     },
-    "views": "",
-    "noViews": "",
-    "ruleCount_one": "",
-    "ruleCount_other": "",
-    "modelsOff_one": "",
-    "modelsOff_other": "",
+    "views": "Точки обзора",
+    "noViews": "Сохранённых точек обзора нет.",
+    "ruleCount_one": "{{count}} правило",
+    "ruleCount_few": "{{count}} правила",
+    "ruleCount_many": "{{count}} правил",
+    "ruleCount_other": "{{count}} правила",
+    "modelsOff_one": "{{count}} модель отключена",
+    "modelsOff_few": "{{count}} модели отключены",
+    "modelsOff_many": "{{count}} моделей отключено",
+    "modelsOff_other": "{{count}} модели отключены",
     "actions": {
-      "saveView": ""
+      "saveView": "+ Сохранить точку обзора в набор"
     }
   },
   "saveView": {
-    "title": "",
-    "placeholder": "",
-    "hint": "",
+    "title": "Сохранить точку обзора",
+    "placeholder": "например, ОВ — воздуховоды красным",
+    "hint": "Сохраняются положение камеры, отключённые модели ({{n}}), разрезы и измерения. Правила классов позволяют скрывать, изолировать или раскрашивать элементы.",
     "columns": {
-      "classes": "",
-      "action": "",
-      "colour": ""
+      "classes": "Классы IFC (через запятую)",
+      "action": "Действие",
+      "colour": "Цвет"
     },
     "options": {
-      "color": "",
-      "hide": "",
-      "isolate": ""
+      "color": "Раскрасить",
+      "hide": "Скрыть",
+      "isolate": "Только эти"
     },
     "actions": {
-      "addRule": "",
-      "preview": ""
+      "addRule": "+ Правило",
+      "preview": "Предпросмотр"
     }
   },
   "bcfExport": {
-    "title": "",
-    "descriptionSelected_one": "",
-    "descriptionSelected_other": "",
-    "descriptionList_one": "",
-    "descriptionList_other": "",
+    "title": "Экспорт в BCF",
+    "descriptionSelected_one": "{{count}} выбранное замечание записывается в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionSelected_few": "{{count}} выбранных замечания записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionSelected_many": "{{count}} выбранных замечаний записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionSelected_other": "{{count}} выбранных замечания записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionList_one": "{{count}} замечание из списка записывается в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionList_few": "{{count}} замечания из списка записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionList_many": "{{count}} замечаний из списка записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
+    "descriptionList_other": "{{count}} замечания из списка записываются в файл .bcfzip вместе с комментариями, точками обзора (камера, выделение, видимость, цвет, разрез) и снимками. Координаты — мировые координаты IFC (в метрах, ось Z вверх).",
     "options": {
-      "v21": ""
+      "v21": "BCF 2.1 (наибольшая совместимость)"
     },
-    "v21Hint": "",
+    "v21Hint": "Работает с Navisworks, надстройками Revit, BIMcollab ZOOM и Solibri. Угол поля зрения ограничен диапазоном 45–60°.",
     "messages": {
-      "downloaded": ""
+      "downloaded": "Файл скачан."
     },
     "status": {
-      "preparing": ""
+      "preparing": "Подготовка…"
     },
     "actions": {
-      "export": ""
+      "export": "Экспортировать"
     }
   },
   "bcfImport": {
-    "title": "",
-    "result": "",
-    "resultSkipped_one": "",
-    "resultSkipped_other": "",
-    "hint": "",
+    "title": "Импорт BCF",
+    "result": "Новых: {{created}}, обновлённых: {{updated}}, без изменений: {{unchanged}}{{skipped}}. Добавлено комментариев: {{comments}}, точек обзора: {{viewpoints}}.",
+    "resultSkipped_one": "; поля {{count}} замечания сохранены",
+    "resultSkipped_few": "; поля {{count}} замечаний сохранены",
+    "resultSkipped_many": "; поля {{count}} замечаний сохранены",
+    "resultSkipped_other": "; поля {{count}} замечания сохранены",
+    "hint": "Файл BCF 2.0, 2.1 или 3.0 (.bcfzip). Замечания сопоставляются по GUID: повторный импорт того же файла не создаёт копий, а только добавляет новые комментарии и точки обзора.",
     "status": {
-      "reading": "",
-      "importing": ""
+      "reading": "Чтение файла…",
+      "importing": "Импорт…"
     },
-    "summary_one": "",
-    "summary_other": "",
-    "summaryWithProject_one": "",
-    "summaryWithProject_other": "",
-    "stateCount_one": "",
-    "stateCount_other": "",
+    "summary_one": "BCF {{version}} · {{count}} замечание: {{states}}",
+    "summary_few": "BCF {{version}} · {{count}} замечания: {{states}}",
+    "summary_many": "BCF {{version}} · {{count}} замечаний: {{states}}",
+    "summary_other": "BCF {{version}} · {{count}} замечания: {{states}}",
+    "summaryWithProject_one": "BCF {{version}} · {{project}} · {{count}} замечание: {{states}}",
+    "summaryWithProject_few": "BCF {{version}} · {{project}} · {{count}} замечания: {{states}}",
+    "summaryWithProject_many": "BCF {{version}} · {{project}} · {{count}} замечаний: {{states}}",
+    "summaryWithProject_other": "BCF {{version}} · {{project}} · {{count}} замечания: {{states}}",
+    "stateCount_one": "{{state}} — {{count}}",
+    "stateCount_few": "{{state}} — {{count}}",
+    "stateCount_many": "{{state}} — {{count}}",
+    "stateCount_other": "{{state}} — {{count}}",
     "columns": {
-      "title": "",
-      "status": "",
-      "import": "",
-      "commentsViews": ""
+      "title": "Название",
+      "status": "Статус",
+      "import": "Импорт",
+      "commentsViews": "Комментарии / точки обзора"
     },
-    "importTopic": "",
-    "warningCount_one": "",
-    "warningCount_other": "",
-    "commentsOnly": "",
+    "importTopic": "Импортировать это замечание",
+    "warningCount_one": "{{count}} предупреждение",
+    "warningCount_few": "{{count}} предупреждения",
+    "warningCount_many": "{{count}} предупреждений",
+    "warningCount_other": "{{count}} предупреждения",
+    "commentsOnly": "Только комментарии",
     "mapping": {
-      "title": "",
-      "status": "",
-      "priority": "",
-      "type": "",
-      "person": "",
-      "model": "",
-      "noType": "",
-      "unmatched": "",
-      "notLinked": "",
-      "hint": ""
+      "title": "Сопоставление",
+      "status": "Статус: {{value}} ({{n}})",
+      "priority": "Приоритет: {{value}} ({{n}})",
+      "type": "Тип: {{value}} ({{n}})",
+      "person": "Пользователь: {{value}} ({{n}})",
+      "model": "Модель: {{value}} ({{n}})",
+      "noType": "Без типа",
+      "unmatched": "Не сопоставлено",
+      "notLinked": "Не связано",
+      "hint": "Несопоставленные люди остаются неназначенными на замечании; адрес эл. почты из файла сохраняется и записывается обратно при экспорте. Точки обзора несвязанных моделей открываются без модели."
     },
-    "conflicts_one": "",
-    "conflicts_other": "",
+    "conflicts_one": "{{count}} замечание изменено и здесь, и в файле (конфликт):",
+    "conflicts_few": "{{count}} замечания изменены и здесь, и в файле (конфликт):",
+    "conflicts_many": "{{count}} замечаний изменены и здесь, и в файле (конфликт):",
+    "conflicts_other": "{{count}} замечания изменены и здесь, и в файле (конфликт):",
     "options": {
-      "keep": "",
-      "overwrite": ""
+      "keep": "Сохранить изменения, внесённые здесь",
+      "overwrite": "Применить значения из файла"
     },
     "actions": {
-      "import": "",
-      "importCount": ""
+      "import": "Импортировать",
+      "importCount": "Импортировать ({{n}})"
     }
   },
   "issues": {
-    "title": "",
+    "title": "Замечания",
     "options": {
-      "allStatuses": ""
+      "allStatuses": "Все статусы"
     },
     "actions": {
-      "newInModel": "",
-      "report": "",
-      "exportBcfCount": "",
-      "new": "",
-      "bulkEdit": "",
-      "exportExcel": "",
-      "exportExcelCount": "",
-      "fromPhoto": ""
+      "newInModel": "Новое замечание в модели",
+      "report": "Отчёт",
+      "exportBcfCount": "Экспорт в BCF ({{n}})",
+      "new": "+ Новое замечание",
+      "bulkEdit": "Редактировать выбранные ({{count}})",
+      "exportExcel": "Excel",
+      "exportExcelCount": "Excel ({{count}})",
+      "fromPhoto": "Замечание по фото"
     },
-    "empty": "",
+    "empty": "Замечаний пока нет. Создайте замечание для того, что увидели на площадке, в модели или на листе; с телефона можно сразу добавить фото.",
     "columns": {
-      "number": "",
-      "title": "",
-      "status": "",
-      "priority": "",
-      "assignee": "",
-      "due": "",
-      "updated": "",
-      "nextParty": "",
-      "responsible": "",
-      "responsibleFirm": "",
-      "type": ""
+      "number": "№",
+      "title": "Название",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "assignee": "Исполнитель",
+      "due": "Срок",
+      "updated": "Обновлено",
+      "nextParty": "Следующая сторона",
+      "responsible": "Ответственный",
+      "responsibleFirm": "Ответственная компания",
+      "type": "Тип"
     },
-    "selectIssue": "",
+    "selectIssue": "Выбрать замечание",
     "form": {
-      "documents": "",
-      "addDocument": "",
-      "removeDocument": "",
-      "hint": ""
+      "documents": "Документы",
+      "addDocument": "Связать документ",
+      "removeDocument": "Удалить {{name}}",
+      "hint": "Чтобы привязать точку обзора или метку, создайте замечание в просмотрщике модели."
     },
     "filters": {
-      "search": "",
-      "nextParty": "",
-      "responsible": "",
-      "all": "",
-      "clear": "",
-      "chipNextParty": "",
-      "chipResponsible": "",
-      "chipStatus": ""
+      "search": "Поиск замечаний…",
+      "nextParty": "Следующая сторона",
+      "responsible": "Ответственный",
+      "all": "Все",
+      "clear": "Сбросить",
+      "chipNextParty": "Следующая сторона: {{name}}",
+      "chipResponsible": "Ответственный: {{name}}",
+      "chipStatus": "Статус: {{name}}"
     },
-    "noMatch": "",
+    "noMatch": "Ни одно замечание не соответствует поиску или фильтрам.",
     "assignee": {
-      "people": "",
-      "companies": "",
-      "company": "",
-      "imported": "",
-      "formerMember": "",
-      "notMember": ""
+      "people": "Люди",
+      "companies": "Компании",
+      "company": "{{name}} (компания)",
+      "imported": "{{email}} (BCF, совпадений нет)",
+      "formerMember": "Не участник проекта",
+      "notMember": "{{name}} (не в проекте)"
     },
     "hints": {
-      "priority": "",
-      "assignee": "",
-      "due": "",
-      "rootCause": ""
+      "priority": "Насколько срочно. Критические замечания выделяются в разделе «Сегодня» и в уведомлениях.",
+      "assignee": "Человек, ответственный за устранение замечания. Он получает уведомления, а замечание появляется в его разделе «Мои задачи».",
+      "due": "Крайний срок устранения замечания. После него оно отмечается как просроченное.",
+      "rootCause": "Почему возникло замечание (ошибка проектирования, качество работ, отсутствие информации…). Отчёты используют это, чтобы находить повторяющиеся причины."
     },
     "emptyActions": {
-      "first": "",
-      "clearFilters": ""
+      "first": "Создать первое замечание",
+      "clearFilters": "Сбросить фильтры"
     },
     "rowMenu": {
-      "label": "",
-      "copyLink": "",
-      "copied": "",
-      "select": "",
-      "unselect": "",
-      "status": "",
-      "statusChanged": ""
+      "label": "Действия для замечания № {{number}}",
+      "copyLink": "Копировать ссылку",
+      "copied": "Ссылка скопирована.",
+      "select": "Выбрать",
+      "unselect": "Снять выбор",
+      "status": "Статус: {{status}}",
+      "statusChanged": "Замечание № {{number}}: {{status}}"
     }
   },
   "issue": {
-    "viewpoint": "",
-    "viewpointN": "",
+    "viewpoint": "Точка обзора",
+    "viewpointN": "Точка обзора {{n}}",
     "actions": {
-      "openInModel": "",
-      "delete": ""
+      "openInModel": "🧊 Открыть точку обзора в модели",
+      "delete": "Удалить замечание"
     },
-    "importedFrom": "",
-    "importedFromFile": "",
-    "assignedInFile": "",
-    "editHint": "",
-    "comments": "",
-    "noComments": "",
-    "commentPlaceholder": "",
-    "deleteTitle": "",
-    "deleteConfirm": "",
-    "deleted": ""
+    "importedFrom": "Импортировано из файла BCF {{version}}",
+    "importedFromFile": "Импортировано из файла BCF {{version}} ({{file}})",
+    "assignedInFile": "Назначено в файле: {{name}}",
+    "editHint": "Создатель, исполнитель или администратор проекта могут изменять статус.",
+    "comments": "Комментарии",
+    "noComments": "Комментариев пока нет.",
+    "commentPlaceholder": "Напишите комментарий…",
+    "deleteTitle": "Удалить замечание",
+    "deleteConfirm": "Удалить замечание № {{number}} «{{title}}» вместе с комментариями и связями? Это действие необратимо; запись о нём останется в журнале аудита.",
+    "deleted": "Замечание № {{number}} удалено."
   },
   "paramChanges": {
-    "title": "",
-    "description": "",
+    "title": "Изменения параметров",
+    "description": "Изменяет информационные параметры элементов (наборы свойств) в СОД и создаёт новую версию IFC. Геометрия не меняется; изменения геометрии выполняются в Revit.",
     "options": {
-      "open": ""
+      "open": "Открытые запросы"
     },
     "actions": {
-      "new": ""
+      "new": "+ Новый запрос на изменение"
     },
-    "fileFilter": "",
-    "selectedIfc": "",
-    "removeFileFilter": "",
-    "empty": "",
+    "fileFilter": "Файл: {{file}}",
+    "selectedIfc": "выбранный IFC",
+    "removeFileFilter": "Убрать фильтр по файлу",
+    "empty": "Запросов нет. Чтобы изменить данные элементов в модели IFC, нажмите «+ Новый запрос на изменение».",
     "columns": {
-      "number": "",
-      "title": "",
-      "file": "",
-      "status": "",
-      "elements": "",
-      "date": ""
+      "number": "№",
+      "title": "Название",
+      "file": "Файл",
+      "status": "Статус",
+      "elements": "Элементы",
+      "date": "Дата"
     }
   },
   "run": {
-    "queued": "",
-    "running": "",
-    "done": "",
-    "failed": ""
+    "queued": "В очереди",
+    "running": "Выполняется",
+    "done": "Завершено",
+    "failed": "Ошибка"
   },
   "page": {
-    "title": "",
+    "title": "Координация",
     "tabs": {
-      "sets": "",
-      "tests": "",
-      "ids": ""
+      "sets": "Наборы моделей",
+      "tests": "Проверки коллизий",
+      "ids": "Проверки информационных требований"
     }
   },
   "sets": {
-    "description": "",
+    "description": "Набор моделей — это группа файлов IFC, открываемых вместе (сводная модель). Для каждого файла выбирается последняя версия или фиксированная версия; в набор сохраняются точки обзора (камера, отключённые модели, цвета классов).",
     "actions": {
-      "new": "",
-      "openInViewer": ""
+      "new": "+ Новый набор моделей",
+      "openInViewer": "Открыть в просмотрщике"
     },
     "columns": {
-      "name": "",
-      "models": "",
-      "views": "",
-      "createdBy": ""
+      "name": "Название",
+      "models": "Модели",
+      "views": "Точки обзора",
+      "createdBy": "Создал"
     },
-    "hiddenModel": "",
-    "missingFile": "",
-    "pinnedVersion": "",
-    "latestVersion": "",
-    "deleteTitle": "",
-    "deleteConfirm": "",
-    "empty": ""
+    "hiddenModel": "(модель, к которой у вас нет доступа)",
+    "missingFile": "файл отсутствует",
+    "pinnedVersion": "V{{version}} (фиксированная)",
+    "latestVersion": "последняя (V{{version}})",
+    "deleteTitle": "Удалить набор моделей",
+    "deleteConfirm": "Удалить «{{name}}»?",
+    "empty": "Наборов моделей пока нет."
   },
   "setDialog": {
-    "editTitle": "",
-    "newTitle": "",
-    "namePlaceholder": "",
+    "editTitle": "Изменить набор моделей",
+    "newTitle": "Новый набор моделей",
+    "namePlaceholder": "например, Корпус A — все дисциплины",
     "fields": {
-      "ifcFiles": ""
+      "ifcFiles": "Модели"
     },
-    "noIfc": "",
+    "noIfc": "В проекте нет файлов моделей.",
     "options": {
-      "latest": "",
-      "pinned": ""
+      "latest": "Последняя версия (V{{version}})",
+      "pinned": "V{{version}} зафиксирована · {{date}}"
     }
   },
   "tests": {
-    "allModels": "",
-    "allElements": "",
-    "description": "",
-    "needSet": "",
+    "allModels": "все модели",
+    "allElements": "все элементы",
+    "description": "Детерминированная проверка коллизий на сервере по геометрии IFC: жёсткая (пересечение) или с зазором (расстояние < допуска). При повторном запуске одна и та же пара элементов получает тот же ID; статусы сохраняются, а исчезнувшие коллизии получают статус «Устранена».",
+    "needSet": "Сначала создайте набор моделей",
     "actions": {
-      "new": "",
-      "run": ""
+      "new": "+ Новая проверка коллизий",
+      "run": "▶ Запустить"
     },
     "columns": {
-      "test": "",
-      "type": "",
-      "lastRun": "",
-      "clashes": ""
+      "test": "Проверка",
+      "type": "Тип",
+      "lastRun": "Последний запуск",
+      "clashes": "Коллизии"
     },
-    "hard": "",
-    "clearance": "",
-    "runStats": "",
-    "notRun": "",
+    "hard": "Жёсткая",
+    "clearance": "С зазором",
+    "runStats": "{{seconds}} с · {{a}}×{{b}} элементов",
+    "notRun": "Не запускалась",
     "status": {
-      "running": ""
+      "running": "Выполняется…"
     },
-    "deleteTitle": "",
-    "deleteConfirm": "",
-    "empty": "",
-    "typeTolerance": ""
+    "deleteTitle": "Удалить проверку коллизий",
+    "deleteConfirm": "Удалить «{{name}}» и её результаты?",
+    "empty": "Проверок коллизий пока нет.",
+    "typeTolerance": "{{type}} · {{mm}} мм"
   },
   "results": {
-    "statuses": "",
-    "groups": "",
-    "choose": ""
+    "statuses": "Статусы",
+    "groups": "Группы ({{n}})",
+    "choose": "Выбрать…"
   },
   "ids": {
-    "description": "",
+    "description": "Проверка информационных требований проверяет, содержит ли модель требуемую информацию. Загрузите файл IDS (Information Delivery Specification) в проект как обычный файл, затем запустите проверку для версии IFC. Поддерживаемое подмножество: фасеты entity, attribute и property; фасеты classification, material и partOf отмечаются как «не оценивались».",
     "fields": {
-      "idsFile": "",
-      "ifcVersion": ""
+      "idsFile": "Файл IDS",
+      "ifcVersion": "Версия IFC"
     },
-    "versionLatest": "",
+    "versionLatest": "{{file}} V{{version}} (последняя)",
     "actions": {
-      "check": "",
-      "downloadCsv": ""
+      "check": "Проверить",
+      "downloadCsv": "Скачать CSV"
     },
     "columns": {
-      "status": "",
-      "result": "",
-      "date": "",
-      "spec": "",
-      "applicable": "",
-      "passed": "",
-      "failed": "",
-      "class": "",
-      "name": "",
-      "reason": ""
+      "status": "Статус",
+      "result": "Результат",
+      "date": "Дата",
+      "spec": "Спецификация",
+      "applicable": "Применимо",
+      "passed": "Пройдено",
+      "failed": "Не пройдено",
+      "class": "Класс",
+      "name": "Название",
+      "reason": "Причина"
     },
-    "passedN": "",
-    "failedN": "",
-    "skippedN": "",
-    "empty": "",
+    "passedN": "Пройдено: {{n}}",
+    "failedN": "Не пройдено: {{n}}",
+    "skippedN": "Пропущено: {{n}}",
+    "empty": "Проверок информационных требований пока нет.",
     "status": {
-      "pass": "",
-      "fail": "",
-      "skipped": ""
+      "pass": "Пройдено",
+      "fail": "Не пройдено",
+      "skipped": "Пропущено"
     },
-    "back": "",
-    "specCount": "",
-    "elementsChecked": "",
-    "truncated": ""
+    "back": "← Проверки информационных требований",
+    "specCount": "Спецификаций: {{n}}",
+    "elementsChecked": "Проверено объектов: {{n}}",
+    "truncated": "Список ограничен первыми элементами ({{n}}); счётчики охватывают все элементы."
   },
   "viewer": {
     "motor": {
-      "label": "",
-      "ifc": "",
-      "autodesk": ""
+      "label": "Механизм просмотрщика",
+      "ifc": "IFC (OpenBIM)",
+      "autodesk": "Autodesk"
     },
     "errors": {
-      "init": "",
-      "view": "",
-      "clash": "",
-      "clashElementMissing": "",
-      "selectMissing": "",
-      "compareColours": ""
+      "init": "Не удалось запустить просмотрщик: {{error}}",
+      "view": "Не удалось применить точку обзора: {{error}}",
+      "clash": "Не удалось показать коллизию: {{error}}",
+      "clashElementMissing": "Один из пересекающихся элементов не найден в модели (возможно, версия изменилась).",
+      "selectMissing": "Запрошенные элементы не найдены в открытых моделях.",
+      "compareColours": "Не удалось применить цвета сравнения: {{error}}"
     },
     "status": {
-      "loadingModel": "",
+      "loadingModel": "Загрузка модели…",
       "loadStage": {
-        "downloading": "",
-        "reading": "",
-        "drawing": ""
+        "downloading": "Скачивание",
+        "reading": "Чтение",
+        "drawing": "Отрисовка"
       },
-      "loadBytes": "",
-      "loadBytesUnknown": "",
-      "comparing": "",
-      "pickPin": ""
+      "loadBytes": "{{loaded}} / {{total}} МБ",
+      "loadBytesUnknown": "{{loaded}} МБ",
+      "comparing": "Расчёт сравнения…",
+      "pickPin": "Укажите точку в модели для метки замечания (Esc — отмена)"
     },
-    "models": "",
-    "selectedCount": "",
-    "selectHint": "",
-    "noModels": "",
-    "issues": "",
+    "models": "Модели",
+    "selectedCount": "Выбрано: {{n}}",
+    "selectHint": "Выберите одну или несколько",
+    "noModels": "Нет файлов IFC для просмотра. Загрузите файлы IFC в раздел «Документы».",
+    "issues": "Замечания",
     "actions": {
-      "models": "",
-      "modelsCount": "",
-      "fit": "",
-      "pinIssue": "",
-      "viewIssue": "",
-      "fourD": "",
-      "ask": ""
+      "models": "☰ Модели",
+      "modelsCount": "☰ Модели ({{n}})",
+      "fit": "⤢ Вписать",
+      "pinIssue": "📍 Замечание по метке",
+      "viewIssue": "+ Замечание по точке обзора",
+      "fourD": "🗓 График работ",
+      "ask": "✦ Спросить модель"
     },
-    "fourDHint": "",
-    "askHint": "",
-    "emptyWide": "",
-    "emptyNarrow": "",
-    "compareHint": "",
+    "fourDHint": "Раскраска по графику работ (4D)",
+    "askHint": "Спросите модель: списки, подсчёты, м², отчёты",
+    "emptyWide": "Выберите одну или несколько моделей слева.",
+    "emptyNarrow": "Выберите одну или несколько моделей кнопкой «Модели».",
+    "compareHint": "Сравнить две версии этого файла",
     "list": {
-      "searchPlaceholder": "",
-      "searchLabel": "",
-      "statusLabel": "",
+      "searchPlaceholder": "Поиск моделей или папок",
+      "searchLabel": "Поиск моделей",
+      "statusLabel": "Статус",
       "status": {
-        "hazir": "",
-        "isleniyor": "",
-        "hata": ""
+        "hazir": "Готово",
+        "isleniyor": "Обработка",
+        "hata": "Ошибка"
       },
-      "filters": "",
-      "filtersCount": "",
-      "typeLabel": "",
-      "disciplineLabel": "",
-      "folderLabel": "",
-      "allFolders": "",
-      "dateLabel": "",
-      "dateFrom": "",
-      "dateTo": "",
-      "shown": "",
-      "clear": "",
-      "all": "",
-      "none": "",
-      "allHint": "",
-      "noneHint": "",
-      "noMatch": "",
-      "folderToggle": "",
-      "bulkTitle": "",
-      "bulkBody": "",
-      "bulkConfirm": "",
-      "loadFailed": "",
-      "loadFailedTitle": "",
-      "loadMissing": "",
-      "retry": "",
-      "retryHint": "",
-      "closeModel": "",
-      "gone_one": "",
-      "gone_other": "",
-      "failedNoReason": "",
-      "reconvertHint": "",
-      "reconvertQueued": "",
-      "back": "",
-      "backHint": ""
+      "filters": "Фильтры",
+      "filtersCount": "Фильтры ({{n}})",
+      "typeLabel": "Тип файла",
+      "disciplineLabel": "Дисциплина",
+      "folderLabel": "Папка",
+      "allFolders": "Все папки",
+      "dateLabel": "Дата загрузки",
+      "dateFrom": "Дата загрузки, с",
+      "dateTo": "Дата загрузки, по",
+      "shown": "Показано моделей: {{shown}} / {{total}}",
+      "clear": "Сбросить",
+      "all": "Все",
+      "none": "Ничего",
+      "allHint": "Открыть все готовые модели, показанные в списке",
+      "noneHint": "Закрыть модели, показанные в списке",
+      "noMatch": "Нет моделей, соответствующих поиску или фильтрам.",
+      "folderToggle": "Все модели в папке {{folder}}",
+      "bulkTitle": "Открыть вместе выбранные модели ({{n}})?",
+      "bulkBody": "Модели ({{n}}) будут скачаны и отрисованы вместе. Это может занять время и замедлить работу браузера.",
+      "bulkConfirm": "Открыть модели ({{n}})",
+      "loadFailed": "Не загружено",
+      "loadFailedTitle": "Не удалось загрузить модель",
+      "loadMissing": "Модель больше не существует",
+      "retry": "Повторить попытку",
+      "retryHint": "Загрузить модель ещё раз",
+      "closeModel": "Закрыть модель",
+      "gone_one": "Закрыта {{count}} удалённая или перемещённая модель.",
+      "gone_few": "Закрыты {{count}} удалённые или перемещённые модели.",
+      "gone_many": "Закрыто {{count}} удалённых или перемещённых моделей.",
+      "gone_other": "Закрыты {{count}} удалённые или перемещённые модели.",
+      "failedNoReason": "Преобразование не удалось.",
+      "reconvertHint": "Преобразовать заново",
+      "reconvertQueued": "Преобразование поставлено в очередь.",
+      "back": "← {{folder}}",
+      "backHint": "Вернуться в эту папку в разделе «Документы»"
     }
   },
   "newIssue": {
-    "title": "",
-    "created": "",
+    "title": "Новое замечание",
+    "created": "Замечание № {{number}} создано.",
     "types": {
-      "coordination": "",
-      "design": "",
-      "site": "",
-      "quality": "",
-      "ohs": "",
-      "other": ""
+      "coordination": "Координация",
+      "design": "Проектирование",
+      "site": "Площадка",
+      "quality": "Качество",
+      "ohs": "Охрана труда",
+      "other": "Другое"
     },
-    "viewpoint": "",
-    "capturing": "",
-    "saved": "",
-    "savedWithSelection": "",
-    "pinAdded": "",
-    "sectionsSaved": "",
-    "measurementsSaved": ""
+    "viewpoint": "Точка обзора",
+    "capturing": "Создание снимка…",
+    "saved": "Камера и открытые модели сохранены.",
+    "savedWithSelection": "Камера, открытые модели и выбранные элементы ({{n}}) сохранены.",
+    "pinAdded": "Метка добавлена.",
+    "sectionsSaved": "Разрезы также сохранены.",
+    "measurementsSaved": "Измерения ({{n}}) также сохранены."
   },
   "bulk": {
-    "title": "",
-    "hint": "",
-    "unchanged": "",
-    "apply": "",
-    "done": "",
-    "skipped": ""
+    "title": "Редактировать замечания ({{count}})",
+    "hint": "Изменяются только заполненные поля.",
+    "unchanged": "— без изменений —",
+    "apply": "Применить к замечаниям ({{count}})",
+    "done": "Обновлено замечаний: {{count}}.",
+    "skipped": "Пропущено: {{count}} — у вас нет прав на их изменение."
   },
   "issueFields": {
-    "firm": "",
-    "role": "",
-    "watchers": "",
-    "addWatcher": "",
-    "removeWatcher": "",
-    "location": "",
-    "rootCause": "",
-    "photos": "",
-    "photo": "",
-    "addPhoto": "",
-    "removePhoto": "",
-    "photoFailed": ""
+    "firm": "Назначенная компания",
+    "role": "Назначенная роль",
+    "watchers": "Наблюдатели",
+    "addWatcher": "Добавить наблюдателя…",
+    "removeWatcher": "Удалить {{name}}",
+    "location": "Локация",
+    "rootCause": "Первопричина",
+    "photos": "Фото",
+    "photo": "Фото",
+    "addPhoto": "📷 Добавить фото",
+    "removePhoto": "Удалить фото",
+    "photoFailed": "Не удалось прочитать фото."
   },
   "sheetPreview": {
-    "alt": "",
-    "unavailable": ""
+    "alt": "Лист {{file}}, страница {{page}}, с отмеченным замечанием",
+    "unavailable": "Не удалось загрузить предпросмотр листа."
   },
   "noPreview": {
-    "label": "",
+    "label": "Нет предпросмотра",
     "reasons": {
-      "format": "",
-      "none": "",
-      "pending": "",
-      "processing": "",
-      "failed": ""
+      "format": "Просмотрщик не может показать этот формат файла.",
+      "none": "Для этой версии ещё не созданы данные для просмотра.",
+      "pending": "Данные для просмотра ожидают подготовки.",
+      "processing": "Данные для просмотра готовятся.",
+      "failed": "Не удалось создать данные для просмотра; преобразование модели завершилось ошибкой."
     }
   },
   "folderBinding": {
-    "label": "",
-    "help": "",
-    "none": "",
-    "add": "",
-    "remove": "",
-    "viaFolder": ""
+    "label": "Привязанные папки",
+    "help": "Модели из этих папок (включая подпапки) автоматически добавляются в набор в последней версии. Файл покидает набор, когда его убирают из папки. Вы видите только модели, к которым у вас есть доступ.",
+    "none": "Нет привязанных папок.",
+    "add": "Привязать папку…",
+    "remove": "Удалить привязку папки: {{path}}",
+    "viaFolder": "из папки"
   },
   "issueFieldSettings": {
-    "heading": "",
-    "hint": "",
-    "empty": "",
-    "name": "",
-    "type": "",
-    "options": "",
-    "required": "",
-    "active": "",
-    "inactive": "",
-    "add": "",
-    "saved": "",
-    "up": "",
-    "down": "",
-    "inUse_one": "",
-    "inUse_other": "",
+    "heading": "Поля замечаний",
+    "hint": "Пользовательские поля, добавленные к замечаниям, в порядке формы замечания. Поле, для которого у замечаний есть значения, нельзя удалить или изменить его тип; вместо этого отключите его.",
+    "empty": "Пользовательских полей пока нет. Добавьте первое.",
+    "name": "Название поля",
+    "type": "Тип",
+    "options": "Варианты (по одному в строке)",
+    "required": "Обязательное",
+    "active": "Активно",
+    "inactive": "неактивно",
+    "add": "Добавить поле",
+    "saved": "Поля замечаний сохранены.",
+    "up": "Переместить {{name}} выше",
+    "down": "Переместить {{name}} ниже",
+    "inUse_one": "{{count}} замечание содержит значение.",
+    "inUse_few": "{{count}} замечания содержат значение.",
+    "inUse_many": "{{count}} замечаний содержат значение.",
+    "inUse_other": "{{count}} замечания содержат значение.",
     "types": {
-      "text": "",
-      "number": "",
-      "date": "",
-      "list": "",
-      "checkbox": ""
+      "text": "Текст",
+      "number": "Число",
+      "date": "Дата",
+      "list": "Список (выбор)",
+      "checkbox": "Флажок"
     }
   },
   "photos": {
-    "title": "",
-    "intro": "",
-    "source": "",
-    "allSources": "",
+    "title": "Фото",
+    "intro": "Фото из замечаний и форм и файлы изображений из хранилища документов в одном месте; фильтруйте по дате, локации и тегу.",
+    "source": "Источник",
+    "allSources": "Все источники",
     "sources": {
-      "issue": "",
-      "file": "",
-      "form": ""
+      "issue": "Фото замечания",
+      "file": "Файл изображения",
+      "form": "Фото из формы"
     },
-    "from": "",
-    "to": "",
-    "tag": "",
-    "allTags": "",
-    "location": "",
-    "allLocations": "",
-    "empty": "",
-    "emptyHint": "",
-    "emptyFiltered": "",
-    "truncated": "",
-    "open": "",
-    "tags": "",
-    "tagsPlaceholder": "",
-    "saveTags": "",
-    "tagsSaved": "",
-    "close": "",
-    "previous": "",
-    "next": "",
-    "count_one": "",
-    "count_other": "",
-    "noLocation": ""
+    "from": "С",
+    "to": "По",
+    "tag": "Тег",
+    "allTags": "Все теги",
+    "location": "Локация",
+    "allLocations": "Все локации",
+    "empty": "Нет фото.",
+    "emptyHint": "Добавляйте фото к замечаниям или загружайте изображения в хранилище документов.",
+    "emptyFiltered": "Нет фото, соответствующих этим фильтрам.",
+    "truncated": "Показаны первые фото ({{count}}); сузьте фильтры.",
+    "open": "Открыть запись",
+    "tags": "Теги",
+    "tagsPlaceholder": "Через запятую",
+    "saveTags": "Сохранить теги",
+    "tagsSaved": "Теги сохранены.",
+    "close": "Закрыть",
+    "previous": "Назад",
+    "next": "Далее",
+    "count_one": "{{count}} фото",
+    "count_few": "{{count}} фото",
+    "count_many": "{{count}} фото",
+    "count_other": "{{count}} фото",
+    "noLocation": "Без локации"
   },
   "viewerSaved": {
     "panels": {
-      "tree": "",
-      "search": "",
-      "views": ""
+      "tree": "🌳 Дерево модели",
+      "search": "🔍 Поиск",
+      "views": "★ Виды"
     },
-    "openFailed": "",
+    "openFailed": "Не удалось открыть сохранённое представление: {{error}}",
     "share": {
-      "open": "",
-      "title": "",
-      "help": "",
-      "empty": "",
-      "visibilityOf": "",
+      "open": "Общий доступ…",
+      "title": "Общий доступ к видам и наборам выделения",
+      "help": "Выберите, кто может видеть каждый из них. Изменять или удалять его могут только создатель и администраторы проекта. Вид, показывающий модель, которую человек не может открыть, ему не отображается.",
+      "empty": "Нет видов или наборов выделения, которые вы можете изменить.",
+      "visibilityOf": "Кто видит: {{name}}",
       "visibility": {
-        "private": "",
-        "project": "",
-        "restricted": ""
+        "private": "Только я",
+        "project": "Участники проекта",
+        "restricted": "Выбранные роли и компании"
       },
-      "targets": "",
-      "pickTarget": "",
+      "targets": "Роли и компании",
+      "pickTarget": "Выберите хотя бы одну роль или компанию; до этого сохраняется прежний общий доступ.",
       "kind": {
-        "view": "",
-        "set": ""
+        "view": "вид",
+        "set": "набор выделения"
       }
     }
   },
   "split": {
-    "toggle": "",
-    "label": "",
-    "pick": "",
-    "choose": "",
-    "loading": "",
-    "none": "",
-    "hint": "",
-    "close": "",
-    "frameTitle": ""
+    "toggle": "◧ 2D/3D",
+    "label": "Чертёж 2D",
+    "pick": "Чертёж для открытия рядом",
+    "choose": "Выбрать чертёж…",
+    "loading": "Загрузка чертежей…",
+    "none": "В этом проекте нет чертежей PDF, DXF или DWG, которые можно открыть.",
+    "hint": "Выберите чертёж, чтобы увидеть его рядом с моделью.",
+    "close": "Закрыть вид 2D",
+    "frameTitle": "Чертёж {{name}}"
   },
   "clashList": {
-    "toggle": "",
-    "title": "",
-    "close": "",
-    "showClosed": "",
-    "empty": "",
-    "ungrouped": "",
+    "toggle": "☰ Список коллизий",
+    "title": "Коллизии",
+    "close": "Закрыть список коллизий",
+    "showClosed": "Показать также устранённые",
+    "empty": "Открытых коллизий нет.",
+    "ungrouped": "Без группы",
     "status": {
-      "new": "",
-      "active": "",
-      "resolved": "",
-      "approved": ""
+      "new": "Новая",
+      "active": "Активна",
+      "resolved": "Устранена",
+      "approved": "Подтверждена"
     }
   },
   "compareLegend": {
-    "label": "",
-    "added": "",
-    "changed": "",
-    "removed": "",
-    "unchanged": ""
+    "label": "Цвета сравнения",
+    "added": "Добавлено",
+    "changed": "Изменено",
+    "removed": "Удалено",
+    "unchanged": "Без изменений"
   },
   "measures": {
-    "title": "",
-    "loading": "",
-    "preparing": "",
-    "unavailable": "",
-    "volume": "",
-    "area": "",
-    "length": "",
-    "box": "",
-    "none": ""
+    "title": "Измерения",
+    "loading": "Чтение измерений…",
+    "preparing": "Индекс объёмов модели строится; выберите элемент снова через несколько секунд.",
+    "unavailable": "Не удалось прочитать измерения для этого элемента.",
+    "volume": "Объём",
+    "area": "Площадь (одной стороны)",
+    "length": "Длина по оси",
+    "box": "Габаритные размеры",
+    "none": "У элемента нет замкнутого тела; объём и площадь измерить не удалось."
   }
 }

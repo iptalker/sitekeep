@@ -1,213 +1,221 @@
 {
   "chain": {
-    "due": ""
+    "due": "Срок: {{date}}"
   },
   "list": {
     "options": {
-      "allStatuses": "",
-      "allTemplates": "",
-      "allSteps": "",
-      "allInitiators": "",
-      "allFolders": "",
-      "allDueDates": ""
+      "allStatuses": "Все статусы",
+      "allTemplates": "Все шаблоны",
+      "allSteps": "Все этапы",
+      "allInitiators": "Любой",
+      "allFolders": "Все папки",
+      "allDueDates": "Любые сроки"
     },
     "actions": {
-      "newFromDocuments": "",
-      "report": ""
+      "newFromDocuments": "Новая проверка из документов",
+      "report": "Отчёт"
     },
-    "empty": "",
+    "empty": "Проверок пока нет. Выберите файлы в разделе «Документы» и запустите проверку.",
     "badges": {
-      "myTurn": "",
-      "overdue": ""
+      "myTurn": "Ваша очередь",
+      "overdue": "Просрочено"
     },
     "columns": {
-      "number": "",
-      "step": "",
-      "startedBy": ""
+      "number": "№",
+      "step": "Этап",
+      "startedBy": "Инициатор"
     },
-    "placeholder": "",
-    "emptyFiltered": "",
-    "emptyMine": "",
+    "placeholder": "Поиск: номер, название, шаблон, этап…",
+    "emptyFiltered": "Нет проверок, соответствующих фильтрам.",
+    "emptyMine": "Нет проверок, ожидающих вас или вашу компанию.",
     "views": {
-      "label": "",
-      "all": "",
-      "mine": ""
+      "label": "Показать",
+      "all": "Все",
+      "mine": "Назначено мне"
     },
     "fields": {
-      "template": "",
-      "step": "",
-      "initiator": "",
-      "folder": "",
-      "due": ""
+      "template": "Шаблон",
+      "step": "Текущий этап",
+      "initiator": "Инициатор",
+      "folder": "Папка",
+      "due": "Срок"
     },
     "due": {
-      "overdue": "",
-      "week": "",
-      "none": ""
+      "overdue": "Просрочено",
+      "week": "Срок в ближайшие 7 дней",
+      "none": "Без срока"
     },
     "chips": {
-      "search": "",
-      "field": ""
+      "search": "Поиск: «{{query}}»",
+      "field": "{{field}}: {{value}}"
     },
     "emptyActions": {
-      "files": ""
+      "files": "Перейти в раздел «Документы»"
     }
   },
   "detail": {
     "cancel": {
-      "title": "",
-      "message": ""
+      "title": "Отменить проверку",
+      "message": "При необходимости укажите причину."
     },
     "actions": {
-      "cancel": "",
-      "reassign": "",
-      "returnStep": "",
-      "addFiles": ""
+      "cancel": "Отменить проверку",
+      "reassign": "Изменить назначенных",
+      "returnStep": "Вернуть на предыдущий этап",
+      "addFiles": "Добавить файлы"
     },
-    "approvedTo": "",
+    "approvedTo": "Согласовано →",
     "marks": {
-      "title": "",
-      "empty": ""
+      "title": "Комментарии проверяющих",
+      "empty": "Комментариев пока нет."
     },
     "timeline": {
-      "title": "",
-      "system": ""
+      "title": "Хронология",
+      "system": "Система"
     },
     "returnStep": {
-      "title": "",
-      "message": ""
+      "title": "Вернуть на предыдущий этап",
+      "message": "Проверка возвращается на этап «{{step}}». Ответы этого и текущего этапов отзываются (сохраняются в истории), а их участников опрашивают заново. Причина:"
     }
   },
   "behalf": {
-    "company": "",
-    "projectAdmins": "",
-    "team": "",
-    "deletedRole": "",
-    "onBehalfOf": "",
-    "delegated": ""
+    "company": "компания {{name}}",
+    "projectAdmins": "Администраторы проекта",
+    "team": "команда {{name}}",
+    "deletedRole": "(удалённая роль)",
+    "onBehalfOf": "от имени {{names}}",
+    "delegated": "от имени {{name}} (как делегат)"
   },
   "actions": {
-    "stepN": "",
-    "start": "",
-    "submit": "",
-    "submitWithOutcome": "",
-    "stepCompleted": "",
-    "stepCompletedReturned_one": "",
-    "stepCompletedReturned_other": "",
-    "completed": "",
-    "cancel": "",
-    "reassign": "",
-    "note": "",
-    "returnStep": "",
-    "filesAdded_one": "",
-    "filesAdded_other": "",
-    "filesRemoved": ""
+    "stepN": "этап {{n}}",
+    "start": "Проверка запущена",
+    "submit": "Этап «{{step}}»: ответ дан",
+    "submitWithOutcome": "Этап «{{step}}»: ответ дан — худший результат: {{outcome}}",
+    "stepCompleted": "Этап «{{step}}» завершён",
+    "stepCompletedReturned_one": "Этап «{{step}}» завершён — {{count}} файл возвращён инициатору",
+    "stepCompletedReturned_few": "Этап «{{step}}» завершён — {{count}} файла возвращено инициатору",
+    "stepCompletedReturned_many": "Этап «{{step}}» завершён — {{count}} файлов возвращено инициатору",
+    "stepCompletedReturned_other": "Этап «{{step}}» завершён — {{count}} файла возвращено инициатору",
+    "completed": "Проверка завершена",
+    "cancel": "Проверка отменена",
+    "reassign": "Изменены исполнители этапа «{{step}}»",
+    "note": "Добавлено примечание",
+    "returnStep": "Возвращено с этапа «{{from}}» на этап «{{step}}»",
+    "filesAdded_one": "Добавлен {{count}} файл",
+    "filesAdded_few": "Добавлено {{count}} файла",
+    "filesAdded_many": "Добавлено {{count}} файлов",
+    "filesAdded_other": "Добавлено {{count}} файла",
+    "filesRemoved": "Файл удалён: {{name}}"
   },
   "steps": {
     "badges": {
-      "done": "",
-      "current": ""
+      "done": "Завершено",
+      "current": "Текущий"
     },
-    "stageDays_one": "",
-    "stageDays_other": "",
-    "required": "",
-    "days_one": "",
-    "days_other": "",
-    "submittedBy": ""
+    "stageDays_one": "{{count}} день на этапе",
+    "stageDays_few": "{{count}} дня на этапе",
+    "stageDays_many": "{{count}} дней на этапе",
+    "stageDays_other": "{{count}} дня на этапе",
+    "required": "Обязательные атрибуты: {{attributes}}",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дня",
+    "days_many": "{{count}} дней",
+    "days_other": "{{count}} дня",
+    "submittedBy": "Ответ дали: {{names}}"
   },
   "files": {
     "columns": {
-      "version": "",
-      "chain": "",
-      "copy": ""
+      "version": "Вер.",
+      "chain": "Цепочка",
+      "copy": "Копия"
     },
-    "compareHint": "",
+    "compareHint": "Сравнить с предыдущей редакцией",
     "badges": {
-      "returned": "",
-      "copied": ""
+      "returned": "Возвращено инициатору",
+      "copied": "Скопировано"
     },
     "errors": {
-      "unresolved": ""
+      "unresolved": "Не заполнено поле: {{fields}}"
     }
   },
   "act": {
-    "title": "",
-    "instructions": "",
-    "instructionsWithAttributes": "",
-    "behalfHint": "",
-    "answeringFor": "",
+    "title": "Ваша очередь: {{n}}. {{step}}",
+    "instructions": "Выберите результат для каждого файла, затем отправьте этап.",
+    "instructionsWithAttributes": "Выберите результат для каждого файла, заполните обязательные атрибуты ({{attributes}}), затем отправьте этап.",
+    "behalfHint": "Ваш ответ записывается от вашего имени и от имени этой команды или компании.",
+    "answeringFor": "Вы отвечаете: {{who}}",
     "options": {
-      "applyToAll": "",
-      "choose": ""
+      "applyToAll": "Применить ко всем…",
+      "choose": "Выбрать…"
     },
     "columns": {
-      "yourResult": "",
-      "note": ""
+      "yourResult": "Ваш результат",
+      "note": "Примечание"
     },
-    "returned": "",
-    "fileNotePlaceholder": "",
-    "commentPlaceholder": "",
+    "returned": "Возвращено: <badge></badge>",
+    "fileNotePlaceholder": "Примечание к файлу",
+    "commentPlaceholder": "Общий комментарий (необязательно)",
     "actions": {
-      "submit": ""
+      "submit": "Отправить этап"
     }
   },
   "reassign": {
-    "title": "",
-    "description": ""
+    "title": "Изменить исполнителей — {{step}}",
+    "description": "Меняется только текущий этап этой проверки; шаблон остаётся прежним. Уже данные ответы сохраняются."
   },
   "external": {
-    "number": "",
-    "readOnly": "",
-    "workflow": "",
-    "createdBy": "",
-    "approvedBy": "",
-    "finishedAt": "",
-    "next": "",
-    "steps": "",
-    "by": "",
-    "files": "",
-    "waiting": "",
-    "linked": "",
-    "linkedOther": "",
-    "linkedCopy": "",
-    "fileWaiting": ""
+    "number": "ACC № {{number}}",
+    "readOnly": "Получено из Autodesk ACC ({{status}}); здесь только для чтения, этапы выполняются в ACC. В SiteKeep уведомления и напоминания по этой проверке не отправляются.",
+    "workflow": "рабочий процесс {{name}}",
+    "createdBy": "Инициатор",
+    "approvedBy": "Кто согласовал",
+    "finishedAt": "Завершено",
+    "next": "Далее в ACC",
+    "steps": "Этапы в ACC",
+    "by": "Автор",
+    "files": "Файлы в ACC ({{count}})",
+    "waiting": "Файлов, которых ещё нет в SiteKeep: {{count}}. Каждый будет связан после поступления (перенос из Autodesk или сопоставление папок).",
+    "linked": "В SiteKeep",
+    "linkedOther": "В SiteKeep как v{{version}} (этой версии нет в SiteKeep)",
+    "linkedCopy": "В SiteKeep (согласованная копия)",
+    "fileWaiting": "Файл ожидается"
   },
   "workspace": {
-    "title": "",
-    "hint": "",
-    "open": "",
-    "close": "",
-    "left": "",
-    "right": "",
-    "none": "",
-    "syncScroll": "",
-    "noPreview": "",
-    "openViewer": "",
-    "cadUnavailable": "",
-    "download": "",
+    "title": "Просмотр проверки",
+    "hint": "Файлы этой проверки рядом друг с другом. Пометки и штампы, сделанные здесь, остаются в проверке; в файл они попадают только после передачи.",
+    "open": "Показать рядом",
+    "close": "Скрыть",
+    "left": "Слева",
+    "right": "Справа",
+    "none": "—",
+    "syncScroll": "Прокручивать вместе",
+    "noPreview": "Для файлов этого типа предпросмотр недоступен.",
+    "openViewer": "Открыть в просмотрщике",
+    "cadUnavailable": "Чертёж нельзя показать в этой области (предпросмотр ещё не готов или у вас нет прав на просмотр файла).",
+    "download": "Скачать",
     "tools": {
-      "none": "",
-      "stamp": "",
-      "cloud": "",
-      "text": ""
+      "none": "Выбрать",
+      "stamp": "Штамп",
+      "cloud": "Облако",
+      "text": "Примечание"
     },
-    "stampKind": "",
-    "notePrompt": "",
+    "stampKind": "Вид штампа",
+    "notePrompt": "Текст примечания",
     "markups": {
-      "title": "",
-      "empty": "",
-      "release": "",
-      "released": "",
-      "delete": "",
-      "page": "",
-      "releaseTitle": "",
-      "releaseMessage": ""
+      "title": "Пометки проверки",
+      "empty": "На этом файле ещё нет пометок.",
+      "release": "Передать в файл",
+      "released": "Передано в файл",
+      "delete": "Удалить",
+      "page": "с. {{page}}",
+      "releaseTitle": "Передать пометку в файл",
+      "releaseMessage": "Пометка становится собственной пометкой файла и видна вне проверки. Это фиксируется в журнале аудита."
     },
     "files": {
-      "remove": "",
-      "removeTitle": "",
-      "removeMessage": "",
-      "added": ""
+      "remove": "Удалить",
+      "removeTitle": "Удалить файл из проверки",
+      "removeMessage": "«{{name}}» покидает проверку; его ответы сохраняются в истории. Причина:",
+      "added": "Файлы добавлены в проверку."
     }
   }
 }

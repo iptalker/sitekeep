@@ -1,643 +1,659 @@
 {
   "today": {
-    "title": "",
+    "title": "Сегодня",
     "mine": {
-      "title": "",
-      "empty": ""
+      "title": "Назначено мне",
+      "empty": "Для вас пока ничего не ожидается."
     },
     "overdue": {
-      "title": "",
-      "empty": ""
+      "title": "Просрочено",
+      "empty": "Нет просроченных записей."
     },
     "upcoming": {
-      "title": "",
-      "description_one": "",
-      "description_other": "",
-      "empty": ""
+      "title": "Ближайшие сроки",
+      "description_one": "Следующий {{count}} день.",
+      "description_few": "Следующие {{count}} дня.",
+      "description_many": "Следующие {{count}} дней.",
+      "description_other": "Следующие {{count}} дня.",
+      "empty": "Нет ближайших сроков."
     },
     "changes": {
-      "title": "",
-      "description_one": "",
-      "description_other": "",
-      "empty": "",
-      "system": "",
-      "more_one": "",
-      "more_other": ""
+      "title": "Недавние изменения",
+      "description_one": "За последний {{count}} день; только доступные вам записи.",
+      "description_few": "За последние {{count}} дня; только доступные вам записи.",
+      "description_many": "За последние {{count}} дней; только доступные вам записи.",
+      "description_other": "За последние {{count}} дня; только доступные вам записи.",
+      "empty": "За последние дни изменений нет.",
+      "system": "Система",
+      "more_one": "и ещё {{count}} запись",
+      "more_few": "и ещё {{count}} записи",
+      "more_many": "и ещё {{count}} записей",
+      "more_other": "и ещё {{count}} записи"
     },
     "days": {
-      "today": "",
-      "yesterday": ""
+      "today": "Сегодня",
+      "yesterday": "Вчера"
     },
-    "showMore": "",
-    "showLess": "",
+    "showMore": "Показать больше",
+    "showLess": "Показать меньше",
     "focus": {
-      "label": "",
-      "all": "",
-      "field": "",
-      "approver": "",
-      "design": ""
+      "label": "Приоритет",
+      "all": "Для всех",
+      "field": "Площадка: формы и замечания",
+      "approver": "Консультант: согласования",
+      "design": "Проектирование: работа и ответы"
     }
   },
   "summary": {
-    "title": "",
-    "modelTitle": "",
+    "title": "Сводка за сегодня",
+    "modelTitle": "Модель: {{model}}",
     "badges": {
-      "ai": "",
-      "auto": ""
+      "ai": "Сводка ИИ · {{time}}",
+      "auto": "Автоматическая сводка"
     },
     "messages": {
-      "writing": "",
-      "waitingClient": ""
+      "writing": "ИИ составляет сводку…",
+      "waitingClient": "Ожидание клиента ИИ…"
     },
-    "stale": ""
+    "stale": "Последние изменения ещё не отражены в этой сводке."
   },
   "myTasks": {
-    "title": "",
-    "description": "",
+    "title": "Мои задачи",
+    "description": "Записи из всех проектов, ожидающие вашего согласования, ответа или действия.",
     "groups": {
-      "overdue": "",
-      "dueSoon": "",
-      "awaitingReply": "",
-      "toReceive": "",
-      "assigned": ""
+      "overdue": "Просрочено",
+      "dueSoon": "Срок скоро (2 дня)",
+      "awaitingReply": "Письма, ожидающие ответа",
+      "toReceive": "Ожидают подтверждения получения",
+      "assigned": "Работа, назначенная мне"
     },
     "metrics": {
-      "tasks": ""
+      "tasks": "Задачи на согласование"
     },
     "tasks": {
-      "title": "",
-      "empty": ""
+      "title": "Мои задачи на согласование",
+      "empty": "У вас нет задач, ожидающих согласования."
     },
     "columns": {
-      "record": "",
-      "step": ""
+      "record": "Запись",
+      "step": "Шаг"
     },
-    "empty": "",
-    "followedNote": ""
+    "empty": "На сегодня ничего не ожидается.",
+    "followedNote": "Новые версии в отслеживаемых папках появятся здесь, когда появится возможность отслеживать папки."
   },
   "list": {
     "columns": {
-      "type": "",
-      "party": "",
-      "ball": "",
-      "assignee": "",
+      "type": "Тип",
+      "party": "От → Кому",
+      "ball": "Следующая сторона",
+      "assignee": "Ответственный",
       "names": {
-        "type": "",
-        "party": "",
-        "ball": "",
-        "assignee": "",
-        "due": "",
-        "date": ""
+        "type": "Тип",
+        "party": "От → Кому",
+        "ball": "Следующая сторона",
+        "assignee": "Ответственный",
+        "due": "Срок",
+        "date": "Дата"
       }
     },
     "badges": {
-      "replyAwaited": ""
+      "replyAwaited": "Ожидается ответ"
     },
     "options": {
       "groupBy": {
-        "none": "",
-        "type": "",
-        "status": "",
-        "company": "",
-        "month": ""
+        "none": "Без группировки",
+        "type": "По типу",
+        "status": "По статусу",
+        "company": "По контрагенту",
+        "month": "По месяцу"
       },
       "due": {
-        "overdue": "",
-        "soon": ""
+        "overdue": "Просрочено",
+        "soon": "Срок скоро"
       },
-      "openOnly": "",
-      "allStatuses": "",
-      "allDueDates": "",
-      "list": "",
-      "showCancelled": "",
-      "me": ""
+      "openOnly": "Только открытая работа",
+      "allStatuses": "Все статусы",
+      "allDueDates": "Все сроки",
+      "list": "Список",
+      "showCancelled": "Показать отменённые",
+      "me": "Я"
     },
     "fields": {
-      "quickFilter": "",
-      "groupBy": "",
-      "display": ""
+      "quickFilter": "Быстрый фильтр",
+      "groupBy": "Группировка",
+      "display": "Отображение"
     },
     "groups": {
-      "expand": "",
-      "collapse": "",
-      "expandAll": "",
-      "collapseAll": ""
+      "expand": "Развернуть: {{name}}",
+      "collapse": "Свернуть: {{name}}",
+      "expandAll": "Развернуть все",
+      "collapseAll": "Свернуть все"
     },
-    "noCompany": "",
+    "noCompany": "Без компании",
     "chips": {
-      "search": "",
-      "type": "",
-      "status": "",
-      "party": "",
-      "assignee": ""
+      "search": "Поиск: «{{query}}»",
+      "type": "Тип: {{type}}",
+      "status": "Статус: {{status}}",
+      "party": "Следующая сторона: {{name}}",
+      "assignee": "Ответственный: {{name}}"
     },
     "empty": {
-      "filtered": "",
-      "all": "",
+      "filtered": "Нет записей, соответствующих фильтрам.",
+      "all": "Работы пока нет. Создайте письмо, сопроводительное письмо, RFI или другую запись с помощью кнопки «+ Создать».",
       "sections": {
-        "correspondence": "",
-        "rfi": "",
-        "submittal": "",
-        "meeting": "",
-        "transmittal": ""
+        "correspondence": "Писем пока нет. Начните с кнопки «+ Создать».",
+        "rfi": "RFI пока нет. Начните с кнопки «+ Создать».",
+        "submittal": "Технических согласований пока нет. Начните с кнопки «+ Создать».",
+        "meeting": "Совещаний пока нет. Начните с кнопки «+ Создать».",
+        "transmittal": "Сопроводительных писем пока нет. Начните с кнопки «+ Создать»."
       }
     },
-    "placeholder": "",
-    "specRegisterHint": "",
+    "placeholder": "Поиск: номер, тема, поле…",
+    "specRegisterHint": "Извлечь черновик реестра технических согласований из PDF-файла спецификации",
     "actions": {
-      "specRegister": "",
-      "export": ""
+      "specRegister": "Реестр технических согласований из спецификации",
+      "export": "Excel"
     },
     "bulk": {
-      "title": "",
-      "selectAll": "",
-      "select": "",
-      "selected": "",
-      "apply": "",
-      "clear": "",
-      "done": ""
+      "title": "Массовое редактирование",
+      "selectAll": "Выбрать все",
+      "select": "Выбрать {{number}}",
+      "selected": "Выбрано: {{count}}",
+      "apply": "Применить",
+      "clear": "Сбросить",
+      "done": "Обновлено: {{updated}}, пропущено: {{skipped}} (нет прав или запись закрыта)."
     }
   },
   "hub": {
-    "sharedBy": "",
+    "sharedBy": "{{owner}} · доступно всем участникам проекта",
     "badges": {
-      "shared": ""
+      "shared": "Общий доступ"
     },
-    "saveViewHint": "",
-    "moduleOff": "",
+    "saveViewHint": "Сохранить это представление с его фильтрами, группировкой и поиском",
+    "moduleOff": "Модуль отключён в проекте. Существующие записи можно открыть, новые создать нельзя.",
     "saveDialog": {
-      "description": "",
-      "shareHint": ""
+      "description": "Представление сохраняется в разделе «Сохранённые представления» вместе с фильтрами, группировкой и поиском.",
+      "shareHint": "видят все участники проекта"
     },
     "manage": {
       "fields": {
-        "viewName": ""
+        "viewName": "Название представления"
       },
-      "private": "",
-      "sharedBy": "",
+      "private": "Только вы",
+      "sharedBy": "{{owner}} · общий доступ",
       "actions": {
-        "moveUp": "",
-        "up": "",
-        "moveDown": "",
-        "down": "",
-        "unshare": "",
-        "share": ""
+        "moveUp": "Переместить выше",
+        "up": "Вверх",
+        "moveDown": "Переместить ниже",
+        "down": "Вниз",
+        "unshare": "Прекратить общий доступ",
+        "share": "Открыть доступ проекту"
       },
       "delete": {
-        "title": "",
-        "confirm": ""
+        "title": "Удалить представление",
+        "confirm": "Удалить представление «{{name}}»?"
       }
     }
   },
   "newRecord": {
-    "title": "",
-    "placeholder": "",
-    "inputLabel": "",
-    "suggestion": "",
-    "suggestionFrom": "",
-    "suggestionTo": "",
-    "suggestionTitle": "",
-    "notUnderstood": "",
-    "hint": "",
-    "loadingTypes": "",
+    "title": "Что вы хотите сделать?",
+    "placeholder": "Например: открыть RFI для Prota о раскопках в секции B3",
+    "inputLabel": "Что вы хотите сделать?",
+    "suggestion": "Предложение: <b>{{kind}}</b>{{details}}. Нажмите Enter, чтобы продолжить, или выберите другой тип.",
+    "suggestionFrom": "отправитель {{company}}",
+    "suggestionTo": "получатель {{company}}",
+    "suggestionTitle": "тема «{{title}}»",
+    "notUnderstood": "Не удалось распознать тип; выберите его ниже. Ваша фраза станет темой.",
+    "hint": "Введите фразу или сразу выберите тип записи.",
+    "loadingTypes": "Загрузка типов записей…",
     "actions": {
-      "continue": ""
+      "continue": "Продолжить"
     },
     "kindHelp": {
-      "incomingLetter": "",
-      "outgoingLetter": "",
-      "rfi": "",
-      "submittal": "",
-      "meeting": "",
-      "action": "",
-      "transmittal": "",
-      "issue": "",
-      "form": "",
-      "review": "",
-      "paramChange": "",
-      "upload": ""
+      "incomingLetter": "Зарегистрировать входящее официальное письмо",
+      "outgoingLetter": "Подготовить и отправить официальное письмо",
+      "rfi": "Задать вопрос проектировщику или консультанту",
+      "submittal": "Запросить согласование материала, образца или чертежа",
+      "meeting": "Совещание, повестка и протокол",
+      "action": "Дать кому-либо поручение со сроком",
+      "transmittal": "Отправить файлы с титульным листом",
+      "issue": "Создать замечание, увиденное на площадке или в модели",
+      "form": "Заполнить форму по шаблону",
+      "review": "Отправить файлы по цепочке согласования",
+      "paramChange": "Изменить данные элементов в модели IFC (новая версия)",
+      "upload": "Загрузить файл в раздел «Документы»"
     }
   },
   "newIssue": {
-    "title": "",
+    "title": "Новое замечание",
     "fields": {
-      "title": ""
+      "title": "Название *"
     },
-    "pinHint": ""
+    "pinHint": "Для замечания, привязанного к точке в модели, используйте «📍 Замечание по метке» в разделе «Модель → Просмотр модели»."
   },
   "newForm": {
-    "title": "",
-    "noTemplates": ""
+    "title": "Новая форма",
+    "noTemplates": "В проекте нет шаблонов форм. Добавьте готовый шаблон в разделе «Формы → Шаблоны»."
   },
   "createWork": {
-    "title": "",
-    "titleOfType": "",
+    "title": "Новая запись",
+    "titleOfType": "Создание записи: {{type}}",
     "fields": {
-      "title": "",
-      "fromCompany": "",
-      "toIncoming": "",
-      "to": "",
-      "cc": "",
-      "coReviewers": "",
-      "watchers": ""
+      "title": "Название / тема *",
+      "fromCompany": "Компания-отправитель",
+      "toIncoming": "Компании-адресаты (для исполнения)",
+      "to": "Для исполнения (компании-получатели)",
+      "cc": "Для сведения (распространение)",
+      "coReviewers": "Сопроверяющие",
+      "watchers": "Наблюдатели"
     },
     "options": {
-      "replyRequired": ""
+      "replyRequired": "Требуется ответ"
     },
-    "numberHint": "",
-    "noCompanies": "",
-    "coReviewersHint": "",
-    "sheetPinned": "",
-    "addAttachment": "",
+    "numberHint": "Номер присваивается при сохранении: <mono>{{pattern}}</mono>",
+    "noCompanies": "Компании не заданы.",
+    "coReviewersHint": "Сопроверяющие дают отвечающей стороне советы с комментариями; официальный ответ даёт только компания, чья очередь. Наблюдатели следят за записью.",
+    "sheetPinned": "К этой записи привязана метка листа.",
+    "addAttachment": "Добавить вложение",
     "hints": {
-      "title": "",
-      "fromCompany": "",
-      "to": "",
-      "toIncoming": "",
-      "cc": "",
-      "owner": "",
-      "dueDate": "",
-      "replyRequired": "",
-      "coReviewers": "",
-      "watchers": "",
-      "attachments": ""
+      "title": "Краткое название записи; оно отображается в списках, уведомлениях и печатных формах. Номер присваивается отдельно при сохранении.",
+      "fromCompany": "Компания, отправившая входящее письмо или запрос. Запись числится поступившей от неё.",
+      "to": "Компании, которые должны выполнить действие. Запись направляется им; от них ожидается ответ или исполнение.",
+      "toIncoming": "Компании, которым адресовано письмо (обычно ваша собственная). От них ожидается исполнение.",
+      "cc": "Компании, скопированные только для сведения. Они видят запись и получают уведомления, но ответа от них не ожидается.",
+      "owner": "Человек, ответственный за эту запись. Она появляется в его разделе «Мои задачи», а изменения по ней приходят ему в уведомлениях.",
+      "dueDate": "Последний день для ответа или выполнения работы. После него запись отмечается как просроченная.",
+      "replyRequired": "Если установлен флажок, от компаний-получателей ожидается письмо-ответ; им назначается задача ответить к сроку.",
+      "coReviewers": "Люди, которые дают отвечающей стороне советы с комментариями. Официальный ответ они дать не могут.",
+      "watchers": "Люди, которые следят за записью. Они получают уведомления об изменениях, но действий от них не ожидается.",
+      "attachments": "Файлы проекта (их текущие версии), связанные с записью. Файл остаётся в разделе «Документы», а запись показывает ссылку на него."
     }
   },
   "send": {
-    "title": "",
+    "title": "Отправить {{number}}",
     "fields": {
-      "reference": "",
-      "note": ""
+      "reference": "Номер отправки / ссылка",
+      "note": "Примечание"
     },
-    "referencePlaceholder": "",
-    "signedRequired": "",
-    "transmittalHint": "",
-    "letterHint": ""
+    "referencePlaceholder": "например, номер отправки через зарегистрированную эл. почту (KEP)",
+    "signedRequired": "Для этого канала хотя бы одно вложение PDF должно быть отмечено как «Подписанный PDF».",
+    "transmittalHint": "При отправке формируется титульный лист (PDF) и сохраняется в папке «Сопроводительные письма».",
+    "letterHint": "При отправке официальное письмо (PDF) формируется и сохраняется в папке «Письма». Для писем, печатаемых на иностранном языке, требуется перевод."
   },
   "filePicker": {
-    "title": "",
-    "placeholder": "",
+    "title": "Добавить версию файла",
+    "placeholder": "Поиск по имени файла или атрибуту…",
     "columns": {
-      "version": ""
+      "version": "Версия"
     },
-    "selected_one": "",
-    "selected_other": ""
+    "selected_one": "Выбрано: {{count}} · выбранная версия закреплена",
+    "selected_few": "Выбрано: {{count}} · выбранные версии закреплены",
+    "selected_many": "Выбрано: {{count}} · выбранные версии закреплены",
+    "selected_other": "Выбрано: {{count}} · выбранные версии закреплены"
   },
   "linkPicker": {
-    "title": "",
+    "title": "Добавить связь / ссылку",
     "options": {
-      "work": "",
-      "issue": "",
-      "review": ""
+      "work": "Работа / письмо",
+      "issue": "Замечание",
+      "review": "Проверка"
     },
-    "placeholder": "",
-    "empty": ""
+    "placeholder": "Поиск…",
+    "empty": "Нет записей."
   },
   "editWork": {
-    "title": "",
+    "title": "Изменить {{number}}",
     "fields": {
-      "title": "",
-      "to": "",
-      "cc": ""
+      "title": "Название / тема",
+      "to": "Для исполнения",
+      "cc": "Для сведения"
     },
-    "sentRecipientsLocked": ""
+    "sentRecipientsLocked": "Получателей отправленной записи изменить нельзя."
   },
   "detail": {
     "badges": {
-      "due": ""
+      "due": "Срок: {{date}}"
     },
     "actions": {
-      "send": "",
-      "receive": "",
-      "reply": "",
-      "refreshCover": "",
-      "addFileVersion": "",
-      "link": ""
+      "send": "Отправить…",
+      "receive": "Получено",
+      "reply": "Написать ответ",
+      "refreshCover": "Обновить титульный лист (PDF)",
+      "addFileVersion": "+ Версия файла",
+      "link": "+ Связь"
     },
     "fields": {
-      "from": ""
+      "from": "От"
     },
     "receipts": {
-      "title": ""
+      "title": "Подтверждения получения"
     },
     "attachments": {
-      "empty": ""
+      "empty": "Нет вложений."
     },
     "links": {
-      "title": "",
-      "backlinksHeading": "",
-      "replyToThis": "",
-      "refersToThis": "",
-      "empty": "",
-      "officialLetterPdf": "",
-      "reply": "",
-      "signedPdf": ""
+      "title": "Связи и ссылки",
+      "backlinksHeading": "Записи со ссылкой на это письмо",
+      "replyToThis": "Ответ на это письмо",
+      "refersToThis": "Ссылается на эту запись",
+      "empty": "Нет связей.",
+      "officialLetterPdf": "Официальное письмо (PDF)",
+      "reply": "ответ",
+      "signedPdf": "подписанный PDF"
     },
     "options": {
-      "signedPdf": ""
+      "signedPdf": "Подписанный PDF (электронная подпись)"
     },
     "timeline": {
-      "title": ""
+      "title": "Хронология"
     },
-    "commentPlaceholder": "",
+    "commentPlaceholder": "Напишите примечание или комментарий…",
     "delivery": {
-      "heading": "",
-      "referencePlaceholder": "",
-      "reference": "",
+      "heading": "Отправка:",
+      "referencePlaceholder": "Номер отправки (KEP и т. п.)",
+      "reference": "Номер отправки: {{reference}}",
       "channels": {
-        "cde": "",
-        "elden": "",
-        "eposta": "",
-        "kep": ""
+        "cde": "в СОД",
+        "elden": "на руки",
+        "eposta": "эл. почта",
+        "kep": "KEP"
       }
     },
     "thread": {
-      "title_one": "",
-      "title_other": ""
+      "title_one": "Переписка ({{count}})",
+      "title_few": "Переписка ({{count}})",
+      "title_many": "Переписка ({{count}})",
+      "title_other": "Переписка ({{count}})"
     },
     "events": {
-      "created": "",
-      "createdWithNote": "",
-      "updated": "",
-      "status": "",
-      "linked": "",
-      "unlinked": "",
-      "sent": "",
-      "sentWithReference": "",
-      "delivery": "",
-      "deliveryWithStatus": "",
-      "received": "",
-      "replied": "",
-      "answered": "",
-      "coverPdf": "",
-      "comment": "",
-      "minutes": "",
-      "minutesWithNote": "",
-      "submitted": "",
-      "submittedWithNote": "",
-      "responded": "",
-      "respondedWithResult": "",
-      "respondedWithNote": "",
-      "respondedWithResultAndNote": "",
-      "decided": "",
-      "revised": "",
-      "cancelled": "",
-      "cancelledWithNote": "",
-      "archived": "",
-      "reopened": "",
-      "letter": "",
-      "letterPdf": "",
-      "mail": ""
+      "created": "запись создана",
+      "createdWithNote": "запись создана ({{note}})",
+      "updated": "запись изменена",
+      "status": "статус изменён: {{from}} → {{to}}",
+      "linked": "связь добавлена",
+      "unlinked": "связь удалена",
+      "sent": "отправлено ({{channel}})",
+      "sentWithReference": "отправлено ({{channel}} · {{reference}})",
+      "delivery": "данные об отправке изменены",
+      "deliveryWithStatus": "данные об отправке изменены: {{status}}",
+      "received": "отмечено получение ({{company}})",
+      "replied": "написан ответ",
+      "answered": "дан ответ",
+      "coverPdf": "сформирован титульный лист PDF: {{file}}",
+      "comment": "добавлено примечание:",
+      "minutes": "протокол совещания сохранён",
+      "minutesWithNote": "протокол совещания сохранён ({{note}})",
+      "submitted": "отправлено на согласование",
+      "submittedWithNote": "отправлено на согласование: {{note}}",
+      "responded": "дан ответ",
+      "respondedWithResult": "дан ответ: {{result}}",
+      "respondedWithNote": "дан ответ ({{note}})",
+      "respondedWithResultAndNote": "дан ответ: {{result}} ({{note}})",
+      "decided": "принято решение: {{result}}",
+      "revised": "создана новая редакция",
+      "cancelled": "отменено",
+      "cancelledWithNote": "отменено: {{note}}",
+      "archived": "архивировано",
+      "reopened": "возвращено в черновик",
+      "letter": "текст письма обновлён",
+      "letterPdf": "официальное письмо PDF сформировано: {{file}}",
+      "mail": "отправлено письмо по эл. почте"
     },
     "people": {
-      "title": ""
+      "title": "Сопроверяющие и наблюдатели"
     },
     "externalSends": {
-      "title": ""
+      "title": "Внешние получатели"
     }
   },
   "letter": {
-    "title": "",
-    "dialogTitle": "",
+    "title": "Письмо",
+    "dialogTitle": "{{number}} · Письмо",
     "actions": {
-      "edit": "",
-      "previewPdf": "",
-      "prepareEml": "",
-      "sendMail": "",
-      "markMailed": "",
-      "archive": "",
-      "cancel": "",
-      "reopen": "",
-      "fillFromCompany": "",
-      "translateWithAi": ""
+      "edit": "Редактировать письмо",
+      "previewPdf": "Предпросмотр PDF",
+      "prepareEml": "Подготовить эл. письмо (.eml)",
+      "sendMail": "Отправить эл. письмо",
+      "markMailed": "Отметить как отправленное",
+      "archive": "Архивировать",
+      "cancel": "Отменить письмо",
+      "reopen": "Вернуть в черновик",
+      "fillFromCompany": "Заполнить из данных компании",
+      "translateWithAi": "Перевести с помощью ИИ"
     },
     "fields": {
-      "language": "",
-      "recipient": "",
-      "signature": "",
-      "letterLanguage": "",
-      "secondLanguage": "",
-      "layout": "",
-      "recipientName": "",
-      "address": "",
-      "ccEmails": "",
-      "signerName": "",
-      "signerTitleTr": "",
-      "signerTitle": "",
-      "referenceTextLong": "",
-      "referenceText": "",
-      "body": "",
-      "bodyRequired": "",
-      "body2Long": "",
-      "body2": "",
-      "subjectRequired": ""
+      "language": "Язык",
+      "recipient": "Получатель",
+      "signature": "Подпись",
+      "letterLanguage": "Язык письма",
+      "secondLanguage": "Второй язык",
+      "layout": "Двуязычная компоновка",
+      "recipientName": "Учреждение / лицо",
+      "address": "Адрес",
+      "ccEmails": "Копии по эл. почте (через запятую)",
+      "signerName": "ФИО",
+      "signerTitleTr": "Должность ({{language}})",
+      "signerTitle": "Должность",
+      "referenceTextLong": "Текст ссылок (свободный текст; ссылки на связанные записи печатаются отдельно как a), b)…)",
+      "referenceText": "Текст ссылок",
+      "body": "Содержание",
+      "bodyRequired": "Содержание *",
+      "body2Long": "Содержание 2 (печатается на отдельной странице)",
+      "body2": "Содержание 2",
+      "subjectRequired": "Тема *"
     },
     "badges": {
-      "mailSent": "",
-      "mailNotSent": ""
+      "mailSent": "Отправлено · {{date}}",
+      "mailNotSent": "Не отправлено"
     },
-    "mailPreparedOnSend": "",
-    "emlHint": "",
-    "emlNeedsEmail": "",
+    "mailPreparedOnSend": "Будет подготовлено после отправки письма",
+    "emlHint": "Черновик эл. письма (.eml) с приложенным PDF письма; открывается в вашей почтовой программе.",
+    "emlNeedsEmail": "Сначала укажите адрес эл. почты получателя.",
     "errors": {
-      "noRecipientEmail": ""
+      "noRecipientEmail": "Укажите адрес эл. почты получателя для отправки по эл. почте (кнопка «Редактировать письмо»)."
     },
     "cancel": {
-      "title": "",
-      "confirm": ""
+      "title": "Отменить письмо",
+      "confirm": "Отменить {{number}}?"
     },
     "delete": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить письмо",
+      "confirm": "Удалить {{number}} безвозвратно?"
     },
     "messages": {
-      "suggestionApplied": ""
+      "suggestionApplied": "Предложение ИИ внесено в форму; проверьте его и сохраните."
     },
     "tabs": {
-      "general": "",
-      "text": "",
-      "translations": "",
-      "translationsCount": ""
+      "general": "Общие",
+      "text": "Текст",
+      "translations": "Переводы",
+      "translationsCount": "Переводы ({{count}})"
     },
     "options": {
-      "singleLanguage": ""
+      "singleLanguage": "— (один язык)"
     },
-    "languageHint": "",
-    "fillFromCompanyHint": "",
-    "noCounterpart": "",
-    "ccPlaceholder": "",
-    "formattingHint": "",
-    "turkishOnly": "",
+    "languageHint": "Текст на языке {{language}} — основной; заголовок — это тема на языке {{language}}. Остальные языки для печати вводятся в разделе «Переводы»; если поле не заполнено, печатается основной текст.",
+    "fillFromCompanyHint": "Заполнить данными компании {{company}}",
+    "noCounterpart": "Контрагент не выбран",
+    "ccPlaceholder": "project@company.com, archive@company.com",
+    "formattingHint": "Пустая строка начинает новый абзац, строка с «- » в начале становится пунктом списка, а **жирный** текст печатается жирным.",
+    "turkishOnly": "Письмо только на языке {{language}}. Чтобы его перевести, выберите второй язык в разделе «Общие».",
     "status": {
-      "translating": ""
+      "translating": "Перевод…"
     },
-    "translationHint": ""
+    "translationHint": "Если поле оставить пустым, будет напечатан основной текст. Перед отправкой тема (и содержание, если основной текст не пуст) должны быть переведены."
   },
   "build": {
     "badges": {
-      "rev": "",
-      "ballInCourt": ""
+      "rev": "Ред. {{rev}}",
+      "ballInCourt": "Следующая сторона: {{names}}"
     },
-    "parent": "",
-    "submitNotePlaceholder": "",
+    "parent": "Родительская запись: <link>{{number}}</link>",
+    "submitNotePlaceholder": "Примечание к отправке (необязательно)",
     "actions": {
-      "submitItems": "",
-      "submit": "",
-      "revise": "",
-      "cancel": "",
-      "cancelRfi": "",
-      "cancelSubmittal": "",
-      "reviseResubmit": ""
+      "submitItems": "Отправить позиции на согласование",
+      "submit": "Отправить на согласование",
+      "revise": "Новая редакция (ред. {{rev}})",
+      "cancel": "Отменить",
+      "cancelRfi": "Отменить RFI",
+      "cancelSubmittal": "Отменить техническое согласование",
+      "reviseResubmit": "Новая редакция и повторная отправка (ред. {{rev}})"
     },
     "cancel": {
-      "title": "",
-      "confirm": ""
+      "title": "Отменить запись",
+      "confirm": "Отменить запись? Выполняющийся маршрут согласования тоже остановится."
     },
     "rfi": {
-      "question": "",
-      "proposedSolution": "",
-      "officialResponse": "",
-      "notAnswered": ""
+      "question": "Вопрос",
+      "proposedSolution": "Предлагаемое решение",
+      "officialResponse": "Официальный ответ",
+      "notAnswered": "Ответа пока нет."
     },
     "revisions": {
-      "title": "",
-      "inReview": "",
-      "cancelled": ""
+      "title": "История редакций",
+      "inReview": "На проверке",
+      "cancelled": "Отменено"
     },
     "columns": {
-      "rev": "",
-      "submission": ""
+      "rev": "Ред.",
+      "submission": "Отправка"
     },
     "flow": {
-      "title": "",
-      "due": "",
-      "onBehalfOf": "",
+      "title": "Маршрут согласования · ред. {{rev}}",
+      "due": "срок {{date}}",
+      "onBehalfOf": "от имени {{names}}",
       "fields": {
-        "officialResponseRequired": ""
+        "officialResponseRequired": "Официальный ответ *"
       },
       "actions": {
-        "respond": ""
+        "respond": "Ответить"
       },
-      "delegated": ""
+      "delegated": "от имени {{name}} (как делегат)"
     },
-    "resubmitAtOnce": "",
-    "resubmitFailed": ""
+    "resubmitAtOnce": "Сразу отправить на согласование повторно",
+    "resubmitFailed": "Редакция создана, но отправить её не удалось: {{error}}"
   },
   "meeting": {
-    "title": "",
+    "title": "Совещание",
     "actions": {
-      "minutesPdf": "",
-      "createNext": "",
-      "openNext": ""
+      "minutesPdf": "Протокол (PDF)",
+      "createNext": "Создать следующее совещание",
+      "openNext": "Следующее совещание →"
     },
     "attendees": {
-      "title": "",
-      "namePlaceholder": "",
+      "title": "Участники",
+      "namePlaceholder": "ФИО",
       "options": {
-        "present": "",
-        "addMember": ""
+        "present": "Присутствовал",
+        "addMember": "+ Добавить участника"
       },
       "actions": {
-        "addExternal": ""
+        "addExternal": "+ Внешний участник"
       }
     },
     "agenda": {
-      "title": "",
+      "title": "Повестка",
       "actions": {
-        "add": ""
+        "add": "+ Пункт повестки"
       }
     },
     "messages": {
-      "saved": "",
-      "minutesSaved": ""
+      "saved": "Участники и повестка сохранены.",
+      "minutesSaved": "Протокол сохранён: новых поручений — {{created}}, обновлённых — {{updated}}."
     },
     "minutes": {
-      "title": "",
-      "hint": "",
-      "subjectPlaceholder": "",
-      "decisionPlaceholder": "",
+      "title": "Протокол",
+      "hint": "Пункт, у которого указан ответственный или срок, становится записью типа «Поручение» и назначается ответственному.",
+      "subjectPlaceholder": "Тема",
+      "decisionPlaceholder": "Решение",
       "options": {
-        "ownerPerson": "",
-        "ownerCompany": ""
+        "ownerPerson": "Ответственное лицо —",
+        "ownerCompany": "Ответственная компания —"
       },
       "fields": {
-        "notes": ""
+        "notes": "Примечания"
       },
       "actions": {
-        "addItem": "",
-        "save": ""
+        "addItem": "+ Пункт",
+        "save": "Сохранить протокол"
       }
     },
     "ai": {
-      "title": "",
-      "placeholder": "",
+      "title": "Извлечь поручения из протокола (ИИ)",
+      "placeholder": "Вставьте текст протокола",
       "actions": {
-        "addToMinutes": ""
+        "addToMinutes": "Добавить в протокол"
       },
-      "empty": ""
+      "empty": "Нет предложений."
     },
     "actionsList": {
-      "title": "",
-      "empty": ""
+      "title": "Поручения",
+      "empty": "У этого совещания нет поручений."
     },
     "carried": {
-      "title": ""
+      "title": "Перенесено с предыдущих совещаний"
     }
   },
   "register": {
     "rfi": {
-      "title": "",
-      "summary_one": "",
-      "summary_other": "",
-      "empty": ""
+      "title": "Реестр RFI",
+      "summary_one": "{{count}} RFI · открыто: {{open}} · просрочено: {{overdue}}",
+      "summary_few": "{{count}} RFI · открыто: {{open}} · просрочено: {{overdue}}",
+      "summary_many": "{{count}} RFI · открыто: {{open}} · просрочено: {{overdue}}",
+      "summary_other": "{{count}} RFI · открыто: {{open}} · просрочено: {{overdue}}",
+      "empty": "RFI пока нет."
     },
     "submittal": {
-      "title": "",
-      "count_one": "",
-      "count_other": "",
-      "empty": ""
+      "title": "Реестр технических согласований",
+      "count_one": "{{count}} позиция",
+      "count_few": "{{count}} позиции",
+      "count_many": "{{count}} позиций",
+      "count_other": "{{count}} позиции",
+      "empty": "Позиций технического согласования пока нет. Можно импортировать реестр, извлечённый из спецификации, или открыть позицию с помощью кнопки «+ Новое техническое согласование»."
     },
     "actions": {
-      "excel": "",
-      "import": ""
+      "excel": "Excel",
+      "import": "Импортировать реестр из спецификации"
     },
     "columns": {
-      "subject": "",
-      "discipline": "",
-      "ballInCourt": "",
-      "daysOpen": "",
-      "package": ""
+      "subject": "Тема",
+      "discipline": "Дисциплина",
+      "ballInCourt": "Следующая сторона",
+      "daysOpen": "Дней в работе",
+      "package": "Пакет"
     },
     "options": {
       "groupBy": {
-        "section": "",
-        "kind": "",
-        "discipline": ""
+        "section": "По разделу спецификации",
+        "kind": "По типу",
+        "discipline": "По дисциплине"
       }
     }
   },
   "import": {
     "messages": {
-      "created": ""
+      "created": "Создано позиций: {{items}}, пакетов: {{packages}}."
     },
-    "description": "",
+    "description": "CSV, XLSX или JSON. Столбцы: код раздела, название раздела, тип (MOS, UCZ…), дисциплина, описание, страница, цитата. Сначала показывается предварительный просмотр.",
     "options": {
-      "bySection": "",
-      "byKind": "",
-      "none": ""
+      "bySection": "Формировать пакеты по разделу спецификации",
+      "byKind": "Формировать пакеты по типу",
+      "none": "Не создавать пакеты"
     },
-    "preview": "",
+    "preview": "Корректных строк: {{valid}} · некорректных: {{invalid}} · пакетов: {{packages}} (существующих: {{existing}})",
     "columns": {
-      "section": "",
-      "problem": ""
+      "section": "Раздел",
+      "problem": "Ошибка"
     },
     "actions": {
-      "create_one": "",
-      "create_other": ""
+      "create_one": "Создать {{count}} позицию",
+      "create_few": "Создать {{count}} позиции",
+      "create_many": "Создать {{count}} позиций",
+      "create_other": "Создать {{count}} позиции"
     }
   },
   "delegation": {
-    "badge": "",
-    "onBehalfOf": ""
+    "badge": "Как делегат",
+    "onBehalfOf": "Как делегат от имени {{name}}"
   }
 }
