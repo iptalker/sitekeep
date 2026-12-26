@@ -136,8 +136,7 @@ describe("company short codes", () => {
       slotCodes: { idare: "IDR" },
     });
     expect(r.status, JSON.stringify(r.body)).toBe(200);
-    const std = (await admin.get(`/projects/${r.body.id}/naming-standards`)).body[0].definition;
-    // Unmapped "tasarimci" keeps the template default (ATL).
-    expect(std.fields[1].values.map((v: { code: string }) => v.code)).toEqual(["PSF", "ATL", "HLL", "IDR"]);
+    // Naming standards are disabled: a template creates none, slot codes are not persisted as standards.
+    expect((await admin.get(`/projects/${r.body.id}/naming-standards`)).body).toEqual([]);
   });
 });

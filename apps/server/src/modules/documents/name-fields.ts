@@ -12,7 +12,7 @@
  */
 import { and, eq, inArray, isNotNull, isNull, or, sql, type SQL } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
-import { nameFields as standardNameFields, type NamingStandard, type SearchNameFieldDto, type SearchNameFieldsDto } from "@sitekeep/shared";
+import { NAMING_STANDARDS_ENABLED, nameFields as standardNameFields, type NamingStandard, type SearchNameFieldDto, type SearchNameFieldsDto } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import type { Db } from "../../db/index.js";
 import { files, folders, jobs, namingStandards, projectCdeSettings } from "../../db/schema.js";
@@ -28,6 +28,7 @@ const TEXT_VALUES_MAX = 300;
 
 /** Queues the index job for a project (or all projects) unless one is already waiting. */
 export async function queueNameFieldsIndex(db: Db, projectId: string | null = null): Promise<void> {
+  if (!NAMING_STANDARDS_ENABLED) return;
   const waiting = await db
     .select({ id: jobs.id, payload: jobs.payload })
     .from(jobs)
@@ -42,6 +43,7 @@ export async function queueNameFieldsIndex(db: Db, projectId: string | null = nu
  * read again (cleared now, so a stale field never matches; filled by the job).
  */
 export async function invalidateNameFields(db: Db, projectId: string): Promise<void> {
+  if (!NAMING_STANDARDS_ENABLED) return;
   await db.update(files).set({ nameFields: null }).where(and(eq(files.projectId, projectId), isNotNull(files.nameFields)));
   await queueNameFieldsIndex(db, projectId);
 }
@@ -53,6 +55,7 @@ export interface NameFieldsIndexReport {
 
 /** Reads the names not read yet (name_fields IS NULL), batched. Idempotent and safe to run again. */
 export async function runNameFieldsIndex(db: Db, opts: { projectId?: string | null; batchSize?: number } = {}): Promise<NameFieldsIndexReport> {
+  if (!NAMING_STANDARDS_ENABLED) return { files: 0, projects: 0 };
   const batchSize = Math.max(1, opts.batchSize ?? BATCH);
   const projectIds = opts.projectId
     ? [opts.projectId]
@@ -102,6 +105,7 @@ export async function queueNameFieldsBackfillAtStart(db: Db, log: (line: string,
 
 /** Standards used in the project: the container standard and the folders' standards. */
 export async function standardsInUse(db: Db, projectId: string): Promise<NamingStandard[]> {
+  if (!NAMING_STANDARDS_ENABLED) return [];
   const used = new Set<string>();
   const [settings] = await db
     .select({ id: projectCdeSettings.containerStandardId })

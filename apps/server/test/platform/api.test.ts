@@ -172,36 +172,27 @@ describe("SiteKeep API", () => {
     );
   });
 
-  it("enforces the naming standard on upload", async () => {
-    const std = await admin.post(`/projects/${projectId}/naming-standards`, {
-      name: "ZAVM",
-      delimiter: "-",
-      fields: [
-        { name: "Proje", type: "list", values: [{ code: "ZAVM" }] },
-        { name: "Firma", type: "list", values: [{ code: "PAS" }, { code: "CNS" }] },
-        { name: "Rol", type: "list", values: [{ code: "A" }, { code: "S" }] },
-        { name: "Numara", type: "number", digits: 4 },
-      ],
-    });
-    expect(std.status).toBe(200);
-    await admin.patch(`/projects/${projectId}/folders/${wipId}`, { namingStandardId: std.body.id });
+  it("accepts any file name: naming standards are disabled", async () => {
+    const std = await admin.post(`/projects/${projectId}/naming-standards`, { name: "ZAVM", delimiter: "-", fields: [] });
+    expect(std.status).toBe(403);
 
     const check = await murat.post(`/projects/${projectId}/naming/validate`, {
       folderId: designId,
-      names: ["ZAVM-PAS-S-0001.ifc", "ZAVM-XXX-S-1.pdf"],
+      names: ["ZAVM-PAS-S-0001.ifc", "совершенно любое имя.pdf"],
     });
-    expect(check.body.results.map((r: { ok: boolean }) => r.ok)).toEqual([true, false]);
+    expect(check.body.standard).toBeNull();
+    expect(check.body.results.map((r: { ok: boolean }) => r.ok)).toEqual([true, true]);
 
     const res = await murat.upload(`/projects/${projectId}/folders/${designId}/files`, [
       { name: "ZAVM-PAS-S-0001.ifc", data: IFC },
       { name: "yanlış ad.pdf", data: "x" },
     ]);
     expect(res.status).toBe(200);
-    expect(res.body.results.find((r: { name: string }) => r.name === "yanlış ad.pdf").ok).toBe(false);
+    expect(res.body.results.find((r: { name: string }) => r.name === "yanlış ad.pdf").ok).toBe(true);
     expect(res.body.results.find((r: { name: string }) => r.name === "ZAVM-PAS-S-0001.ifc").version).toBe(1);
   });
 
-  it("stores Forma-style naming options (delimiter codes, digit ranges, metadata fields)", async () => {
+  it("does not store naming standards", async () => {
     const def = {
       name: "Metro Kodlama Sistemi",
       delimiter: "-",
@@ -213,10 +204,9 @@ describe("SiteKeep API", () => {
       ],
     };
     const ok = await admin.post(`/projects/${projectId}/naming-standards`, def);
-    expect(ok.status).toBe(200);
-    expect(ok.body.definition).toEqual(def);
+    expect(ok.status).toBe(403);
     const bad = await admin.post(`/projects/${projectId}/naming-standards`, { ...def, allowDelimiterInCodes: false });
-    expect(bad.status).toBe(400);
+    expect(bad.status).toBe(403);
   });
 
   it("converts IFC to fragments and serves the model", async () => {

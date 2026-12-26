@@ -4,6 +4,7 @@ import { z } from "zod";
 import {
   shownRoleName,
   FOLDER_NAMING_MODES,
+  NAMING_STANDARDS_ENABLED,
   PERMISSION_LEVELS,
   can,
   effectivePermission,
@@ -54,7 +55,15 @@ export async function createFolder(db: Db, a: ProjectAccess, body: z.infer<typeo
   }
   const [row] = await db
     .insert(folders)
-    .values({ projectId: a.project.id, parentId: body.parentId, name: body.name, securityClass: body.securityClass || null, createdBy: a.user.id })
+    .values({
+      projectId: a.project.id,
+      parentId: body.parentId,
+      name: body.name,
+      securityClass: body.securityClass || null,
+      createdBy: a.user.id,
+      namingMode: "none",
+      namingStandardId: null,
+    })
     .returning();
   await audit(db, {
     projectId: a.project.id,
@@ -98,7 +107,7 @@ export async function updateFolder(db: Db, a: ProjectAccess, folderId: string, b
       throw badRequest(msg("documents:errors.folderIntoItself"));
   }
   if (body.name !== undefined && !folder.parentId) throw badRequest(msg("documents:errors.rootFolderRename"));
-  if (body.namingStandardId) {
+  if (NAMING_STANDARDS_ENABLED && body.namingStandardId) {
     const [std] = await db
       .select({ id: namingStandards.id })
       .from(namingStandards)
@@ -119,7 +128,9 @@ export async function updateFolder(db: Db, a: ProjectAccess, folderId: string, b
     if (body.securityClass !== undefined) requireClassChangeAllowed(tree, a, classBefore, classAfter);
     else if (tree.securityClass(classAfter).rank < tree.securityClass(classBefore).rank && !a.isProjectAdmin) securityClass = classBefore;
   }
-  const { stateLabel, description, namingMode, namingStandardId, securityClass: _requested, ...rest } = body;
+  const { stateLabel, description, namingMode: requestedNamingMode, namingStandardId: requestedNamingStandardId, securityClass: _requested, ...rest } = body;
+  const namingMode = NAMING_STANDARDS_ENABLED ? requestedNamingMode : "none";
+  const namingStandardId = NAMING_STANDARDS_ENABLED ? requestedNamingStandardId : null;
   const naming = namingUpdate(folder, namingMode, namingStandardId);
   await db
     .update(folders)

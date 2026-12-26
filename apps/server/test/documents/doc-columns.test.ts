@@ -71,16 +71,6 @@ function api(cookie: string) {
   };
 }
 
-const STANDARD = {
-  name: "Kodlama",
-  delimiter: "-",
-  fields: [
-    { name: "Proje", type: "list", values: [{ code: "S02", description: "Yeşilvadi" }] },
-    { name: "Disiplin", type: "list", values: [{ code: "ARC", description: "Mimari" }, { code: "STR", description: "Statik" }] },
-    { name: "Sıra", type: "number", digits: 3 },
-  ],
-};
-
 describe("cleanDocColumns / parseDocsListIncludes", () => {
   it("keeps strings once, in order, without the fixed columns", () => {
     expect(cleanDocColumns(["version", " nf:Disiplin ", "name", "check", "version", 3, "", "a\u0001b", "antet:title"])).toEqual([
@@ -114,19 +104,17 @@ describe("Documents list columns", () => {
       expect((await admin.post(`/projects/${project}/members`, { email: "ayse@cols.test", isProjectAdmin: true })).status).toBe(200);
       expect((await admin.post(`/projects/${project}/members`, { email: "mehmet@cols.test" })).status).toBe(200);
     }
-    const standardId = (await admin.post(`${P()}/naming-standards`, STANDARD)).body.id;
     folderId = (await admin.post(`${P()}/folders`, { parentId: p.body.rootFolderId, name: "Paftalar" })).body.id;
-    expect((await admin.patch(`${P()}/folders/${folderId}`, { namingStandardId: standardId })).status).toBe(200);
     for (const n of ["S02-ARC-001.pdf", "S02-STR-002.pdf"]) expect((await admin.upload(`${P()}/folders/${folderId}/files`, n)).results[0].fileId).toBeTruthy();
     ayse = api(await login("ayse@cols.test"));
     mehmet = api(await login("mehmet@cols.test"));
   });
 
-  it("starts with nothing saved and lists the naming standard fields", async () => {
+  it("starts with nothing saved and lists no naming standard fields", async () => {
     const r = await mehmet.get(`${P()}/documents-columns`);
     expect(r.status).toBe(200);
     expect(r.body).toMatchObject({ columns: null, projectDefault: null, canSetDefault: false, antetKeys: [] });
-    expect(r.body.nameFields.map((f: { name: string }) => f.name)).toEqual(["Proje", "Disiplin", "Sıra"]);
+    expect(r.body.nameFields).toEqual([]);
     expect((await ayse.get(`${P()}/documents-columns`)).body.canSetDefault).toBe(true);
   });
 
@@ -203,7 +191,7 @@ describe("Documents list columns", () => {
     });
     const full = await ayse.get(`${P()}/folders/${folderId}/contents?include=nameFields,antet,creator`);
     const byName = Object.fromEntries(full.body.files.map((f: { name: string }) => [f.name, f]));
-    expect(byName["S02-ARC-001.pdf"].nameFields).toEqual({ Proje: "S02", Disiplin: "ARC", Sıra: "001" });
+    expect(byName["S02-ARC-001.pdf"].nameFields).toEqual({});
     expect(byName["S02-ARC-001.pdf"].createdByName).toBe("Admin");
     expect(byName["S02-ARC-001.pdf"].extraction).toEqual({
       status: "done",

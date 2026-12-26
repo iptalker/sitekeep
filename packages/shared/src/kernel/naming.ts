@@ -23,6 +23,14 @@
  */
 import { SHARED_DEFAULT_LANGUAGE, sharedText } from "../platform/i18n.js";
 
+/**
+ * Fork policy: naming standards are switched off. No file or folder name is checked against a
+ * standard, no fields or document codes are read from a name, and the UI does not offer standards.
+ * The pure helpers below stay exported for compatibility with older imports and tests, but the
+ * server, templates and import paths must not activate them while this is false.
+ */
+export const NAMING_STANDARDS_ENABLED = false;
+
 export interface NamingValue {
   code: string;
   description?: string;

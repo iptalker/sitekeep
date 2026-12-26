@@ -138,8 +138,11 @@ describe("ISO19650-2 5.1.2-5.1.6 / 5.3 / 5.4 information requirements, BEP and s
     // CDE settings (D-7 transitions, team-only WIP, archive, document code standard).
     const s = (await admin.get(`/projects/${pid}/cde/settings`)).body;
     expect(s).toMatchObject({ enforceTransitions: true, codeScheme: "iso_uk_na", wipPolicy: "team_only", adminSeesWip: true });
+    expect(s.containerStandardId).toBeNull();
     const stds = await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, pid));
-    expect(stds.find((n) => n.id === s.containerStandardId)!.definition.name).toBe("ISO 19650 Document Naming");
+    expect(stds).toEqual([]);
+    const projectFolders = await handle.db.select().from(folders).where(eq(folders.projectId, pid));
+    expect(projectFolders.every((f) => f.namingMode === "none" && f.namingStandardId === null)).toBe(true);
     const [archive] = await handle.db.select().from(folders).where(eq(folders.id, s.archiveFolderId));
     expect(archive!.name).toBe("40-ARCHIVED");
     const wfs = await handle.db.select().from(workflowTemplates).where(eq(workflowTemplates.projectId, pid));
@@ -227,9 +230,7 @@ describe("ISO19650-2 5.1.2-5.1.6 / 5.3 / 5.4 information requirements, BEP and s
     const r = await admin.post("/projects/from-template", { code: "ISOTR2", name: "Yapım TR", templateId: "iso19650-yapim-tr", slotCompanies, language: "tr" });
     expect(r.status, JSON.stringify(r.body)).toBe(200);
     const pid = r.body.id;
-    const std = (await admin.get(`/projects/${pid}/naming-standards`)).body.find((n: { definition: { name: string } }) => n.definition.name === "ISO 19650 Doküman Kodlama").definition;
-    expect(std.fields[5].values.map((v: { code: string }) => v.code)).toContain("MIM");
-    expect(std.fields[1].values.map((v: { code: string }) => v.code)).toEqual(["IDR", "MSV", "TSR", "YKL"]);
+    expect((await admin.get(`/projects/${pid}/naming-standards`)).body).toEqual([]);
     const roles = await handle.db.select().from(projectRoles).where(eq(projectRoles.projectId, pid));
     expect(roles.map((x) => x.name)).toContain("Yüklenici - Kontrol");
     const s = (await admin.get(`/projects/${pid}/cde/settings`)).body;

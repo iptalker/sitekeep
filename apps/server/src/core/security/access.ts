@@ -4,6 +4,7 @@ import {
   can,
   DEFAULT_SECURITY_CLASSES,
   effectivePermission,
+  NAMING_STANDARDS_ENABLED,
   securityClassAllows,
   shownSecurityClassName,
   sortSecurityClasses,
@@ -335,6 +336,8 @@ export class FolderTree {
    * "none" folder decided: no standard, and no container standard fallback either.
    */
   namingSource(folderId: string): { standardId: string | null; cut: boolean } {
+    // Fork policy: no naming standard applies, even if an old row or a template names one.
+    if (!NAMING_STANDARDS_ENABLED) return { standardId: null, cut: true };
     for (const id of this.ancestry(folderId).reverse()) {
       const f = this.byId.get(id);
       if (f?.namingMode === "none") return { standardId: null, cut: true };
@@ -360,6 +363,7 @@ export class FolderTree {
 
 /** A folder's naming mode (#213), with older rows that set only the standard id read as "standard". */
 export function namingModeOf(f: Pick<FolderRow, "namingMode" | "namingStandardId">): FolderNamingMode {
+  if (!NAMING_STANDARDS_ENABLED) return "none";
   if (f.namingMode === "none") return "none";
   return f.namingStandardId ? "standard" : "inherit";
 }

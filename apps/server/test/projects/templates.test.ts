@@ -203,14 +203,7 @@ describe("project templates", () => {
       [co.Kaya, co.Atlas, co.Mert, co.Vadi].map((id) => [{ type: "company", id }]),
     );
 
-    const std = (await admin.get(`/projects/${dvm.id}/naming-standards`)).body[0].definition;
-    expect(std.fields[0].values.map((v: { code: string }) => v.code)).toEqual(["DVM"]);
-    expect(std.fields[1].values).toEqual([
-      { code: "KYA", description: "Kaya" },
-      { code: "ATL", description: "Atlas" },
-      { code: "MRT", description: "Mert" },
-      { code: "VDT", description: "Vadi" },
-    ]);
+    expect((await admin.get(`/projects/${dvm.id}/naming-standards`)).body).toEqual([]);
 
     // The designer company edits WIP; the contractor only views it.
     await admin.post(`/projects/${dvm.id}/members`, { email: "atlas@7d.test" });
@@ -232,9 +225,7 @@ describe("project templates", () => {
     expect(r.body.warnings.join(" ")).toContain("Müşavir");
     const wf = (await admin.get(`/projects/${r.body.id}/workflow-templates`)).body[0];
     expect(wf.steps[2].assignees).toEqual([{ type: "role", id: "project_admin" }]);
-    const std = (await admin.get(`/projects/${r.body.id}/naming-standards`)).body[0].definition;
-    // Slot codes are template defaults even without a company.
-    expect(std.fields[1].values.map((v: { code: string }) => v.code)).toEqual(["KYA", "ATL", "MRT", "VDT"]);
+    expect((await admin.get(`/projects/${r.body.id}/naming-standards`)).body).toEqual([]);
     expect((await admin.post("/projects/from-template", { code: "DVM", name: "x", templateId: "iso19650-temel" })).status).toBe(409);
   });
 
@@ -291,26 +282,18 @@ describe("project templates", () => {
     expect(p2.body.created).toEqual(["05-CDE Esasları"]);
     expect(p2.body.folder.parentId).toBe(genel);
 
-    const std = (await admin.get(`/projects/${pkf.id}/naming-standards`)).body[0].definition;
-    expect(std.fields.slice(0, 3).map((f: { values: { code: string }[] }) => f.values.map((v) => v.code))).toEqual([
-      ["OZG"],
-      ["PRT", "DGR"],
-      ["PKF"],
-    ]);
-    // Extra field properties (variable digits) pass through unchanged.
-    expect(std.fields[11]).toMatchObject({ type: "number", digits: 3, minDigits: 2, maxDigits: 3 });
+    expect((await admin.get(`/projects/${pkf.id}/naming-standards`)).body).toEqual([]);
   });
 
   it("creates ISO 19650 construction projects in Turkish and English with all workflows", async () => {
-    // The Turkish template also brings the ÇŞB 2026 (EK-2) naming profile.
-    for (const [code, id, shared, naming] of [
-      ["ISOTR", "iso19650-yapim-tr", "20-PAYLAŞILAN (Shared)", 3],
-      ["ISOEN", "iso19650-yapim-en", "20-SHARED", 2],
+    for (const [code, id, shared] of [
+      ["ISOTR", "iso19650-yapim-tr", "20-PAYLAŞILAN (Shared)"],
+      ["ISOEN", "iso19650-yapim-en", "20-SHARED"],
     ] as const) {
       const r = await admin.post("/projects/from-template", { code, name: id, templateId: id, slotCompanies });
       expect(r.status, JSON.stringify(r.body)).toBe(200);
       expect(r.body.counts.workflows).toBe(8);
-      expect(r.body.counts.namingStandards).toBe(naming);
+      expect(r.body.counts.namingStandards).toBe(0);
       expect(await child(admin, r.body.id, r.body.rootFolderId, shared)).toBeTruthy();
     }
   });
@@ -323,7 +306,7 @@ describe("project templates", () => {
     const t1 = e1.body;
     expect(t1.slots.map((s: { key: string }) => s.key)).toEqual(["idare", "musavir", "yuklenici", "tasarimci"]);
     expect(JSON.stringify(t1)).not.toContain("pafta.pdf");
-    expect(t1.namingStandards[0].fields[2].values[0].code).toBe("{PROJE}");
+    expect(t1.namingStandards ?? []).toEqual([]);
     expect(checkProjectTemplate(t1)).toEqual([]);
 
     const r = await admin.post("/projects/from-template", { code: "PKF2", name: "Kopya", template: t1, slotCompanies });

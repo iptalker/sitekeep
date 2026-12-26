@@ -201,10 +201,7 @@ describe("ISO19650-2 5.8.1 close-out archive: package contents", () => {
   let manifest: { entries: CloseoutManifestEntry[]; auditChain: { ok: boolean; head: { id: number; hash: string } }; schema: string; counts: { files: number; versions: number; problems: number } };
 
   it("builds the ZIP in the job queue: Published and Archived files in their folders, manifest, audit log, chain check, README and SHA256SUMS", async () => {
-    // A naming standard on Published that DOC-1 does not meet (the manifest records the check).
-    const std = await admin.post(`${P()}/naming-standards`, { name: "Drawing Naming", delimiter: "-", fields: [{ name: "Type", type: "list", values: [{ code: "DWG" }] }, { name: "No", type: "number", digits: 1 }] });
-    expect(std.status, JSON.stringify(std.body)).toBe(200);
-    await handle.db.update(folders).set({ namingStandardId: std.body.id }).where(eq(folders.id, F.published));
+    // Naming standards are disabled: the manifest records no naming check.
     const a = await archive(pa);
     archiveId = a.id;
     expect(a).toMatchObject({ status: "done", problems: 0, filesTotal: 2, filesDone: 2, options: { includeShared: false, versions: "latest", closeProject: false } });
@@ -265,10 +262,8 @@ describe("ISO19650-2 5.8.1 close-out archive: package contents", () => {
     expect(pub.supersedes).toEqual([expect.objectContaining({ path: arc.path, revision: "C01" })]);
     expect(arc).toMatchObject({ cdeState: "archived", cdeStatus: "superseded", revision: "C01", suitability: "A1" });
     expect(arc.supersededBy).toEqual([expect.objectContaining({ path: pub.path, versionId: pub.versionId, revision: "C02" })]);
-    // The naming standard of the folder.
-    expect(pub.naming).toMatchObject({ standard: "Drawing Naming", ok: false });
+    expect(pub.naming).toBeNull();
     expect(arc.naming).toBeNull();
-    expect(pub.naming!.errors.length).toBeGreaterThan(0);
 
     const csv = await zip.file("manifest.csv")!.async("string");
     expect(csv.startsWith("﻿Path;Document Code;Container ID")).toBe(true);

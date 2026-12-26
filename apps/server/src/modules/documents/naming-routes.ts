@@ -1,13 +1,13 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { NAMING_CHARSETS, checkStandard, validateName, type NamingStandard } from "@sitekeep/shared";
+import { NAMING_CHARSETS, NAMING_STANDARDS_ENABLED, checkStandard, validateName, type NamingStandard } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import { FolderTree, projectAccess, requireAction, requireProjectAdmin } from "../../core/security/access.js";
 import { audit } from "../../core/platform/audit.js";
 import type { Db } from "../../db/index.js";
 import { namingStandards } from "../../db/schema.js";
-import { badRequest, notFound } from "../../core/platform/http.js";
+import { badRequest, forbidden, notFound } from "../../core/platform/http.js";
 import { msg, requestLanguage } from "../../i18n/index.js";
 import { invalidateNameFields } from "./name-fields.js";
 
@@ -63,6 +63,7 @@ export const standardSchema = z.object({
 export async function namingRoutes(api: FastifyInstance, { db }: AppDeps) {
   api.get<{ Params: { pid: string } }>("/projects/:pid/naming-standards", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
+    if (!NAMING_STANDARDS_ENABLED) return [];
     const rows = await db
       .select()
       .from(namingStandards)
@@ -73,6 +74,7 @@ export async function namingRoutes(api: FastifyInstance, { db }: AppDeps) {
 
   api.post<{ Params: { pid: string } }>("/projects/:pid/naming-standards", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
+    if (!NAMING_STANDARDS_ENABLED) throw forbidden();
     requireProjectAdmin(a);
     const definition = parseStandard(req.body, requestLanguage(req));
     const [row] = await db.insert(namingStandards).values({ projectId: a.project.id, definition }).returning();
@@ -89,6 +91,7 @@ export async function namingRoutes(api: FastifyInstance, { db }: AppDeps) {
 
   api.put<{ Params: { pid: string; sid: string } }>("/projects/:pid/naming-standards/:sid", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
+    if (!NAMING_STANDARDS_ENABLED) throw forbidden();
     requireProjectAdmin(a);
     const definition = parseStandard(req.body, requestLanguage(req));
     const [row] = await db
@@ -131,6 +134,7 @@ export async function namingRoutes(api: FastifyInstance, { db }: AppDeps) {
 }
 
 export async function standardForFolder(db: Db, tree: FolderTree, folderId: string): Promise<NamingStandard | null> {
+  if (!NAMING_STANDARDS_ENABLED) return null;
   const sid = tree.namingStandardId(folderId);
   if (!sid) return null;
   const [row] = await db.select().from(namingStandards).where(eq(namingStandards.id, sid));

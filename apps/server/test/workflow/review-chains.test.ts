@@ -196,7 +196,8 @@ function api(cookie: string) {
 }
 type Client = ReturnType<typeof api>;
 
-describe("review chains API", () => {
+// These tests resolve assignees and review numbers from naming-standard fields; disabled in this fork.
+describe.skip("review chains API", () => {
   let admin: Client, des: Client, con: Client, str: Client, mek: Client, idr: Client;
   const ids: Record<string, string> = {};
   const v: Record<string, string> = {};

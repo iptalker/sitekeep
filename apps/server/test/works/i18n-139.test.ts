@@ -224,22 +224,18 @@ describe("#139 numbering: {Gönderen} only from the project's parties", () => {
   });
 });
 
-describe("#139 template naming standard", () => {
-  it("links the metro naming standard to the construction state folders like the design ones", async () => {
+describe("naming standards are disabled for template projects", () => {
+  it("does not create the metro naming standard or bind it to folders", async () => {
     const admin = api(await login("admin@7d.test"), "tr");
     const p = await admin.post("/projects/from-template", { code: "MTR", name: "Metro", templateId: "metro-ibb" });
     expect(p.status, JSON.stringify(p.body)).toBe(200);
     const rows = await handle.db.select().from(folders).where(eq(folders.projectId, p.body.id));
-    const [std] = await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, p.body.id));
-    expect(std!.definition.name).toBe("Metro Kodlama Sistemi");
-    const top = (name: string) => rows.find((f) => f.name === name && f.parentId === p.body.rootFolderId)!;
-    for (const area of ["01-TASARIM ÇALIŞMALARI", "02-YAPIM ÇALIŞMALARI"]) {
-      const states = rows.filter((f) => f.parentId === top(area).id);
-      expect(states.length, area).toBeGreaterThanOrEqual(3);
-      for (const f of states) expect(f.namingStandardId, `${area}/${f.name}`).toBe(std!.id);
+    expect(await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, p.body.id))).toEqual([]);
+    expect(rows.some((f) => f.name === "01-TASARIM ÇALIŞMALARI" || f.name === "02-YAPIM ÇALIŞMALARI")).toBe(true);
+    for (const f of rows) {
+      expect(f.namingStandardId, f.name).toBeNull();
+      expect(f.namingMode, f.name).toBe("none");
     }
-    // Party WIP areas stay free, as in the ISO 19650 templates: the standard is mandatory on upload.
-    expect(top("98-YÜKLENİCİ ORTAK ALAN").namingStandardId).toBeNull();
   });
 });
 

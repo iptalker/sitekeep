@@ -189,9 +189,9 @@ describe("ISO19650-2 5.1.7(c) CDE settings: project template cde block", () => {
     ]);
     const [archive] = await handle.db.select().from(folders).where(eq(folders.id, s.archiveFolderId!));
     expect(archive!.name).toBe("04-ARCHIVED (Arşiv)");
-    // The template's naming standard is the Document Code Standard (codes unique from WIP on).
-    const [standard] = await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, pid));
-    expect(s.containerStandardId).toBe(standard!.id);
+    // Naming standards are disabled: the template's standard is not created or linked.
+    expect(s.containerStandardId).toBeNull();
+    expect(await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, pid))).toEqual([]);
   });
 
   it("exports the block and creates the same settings from the export", async () => {
@@ -202,7 +202,6 @@ describe("ISO19650-2 5.1.7(c) CDE settings: project template cde block", () => {
       wipPolicy: "team_only",
       adminSeesWip: true,
       archiveFolder: "04-ARCHIVED (Arşiv)",
-      containerStandard: "ISO 19650 Kodlama",
       transitions: [
         { from: null, to: "wip", mode: "direct" },
         { from: "wip", to: "shared", mode: "review", workflow: "Ekip İçi Kontrol" },

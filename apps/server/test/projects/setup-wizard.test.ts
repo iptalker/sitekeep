@@ -256,11 +256,8 @@ describe("project set-up wizard: dry run and creation", () => {
     const flows = await handle.db.select().from(workflowTemplates).where(eq(workflowTemplates.projectId, pid));
     const designerCheck = flows.find((w) => w.name === DESIGNER_CHECK)!;
     expect(cde.transitions.find((t: { fromState: string; toState: string }) => t.fromState === "wip" && t.toState === "shared").workflowTemplateId).toBe(designerCheck.id);
-    const standards = await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, pid));
-    const docCode = standards.find((s) => s.definition.name === "ISO 19650 Document Naming")!;
-    expect(cde.containerStandardId).toBe(docCode.id);
-    const volume = docCode.definition.fields.find((f) => f.name === "Volume")!;
-    expect(volume.type === "list" && volume.values.map((v) => v.code)).toEqual(["ZZ", "B1"]);
+    expect(await handle.db.select().from(namingStandards).where(eq(namingStandards.projectId, pid))).toEqual([]);
+    expect(cde.containerStandardId).toBeNull();
 
     // Approvers: the authorize step goes to the project role, the acceptance to both client parties.
     const authorize = designerCheck.steps[2]!;

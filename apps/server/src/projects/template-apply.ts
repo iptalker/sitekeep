@@ -12,6 +12,7 @@ import {
   expandGrants,
   expandProjectTemplate,
   isGroupAddress,
+  NAMING_STANDARDS_ENABLED,
   previewTree,
   rank,
   resolveModules,
@@ -174,11 +175,13 @@ async function prepare(db: Db, template: ProjectTemplate, req: PreviewRequest, p
     slotCodes: Object.fromEntries([...slots].map(([key, slot]) => [key, slot.code ?? undefined])),
     slotNames: Object.fromEntries([...slots].map(([key, slot]) => [key, slot.companyName ?? slot.slot.label])),
   };
-  const naming = (template.namingStandards ?? []).map((standard) => {
-    const resolved = resolveNamingTokens(standard, tokenCtx);
-    for (const problem of checkStandard(resolved, lang)) errors.push(`${standard.name}: ${problem}`);
-    return resolved;
-  });
+  const naming = NAMING_STANDARDS_ENABLED
+    ? (template.namingStandards ?? []).map((standard) => {
+        const resolved = resolveNamingTokens(standard, tokenCtx);
+        for (const problem of checkStandard(resolved, lang)) errors.push(`${standard.name}: ${problem}`);
+        return resolved;
+      })
+    : [];
   const attributes = (template.attributes ?? []).map((attribute) => {
     const definition = {
       name: attribute.name,
@@ -291,6 +294,7 @@ async function prepare(db: Db, template: ProjectTemplate, req: PreviewRequest, p
 
   const { dimensions } = templateDimensions(template, req.dimensions);
   const counts = countTemplate(template, expanded.folders, mappedSlots);
+  if (!NAMING_STANDARDS_ENABLED) counts.namingStandards = 0;
   return {
     template,
     errors: [...new Set(errors)],
@@ -462,7 +466,7 @@ export async function createProjectFromTemplate(
 
   type FolderRow = typeof folders.$inferInsert;
   const folderRows: FolderRow[] = [
-    { id: rootId, projectId, parentId: null, name: tFor(language)("projects:seed.rootFolder"), createdBy: user.id, namingStandardId: null },
+    { id: rootId, projectId, parentId: null, name: tFor(language)("projects:seed.rootFolder"), createdBy: user.id, namingStandardId: null, namingMode: "none" },
   ];
   const grantRows: (typeof folderGrants.$inferInsert)[] = [];
   const bindingRows: (typeof folderAttributeBindings.$inferInsert)[] = [];
@@ -478,8 +482,8 @@ export async function createProjectFromTemplate(
     const spec: VirtualFolderSpec = { name: folder.name };
     if (folder.state) spec.state = folder.state;
     if (folder.stateLabel) spec.stateLabel = folder.stateLabel;
-    if (folder.naming) spec.namingStandardId = namingIds.get(folder.naming)!;
-    else if (folder.noNaming) spec.namingMode = "none";
+    // Fork policy: every new folder is in "no naming standard" mode, whatever the template says.
+    spec.namingMode = "none";
     if (folder.attributes?.length) spec.attributeDefinitionIds = [...new Set(folder.attributes)].map((name) => attributeIds.get(name)!);
     const grants = resolveGrants(folder.grants);
     if (grants.length) spec.grants = grants;
@@ -505,8 +509,8 @@ export async function createProjectFromTemplate(
         name: folder.name,
         state: folder.state ?? null,
         stateLabel: folder.stateLabel ?? null,
-        namingStandardId: folder.naming ? namingIds.get(folder.naming)! : null,
-        namingMode: folder.naming ? "standard" : folder.noNaming ? "none" : "inherit",
+        namingStandardId: null,
+        namingMode: "none",
         createdBy: user.id,
       });
       applySettings(id, folder);
@@ -514,10 +518,6 @@ export async function createProjectFromTemplate(
     }
     if (virtual.length) virtualRows.push({ folderId: parentId, children: virtual });
   };
-  if (template.root?.naming) {
-    folderRows[0]!.namingStandardId = namingIds.get(template.root.naming)!;
-    folderRows[0]!.namingMode = "standard";
-  } else if (template.root?.noNaming) folderRows[0]!.namingMode = "none";
   applySettings(rootId, template.root);
   walk(prepared.folders, rootId);
 
@@ -545,7 +545,7 @@ export async function createProjectFromTemplate(
       })
       .returning();
     await tx.insert(projectMembers).values({ projectId, userId: user.id, companyId: user.companyId, isProjectAdmin: true });
-    if (prepared.naming.length) {
+    if (NAMING_STANDARDS_ENABLED && prepared.naming.length) {
       await tx
         .insert(namingStandards)
         .values(prepared.naming.map((standard) => ({ id: namingIds.get(standard.name)!, projectId, definition: standard })));

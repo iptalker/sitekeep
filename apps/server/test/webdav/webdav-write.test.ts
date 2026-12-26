@@ -68,7 +68,7 @@ describe("WebDAV saving", () => {
   const B = () => `WDV/${wipName}`;
   const W = (p: string) => `${B()}/Çalışma/${p}`;
 
-  it("sets up a project, people with edit / view / upload-only rights and a folder with a naming standard", async () => {
+  it("sets up a project, people with edit / view / upload-only rights and folders", async () => {
     adminCookie = await login("admin@7d.test");
     for (const k of ["editor", "viewer", "uploader", "other"]) ids[k] = (await admin("POST", "/users", { email: `${k}@davw.test`, name: k, password: PW })).body.id;
     const p = (await admin("POST", "/projects", { code: "WDV", name: "Dav yazma" })).body;
@@ -78,16 +78,6 @@ describe("WebDAV saving", () => {
     wipName = wip.name;
     work = (await admin("POST", `/projects/${pid}/folders`, { parentId: wip.id, name: "Çalışma" })).body.id;
     const named = (await admin("POST", `/projects/${pid}/folders`, { parentId: wip.id, name: "Standart" })).body.id;
-    const std = await admin("POST", `/projects/${pid}/naming-standards`, {
-      name: "Basit",
-      delimiter: "-",
-      fields: [
-        { name: "Tip", type: "list", values: [{ code: "PL" }, { code: "RP" }] },
-        { name: "No", type: "number", digits: 3 },
-      ],
-    });
-    expect(std.status, JSON.stringify(std.body)).toBe(200);
-    expect((await admin("PATCH", `/projects/${pid}/folders/${named}`, { namingStandardId: std.body.id })).status).toBe(200);
     for (const f of [work, named]) {
       const grant = await admin("PUT", `/projects/${pid}/folders/${f}/permissions`, {
         entries: [
@@ -151,17 +141,16 @@ describe("WebDAV saving", () => {
     expect(versions.filter((a) => (a.details as { via?: string }).via === "webdav").length).toBe(2);
   });
 
-  it("refuses names the folder's naming standard rejects (403 with the reason) and accepts good ones", async () => {
-    const bad = await dav(editorKey, "PUT", `${B()}/Standart/serbest ad.pdf`, {}, "%PDF");
-    expect(bad.status).toBe(403);
-    expect(bad.body).toMatch(/standard|standart/i);
-    expect(await current("serbest ad.pdf")).toBeNull();
+  it("accepts any name: naming standards are disabled", async () => {
+    const free = await dav(editorKey, "PUT", `${B()}/Standart/serbest ad.pdf`, {}, "%PDF");
+    expect(free.status, free.body).toBe(201);
+    expect(await current("serbest ad.pdf")).not.toBeNull();
     const good = await dav(editorKey, "PUT", `${B()}/Standart/PL-001.pdf`, {}, "%PDF-1.4");
     expect(good.status, good.body).toBe(201);
-    // A rename into a name the standard refuses is refused too.
+    // A rename to a non-standard name is accepted too.
     const mv = await dav(editorKey, "MOVE", `${B()}/Standart/PL-001.pdf`, dest(`${B()}/Standart/yanlış.pdf`));
-    expect(mv.status).toBe(403);
-    expect(await current("PL-001.pdf")).not.toBeNull();
+    expect(mv.status, mv.body).toBe(201);
+    expect(await current("yanlış.pdf")).not.toBeNull();
   });
 
   it("applies the folder permissions: view-only cannot save, upload-only can add but not overwrite others' files, read keys cannot write", async () => {

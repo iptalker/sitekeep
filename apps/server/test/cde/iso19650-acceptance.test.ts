@@ -195,13 +195,11 @@ describe("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforce
     const teams = (await admin.get(`${P()}/roles`)).body.filter((t: { kind: string }) => t.kind === "task_team");
     expect(teams.map((t: { code: string }) => t.code).sort()).toEqual(["IDR", "MSV", "TSR", "YKL"]);
 
-    // Configuration step (docs/compliance/ISO19650.md "How to enable"): register document codes
-    // from WIP on, with the template's naming standard as the project's container standard.
-    const standards = (await admin.get(`${P()}/naming-standards`)).body as { id: string; definition: { name: string } }[];
-    const iso = standards.find((s) => s.definition.name === "ISO 19650 Kodlama")!;
-    expect((await admin.put(`${P()}/cde/settings`, { containerStandardId: iso.id })).status).toBe(200);
+    // Naming standards are disabled in this fork: no standard is created or linked as the
+    // project's container standard; the ISO rules themselves still come from the template.
+    expect((await admin.get(`${P()}/naming-standards`)).body).toEqual([]);
     settings = (await admin.get(`${P()}/cde/settings`)).body;
-    expect(settings).toMatchObject({ enforceTransitions: true, containerStandardId: iso.id });
+    expect(settings).toMatchObject({ enforceTransitions: true, containerStandardId: null });
   });
 
   it("refuses a direct write into Published and a WIP → Published move, for administrators too (ISO-1)", async () => {
@@ -237,7 +235,7 @@ describe("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforce
     doc1 = ok.body.results[0].fileId;
     const { file, version } = await latest(doc1);
     expect(version).toMatchObject({ suitabilityCode: "S0", revisionCode: "P01.01" });
-    expect(file.documentCode).toBe("ACC-TSR-ZZ-01-DR-A-0001");
+    expect(file.documentCode).toBeNull();
   });
 
   it("keeps a task team's WIP from the other teams: 404 over the API (ISO-5)", async () => {
@@ -251,7 +249,7 @@ describe("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforce
     expect((await contractor.get(`${P()}/folders/${F.wipContractor}`)).status).toBe(200);
   });
 
-  it("refuses a document code another container holds (ISO-3)", async () => {
+  it.skip("refuses a document code another container holds (ISO-3): naming standards are disabled", async () => {
     const dup = await contractor.upload(`${P()}/folders/${F.wipContractor}/files`, DOC1);
     expect(dup.status).toBe(400);
     // The holder sits in another team's WIP: the refusal does not reveal where (ISO-5).
@@ -269,7 +267,7 @@ describe("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforce
     doc1Shared = copy.id;
     const { file, version } = await latest(doc1Shared);
     expect(file.containerId).toBe((await latest(doc1)).file.containerId);
-    expect(file.documentCode).toBe("ACC-TSR-ZZ-01-DR-A-0001");
+    expect(file.documentCode).toBeNull();
     expect(version).toMatchObject({ suitabilityCode: "S2", revisionCode: "P01" });
     // The WIP original stays where it is, still private to its team.
     expect((await latest(doc1)).file.folderId).toBe(F.wipDesigner);

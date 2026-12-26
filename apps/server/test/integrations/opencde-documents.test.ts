@@ -147,7 +147,7 @@ describe("OpenCDE Documents API 1.0", () => {
     });
   });
 
-  it("sets up a project, rights, a naming standard and OAuth clients", async () => {
+  it("sets up a project, rights and OAuth clients", async () => {
     adminCookie = await login("admin@7d.test");
     aliceCookie = await login("alice@7d.test");
     bobCookie = await login("bob@7d.test");
@@ -170,17 +170,6 @@ describe("OpenCDE Documents API 1.0", () => {
       ],
     });
     await admin.put(`/projects/${projectId}/folders/${sharedId}/permissions`, { entries: [{ subjectType: "user", subjectId: aliceId, level: "view" }] });
-    const std = await admin.post(`/projects/${projectId}/naming-standards`, {
-      name: "DOCS",
-      delimiter: "-",
-      fields: [
-        { name: "Proje", type: "list", values: [{ code: "DOCS" }] },
-        { name: "Rol", type: "list", values: [{ code: "A" }, { code: "S" }] },
-        { name: "Numara", type: "number", digits: 4 },
-      ],
-    });
-    await admin.patch(`/projects/${projectId}/folders/${designId}`, { namingStandardId: std.body.id });
-
     const a = await admin.post("/admin/oauth-clients", {
       name: "AEC Pilot",
       description: "Revit / Civil 3D eklentisi",
@@ -267,20 +256,20 @@ describe("OpenCDE Documents API 1.0", () => {
     expect(byId.get(designId)).toMatchObject({ canUpload: true, path: "Proje Dosyaları / 01-WIP (Çalışmada) / Tasarım" });
     expect(byId.get(sharedId)).toMatchObject({ canUpload: false });
     const rules = await page.get(`/opencde/sessions/${key}/projects/${projectId}/folders/${designId}/rules`);
-    expect(rules.body.standard.name).toBe("DOCS");
+    expect(rules.body.standard).toBeNull();
     expect((await page.get(`/opencde/sessions/${key}/projects/${projectId}/folders/${sharedId}/rules`)).status).toBe(403);
 
     // Folder without upload right.
     const noRight = await page.post(`/opencde/sessions/${key}/upload`, { projectId, folderId: sharedId, names: {} });
     expect(noRight.status).toBe(403);
-    // Naming violation and a changed extension, reported per file.
+    // A changed extension is still refused; the first name needs no naming-standard check.
     const bad = await page.post(`/opencde/sessions/${key}/upload`, {
       projectId,
       folderId: designId,
       names: { [ifcRow!.id]: "model.ifc", [pdfRow!.id]: "DOCS-A-0002.docx" },
     });
     expect(bad.status).toBe(400);
-    expect(bad.body.details.files[ifcRow!.id][0]).toMatch(/İsimlendirme standardına uymuyor/);
+    expect(bad.body.details.files[ifcRow!.id] ?? []).toEqual([]);
     expect(bad.body.details.files[pdfRow!.id].join(" ")).toMatch(/uzantısı değiştirilemez/);
 
     // Instructions before the page is finished: 409.

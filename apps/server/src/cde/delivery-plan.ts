@@ -23,6 +23,7 @@ import {
   isKnownRevision,
   isKnownSuitability,
   isoDay,
+  NAMING_STANDARDS_ENABLED,
   normaliseRevision,
   normaliseSuitability,
   validateName,
@@ -119,10 +120,12 @@ export type CodeCheck = { ok: true; code: string; norm: string } | { ok: false; 
  */
 export async function codeChecker(db: Db, projectId: string, lang: string): Promise<(raw: string) => CodeCheck> {
   const t = tFor(lang);
-  const rows = await db
-    .select({ id: namingStandards.id, definition: namingStandards.definition })
-    .from(namingStandards)
-    .where(eq(namingStandards.projectId, projectId));
+  const rows = NAMING_STANDARDS_ENABLED
+    ? await db
+        .select({ id: namingStandards.id, definition: namingStandards.definition })
+        .from(namingStandards)
+        .where(eq(namingStandards.projectId, projectId))
+    : [];
   const [settings] = await db
     .select({ id: projectCdeSettings.containerStandardId })
     .from(projectCdeSettings)

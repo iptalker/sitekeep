@@ -121,7 +121,8 @@ describe("auto review helpers", () => {
   });
 });
 
-describe("automatic review rules (#213)", () => {
+// These tests build rules from naming-standard fields; the feature is disabled in this fork.
+describe.skip("automatic review rules (#213)", () => {
   let admin: Client, murat: Client, ufuk: Client;
   const ids: Record<string, string> = {};
   let pid: string, root: string, shared: string, sub: string, other: string, templateId: string, ruleId: string;

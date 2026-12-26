@@ -9,6 +9,7 @@ import {
   CDE_TRANSITION_MODES,
   CDE_WIP_POLICIES,
   DEFAULT_CDE_SETTINGS,
+  NAMING_STANDARDS_ENABLED,
   cdeTransitionKey,
   type CdeSettingsDto,
   type CdeSettingsInput,
@@ -139,7 +140,7 @@ async function validateInput(db: Db, projectId: string, input: CdeSettingsInput)
       .where(and(eq(folders.id, input.archiveFolderId), eq(folders.projectId, projectId), isNull(folders.deletedAt)));
     if (!f) throw badRequest(msg("cde:errors.archiveFolderUnknown"));
   }
-  if (input.containerStandardId) {
+  if (NAMING_STANDARDS_ENABLED && input.containerStandardId) {
     const [n] = await db
       .select({ id: namingStandards.id })
       .from(namingStandards)
@@ -171,6 +172,7 @@ export async function saveCdeSettings(db: Db, projectId: string, input: CdeSetti
   await validateInput(db, projectId, input);
   const before = input.containerStandardId !== undefined ? await loadCdeSettings(db, projectId) : null;
   const { transitions, ...fields } = input;
+  if (!NAMING_STANDARDS_ENABLED) fields.containerStandardId = null;
   await db.transaction(async (tx) => {
     const values = { ...fields, updatedAt: new Date() };
     await tx

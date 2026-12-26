@@ -480,16 +480,8 @@ describe("document reviews", () => {
     const ap = (await murat.get(`${P()}/folders/${designId}/approvals`)).body;
     expect(ap.find((x: { versionId: string }) => x.versionId === versionC)).toBeUndefined();
 
-    // One-step template for project admins; PUBLISHED requires a naming standard C.pdf fails.
-    const std = await admin.post(`${P()}/naming-standards`, {
-      name: "WF",
-      delimiter: "-",
-      fields: [
-        { name: "Proje", type: "list", values: [{ code: "WF" }] },
-        { name: "Numara", type: "number", digits: 4 },
-      ],
-    });
-    await admin.patch(`${P()}/folders/${publishedId}`, { namingStandardId: std.body.id });
+    // One-step template for project admins. Naming standards are disabled: an approved file with
+    // any name can be copied into Published.
     const quick = await admin.post(`${P()}/workflow-templates`, {
       name: "Hızlı onay",
       steps: [{ name: "Yönetici", assignees: [{ type: "role", id: "project_admin" }], rule: "any", days: 0, outcomes: ["approved"] }],
@@ -505,9 +497,8 @@ describe("document reviews", () => {
     const done = await admin.post(`${P()}/reviews/${r3.body.id}/submit`, { files: [{ reviewFileId: rf, outcome: "approved" }] });
     expect(done.body.status).toBe("completed");
     expect(done.body.files[0].finalStatus).toBe("approved");
-    expect(done.body.files[0].copyError).toContain("isimlendirme standardına uymuyor");
-    expect((await admin.get(`${P()}/folders/${publishedId}/contents`)).body.files).toHaveLength(0);
-    expect((await murat.get("/notifications")).body[0].body).toContain("1 kopyalama başarısız");
+    expect(done.body.files[0].copyError ?? null).toBeNull();
+    expect((await admin.get(`${P()}/folders/${publishedId}/contents`)).body.files).toHaveLength(1);
   });
 
   it("lists reviews for participants only", async () => {

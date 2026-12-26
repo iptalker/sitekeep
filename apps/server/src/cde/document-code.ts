@@ -22,7 +22,7 @@
  *   are listed by `listCodeConflicts`.
  */
 import { and, asc, eq, gt, inArray, isNotNull, isNull, or, type SQL } from "drizzle-orm";
-import { nameFields, parseName, splitExtension, type NamingStandard, type Principal } from "@sitekeep/shared";
+import { NAMING_STANDARDS_ENABLED, nameFields, parseName, splitExtension, type NamingStandard, type Principal } from "@sitekeep/shared";
 import type { Db } from "../db/index.js";
 import { documentCodes, files, folders, namingStandards, projectCdeSettings } from "../db/schema.js";
 import { FolderTree, hiddenByWipRule } from "../core/security/access.js";
@@ -85,17 +85,19 @@ export interface StandardSource {
 }
 
 export async function loadStandards(db: Db, projectId: string): Promise<StandardSource> {
-  const rows = await db
-    .select({ id: namingStandards.id, definition: namingStandards.definition })
-    .from(namingStandards)
-    .where(eq(namingStandards.projectId, projectId));
+  const rows = NAMING_STANDARDS_ENABLED
+    ? await db
+        .select({ id: namingStandards.id, definition: namingStandards.definition })
+        .from(namingStandards)
+        .where(eq(namingStandards.projectId, projectId))
+    : [];
   const [settings] = await db
     .select({ id: projectCdeSettings.containerStandardId, enforce: projectCdeSettings.enforceTransitions })
     .from(projectCdeSettings)
     .where(eq(projectCdeSettings.projectId, projectId));
   return {
     byId: new Map(rows.map((r) => [r.id, r.definition as NamingStandard])),
-    containerStandardId: settings?.id ?? null,
+    containerStandardId: NAMING_STANDARDS_ENABLED ? (settings?.id ?? null) : null,
     enforce: settings?.enforce ?? false,
   };
 }

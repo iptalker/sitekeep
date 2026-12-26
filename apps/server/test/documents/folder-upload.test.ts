@@ -46,23 +46,13 @@ describe("folder upload: ensure-path and the pre-upload preview", () => {
   let target: string;
   const P = () => `/projects/${pid}`;
 
-  it("sets up a project, a naming standard and a required attribute on the target folder", async () => {
+  it("sets up a project and a required attribute on the target folder", async () => {
     admin = await login("admin@fu.test");
     uploader = await login("uploader@fu.test");
     const p = await call(admin, "POST", "/projects", { code: "FU", name: "Folder upload" });
     pid = p.body.id;
     const wip = (await call(admin, "GET", `${P()}/folders/${p.body.rootFolderId}/contents`)).body.folders[0];
     target = (await call(admin, "POST", `${P()}/folders`, { parentId: wip.id, name: "Hedef" })).body.id;
-    const std = await call(admin, "POST", `${P()}/naming-standards`, {
-      name: "Basit",
-      delimiter: "-",
-      fields: [
-        { name: "Tip", type: "list", values: [{ code: "PL" }, { code: "RP" }] },
-        { name: "No", type: "number", digits: 3 },
-      ],
-    });
-    expect(std.status, JSON.stringify(std.body)).toBe(200);
-    expect((await call(admin, "PATCH", `${P()}/folders/${target}`, { namingStandardId: std.body.id })).status).toBe(200);
     const def = await call(admin, "POST", `${P()}/attribute-definitions`, { name: "Disiplin", type: "text", required: true });
     await call(admin, "POST", `${P()}/folders/${target}/attribute-bindings/${def.body.id}`);
     await call(admin, "POST", `${P()}/members`, { email: "uploader@fu.test" });
@@ -100,7 +90,7 @@ describe("folder upload: ensure-path and the pre-upload preview", () => {
     expect(outside.status).toBeGreaterThanOrEqual(403);
   });
 
-  it("previews the naming check, the next version, required attributes and new folders per file", async () => {
+  it("previews the next version, required attributes and new folders per file without a name check", async () => {
     // An existing document in Proje/Mimari to become version 2.
     const mimari = (await call(admin, "POST", `${P()}/folders/${target}/ensure-path`, { paths: [["Proje", "Mimari"]] })).body.folders[0].id;
     const form = new FormData();
@@ -119,17 +109,17 @@ describe("folder upload: ensure-path and the pre-upload preview", () => {
       items: [
         { dir: ["Proje", "Mimari"], name: "PL-001.txt" }, // exists: V2, attribute already on the file
         { dir: ["Proje", "Mimari"], name: "PL-002.txt" }, // new file in an existing folder
-        { dir: ["Proje", "Mimari"], name: "kötü ad.txt" }, // fails the naming standard
-        { dir: ["Yeni", "Alt"], name: "RP-010.txt" }, // new folders: standard still applies, nothing exists
+        { dir: ["Proje", "Mimari"], name: "kötü ad.txt" }, // no naming standard: accepted as it is
+        { dir: ["Yeni", "Alt"], name: "RP-010.txt" }, // new folders: nothing exists yet
         { dir: [], name: "PL-003.txt" },
       ],
     });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
-    expect(res.body.standards).toEqual(["Basit"]);
+    expect(res.body.standards).toEqual([]);
     const [v2, fresh, bad, nested, flat] = res.body.results;
     expect(v2).toMatchObject({ nextVersion: 2, newFolder: false, nameErrors: [], missingRequired: [], requiredAttributes: ["Disiplin"] });
     expect(fresh).toMatchObject({ nextVersion: null, newFolder: false, nameErrors: [], missingRequired: ["Disiplin"] });
-    expect(bad.nameErrors.length).toBeGreaterThan(0);
+    expect(bad.nameErrors).toEqual([]);
     expect(nested).toMatchObject({ nextVersion: null, newFolder: true, nameErrors: [], missingRequired: ["Disiplin"] });
     expect(flat).toMatchObject({ nextVersion: null, newFolder: false, nameErrors: [] });
     // The preview creates nothing.

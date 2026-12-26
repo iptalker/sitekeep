@@ -19,7 +19,6 @@ import {
   PROJECT_EXPORT_SCHEMA,
   type ExportFileEntry,
   type ExportFolderEntry,
-  type FolderNamingMode,
   type ProjectExportManifest,
   type ProjectImportReport,
 } from "@sitekeep/shared";
@@ -34,7 +33,6 @@ import {
   folderSettings,
   folders,
   memberRoles,
-  namingStandards,
   projectCdeSettings,
   projectImports,
   projectMembers,
@@ -441,12 +439,7 @@ async function restore(
   const pid = project.project.id;
   created(pid);
 
-  // Naming standards, roles and task teams, members.
-  const standardMap = new Map<string, string>();
-  for (const s of projectJson.namingStandards ?? []) {
-    const [n] = await db.insert(namingStandards).values({ projectId: pid, definition: s.definition as never }).returning({ id: namingStandards.id });
-    standardMap.set(s.id, n!.id);
-  }
+  // Naming standards are disabled in this fork: old exports may list them, they are not restored.
   const roleMap = new Map<string, string>();
   for (const r of membersJson.roles ?? []) {
     const [n] = await db
@@ -502,12 +495,8 @@ async function restore(
       }
       return [{ folderId, subjectType: g.subjectType, subjectId, level: g.level as never }];
     });
-  // Naming (#213): an export before the naming mode has only the standard id.
-  const namingOf = (f: (typeof folderList)[number]) => {
-    const standardId = f.namingMode !== "none" && f.namingStandardId ? (standardMap.get(f.namingStandardId) ?? null) : null;
-    const namingMode: FolderNamingMode = f.namingMode === "none" ? "none" : standardId ? "standard" : "inherit";
-    return { namingStandardId: standardId, namingMode };
-  };
+  // Fork policy: every restored folder is in "no naming standard" mode; old binding ids are ignored.
+  const namingOf = (_f: (typeof folderList)[number]) => ({ namingStandardId: null, namingMode: "none" as const });
   for (const f of folderList) {
     let id = folderMap.get(f.id);
     if (!id) {
@@ -559,7 +548,7 @@ async function restore(
         suitabilityCodes: cs.suitabilityCodes as never,
         revisionRules: cs.revisionRules as never,
         archiveFolderId: cs.archiveFolderId ? (folderMap.get(cs.archiveFolderId) ?? null) : null,
-        containerStandardId: cs.containerStandardId ? (standardMap.get(cs.containerStandardId) ?? null) : null,
+        containerStandardId: null,
         wipPolicy: cs.wipPolicy as never,
         adminSeesWip: cs.adminSeesWip,
       })

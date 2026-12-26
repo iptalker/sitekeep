@@ -191,7 +191,7 @@ export const folders = pgTable(
      * standard for this folder and the subfolders that inherit; a set namingStandardId wins over
      * "inherit" (older writers set only the id).
      */
-    namingMode: text("naming_mode").$type<FolderNamingMode>().notNull().default("inherit"),
+  namingMode: text("naming_mode").$type<FolderNamingMode>().notNull().default("none"),
     /** Task team (project role of kind 'task_team') that owns this WIP folder (D-4). */
     ownerTeamId: uuid("owner_team_id").references((): AnyPgColumn => projectRoles.id, { onDelete: "set null" }),
     /**
