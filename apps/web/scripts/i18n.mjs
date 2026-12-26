@@ -29,18 +29,31 @@ function blank(tree) {
   return Object.fromEntries(Object.entries(tree).map(([k, v]) => [k, typeof v === "string" ? "" : blank(v)]));
 }
 
+/**
+ * A plural base is one translation unit, not one unit per plural form. Languages add the forms
+ * their Intl.PluralRules needs (Russian has _one/_few/_many/_other; English has _one/_other), so
+ * counting raw JSON leaves would report more than 100 % for those languages. A base is counted as
+ * filled only when every form present in the file has text, so a half-written plural does not
+ * look finished.
+ */
 function count(tree) {
+  const forms = new Map();
+  const visit = (v, prefix = "") => {
+    for (const [k, x] of Object.entries(v)) {
+      const key = prefix ? `${prefix}.${k}` : k;
+      if (typeof x === "string") {
+        const base = key.replace(/_(zero|one|two|few|many|other)$/, "");
+        if (!forms.has(base)) forms.set(base, []);
+        forms.get(base).push(x.trim().length > 0);
+      } else visit(x, key);
+    }
+  };
+  visit(tree);
   let total = 0;
   let filled = 0;
-  for (const v of Object.values(tree)) {
-    if (typeof v === "string") {
-      total++;
-      if (v.trim()) filled++;
-    } else {
-      const c = count(v);
-      total += c.total;
-      filled += c.filled;
-    }
+  for (const values of forms.values()) {
+    total++;
+    if (values.every(Boolean)) filled++;
   }
   return { total, filled };
 }
