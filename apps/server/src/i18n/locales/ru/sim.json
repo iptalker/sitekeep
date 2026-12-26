@@ -1,78 +1,82 @@
 {
   "entities": {
-    "schedule": "",
-    "modelVersion": "",
-    "model": ""
+    "schedule": "График работ",
+    "modelVersion": "Версия модели",
+    "model": "Модель"
   },
   "errors": {
-    "plannerOnly": "",
-    "ruleNeedsCondition": "",
-    "activityNotInSchedule": "",
-    "multipartExpected": "",
-    "noFile": "",
-    "notIfc": "",
-    "indexUpgradeFailed": "",
-    "indexUpgrading": "",
-    "datasetUnavailable": ""
+    "plannerOnly": "Менять правила 4D/5D и расценки может только администратор проекта (с правом планирования).",
+    "ruleNeedsCondition": "Правилу нужно хотя бы одно условие (этаж, класс, свойство или имя).",
+    "activityNotInSchedule": "В этом графике работ нет работы с кодом «{{code}}».",
+    "multipartExpected": "Ожидается multipart/form-data.",
+    "noFile": "Файл не передан.",
+    "notIfc": "{{name}} не является файлом IFC.",
+    "indexUpgradeFailed": "Не удалось преобразовать индекс модели в новый формат; попробуйте загрузить файл ещё раз.",
+    "indexUpgrading": "Индекс модели обновляется (добавляются сведения об этажах и свойствах). Попробуйте чуть позже.",
+    "datasetUnavailable": "Набор данных о стоимости ещё не готов."
   },
   "import": {
     "fields": {
-      "code": "",
-      "description": "",
-      "unit": "",
-      "unitPrice": "",
-      "category": "",
-      "currency": "",
-      "pozCode": ""
+      "code": "Номер позиции",
+      "description": "Описание",
+      "unit": "Единица измерения",
+      "unitPrice": "Цена за единицу",
+      "category": "Категория",
+      "currency": "Валюта",
+      "pozCode": "Официальный код позиции"
     },
-    "unsupportedFormat": "",
-    "unreadable": "",
-    "noTable": "",
-    "columnFallback": "",
-    "columnRequired": "",
-    "unknownUnit": "",
-    "duplicateCode": ""
+    "unsupportedFormat": "Поддерживаемые форматы: XLSX, XLS, ODS, CSV.",
+    "unreadable": "Не удалось прочитать файл: {{reason}}",
+    "noTable": "В файле не найдена таблица.",
+    "columnFallback": "Столбец {{n}}",
+    "columnRequired": "Нужно выбрать столбец «{{column}}».",
+    "unknownUnit": "Строка {{line}}: единица измерения «{{unit}}» не распознана (m, m², m³, pcs, kg, t).",
+    "duplicateCode": "Строка {{line}}: «{{code}}» встречается дважды; использовано последнее значение."
   },
   "warnings": {
-    "oldIndex": "",
-    "targetNotFound": "",
-    "noTarget": "",
-    "noMatches": ""
+    "oldIndex": "Индекс модели имеет старый формат; в нём нет сведений об этажах и свойствах.",
+    "targetNotFound": "Цель «{{target}}» не найдена; правило не применяется.",
+    "noTarget": "У правила нет цели.",
+    "noMatches": "Ни один элемент не соответствует правилу."
   },
   "groups": {
-    "noStorey": "",
-    "noCategory": "",
-    "noActivity": ""
+    "noStorey": "Без этажа",
+    "noCategory": "Без категории",
+    "noActivity": "Без привязки к работе"
   },
   "suggest": {
-    "noElements": "",
-    "noElementsOnStorey": "",
-    "reasonStorey": "",
-    "reasonAllStoreys": "",
-    "reasonBaseSlabStorey": "",
-    "reasonBaseSlabAllStoreys": "",
-    "propertyCode_one": "",
-    "propertyCode_other": "",
-    "propertyWbs_one": "",
-    "propertyWbs_other": ""
+    "noElements": "В модели нет элементов: {{words}}.",
+    "noElementsOnStorey": "На этаже {{storey}} нет элементов: {{words}}.",
+    "reasonStorey": "«{{words}}» в названии → {{classes}}; этаж: {{storey}}.",
+    "reasonAllStoreys": "«{{words}}» в названии → {{classes}}; название этажа не указано, все этажи.",
+    "reasonBaseSlabStorey": "«{{words}}» в названии → {{classes}} (плита основания); этаж: {{storey}}.",
+    "reasonBaseSlabAllStoreys": "«{{words}}» в названии → {{classes}} (плита основания); название этажа не указано, все этажи.",
+    "propertyCode_one": "Значения свойства «{{key}}» совпадают с кодом {{count}} работы.",
+    "propertyCode_few": "Значения свойства «{{key}}» совпадают с кодами {{count}} работ.",
+    "propertyCode_many": "Значения свойства «{{key}}» совпадают с кодами {{count}} работ.",
+    "propertyCode_other": "Значения свойства «{{key}}» совпадают с кодами {{count}} работы.",
+    "propertyWbs_one": "Значения свойства «{{key}}» совпадают с WBS {{count}} работы.",
+    "propertyWbs_few": "Значения свойства «{{key}}» совпадают с WBS {{count}} работ.",
+    "propertyWbs_many": "Значения свойства «{{key}}» совпадают с WBS {{count}} работ.",
+    "propertyWbs_other": "Значения свойства «{{key}}» совпадают с WBS {{count}} работы."
   },
   "poz": {
     "reason": {
-      "memory1": "",
-      "memory2": "",
-      "memory3": "",
-      "memory4": "",
-      "keywords": "",
-      "ai": "",
-      "aiPlain": ""
+      "memory1": "Ранее принималось для того же класса, типа и материала. Случаев: {{count}}.",
+      "memory2": "Ранее принималось для того же типа. Случаев: {{count}}.",
+      "memory3": "Ранее принималось для того же материала. Случаев: {{count}}.",
+      "memory4": "Ранее принималось для того же класса. Случаев: {{count}}.",
+      "keywords": "Совпадающие слова в описании: {{words}}.",
+      "ai": "ИИ: {{reason}}",
+      "aiPlain": "Этот пункт выбрал ИИ."
     },
     "unmatched": {
-      "noItem": "",
-      "inexact": ""
+      "noItem": "В прайс-листе нет подходящего пункта.",
+      "inexact": "Эту группу нельзя выделить одним правилом (у других элементов класса нет типа или материала)."
     },
     "errors": {
-      "aiInvalid": "",
-      "otherProject": ""
+      "aiInvalid": "Не удалось разобрать ответ ИИ; показаны предложения по ключевым словам.",
+      "otherProject": "Это сопоставление было изучено в другом проекте; удалить его может только системный администратор."
     }
   }
 }

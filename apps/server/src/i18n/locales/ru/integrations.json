@@ -1,41 +1,41 @@
 {
   "errors": {
-    "apiRequestFailed": "",
-    "connectionNotFound": "",
-    "reauthorise": "",
-    "invalidTokenResponse": "",
-    "oauthRequestFailed": "",
-    "noProjectMember": "",
-    "notConfigured": "",
-    "oauthNotConfigured": "",
-    "callbackMissing": "",
-    "oauthStateInvalid": "",
-    "oauthStateExpired": "",
-    "invalidJobPayload": "",
-    "unavailableModules": "",
-    "mcpDisabled": "",
-    "mcpTokenRequired": "",
-    "mcpPostOnly": "",
-    "hubNotFound": "",
-    "noStoredContent": "",
-    "noDownloadUrl": "",
-    "downloadFailed": ""
+    "apiRequestFailed": "Не удалось выполнить запрос к API Autodesk.",
+    "connectionNotFound": "Подключение Autodesk не найдено.",
+    "reauthorise": "Подключение Autodesk требует повторной авторизации.",
+    "invalidTokenResponse": "Autodesk OAuth вернул некорректный ответ с токеном.",
+    "oauthRequestFailed": "Не удалось выполнить запрос OAuth.",
+    "noProjectMember": "Не найден участник проекта для синхронизации с Autodesk.",
+    "notConfigured": "Параметры AUTODESK_CLIENT_ID и AUTODESK_CALLBACK_URL не настроены.",
+    "oauthNotConfigured": "OAuth Autodesk не настроен.",
+    "callbackMissing": "Не указаны данные обратного вызова OAuth Autodesk.",
+    "oauthStateInvalid": "Сеанс OAuth Autodesk недействителен.",
+    "oauthStateExpired": "Срок действия сеанса OAuth Autodesk истёк.",
+    "invalidJobPayload": "Некорректные данные задания синхронизации с Autodesk.",
+    "unavailableModules": "Недоступные модули: {{modules}}",
+    "mcpDisabled": "Подключение MCP отключено системным администратором.",
+    "mcpTokenRequired": "Требуется токен доступа API: Authorization: Bearer <token> (СОД → Моя учётная запись → Токены доступа API).",
+    "mcpPostOnly": "Этот сервер MCP не хранит состояние; поддерживается только POST.",
+    "hubNotFound": "Не найден хаб (hub) подключённого проекта Autodesk. Убедитесь, что учётная запись, выполняющая авторизацию, имеет доступ к проекту.",
+    "noStoredContent": "В этой версии Autodesk нет содержимого для скачивания (например, облачной модели совместной работы).",
+    "noDownloadUrl": "Autodesk не вернул адрес для скачивания.",
+    "downloadFailed": "Не удалось скачать файл из Autodesk (HTTP {{status}})."
   },
   "entities": {
-    "connection": ""
+    "connection": "Подключение Autodesk"
   },
   "files": {
-    "alreadyQueued": "",
-    "requesterInactive": "",
-    "versionMismatch": "",
-    "folderGone": "",
-    "versionComment": "",
-    "browseFailed": ""
+    "alreadyQueued": "Этот файл уже поставлен в очередь на импорт.",
+    "requesterInactive": "Пользователь, запустивший импорт, больше не активен.",
+    "versionMismatch": "Версия Autodesk не относится к выбранному файлу.",
+    "folderGone": "Целевой папки больше не существует.",
+    "versionComment": "Autodesk Docs: {{path}} (v{{version}})",
+    "browseFailed": "Не удалось прочитать Autodesk Docs (HTTP {{status}}): {{detail}}"
   },
   "catalog": {
-    "failed": ""
+    "failed": "Не удалось получить список проектов ACC (HTTP {{status}})."
   },
   "records": {
-    "syncing": ""
+    "syncing": "Выполняется синхронизация записей; повторите попытку после её завершения."
   }
 }

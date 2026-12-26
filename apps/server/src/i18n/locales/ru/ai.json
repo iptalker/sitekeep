@@ -1,67 +1,67 @@
 {
   "errors": {
-    "aiOff": "",
-    "aiProjectOff": "",
-    "noProvider": "",
-    "promptCaptured": "",
-    "noEmbeddingsHere": "",
-    "candidateInvalid": "",
-    "hostEmpty": "",
-    "hostInvalidRange": "",
-    "hostInvalidName": "",
-    "clientLocalOnly": "",
-    "clientProjectNoExternal": "",
-    "adminOnly": "",
-    "urlScheme": "",
-    "writeTokensDisabled": "",
-    "summaryFailed": ""
+    "aiOff": "ИИ отключён системным администратором.",
+    "aiProjectOff": "ИИ отключён в этом проекте.",
+    "noProvider": "Поставщик ИИ не настроен (Администрирование → ИИ и MCP).",
+    "promptCaptured": "Запрос сохранён (модель не вызывалась).",
+    "noEmbeddingsHere": "На этом пути нет эмбеддингов.",
+    "candidateInvalid": "Ответ не прошёл проверку приложения.",
+    "hostEmpty": "Пустая запись.",
+    "hostInvalidRange": "Недопустимый диапазон IP: {{entry}}",
+    "hostInvalidName": "Недопустимое имя узла: {{entry}}",
+    "clientLocalOnly": "Полностью локальный режим: содержимое проекта нельзя передать подключённому ИИ-клиенту (Claude, ChatGPT…). Администратор может включить настройку «Разрешить внешние ИИ-клиенты».",
+    "clientProjectNoExternal": "В этом проекте внешний ИИ запрещён; содержимое проекта нельзя передать подключённому ИИ-клиенту (Claude, ChatGPT…).",
+    "adminOnly": "Для этого действия нужны права системного администратора.",
+    "urlScheme": "Адрес должен начинаться с http:// или https://.",
+    "writeTokensDisabled": "Системный администратор отключил токены доступа с правом записи.",
+    "summaryFailed": "Не удалось создать сводку."
   },
   "messages": {
-    "invalidAddress": "",
-    "aiOffSystem": "",
-    "aiOffProject": "",
-    "noProviderSelected": "",
-    "localOnlySelectedExternal": "",
-    "projectNoExternal": "",
-    "systemNoExternal": "",
-    "queueClient": "",
-    "aiClient": "",
-    "noAnswer": ""
+    "invalidAddress": "недопустимый адрес",
+    "aiOffSystem": "ИИ отключён на уровне системы.",
+    "aiOffProject": "ИИ отключён в этом проекте.",
+    "noProviderSelected": "Поставщик не выбран.",
+    "localOnlySelectedExternal": "Полностью локальный режим: выбранный поставщик находится вне сети.",
+    "projectNoExternal": "Проект не разрешает внешних поставщиков.",
+    "systemNoExternal": "Системный режим не разрешает внешних поставщиков.",
+    "queueClient": "{{client}} (очередь заданий)",
+    "aiClient": "ИИ-клиент",
+    "noAnswer": "Не удалось ответить на этот вопрос в пределах лимита шагов. Попробуйте сузить вопрос (например, указать папку, дисциплину или статус)."
   },
   "entities": {
-    "question": "",
-    "task": "",
-    "provider": ""
+    "question": "Вопрос",
+    "task": "Задача",
+    "provider": "Поставщик"
   },
   "steps": {
-    "reading": "",
-    "tool": "",
-    "fetching": "",
-    "writing": "",
-    "evaluating": "",
-    "refusedTool": ""
+    "reading": "Читаю вопрос…",
+    "tool": "Инструмент: {{tool}}…",
+    "fetching": "Получаю данные…",
+    "writing": "Формулирую ответ…",
+    "evaluating": "Оцениваю результаты…",
+    "refusedTool": "Отклонён инструмент: {{tool}}"
   },
   "summary": {
-    "today": ""
+    "today": "Сводка страницы «Сегодня»"
   },
   "notifications": {
-    "taskDone": "",
-    "taskDoneBy": ""
+    "taskDone": "Задача ИИ выполнена: {{label}}",
+    "taskDoneBy": "Задача ИИ выполнена ({{client}}): {{label}}"
   },
   "features": {
-    "reportGenerate": "",
-    "reportRepair": "",
-    "formFlow": "",
-    "formFieldsNaming": "",
-    "formTemplateFromText": "",
-    "letterTranslate": "",
-    "docCompareSummary": "",
-    "modelAsk": "",
-    "ask": "",
-    "minutesActions": "",
-    "rfiDraft": "",
-    "todaySummary": "",
-    "recordFromFile": "",
-    "paramChange": ""
+    "reportGenerate": "Создать панель мониторинга отчётов",
+    "reportRepair": "Исправить запрос отчёта",
+    "formFlow": "Маршрут согласования формы (по описанию)",
+    "formFieldsNaming": "Названия полей PDF-формы",
+    "formTemplateFromText": "Шаблон формы по описанию",
+    "letterTranslate": "Перевод письма",
+    "docCompareSummary": "Сводка сравнения документов",
+    "modelAsk": "Вопрос к модели",
+    "ask": "Спросить",
+    "minutesActions": "Извлечь поручения из протокола",
+    "rfiDraft": "Черновик RFI",
+    "todaySummary": "Сводка за сегодня",
+    "recordFromFile": "Черновик записи из файла",
+    "paramChange": "Изменение параметра (по описанию)"
   }
 }
