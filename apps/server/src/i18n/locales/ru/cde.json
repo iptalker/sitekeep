@@ -1,131 +1,131 @@
 {
   "errors": {
-    "archiveFolderUnknown": "",
-    "namingStandardUnknown": "",
-    "duplicateTransition": "",
-    "sameState": "",
-    "workflowOnlyForReview": "",
-    "workflowUnknown": ""
+    "archiveFolderUnknown": "Папка архива не принадлежит этому проекту.",
+    "namingStandardUnknown": "Стандарта именования нет среди стандартов этого проекта.",
+    "duplicateTransition": "Переход {{transition}} указан более одного раза.",
+    "sameState": "Переход {{transition}} не меняет состояние.",
+    "workflowOnlyForReview": "Переход {{transition}}: рабочий процесс можно назначить только переходу проверки.",
+    "workflowUnknown": "В переходе указан рабочий процесс, которого нет среди рабочих процессов этого проекта."
   },
   "documentCode": {
-    "taken": "",
-    "renameLocked": "",
-    "renameReasonRequired": ""
+    "taken": "Код документа {{code}} уже используется другим документом: {{path}}. Укажите другой код или загрузите новую версию того документа.",
+    "renameLocked": "У этого документа есть копия в состоянии общего доступа ({{path}}); его имя больше нельзя изменить. Администратор проекта может переименовать его с указанием причины.",
+    "renameReasonRequired": "Для переименования документа в общем доступе нужно указать причину."
   },
   "teams": {
     "errors": {
-      "reasonRequired": "",
-      "notWip": ""
+      "reasonRequired": "Это папка этапа «В работе» группы по задаче «{{team}}». Право доступа для человека вне группы — исключение: укажите причину.",
+      "notWip": "Владельцем папки может быть группа по задаче, только если папка находится в состоянии «В работе»."
     },
     "entities": {
-      "team": ""
+      "team": "Группа по задаче"
     }
   },
   "codes": {
     "errors": {
-      "suitabilityUnknown": "",
-      "suitabilityState": "",
-      "revisionFormat": "",
-      "revisionState": "",
-      "reasonRequired": "",
-      "adminRequired": "",
-      "noEditPermission": ""
+      "suitabilityUnknown": "Кода пригодности {{value}} нет среди кодов этого проекта ({{scheme}}). Здесь допускаются: {{allowed}}.",
+      "suitabilityState": "Код пригодности {{value}} нельзя использовать в состоянии {{state}}. Здесь допускаются: {{allowed}}.",
+      "revisionFormat": "Редакция {{value}} не соответствует схеме редакций проекта ({{scheme}}). Здесь ожидается: {{allowed}}.",
+      "revisionState": "Редакцию {{value}} нельзя использовать в состоянии {{state}}. Здесь ожидается: {{allowed}}.",
+      "reasonRequired": "Для изменения кодов версии в состоянии {{state}} нужна причина.",
+      "adminRequired": "Менять коды версии в состоянии {{state}} могут только администраторы проекта.",
+      "noEditPermission": "Чтобы изменить коды этой версии, нужно право редактирования папки."
     },
     "states": {
-      "wip": "",
-      "shared": "",
-      "published": "",
-      "archived": "",
-      "none": ""
+      "wip": "В работе",
+      "shared": "Общий доступ",
+      "published": "Опубликовано",
+      "archived": "Архив",
+      "none": "папка без состояния"
     },
     "schemes": {
-      "iso_uk_na": "",
-      "legacy_r": "",
-      "custom": "",
-      "letter_rev": ""
+      "iso_uk_na": "ISO 19650 UK NA",
+      "legacy_r": "прежний формат R00",
+      "custom": "пользовательская",
+      "letter_rev": "буквенные редакции"
     },
     "fields": {
-      "suitability": "",
-      "revision": ""
+      "suitability": "Пригодность",
+      "revision": "Редакция"
     }
   },
   "transitions": {
-    "uploadNeedsReview": "",
-    "uploadForbidden": "",
-    "moveNeedsReview": "",
-    "moveAutomatic": "",
-    "moveForbidden": "",
-    "leaveForbidden": "",
-    "reasonRequired": "",
-    "namedWorkflow": "",
-    "anyReview": "",
-    "reviewNotAllowed": "",
-    "reviewWrongWorkflow": "",
-    "overrideReasonRequired": "",
-    "overrideSameFolder": ""
+    "uploadNeedsReview": "Файлы нельзя записывать напрямую в {{state}}: по правилам ISO 19650 проекта они попадают туда из {{from}} через {{workflow}}. Загрузите файл в состояние «В работе» и отправьте его на проверку.",
+    "uploadForbidden": "По правилам ISO 19650 проекта файлы нельзя записывать напрямую в {{state}}.",
+    "moveNeedsReview": "Документ переходит из {{from}} в {{to}} только через {{workflow}}, а не перемещением.",
+    "moveAutomatic": "Переход из {{from}} в {{to}} выполняет только система.",
+    "moveForbidden": "Правила ISO 19650 проекта не разрешают переводить документ из {{from}} в {{to}}.",
+    "leaveForbidden": "Документ в состоянии {{from}} нельзя вывести за пределы состояний СОД.",
+    "reasonRequired": "Для этого перехода нужна причина.",
+    "namedWorkflow": "рабочий процесс проверки «{{name}}»",
+    "anyReview": "проведённая проверка с положительным результатом",
+    "reviewNotAllowed": "Правила ISO 19650 проекта не разрешают проверку с переходом из {{from}} в {{to}}.",
+    "reviewWrongWorkflow": "Для перехода из {{from}} в {{to}} правила ISO 19650 требуют {{workflow}}; выберите этот рабочий процесс.",
+    "overrideReasonRequired": "Для перевода в обход правил нужна причина.",
+    "overrideSameFolder": "Файл уже находится в этой папке."
   },
   "notifications": {
-    "returned": "",
+    "returned": "{{name}} возвращено проверкой {{review}}",
     "outcome": {
-      "rejected": "",
-      "revise": ""
+      "rejected": "Отклонено. Документ возвращён в состояние «В работе» с кодом пригодности S0.",
+      "revise": "Доработать и подать повторно. Документ возвращён в состояние «В работе» с кодом пригодности S0."
     }
   },
   "deliveryPlan": {
     "entities": {
-      "milestone": "",
-      "deliverable": "",
-      "team": ""
+      "milestone": "Веха",
+      "deliverable": "Планируемая поставка",
+      "team": "Группа по задаче"
     },
     "errors": {
-      "notAllowed": "",
-      "noTeam": "",
-      "codeRequired": "",
-      "titleRequired": "",
-      "codeTaken": "",
-      "codeNaming": "",
-      "dueOrder": "",
-      "milestoneUnknown": "",
-      "milestoneTaken": "",
-      "suitabilityUnknown": "",
-      "revisionUnknown": "",
-      "leadNotMember": "",
-      "fileType": "",
-      "fileUnreadable": "",
-      "noCodeColumn": "",
-      "empty": "",
-      "tooManyRows": "",
-      "rowTeamUnknown": "",
-      "rowDate": "",
-      "rowTarget": "",
-      "rowDuplicate": ""
+      "notAllowed": "Менять план поставки группы по задаче «{{team}}» могут только администраторы проекта и ведущий этой группы.",
+      "noTeam": "Выберите группу по задаче, ответственную за поставку.",
+      "codeRequired": "Укажите планируемый код документа.",
+      "titleRequired": "Укажите название поставки.",
+      "codeTaken": "Код документа {{code}} уже запланирован в этом проекте.",
+      "codeNaming": "Код документа {{code}} не соответствует стандарту именования «{{standard}}»: {{errors}}",
+      "dueOrder": "Срок для состояния «Опубликовано» ({{published}}) раньше срока для состояния «Общий доступ» ({{shared}}).",
+      "milestoneUnknown": "Такой вехи в этом проекте нет.",
+      "milestoneTaken": "Веха с названием «{{name}}» уже существует.",
+      "suitabilityUnknown": "Кода пригодности {{value}} нет среди кодов этого проекта.",
+      "revisionUnknown": "Редакция {{value}} не соответствует схеме редакций проекта.",
+      "leadNotMember": "Ведущий должен быть участником группы по задаче.",
+      "fileType": "Выберите файл Excel (.xlsx) или CSV.",
+      "fileUnreadable": "Не удалось прочитать файл как электронную таблицу.",
+      "noCodeColumn": "В первой строке должен быть столбец для кода документа («Document Code»).",
+      "empty": "В файле нет строк под заголовком.",
+      "tooManyRows": "В файле больше {{max}} строк.",
+      "rowTeamUnknown": "Группы по задаче «{{team}}» нет в этом проекте.",
+      "rowDate": "{{column}}: «{{value}}» не является датой (используйте YYYY-MM-DD или DD.MM.YYYY).",
+      "rowTarget": "{{milestone}}: {{error}}",
+      "rowDuplicate": "Код документа {{code}} указан в файле более одного раза."
     },
     "columns": {
-      "code": "",
-      "title": "",
-      "team": "",
-      "discipline": "",
-      "docType": "",
-      "dueShared": "",
-      "duePublished": "",
-      "notes": "",
-      "status": "",
-      "late": "",
-      "document": ""
+      "code": "Код документа",
+      "title": "Название",
+      "team": "Группа по задаче",
+      "discipline": "Дисциплина",
+      "docType": "Тип",
+      "dueShared": "Срок общего доступа",
+      "duePublished": "Срок публикации",
+      "notes": "Примечания",
+      "status": "Статус",
+      "late": "Просрочено",
+      "document": "Документ"
     },
     "statuses": {
-      "not_started": "",
-      "wip": "",
-      "shared": "",
-      "published": ""
+      "not_started": "Не начато",
+      "wip": "В работе",
+      "shared": "Общий доступ",
+      "published": "Опубликовано"
     },
     "late": {
-      "shared": "",
-      "published": ""
+      "shared": "Не открыто для общего доступа к сроку",
+      "published": "Не опубликовано к сроку"
     },
-    "sheetName": "",
-    "fileName": "",
-    "milestonesSheet": "",
-    "noTeam": ""
+    "sheetName": "План поставки информации",
+    "fileName": "план-поставки-информации",
+    "milestonesSheet": "Вехи",
+    "noTeam": "(без группы)"
   }
 }
