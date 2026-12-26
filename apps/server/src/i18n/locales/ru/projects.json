@@ -1,60 +1,66 @@
 {
   "entities": {
-    "project": "",
-    "userCreateFirst": "",
-    "role": "",
-    "member": "",
-    "template": "",
-    "namedFolder": ""
+    "project": "Проект",
+    "userCreateFirst": "Пользователь (сначала пользователя должен создать системный администратор)",
+    "role": "Роль",
+    "member": "Участник",
+    "template": "Шаблон",
+    "namedFolder": "Папка «{{name}}»"
   },
   "errors": {
-    "createAdminOnly": "",
-    "deleteAdminOnly": "",
-    "cannotRemoveSelf": "",
-    "codeTaken": "",
-    "templateRequired": "",
-    "invalidFolderName": "",
-    "roleNotInTemplate": "",
-    "companyNotFound": "",
-    "companyNotInProject": "",
-    "companyInUse": "",
-    "companyCodeTaken": "",
-    "adminOnly": "",
-    "templateNameTaken": "",
-    "menuHidden": "",
-    "menuReadOnly": "",
-    "menuAlwaysOn": "",
-    "menuUnknownRole": ""
+    "createAdminOnly": "Создавать проект может только системный администратор.",
+    "deleteAdminOnly": "Удалять проект может только системный администратор.",
+    "cannotRemoveSelf": "Нельзя исключить себя из проекта.",
+    "codeTaken": "Код проекта «{{code}}» уже используется.",
+    "templateRequired": "Необходимо указать templateId или template.",
+    "invalidFolderName": "Недопустимое имя папки: «{{name}}».",
+    "roleNotInTemplate": "Роли «{{key}}» нет в шаблоне.",
+    "companyNotFound": "Одна из выбранных компаний не найдена.",
+    "companyNotInProject": "Компании нет в этом проекте. Компании в проект добавляет администратор проекта.",
+    "companyInUse": "Компания всё ещё используется в этом проекте (участники, роли, права доступа или записи).",
+    "companyCodeTaken": "Код {{code}} уже используется другой компанией. Выберите другой код или оставьте поле пустым.",
+    "adminOnly": "Для этого действия нужны права системного администратора.",
+    "templateNameTaken": "Шаблон с названием «{{name}}» уже есть в библиотеке.",
+    "menuHidden": "Этот раздел отключён для вашей роли в этом проекте. Попросите администратора проекта предоставить доступ.",
+    "menuReadOnly": "Ваша роль позволяет только просматривать этот раздел. Попросите администратора проекта внести изменения.",
+    "menuAlwaysOn": "Разделы «Сегодня», «Документы» и «Локации», а также настройки нельзя скрыть или ограничить.",
+    "menuUnknownRole": "Роль из таблицы прав доступа отсутствует в этом проекте. Обновите страницу и повторите попытку."
   },
   "warnings": {
-    "rolesWithoutCompany": "",
-    "attributeRuleWithoutCompany": "",
-    "stepWithoutCompany": "",
-    "copyFolderMissing": ""
+    "rolesWithoutCompany": "Роли без компании: {{roles}}. Права доступа к папкам и этапы рабочих процессов для этих ролей пропущены; их можно добавить вручную позже.",
+    "attributeRuleWithoutCompany": "У этапа «{{step}}» рабочего процесса «{{workflow}}» нет компании для назначения по атрибутам; правило пропущено.",
+    "stepWithoutCompany": "У этапа «{{step}}» рабочего процесса «{{workflow}}» нет компании; этап будет назначен администраторам проекта.",
+    "copyFolderMissing": "«{{workflow}}»: папка назначения «{{folder}}» для копирования не найдена в шаблоне; целевая папка останется пустой."
   },
   "export": {
-    "name": "",
-    "description": "",
-    "skippedGrants_one": "",
-    "skippedGrants_other": "",
-    "droppedAssignees_one": "",
-    "droppedAssignees_other": "",
-    "lostCopyFolders_one": "",
-    "lostCopyFolders_other": ""
+    "name": "{{name}} (шаблон)",
+    "description": "Структура проекта {{code}}; экспортировано {{date}}. Не содержит файлов и записей.",
+    "skippedGrants_one": "{{count}} право доступа к папке для отдельного человека не включено в шаблон (в шаблоне есть только роли компаний).",
+    "skippedGrants_few": "{{count}} права доступа к папке для отдельных людей не включены в шаблон (в шаблоне есть только роли компаний).",
+    "skippedGrants_many": "{{count}} прав доступа к папке для отдельных людей не включено в шаблон (в шаблоне есть только роли компаний).",
+    "skippedGrants_other": "{{count}} права доступа к папке для отдельного человека не включено в шаблон (в шаблоне есть только роли компаний).",
+    "droppedAssignees_one": "{{count}} назначение рабочего процесса человеку или команде не включено в шаблон.",
+    "droppedAssignees_few": "{{count}} назначения рабочего процесса человеку или команде не включены в шаблон.",
+    "droppedAssignees_many": "{{count}} назначений рабочего процесса человеку или команде не включено в шаблон.",
+    "droppedAssignees_other": "{{count}} назначения рабочего процесса человеку или команде не включено в шаблон.",
+    "lostCopyFolders_one": "Целевая папка для копирования не найдена у {{count}} рабочего процесса; в шаблоне целевая папка пуста.",
+    "lostCopyFolders_few": "Целевая папка для копирования не найдена у {{count}} рабочих процессов; в шаблоне целевая папка пуста.",
+    "lostCopyFolders_many": "Целевая папка для копирования не найдена у {{count}} рабочих процессов; в шаблоне целевая папка пуста.",
+    "lostCopyFolders_other": "Целевая папка для копирования не найдена у {{count}} рабочего процесса; в шаблоне целевая папка пуста."
   },
   "parts": {
-    "transmittalMissing": "",
-    "numberingRefused": "",
-    "transmittalAttributes": "",
-    "issueFields": ""
+    "transmittalMissing": "В проекте нет вида работ «Сопроводительное письмо»; настройки сопроводительных писем не применены.",
+    "numberingRefused": "Схема номера не применена: {{problem}}",
+    "transmittalAttributes": "Столбцы титульного листа сопроводительного письма фиксированы; список атрибутов шаблона не применён.",
+    "issueFields": "Пользовательские поля замечаний хранятся в настройках проекта; у замечаний пока нет пользовательских полей."
   },
   "seed": {
-    "rootFolder": "",
+    "rootFolder": "Файлы проекта",
     "isoFolders": {
-      "wip": "",
-      "shared": "",
-      "published": "",
-      "archived": ""
+      "wip": "01-WIP (В работе)",
+      "shared": "02-SHARED (Общий доступ)",
+      "published": "03-PUBLISHED (Опубликовано)",
+      "archived": "04-ARCHIVED (Архив)"
     }
   }
 }
