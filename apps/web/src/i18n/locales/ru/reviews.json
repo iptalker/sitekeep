@@ -1,0 +1,213 @@
+{
+  "chain": {
+    "due": ""
+  },
+  "list": {
+    "options": {
+      "allStatuses": "",
+      "allTemplates": "",
+      "allSteps": "",
+      "allInitiators": "",
+      "allFolders": "",
+      "allDueDates": ""
+    },
+    "actions": {
+      "newFromDocuments": "",
+      "report": ""
+    },
+    "empty": "",
+    "badges": {
+      "myTurn": "",
+      "overdue": ""
+    },
+    "columns": {
+      "number": "",
+      "step": "",
+      "startedBy": ""
+    },
+    "placeholder": "",
+    "emptyFiltered": "",
+    "emptyMine": "",
+    "views": {
+      "label": "",
+      "all": "",
+      "mine": ""
+    },
+    "fields": {
+      "template": "",
+      "step": "",
+      "initiator": "",
+      "folder": "",
+      "due": ""
+    },
+    "due": {
+      "overdue": "",
+      "week": "",
+      "none": ""
+    },
+    "chips": {
+      "search": "",
+      "field": ""
+    },
+    "emptyActions": {
+      "files": ""
+    }
+  },
+  "detail": {
+    "cancel": {
+      "title": "",
+      "message": ""
+    },
+    "actions": {
+      "cancel": "",
+      "reassign": "",
+      "returnStep": "",
+      "addFiles": ""
+    },
+    "approvedTo": "",
+    "marks": {
+      "title": "",
+      "empty": ""
+    },
+    "timeline": {
+      "title": "",
+      "system": ""
+    },
+    "returnStep": {
+      "title": "",
+      "message": ""
+    }
+  },
+  "behalf": {
+    "company": "",
+    "projectAdmins": "",
+    "team": "",
+    "deletedRole": "",
+    "onBehalfOf": "",
+    "delegated": ""
+  },
+  "actions": {
+    "stepN": "",
+    "start": "",
+    "submit": "",
+    "submitWithOutcome": "",
+    "stepCompleted": "",
+    "stepCompletedReturned_one": "",
+    "stepCompletedReturned_other": "",
+    "completed": "",
+    "cancel": "",
+    "reassign": "",
+    "note": "",
+    "returnStep": "",
+    "filesAdded_one": "",
+    "filesAdded_other": "",
+    "filesRemoved": ""
+  },
+  "steps": {
+    "badges": {
+      "done": "",
+      "current": ""
+    },
+    "stageDays_one": "",
+    "stageDays_other": "",
+    "required": "",
+    "days_one": "",
+    "days_other": "",
+    "submittedBy": ""
+  },
+  "files": {
+    "columns": {
+      "version": "",
+      "chain": "",
+      "copy": ""
+    },
+    "compareHint": "",
+    "badges": {
+      "returned": "",
+      "copied": ""
+    },
+    "errors": {
+      "unresolved": ""
+    }
+  },
+  "act": {
+    "title": "",
+    "instructions": "",
+    "instructionsWithAttributes": "",
+    "behalfHint": "",
+    "answeringFor": "",
+    "options": {
+      "applyToAll": "",
+      "choose": ""
+    },
+    "columns": {
+      "yourResult": "",
+      "note": ""
+    },
+    "returned": "",
+    "fileNotePlaceholder": "",
+    "commentPlaceholder": "",
+    "actions": {
+      "submit": ""
+    }
+  },
+  "reassign": {
+    "title": "",
+    "description": ""
+  },
+  "external": {
+    "number": "",
+    "readOnly": "",
+    "workflow": "",
+    "createdBy": "",
+    "approvedBy": "",
+    "finishedAt": "",
+    "next": "",
+    "steps": "",
+    "by": "",
+    "files": "",
+    "waiting": "",
+    "linked": "",
+    "linkedOther": "",
+    "linkedCopy": "",
+    "fileWaiting": ""
+  },
+  "workspace": {
+    "title": "",
+    "hint": "",
+    "open": "",
+    "close": "",
+    "left": "",
+    "right": "",
+    "none": "",
+    "syncScroll": "",
+    "noPreview": "",
+    "openViewer": "",
+    "cadUnavailable": "",
+    "download": "",
+    "tools": {
+      "none": "",
+      "stamp": "",
+      "cloud": "",
+      "text": ""
+    },
+    "stampKind": "",
+    "notePrompt": "",
+    "markups": {
+      "title": "",
+      "empty": "",
+      "release": "",
+      "released": "",
+      "delete": "",
+      "page": "",
+      "releaseTitle": "",
+      "releaseMessage": ""
+    },
+    "files": {
+      "remove": "",
+      "removeTitle": "",
+      "removeMessage": "",
+      "added": ""
+    }
+  }
+}

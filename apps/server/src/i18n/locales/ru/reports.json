@@ -1,0 +1,572 @@
+{
+  "datasets": {
+    "blank": {
+      "unassigned": ""
+    },
+    "files": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "id": "",
+        "name": "",
+        "extension": "",
+        "folder": "",
+        "folderPath": "",
+        "folderState": "",
+        "currentVersion": "",
+        "size": "",
+        "uploader": "",
+        "uploaderCompany": "",
+        "uploadedAt": "",
+        "createdBy": "",
+        "createdAt": "",
+        "securityClass": "",
+        "markupCount": "",
+        "issueCount": "",
+        "openIssueCount": ""
+      },
+      "hints": {
+        "extension": "",
+        "folderPath": "",
+        "size": "",
+        "securityClass": "",
+        "markupCount": "",
+        "issueCount": ""
+      },
+      "dynamicDescription": ""
+    },
+    "versions": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "fileId": "",
+        "file": "",
+        "extension": "",
+        "folderPath": "",
+        "folderState": "",
+        "version": "",
+        "isLatest": "",
+        "uploader": "",
+        "uploaderCompany": "",
+        "uploadedAt": "",
+        "size": "",
+        "derivativeStatus": ""
+      }
+    },
+    "markups": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "id": "",
+        "fileId": "",
+        "file": "",
+        "folderPath": "",
+        "folderState": "",
+        "version": "",
+        "isLatest": "",
+        "page": "",
+        "shapeCount": "",
+        "author": "",
+        "authorCompany": "",
+        "createdAt": "",
+        "updatedAt": "",
+        "status": "",
+        "fromReview": "",
+        "issueCount": "",
+        "openIssueCount": ""
+      },
+      "hints": {
+        "isLatest": "",
+        "status": "",
+        "fromReview": "",
+        "shapeCount": ""
+      }
+    },
+    "issues": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "number": "",
+        "title": "",
+        "status": "",
+        "isOpen": "",
+        "priority": "",
+        "type": "",
+        "assignee": "",
+        "assigneeCompany": "",
+        "createdBy": "",
+        "createdByCompany": "",
+        "dueDate": "",
+        "createdAt": "",
+        "updatedAt": "",
+        "overdue": "",
+        "daysOverdue": "",
+        "file": "",
+        "folderPath": ""
+      },
+      "hints": {
+        "isOpen": "",
+        "assigneeCompany": "",
+        "dueDate": "",
+        "overdue": "",
+        "daysOverdue": "",
+        "file": "",
+        "folderPath": ""
+      }
+    },
+    "activity": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "targetType": "",
+        "user": "",
+        "userCompany": "",
+        "at": "",
+        "action": ""
+      },
+      "hints": {
+        "targetType": "",
+        "action": ""
+      }
+    },
+    "members": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "name": "",
+        "company": "",
+        "projectAdmin": ""
+      }
+    },
+    "models": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "fileId": "",
+        "file": "",
+        "folderPath": "",
+        "version": "",
+        "isLatest": "",
+        "uploadedAt": "",
+        "uploader": "",
+        "uploaderCompany": "",
+        "derivativeStatus": "",
+        "schema": "",
+        "elementCount": "",
+        "ifcClass": "",
+        "classCount": ""
+      },
+      "hints": {
+        "schema": "",
+        "ifcClass": ""
+      }
+    },
+    "workCommon": {
+      "fields": {
+        "number": "",
+        "title": "",
+        "type": "",
+        "status": "",
+        "statusLabel": "",
+        "isOpen": "",
+        "fromCompany": "",
+        "toCompany": "",
+        "toCompanies": "",
+        "ballInCourt": "",
+        "assignee": "",
+        "assigneeCompany": "",
+        "createdBy": "",
+        "dueDate": "",
+        "overdue": "",
+        "daysOverdue": "",
+        "daysOpen": "",
+        "createdAt": "",
+        "sentAt": "",
+        "answeredAt": "",
+        "closedAt": "",
+        "replyRequired": "",
+        "awaitingReply": "",
+        "deliveryChannel": "",
+        "deliveryStatus": "",
+        "mailSent": "",
+        "letterLanguage": "",
+        "discipline": ""
+      },
+      "hints": {
+        "isOpen": "",
+        "toCompany": "",
+        "toCompanies": "",
+        "ballInCourt": "",
+        "dueDate": "",
+        "overdue": "",
+        "daysOverdue": "",
+        "daysOpen": "",
+        "awaitingReply": "",
+        "discipline": "",
+        "status": ""
+      }
+    },
+    "works": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "category": "",
+        "parent": ""
+      },
+      "hints": {
+        "parent": ""
+      }
+    },
+    "correspondence": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "title": "",
+        "direction": "",
+        "counterparty": "",
+        "letterDate": ""
+      },
+      "hints": {
+        "counterparty": ""
+      }
+    },
+    "rfis": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "title": "",
+        "answered": "",
+        "rfiCategory": "",
+        "priority": "",
+        "costImpact": "",
+        "scheduleImpact": "",
+        "submittedAt": "",
+        "revisionCount": ""
+      },
+      "hints": {
+        "rfiCategory": "",
+        "priority": "",
+        "costImpact": "",
+        "scheduleImpact": ""
+      }
+    },
+    "submittals": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "sectionCode": "",
+        "sectionTitle": "",
+        "kind": "",
+        "package": "",
+        "rev": "",
+        "outcome": "",
+        "outcomeLabel": "",
+        "decided": "",
+        "submittedAt": "",
+        "decidedAt": "",
+        "reviewDays": ""
+      },
+      "hints": {
+        "sectionCode": "",
+        "package": "",
+        "rev": "",
+        "submittedAt": "",
+        "reviewDays": "",
+        "outcome": ""
+      }
+    },
+    "meetings": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "kind": "",
+        "date": "",
+        "place": "",
+        "attendeeCount": "",
+        "presentCount": "",
+        "minutesItemCount": "",
+        "actionCount": "",
+        "openActionCount": ""
+      },
+      "hints": {
+        "kind": ""
+      }
+    },
+    "actions": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "title": "",
+        "assignee": "",
+        "responsibleCompany": "",
+        "meeting": "",
+        "meetingTitle": "",
+        "meetingDate": ""
+      }
+    },
+    "transmittals": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "purpose": "",
+        "received": "",
+        "receivedAt": "",
+        "fileCount": ""
+      },
+      "hints": {
+        "received": "",
+        "receivedAt": ""
+      }
+    },
+    "reviews": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "number": "",
+        "name": "",
+        "code": "",
+        "workflow": "",
+        "status": "",
+        "isOpen": "",
+        "currentStep": "",
+        "stepNo": "",
+        "stepCount": "",
+        "stepDueAt": "",
+        "overdue": "",
+        "daysInStep": "",
+        "totalDays": "",
+        "fileCount": "",
+        "approvedCount": "",
+        "reviseCount": "",
+        "rejectedCount": "",
+        "targetFolder": "",
+        "gated": "",
+        "startedBy": "",
+        "startedByCompany": "",
+        "startedAt": "",
+        "completedAt": ""
+      },
+      "hints": {
+        "currentStep": "",
+        "stepNo": "",
+        "overdue": "",
+        "totalDays": "",
+        "gated": ""
+      }
+    },
+    "reviewFiles": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "review": "",
+        "reviewName": "",
+        "reviewStatus": "",
+        "file": "",
+        "extension": "",
+        "folderPath": "",
+        "version": "",
+        "outcome": "",
+        "outcomeLabel": "",
+        "decided": "",
+        "decidedAt": "",
+        "stoppedAtStep": "",
+        "copied": ""
+      },
+      "hints": {
+        "outcomeLabel": "",
+        "stoppedAtStep": "",
+        "outcome": ""
+      }
+    },
+    "workflowSteps": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "subjectType": "",
+        "subject": "",
+        "workflow": "",
+        "stepNo": "",
+        "stepName": "",
+        "responsible": "",
+        "responsibleCompany": "",
+        "status": "",
+        "outcome": "",
+        "startedAt": "",
+        "endedAt": "",
+        "days": "",
+        "dueAt": "",
+        "late": "",
+        "onBehalfOf": ""
+      },
+      "hints": {
+        "subject": "",
+        "stepNo": "",
+        "responsible": "",
+        "endedAt": "",
+        "days": "",
+        "late": "",
+        "onBehalfOf": ""
+      },
+      "values": {
+        "onBehalfOf": ""
+      }
+    },
+    "locations": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "name": "",
+        "code": "",
+        "type": "",
+        "path": "",
+        "level": "",
+        "parent": "",
+        "kmStart": "",
+        "kmEnd": "",
+        "formCount": "",
+        "openFormCount": "",
+        "failedItemCount": "",
+        "issueCount": "",
+        "openIssueCount": ""
+      },
+      "hints": {
+        "type": "",
+        "level": "",
+        "failedItemCount": ""
+      }
+    },
+    "docComparisons": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "file": "",
+        "extension": "",
+        "folderPath": "",
+        "fromVersion": "",
+        "toVersion": "",
+        "fromRevision": "",
+        "toRevision": "",
+        "status": "",
+        "identical": "",
+        "contentChanged": "",
+        "pagesChanged": "",
+        "added": "",
+        "removed": "",
+        "changed": "",
+        "antetChanges": "",
+        "warningCount": "",
+        "hasWarnings": "",
+        "warnings": "",
+        "createdBy": "",
+        "createdAt": ""
+      },
+      "hints": {
+        "contentChanged": "",
+        "antetChanges": "",
+        "warningCount": ""
+      }
+    },
+    "specRegisters": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "file": "",
+        "version": "",
+        "sectionCode": "",
+        "sectionTitle": "",
+        "description": "",
+        "kind": "",
+        "discipline": "",
+        "page": "",
+        "excluded": "",
+        "usedAi": "",
+        "updatedAt": ""
+      },
+      "hints": {
+        "description": ""
+      }
+    }
+  },
+  "values": {
+    "subject": {
+      "review": "",
+      "rfi": "",
+      "submittal": "",
+      "form": "",
+      "work": ""
+    },
+    "stepStatus": {
+      "running": "",
+      "done": "",
+      "cancelled": ""
+    },
+    "compareStatus": {
+      "running": "",
+      "done": "",
+      "failed": ""
+    },
+    "direction": {
+      "gelen": "",
+      "giden": ""
+    },
+    "specDiscipline": {
+      "MIM": "",
+      "INS": "",
+      "GEO": "",
+      "MEK": "",
+      "ELK": "",
+      "ALT": "",
+      "PEY": "",
+      "GNL": ""
+    },
+    "specKind": {
+      "MOS": "",
+      "NUM": "",
+      "UCZ": "",
+      "YB": "",
+      "IP": "",
+      "ISG": "",
+      "TR": "",
+      "PMR": "",
+      "KS": "",
+      "IKOF": "",
+      "BAS": "",
+      "MKF": ""
+    }
+  },
+  "errors": {
+    "queryProblem": ""
+  },
+  "messages": {
+    "invalidSavedQuery": ""
+  },
+  "validation": {
+    "at": "",
+    "unknownField": "",
+    "unknownFieldSimilar": "",
+    "unknownFieldBrief": "",
+    "unknownFieldSimilarBrief": "",
+    "inNeedsArray": "",
+    "betweenNeedsPair": "",
+    "isNullNeedsBoolean": "",
+    "singleValue": "",
+    "valueMissing": "",
+    "containsNeedsText": "",
+    "notOnBoolean": "",
+    "bucketNeedsDate": "",
+    "fieldRequired": "",
+    "needsNumber": "",
+    "needsNumberOrDate": "",
+    "duplicateOutput": "",
+    "notAnOutput": "",
+    "unknownDataset": "",
+    "adminOnly": ""
+  },
+  "entities": {
+    "dataset": ""
+  },
+  "lists": {
+    "yes": "",
+    "no": ""
+  }
+}

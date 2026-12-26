@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "invalidTime": ""
+  },
+  "csv": {
+    "columns": {
+      "id": "",
+      "time": "",
+      "project": "",
+      "user": "",
+      "action": "",
+      "targetType": "",
+      "targetId": "",
+      "target": "",
+      "ip": "",
+      "userAgent": "",
+      "details": "",
+      "hash": ""
+    },
+    "personalRemoved": {
+      "retention": "",
+      "erased": ""
+    }
+  }
+}

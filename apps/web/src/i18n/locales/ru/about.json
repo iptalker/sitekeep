@@ -1,0 +1,37 @@
+{
+  "title": "",
+  "fields": {
+    "product": "",
+    "version": "",
+    "licence": ""
+  },
+  "developmentBuild": "",
+  "developmentCommit": "",
+  "licence": {
+    "agpl": "",
+    "enterprise": ""
+  },
+  "source": {
+    "heading": "",
+    "description": "",
+    "actions": {
+      "open": ""
+    }
+  },
+  "notices": {
+    "heading": "",
+    "description": "",
+    "actions": {
+      "show": ""
+    },
+    "errors": {
+      "load": ""
+    }
+  },
+  "trademark": "",
+  "actions": {
+    "trademarkPolicy": "",
+    "backToSignIn": "",
+    "backToAbout": ""
+  }
+}

@@ -1,0 +1,1463 @@
+{
+  "newFolder": {
+    "title": "",
+    "fields": {
+      "name": ""
+    },
+    "hint": ""
+  },
+  "more": {
+    "actions": {
+      "select": "",
+      "newFolder": "",
+      "permissions": "",
+      "settings": "",
+      "columnFilters": "",
+      "filter": "",
+      "inFolder": "",
+      "autodesk": "",
+      "report": "",
+      "spec": ""
+    },
+    "status": {
+      "offline": ""
+    }
+  },
+  "compare": {
+    "ai": {
+      "goToPage": "",
+      "pageShort": "",
+      "createIssue": "",
+      "heading": "",
+      "rewriteHint": "",
+      "actions": {
+        "rewrite": ""
+      },
+      "comparingText": "",
+      "errors": {
+        "failed": "",
+        "summaryFailed": ""
+      },
+      "preparing": "",
+      "keepWorking": "",
+      "disclaimer": "",
+      "ruleBasedUnavailable": "",
+      "off": "",
+      "errorFallback": "",
+      "ruleBasedQuick": ""
+    },
+    "regions": {
+      "badges": {
+        "newPage": "",
+        "deletedPage": ""
+      },
+      "page": "",
+      "item": "",
+      "createIssue": "",
+      "actions": {
+        "showAll": ""
+      }
+    },
+    "text": {
+      "antetHeading": "",
+      "headings": {
+        "pdf": "",
+        "docx": "",
+        "text": "",
+        "cells": ""
+      },
+      "totals": "",
+      "identical": "",
+      "noDiff": "",
+      "sheetTotals": "",
+      "row": "",
+      "moreRows_one": "",
+      "moreRows_other": "",
+      "text": "",
+      "pageTotals": "",
+      "antetTag": "",
+      "moreChanges_one": "",
+      "moreChanges_other": ""
+    },
+    "errors": {
+      "noPrevious": "",
+      "pdf": ""
+    },
+    "header": {
+      "revisions": "",
+      "currentVersion": "",
+      "backToFolder": "",
+      "old": "",
+      "oldVersion": "",
+      "swap": "",
+      "new": "",
+      "newVersion": "",
+      "otherFileHint": "",
+      "actions": {
+        "otherFile": ""
+      },
+      "otherFile": "",
+      "chooseFile": ""
+    },
+    "stage": {
+      "regionTitle": "",
+      "pageOnlyNew": "",
+      "pageRemoved": "",
+      "previousPage": "",
+      "nextPage": "",
+      "modes": {
+        "overlay": "",
+        "side": "",
+        "slider": ""
+      },
+      "zoomOut": "",
+      "zoomIn": "",
+      "actions": {
+        "fit": "",
+        "regions": ""
+      },
+      "regionsHint": "",
+      "alignHint": "",
+      "align": "",
+      "nudge": {
+        "left": "",
+        "up": "",
+        "down": "",
+        "right": ""
+      },
+      "resetAlign": "",
+      "same": "",
+      "loadingPdfs": "",
+      "oldVersion": "",
+      "newVersion": ""
+    }
+  },
+  "drawer": {
+    "actions": {
+      "download": "",
+      "open": "",
+      "compareRevision": "",
+      "openInModel": "",
+      "compareVersion": "",
+      "access": "",
+      "move": "",
+      "rename": "",
+      "delete": "",
+      "copy": "",
+      "saveAttributes": ""
+    },
+    "compareRevisionHint": "",
+    "accessHint": "",
+    "rename": "",
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "ifc": {
+      "heading": "",
+      "summary": "",
+      "converted": "",
+      "approximated_one": "",
+      "approximated_other": "",
+      "experimental": "",
+      "incomplete": "",
+      "took": "",
+      "peakMemory": "",
+      "waited": "",
+      "minutes": "",
+      "seconds": "",
+      "failedHeading": "",
+      "download": "",
+      "downloadHint": "",
+      "convertAgain": "",
+      "convertAgainHint": "",
+      "convertAgainQueued": "",
+      "retryFailed": "",
+      "retryFailedConfirm": "",
+      "retryFailedQueued_one": "",
+      "retryFailedQueued_other": ""
+    },
+    "otherAttributes": {
+      "heading": ""
+    },
+    "noAttributes": "",
+    "freeAttributeName": "",
+    "attributeValue": "",
+    "history": {
+      "heading": "",
+      "uploader": "",
+      "review": "",
+      "model": "",
+      "ifc": "",
+      "compareHint": ""
+    },
+    "favourite": {
+      "add": "",
+      "remove": ""
+    },
+    "promote": {
+      "action": "",
+      "title": "",
+      "hint": "",
+      "confirm": ""
+    }
+  },
+  "approval": {
+    "title": "",
+    "titleCopy": ""
+  },
+  "whoCanSee": {
+    "via": {
+      "user": "",
+      "company": "",
+      "role": "",
+      "projectAdmin": "",
+      "systemAdmin": ""
+    },
+    "titleFile": "",
+    "titleFolder": "",
+    "summary_one": "",
+    "summary_other": "",
+    "summaryWithHidden_one": "",
+    "summaryWithHidden_other": "",
+    "actions": {
+      "hideHidden": "",
+      "showHidden": ""
+    },
+    "systemAdminsNote": "",
+    "columns": {
+      "why": ""
+    },
+    "inactive": "",
+    "noCompany": "",
+    "canUpload": "",
+    "inheritedFrom": "",
+    "decisive": ""
+  },
+  "markupIssue": {
+    "defaultDescription": "",
+    "titleMarkup": "",
+    "titleVersion": "",
+    "createdMarkup": "",
+    "createdVersion": "",
+    "types": {
+      "design": "",
+      "coordination": "",
+      "site": "",
+      "quality": "",
+      "safety": "",
+      "other": ""
+    },
+    "willPublish": ""
+  },
+  "history": {
+    "label": "",
+    "compareVersions": "",
+    "showing_one": "",
+    "showing_other": "",
+    "selected": "",
+    "selectVersion": "",
+    "uploadedBy": "",
+    "unknownUser": "",
+    "versionActionsFor": "",
+    "versionActions": "",
+    "openInModel": "",
+    "downloadSource": "",
+    "comparePrevious": ""
+  },
+  "reportShortcut": {
+    "hintLists": "",
+    "hint": ""
+  },
+  "cards": {
+    "folderContents": ""
+  },
+  "startReview": {
+    "stageDays_one": "",
+    "stageDays_other": "",
+    "title": "",
+    "pinned_one": "",
+    "pinned_other": "",
+    "fields": {
+      "template": "",
+      "subject": "",
+      "name": "",
+      "note": "",
+      "target": "",
+      "pattern": ""
+    },
+    "noTemplates": "",
+    "namePlaceholder": "",
+    "number": "",
+    "options": {
+      "copy": "",
+      "fallback": ""
+    },
+    "notSelected": "",
+    "errors": {
+      "noUpload": ""
+    },
+    "patternPlaceholder": "",
+    "patternHelp": "",
+    "columns": {
+      "target": ""
+    },
+    "notCopied": "",
+    "missing": "",
+    "actions": {
+      "start": ""
+    },
+    "hints": {
+      "template": "",
+      "name": "",
+      "subject": "",
+      "note": "",
+      "copy": ""
+    }
+  },
+  "deleted": {
+    "ago": {
+      "now": "",
+      "minutes_one": "",
+      "minutes_other": "",
+      "hours_one": "",
+      "hours_other": "",
+      "days_one": "",
+      "days_other": ""
+    },
+    "newName": "",
+    "actions": {
+      "restore": "",
+      "purge": ""
+    },
+    "nameConflict": "",
+    "messages": {
+      "restorePartial_one": "",
+      "restorePartial_other": "",
+      "restoredOne": "",
+      "restored_one": "",
+      "restored_other": "",
+      "purgePartial_one": "",
+      "purgePartial_other": "",
+      "purgedOne": "",
+      "purged_one": "",
+      "purged_other": ""
+    },
+    "title": "",
+    "description": "",
+    "purgeNote": "",
+    "purgeAdminOnly": "",
+    "tabs": {
+      "folders": "",
+      "files": ""
+    },
+    "searchPlaceholder": "",
+    "searchLabel": "",
+    "selected": "",
+    "columns": {
+      "location": "",
+      "content": "",
+      "deletedBy": "",
+      "deletedAt": ""
+    },
+    "noMatch": "",
+    "empty": "",
+    "projectFiles": "",
+    "parentDeleted": "",
+    "folderDeleted": "",
+    "restoreHint": "",
+    "parentDeletedHint": "",
+    "folderDeletedHint": "",
+    "purgeLabel": "",
+    "purgeItem": "",
+    "purge": {
+      "confirmWord": "",
+      "title": "",
+      "folder": "",
+      "file": "",
+      "many_one": "",
+      "many_other": "",
+      "irreversible": "",
+      "more_one": "",
+      "more_other": "",
+      "typeToConfirm": ""
+    },
+    "restoredSuffix": ""
+  },
+  "shapes": {
+    "pen": "",
+    "rect": "",
+    "cloud": "",
+    "arrow": "",
+    "text": "",
+    "pin": "",
+    "highlight": "",
+    "polyline": "",
+    "stamp": "",
+    "measure": "",
+    "scale": ""
+  },
+  "docCompare": {
+    "messages": {
+      "markupsSaved": "",
+      "nothingToSave": "",
+      "noteAdded": ""
+    },
+    "actions": {
+      "openInViewer": "",
+      "openReview": "",
+      "saveMarkups": "",
+      "addToReview": ""
+    },
+    "issueTitle": "",
+    "issueDescriptionPage": "",
+    "issueDescription": "",
+    "findingPrevious": "",
+    "chooseVersions": "",
+    "saveMarkupsHint": "",
+    "noMarkupPermission": "",
+    "rebuildHint": "",
+    "preparing": "",
+    "inReview": "",
+    "checks": {
+      "heading": ""
+    },
+    "regionsHeading": "",
+    "analysis": "",
+    "visualRunning": "",
+    "noVisualDiff": "",
+    "analysedFirst": "",
+    "elapsed": "",
+    "steps": {
+      "reading": "",
+      "comparing": "",
+      "summary": ""
+    }
+  },
+  "viewer": {
+    "tools": {
+      "select": "",
+      "area": ""
+    },
+    "widths": {
+      "thin": "",
+      "medium": "",
+      "thick": ""
+    },
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "details": "",
+    "actions": {
+      "download": "",
+      "publish": "",
+      "createIssue": "",
+      "publishDrafts": "",
+      "issueOnVersion": "",
+      "details": "",
+      "fitWidth": "",
+      "takeoff": "",
+      "askRfi": "",
+      "finish": ""
+    },
+    "compareHint": "",
+    "oldVersion": "",
+    "noMarkupPermission": "",
+    "selected": {
+      "heading": ""
+    },
+    "status": {
+      "published": "",
+      "draft": ""
+    },
+    "markups": {
+      "heading": "",
+      "empty": "",
+      "emptyCanDraw": ""
+    },
+    "publishDraftsHint": "",
+    "links": {
+      "heading": "",
+      "empty": "",
+      "markup": "",
+      "version": ""
+    },
+    "page": "",
+    "colour": "",
+    "width": "",
+    "textPlaceholder": "",
+    "takeoffHint": "",
+    "stampKind": "",
+    "publishTitle": "",
+    "publishConfirm_one": "",
+    "publishConfirm_other": "",
+    "filter": {
+      "label": "",
+      "all": "",
+      "published": "",
+      "drafts": "",
+      "none": ""
+    },
+    "scale": {
+      "label": "",
+      "hint": "",
+      "none": "",
+      "current": "",
+      "calibrate": "",
+      "calibrateTitle": "",
+      "calibrateMessage": "",
+      "invalid": ""
+    }
+  },
+  "upload": {
+    "suggestion": {
+      "rev": "",
+      "error": "",
+      "label": "",
+      "alreadyValid": "",
+      "noName": "",
+      "noNameWithErrors": "",
+      "withAi": "",
+      "aiRejected": "",
+      "actions": {
+        "undo": "",
+        "details": ""
+      },
+      "fields": {
+        "name": ""
+      },
+      "alternatives": "",
+      "attributes": "",
+      "freeForm": ""
+    },
+    "errors": {
+      "failed": "",
+      "titleBlock": "",
+      "invalidName": ""
+    },
+    "title": "",
+    "standardRequired": "",
+    "noStandard": "",
+    "readingTitleBlocks": "",
+    "suggestionsFound_one": "",
+    "suggestionsFound_other": "",
+    "aiHint": "",
+    "status": {
+      "aiThinking": ""
+    },
+    "actions": {
+      "refineWithAi": "",
+      "applyAll": "",
+      "upload_one": "",
+      "upload_other": ""
+    },
+    "columns": {
+      "check": "",
+      "version": "",
+      "required": ""
+    },
+    "uploadedVersion": "",
+    "checking": "",
+    "newVersionHint": "",
+    "newVersion": "",
+    "newFile": "",
+    "attributes": {
+      "heading": "",
+      "help": "",
+      "choose": "",
+      "missingRequired": ""
+    },
+    "fields": {
+      "comment": ""
+    },
+    "commentPlaceholder": "",
+    "fix": {
+      "rename": "",
+      "renameFor": "",
+      "nameOf": ""
+    },
+    "newFolder": "",
+    "nameOk": "",
+    "requiredOk": "",
+    "suggestionsLimited": "",
+    "hints": {
+      "suitability": "",
+      "revision": "",
+      "comment": ""
+    }
+  },
+  "grid": {
+    "sortBy": "",
+    "actions": {
+      "sort": ""
+    },
+    "columnWidth": "",
+    "resizeHint": ""
+  },
+  "tree": {
+    "search": "",
+    "searchPlaceholder": "",
+    "showInTree": "",
+    "showInTreeFor": "",
+    "noMatch": "",
+    "more_one": "",
+    "more_other": ""
+  },
+  "picker": {
+    "search": "",
+    "searchPlaceholder": "",
+    "list": "",
+    "noMatch": "",
+    "more_one": "",
+    "more_other": ""
+  },
+  "columnsChooser": {
+    "reset": "",
+    "search": "",
+    "shown": "",
+    "orderHint": "",
+    "moveUp": "",
+    "moveDown": "",
+    "noMatch": "",
+    "resetToProject": "",
+    "resetToBuiltin": "",
+    "resetWidths": "",
+    "saveDefault": "",
+    "defaultSaved": "",
+    "clearDefault": "",
+    "defaultCleared": "",
+    "usingProjectDefault": "",
+    "export": "",
+    "exportHint": "",
+    "groups": {
+      "general": "",
+      "identity": "",
+      "coding": "",
+      "revision": "",
+      "antet": "",
+      "version": "",
+      "security": "",
+      "relations": "",
+      "attributes": ""
+    }
+  },
+  "bulk": {
+    "move_one": "",
+    "move_other": "",
+    "copy_one": "",
+    "copy_other": "",
+    "attributes_one": "",
+    "attributes_other": "",
+    "moveTitle_one": "",
+    "moveTitle_other": "",
+    "copyTitle_one": "",
+    "copyTitle_other": "",
+    "transferHint_one": "",
+    "transferHint_other": "",
+    "targetChosen": "",
+    "alreadyThere_one": "",
+    "alreadyThere_other": "",
+    "moveGo_one": "",
+    "moveGo_other": "",
+    "copyGo_one": "",
+    "copyGo_other": "",
+    "movedSummary": "",
+    "copiedSummary": "",
+    "attributesTitle_one": "",
+    "attributesTitle_other": "",
+    "noAttributes": "",
+    "attributesHint": "",
+    "fillDown": "",
+    "fillDownHint": "",
+    "savedPartial": "",
+    "saveFiles_one": "",
+    "saveFiles_other": "",
+    "notInFolder": ""
+  },
+  "selectItem": "",
+  "columns": {
+    "version": "",
+    "documentCode": "",
+    "extension": "",
+    "folderPath": "",
+    "codingFieldHint": "",
+    "revisionCode": "",
+    "suitabilityCode": "",
+    "cdeState": "",
+    "cdeStateHint": "",
+    "antetRevision": "",
+    "revisionWarnings": "",
+    "antetFieldHint": "",
+    "pageCount": "",
+    "versionComment": "",
+    "createdBy": "",
+    "createdAt": "",
+    "sha256": "",
+    "sha256Hint": "",
+    "sha256Copy": "",
+    "sha256Copied": "",
+    "securityClass": "",
+    "watermark": "",
+    "reviewNumber": "",
+    "reviewResult": "",
+    "reviewDate": "",
+    "derivative": "",
+    "derivativeHint": "",
+    "markups": "",
+    "markupsHint": "",
+    "issues": "",
+    "issuesHint": "",
+    "markupsTip": "",
+    "markupsTipDrafts": "",
+    "issuesTip": "",
+    "openInViewer": "",
+    "yes": "",
+    "no": "",
+    "inherited": ""
+  },
+  "autodesk": {
+    "externalSource": "",
+    "counts": "",
+    "lastSync": "",
+    "empty": "",
+    "emptyHint": "",
+    "columns": {
+      "typeVersion": "",
+      "modified": "",
+      "source": ""
+    },
+    "parentFolder": "",
+    "folderEmpty": "",
+    "cdeDocuments": "",
+    "openInAutodesk": "",
+    "readOnly": ""
+  },
+  "search": {
+    "title": {
+      "folder": "",
+      "all": "",
+      "folders": "",
+      "trash": ""
+    },
+    "titleNoQuery": {
+      "folder": "",
+      "all": "",
+      "folders": "",
+      "trash": ""
+    },
+    "count_one": "",
+    "count_other": "",
+    "actions": {
+      "close": "",
+      "edit": "",
+      "editFilters_one": "",
+      "editFilters_other": ""
+    },
+    "searching": "",
+    "foundInContent": "",
+    "page": "",
+    "match": {
+      "name": "",
+      "attribute": "",
+      "content": ""
+    },
+    "sort": {
+      "label": "",
+      "relevance": "",
+      "name": "",
+      "date": "",
+      "size": "",
+      "asc": "",
+      "desc": ""
+    },
+    "pager": {
+      "prev": "",
+      "next": "",
+      "range": ""
+    },
+    "deletedAt": "",
+    "snippet": "",
+    "ocr": "",
+    "ocrHint": "",
+    "otherFormats": ""
+  },
+  "description": {
+    "placeholder": "",
+    "errors": {
+      "saveFailedWith": "",
+      "saveFailed": ""
+    },
+    "edit": ""
+  },
+  "filters": {
+    "nameContains": "",
+    "descriptionContains": "",
+    "contains": ""
+  },
+  "derivative": {
+    "openAs": "",
+    "actions": {
+      "openModel": ""
+    },
+    "status": {
+      "failed": "",
+      "pending": "",
+      "processing": "",
+      "ready": ""
+    }
+  },
+  "page": {
+    "zipSearchName": "",
+    "bulkDelete": {
+      "partial": "",
+      "dialogTitle": "",
+      "body_one": "",
+      "body_other": "",
+      "more_one": "",
+      "more_other": "",
+      "foldersKept": "",
+      "confirmButton_one": "",
+      "confirmButton_other": ""
+    },
+    "treeWidth": "",
+    "showTree": "",
+    "hideTree": "",
+    "gatedHint": "",
+    "gatedHintBy": "",
+    "badges": {
+      "gated": ""
+    },
+    "yourLevel": "",
+    "actions": {
+      "startReview": "",
+      "deleteCount": "",
+      "chooseFiles": "",
+      "createTransmittal_one": "",
+      "createTransmittal_other": ""
+    },
+    "zipHint": "",
+    "deleteHint": "",
+    "search": {
+      "placeholderInFolder": "",
+      "placeholder": "",
+      "label": "",
+      "hint": "",
+      "goHint": "",
+      "goInFolder": "",
+      "goInProject": ""
+    },
+    "hints": {
+      "upload": "",
+      "uploadNotAllowed": "",
+      "review": ""
+    },
+    "empty": "",
+    "emptyPhoneCanUpload": "",
+    "emptyCanUpload": "",
+    "noFilterMatch": "",
+    "attributeInherited": "",
+    "attributeOwn": "",
+    "columns": {
+      "lastUploader": "",
+      "approval": ""
+    },
+    "virtual": {
+      "hintCanUpload": "",
+      "hint": "",
+      "createdOnFirstFile": "",
+      "createdOnFirstFileWithSub_one": "",
+      "createdOnFirstFileWithSub_other": "",
+      "actions": {
+        "createNow": ""
+      },
+      "note": "",
+      "noteWithSub_one": "",
+      "noteWithSub_other": "",
+      "errorTitle": ""
+    },
+    "fileActions": "",
+    "fileActionsFor": "",
+    "openVersionHistory": "",
+    "noTransmittalType": "",
+    "rowMenu": {
+      "details": "",
+      "versions": "",
+      "rename": "",
+      "share": "",
+      "copyLink": "",
+      "move": "",
+      "copy": "",
+      "attributes": ""
+    },
+    "upload": {
+      "files": "",
+      "folder": "",
+      "truncated": "",
+      "emptyFolder": ""
+    },
+    "linkCopied": "",
+    "emptyActions": {
+      "upload": "",
+      "newFolder": ""
+    }
+  },
+  "transfer": {
+    "moveTitle": "",
+    "copyTitle": "",
+    "hint": "",
+    "target": "",
+    "copyName": "",
+    "alreadyHere": "",
+    "actions": {
+      "move": ""
+    }
+  },
+  "pdfPages": {
+    "errors": {
+      "notFound": "",
+      "http": "",
+      "offline": ""
+    },
+    "loading": ""
+  },
+  "permissions": {
+    "errors": {
+      "lowerThanInherited": ""
+    },
+    "status": {
+      "ok": "",
+      "skipped_existing": ""
+    },
+    "roleOption_one": "",
+    "roleOption_other": "",
+    "title": "",
+    "help": "",
+    "columns": {
+      "who": "",
+      "level": ""
+    },
+    "inherited": "",
+    "subjects": {
+      "user": "",
+      "role": "",
+      "roleTeam": ""
+    },
+    "empty": "",
+    "addHeading": "",
+    "choose": "",
+    "noRoles": "",
+    "actions": {
+      "whoCanSee": ""
+    }
+  },
+  "folderSettings": {
+    "actions": {
+      "delete": ""
+    },
+    "deleteConfirm": "",
+    "title": "",
+    "fields": {
+      "state": "",
+      "standard": "",
+      "attributes": ""
+    },
+    "options": {
+      "inheritStandard": "",
+      "gate": "",
+      "noStandard": ""
+    },
+    "noStandards": "",
+    "gateHelp": "",
+    "gateInherited": "",
+    "noAttributes": "",
+    "badges": {
+      "inherited": ""
+    },
+    "namingHelpNone": "",
+    "namingHelpInherit": ""
+  },
+  "antet": {
+    "confidence": {
+      "ambiguousHint": "",
+      "label": "",
+      "ambiguous": ""
+    },
+    "sources": {
+      "antet": "",
+      "table": "",
+      "filename": "",
+      "attribute": ""
+    },
+    "heading": "",
+    "actions": {
+      "reread": "",
+      "revisionTable": "",
+      "rename": "",
+      "refineWithAi": "",
+      "fillAttributes": "",
+      "specAnalysis": "",
+      "buildRegister": "",
+      "analyseSpec": ""
+    },
+    "reading": "",
+    "errors": {
+      "readFailed": ""
+    },
+    "badges": {
+      "warning": "",
+      "info": ""
+    },
+    "fieldLabel": "",
+    "revision": "",
+    "nameMatches": "",
+    "suggestion": "",
+    "noName": "",
+    "aiResolved": "",
+    "attributesFromTitleBlock": "",
+    "status": {
+      "readingSpec": "",
+      "reading": ""
+    }
+  },
+  "modelCompare": {
+    "heading": "",
+    "close": "",
+    "kinds": {
+      "added": "",
+      "changed": "",
+      "removed": "",
+      "unchanged": ""
+    },
+    "options": {
+      "fade": "",
+      "ghost": ""
+    },
+    "upgrading": "",
+    "columns": {
+      "class": ""
+    },
+    "removedHint": "",
+    "unnamed": "",
+    "moreProps_one": "",
+    "moreProps_other": "",
+    "moreElements_one": "",
+    "moreElements_other": "",
+    "summary": {
+      "preparing": "",
+      "heading": "",
+      "aiModel": "",
+      "aiWriting": "",
+      "report": "",
+      "aiError": "",
+      "noChanges": "",
+      "showInModel": "",
+      "createIssue": "",
+      "actions": {
+        "issue": ""
+      },
+      "allGroups": ""
+    },
+    "dialog": {
+      "title": "",
+      "fields": {
+        "from": "",
+        "to": ""
+      },
+      "help": "",
+      "actions": {
+        "compare": ""
+      }
+    }
+  },
+  "versionDiff": {
+    "summaryHeading": "",
+    "ruleBased": "",
+    "running": "",
+    "failed": "",
+    "noStorey": "",
+    "truncated": "",
+    "empty": "",
+    "more": "",
+    "listHeading_one": "",
+    "listHeading_other": "",
+    "yes": "",
+    "no": "",
+    "kinds": {
+      "added": "",
+      "removed": "",
+      "changed": "",
+      "unchanged": ""
+    },
+    "status": {
+      "added": "",
+      "removed": "",
+      "changed": "",
+      "same": ""
+    },
+    "aspects": {
+      "layer": "",
+      "geometry": "",
+      "text": "",
+      "style": ""
+    },
+    "categories": {
+      "attribute": "",
+      "property": "",
+      "quantity": "",
+      "type": "",
+      "placement": "",
+      "geometry": ""
+    },
+    "props": {
+      "layer": "",
+      "geometry": "",
+      "text": "",
+      "color": "",
+      "linetype": "",
+      "lineweight": "",
+      "ltscale": "",
+      "visibility": "",
+      "trueColor": "",
+      "colorName": "",
+      "transparency": "",
+      "textStyle": "",
+      "class": "",
+      "name": "",
+      "storey": "",
+      "material": "",
+      "type": "",
+      "placement": "",
+      "other": ""
+    },
+    "layerProps": {
+      "color": "",
+      "linetype": "",
+      "lineweight": "",
+      "frozen": "",
+      "off": "",
+      "locked": "",
+      "plot": "",
+      "trueColor": ""
+    },
+    "columns": {
+      "kind": "",
+      "layer": "",
+      "class": "",
+      "storey": "",
+      "entityType": "",
+      "handle": "",
+      "element": "",
+      "entities": "",
+      "types": "",
+      "layerProps": "",
+      "changes": ""
+    },
+    "filters": {
+      "kind": "",
+      "allKinds": "",
+      "allLayers": "",
+      "allClasses": "",
+      "allTypes": "",
+      "allStoreys": "",
+      "aspect": "",
+      "allAspects": "",
+      "search": "",
+      "clear": ""
+    },
+    "export": {
+      "xlsx": "",
+      "csv": ""
+    },
+    "cad": {
+      "open": "",
+      "layersHeading": "",
+      "showLayer": "",
+      "showLayerHint": "",
+      "matchedByGeometry": "",
+      "highlightNote": ""
+    },
+    "model": {
+      "open": "",
+      "openHint": "",
+      "show": "",
+      "showHint": "",
+      "classesHeading": "",
+      "storeysHeading": "",
+      "noGeometry": "",
+      "notDetailed": ""
+    }
+  },
+  "searchPanel": {
+    "title": "",
+    "button": "",
+    "openHint": "",
+    "tabs": {
+      "search": "",
+      "saved": ""
+    },
+    "query": "",
+    "queryPlaceholder": "",
+    "parsed": "",
+    "syntax": {
+      "title": "",
+      "and": "",
+      "or": "",
+      "not": "",
+      "phrase": "",
+      "wildcard": "",
+      "minus": "",
+      "codes": ""
+    },
+    "scope": {
+      "title": "",
+      "folder": "",
+      "all": "",
+      "folders": "",
+      "subfolders": "",
+      "selectedCount_one": "",
+      "selectedCount_other": "",
+      "change": ""
+    },
+    "content": "",
+    "contentHint": "",
+    "trash": "",
+    "trashHint": "",
+    "group": "",
+    "groupHint": "",
+    "invalid": "",
+    "invalidOperator": "",
+    "invalidParens": "",
+    "invalidEmpty": "",
+    "recent": "",
+    "filtersOnly": "",
+    "filterCount_one": "",
+    "filterCount_other": "",
+    "filters": {
+      "title": "",
+      "fileTypes": "",
+      "state": "",
+      "suitability": "",
+      "revision": "",
+      "uploadedBy": "",
+      "anyone": "",
+      "company": "",
+      "anyCompany": "",
+      "updated": "",
+      "added": "",
+      "from": "",
+      "to": "",
+      "version": "",
+      "versionPlaceholder": "",
+      "locked": "",
+      "review": "",
+      "review_pending": "",
+      "review_none": "",
+      "attributes": "",
+      "addAttribute": "",
+      "noAttributes": "",
+      "nameFields": "",
+      "nameFieldsHint": "",
+      "nameFieldAdd": "",
+      "nameFieldsPending": "",
+      "noValues": "",
+      "removeValue": "",
+      "findValue": "",
+      "closeList": "",
+      "emptyValue": "",
+      "latest": "",
+      "latestHint": "",
+      "preset_week": "",
+      "preset_month": "",
+      "preset_year": "",
+      "clearAll": "",
+      "findPlaceholder_one": "",
+      "findPlaceholder_other": "",
+      "moreValues_one": "",
+      "moreValues_other": ""
+    },
+    "save": "",
+    "saveName": "",
+    "run": "",
+    "saved": {
+      "empty": "",
+      "sharedBy": "",
+      "shared": "",
+      "share": "",
+      "delete": "",
+      "confirmDelete": "",
+      "shareHint": "",
+      "shareHintOwner": "",
+      "copyLink": "",
+      "copyLinkHint": "",
+      "copied": ""
+    },
+    "share": {
+      "title": "",
+      "hint": "",
+      "wholeProject": "",
+      "companies": "",
+      "people": ""
+    },
+    "pickFolders": {
+      "title": "",
+      "hint": "",
+      "apply_one": "",
+      "apply_other": "",
+      "expand": "",
+      "collapse": ""
+    },
+    "liveCountHint": "",
+    "liveCount_one": "",
+    "liveCount_other": ""
+  },
+  "quick": {
+    "favourites": "",
+    "recent": "",
+    "shared": "",
+    "loading": "",
+    "empty": {
+      "favourites": "",
+      "recent": "",
+      "shared": ""
+    }
+  },
+  "stamps": {
+    "approved": "",
+    "approved_with_comments": "",
+    "revise": "",
+    "rejected": "",
+    "reviewed": "",
+    "for_information": "",
+    "void": ""
+  },
+  "share": {
+    "bulk_one": "",
+    "bulk_other": "",
+    "title_one": "",
+    "title_other": "",
+    "defaultTitle_one": "",
+    "defaultTitle_other": "",
+    "tabs": {
+      "members": "",
+      "external": "",
+      "recipients": ""
+    },
+    "disabledNotice": "",
+    "membersHint": "",
+    "copied": "",
+    "copyAll": "",
+    "externalHint": "",
+    "recipientsHint": "",
+    "fields": {
+      "title": "",
+      "message": "",
+      "expires": "",
+      "password": "",
+      "recipients": "",
+      "recipientName": "",
+      "recipientEmail": "",
+      "record": ""
+    },
+    "days_one": "",
+    "days_other": "",
+    "passwordPlaceholder": "",
+    "passwordShort": "",
+    "addRecipient": "",
+    "sendMail": "",
+    "createLink": "",
+    "createTransmittal_one": "",
+    "createTransmittal_other": "",
+    "createdUntil": "",
+    "passwordSeparately": "",
+    "anyoneWithLink": "",
+    "mailed": "",
+    "onceNote": "",
+    "another": "",
+    "existing": "",
+    "columns": {
+      "recipient": "",
+      "status": "",
+      "expires": "",
+      "seen": "",
+      "downloaded": ""
+    },
+    "status": {
+      "active": "",
+      "expired": "",
+      "revoked": ""
+    },
+    "passwordProtected": "",
+    "passwordBadge": "",
+    "seenAt": "",
+    "notSeen": "",
+    "downloadedAt": "",
+    "notDownloaded": "",
+    "revoke": "",
+    "page": {
+      "noToken": "",
+      "protectedTitle": "",
+      "protectedHint": "",
+      "open": "",
+      "from": "",
+      "expires": "",
+      "password": ""
+    },
+    "noRecord": "",
+    "recordHint": ""
+  },
+  "undo": {
+    "fileDeleted": "",
+    "filesDeleted_one": "",
+    "filesDeleted_other": "",
+    "filesMoved_one": "",
+    "filesMoved_other": "",
+    "folderDeleted": ""
+  },
+  "securityClass": {
+    "label": "",
+    "inherit": "",
+    "inheritFile": "",
+    "inheritedSuffix": "",
+    "help": "",
+    "helpAdmin": "",
+    "column": "",
+    "any": "",
+    "shareWarning": "",
+    "downloadBlocked": "",
+    "settings": {
+      "title": "",
+      "intro": "",
+      "code": "",
+      "name": "",
+      "rank": "",
+      "rules": "",
+      "allowedRoles": "",
+      "noRoles": "",
+      "add": "",
+      "remove": "",
+      "save": "",
+      "saved": "",
+      "rule": {
+        "hideFromOthers": "",
+        "restrictDownload": "",
+        "restrictShare": "",
+        "restrictOutbound": "",
+        "watermark": "",
+        "logAccess": ""
+      }
+    }
+  },
+  "geometry": {
+    "badge": "",
+    "allExact": "",
+    "what_one": "",
+    "what_other": "",
+    "howAutodesk": "",
+    "howIfc": "",
+    "openAutodesk": "",
+    "reason": {
+      "box": "",
+      "beam_box": "",
+      "beam_section": "",
+      "wall_extent": "",
+      "other": ""
+    }
+  }
+}

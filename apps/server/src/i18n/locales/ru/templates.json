@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "template": ""
+  },
+  "errors": {
+    "adminRequired": "",
+    "peopleFileUnreadable": "",
+    "peopleFileType": ""
+  },
+  "setup": {
+    "extensionUnavailable": ""
+  }
+}

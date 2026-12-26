@@ -1,0 +1,102 @@
+{
+  "lists": {
+    "title": "",
+    "tabs": {
+      "lists": "",
+      "dashboards": ""
+    },
+    "intro": "",
+    "module": "",
+    "allModules": "",
+    "dataset": "",
+    "choose": "",
+    "empty": "",
+    "none": "",
+    "rows_one": "",
+    "rows_other": "",
+    "shown": "",
+    "capped": "",
+    "yes": "",
+    "no": "",
+    "actions": {
+      "csv": "",
+      "refresh": ""
+    },
+    "enterprise": ""
+  },
+  "spec": {
+    "title": "",
+    "actions": {
+      "backToDocuments": "",
+      "newAnalysis": "",
+      "report": ""
+    },
+    "picker": {
+      "title": "",
+      "placeholder": "",
+      "empty": "",
+      "analysed": "",
+      "uploadPdf": "",
+      "start": "",
+      "running": ""
+    },
+    "intro": "",
+    "empty": "",
+    "columns": {
+      "specification": "",
+      "version": "",
+      "items": "",
+      "updated": ""
+    }
+  },
+  "specView": {
+    "actions": {
+      "back": "",
+      "viewPdf": "",
+      "import": "",
+      "aiClassify": "",
+      "rebuild": ""
+    },
+    "badges": {
+      "aiAssisted": "",
+      "ai": ""
+    },
+    "status": {
+      "aiRunning": "",
+      "unclassified": ""
+    },
+    "options": {
+      "allTypes": "",
+      "allDisciplines": "",
+      "noDiscipline": "",
+      "showExcluded": ""
+    },
+    "messages": {
+      "saveFirst": "",
+      "saveChangesFirst": ""
+    },
+    "importHint": "",
+    "jsonHint": "",
+    "aiClassifyHint": "",
+    "rebuildHint": "",
+    "pages_one": "",
+    "pages_other": "",
+    "sections_one": "",
+    "sections_other": "",
+    "items_one": "",
+    "items_other": "",
+    "summary": "",
+    "placeholder": "",
+    "columns": {
+      "no": "",
+      "section": "",
+      "page": "",
+      "type": "",
+      "discipline": "",
+      "requirement": "",
+      "included": ""
+    },
+    "keywords": "",
+    "empty": ""
+  }
+}

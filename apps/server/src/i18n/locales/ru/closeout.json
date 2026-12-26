@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "archive": ""
+  },
+  "errors": {
+    "projectClosed": "",
+    "busy": "",
+    "nothingToArchive": "",
+    "tooLarge": "",
+    "noDiskSpace": "",
+    "notReady": "",
+    "expired": "",
+    "archiveFirst": "",
+    "alreadyClosed": "",
+    "notClosed": "",
+    "reopenAdminOnly": "",
+    "projectArchived": ""
+  },
+  "manifestCsv": {
+    "yes": "",
+    "no": "",
+    "columns": {
+      "path": "",
+      "documentCode": "",
+      "containerId": "",
+      "fileId": "",
+      "versionId": "",
+      "version": "",
+      "latest": "",
+      "revision": "",
+      "suitability": "",
+      "cdeState": "",
+      "cdeStatus": "",
+      "size": "",
+      "sha256": "",
+      "integrity": "",
+      "uploadedBy": "",
+      "uploadedAt": "",
+      "approvals": "",
+      "supersededBy": "",
+      "supersedes": "",
+      "namingStandard": "",
+      "namingResult": ""
+    }
+  },
+  "readme": {
+    "title": "",
+    "project": "",
+    "created": "",
+    "scope": "",
+    "scopeWithShared": "",
+    "versionsAll": "",
+    "versionsLatest": "",
+    "scopeLine": "",
+    "counts": "",
+    "purpose": "",
+    "contents": "",
+    "files": "",
+    "manifestJson": "",
+    "manifestCsv": "",
+    "auditCsv": "",
+    "auditVerify": "",
+    "sums": "",
+    "chain": "",
+    "chainOk": "",
+    "chainBroken": "",
+    "head": "",
+    "noHead": "",
+    "recordHead": "",
+    "check": "",
+    "problems_one": "",
+    "problems_other": "",
+    "integrity": {
+      "missing": "",
+      "mismatch": ""
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "errors": {
+    "adminOnly": "",
+    "invalidDate": "",
+    "oauthManagedElsewhere": "",
+    "unknownConnection": "",
+    "exportRunning": "",
+    "exportNotReady": "",
+    "anonymised": "",
+    "anonymiseConfirm": "",
+    "anonymiseSelf": "",
+    "emailInUse": "",
+    "noticeRequired": "",
+    "noticeEmpty": ""
+  },
+  "outbound": {
+    "killSwitch": "",
+    "accessSuspended": "",
+    "connectionDisabled": ""
+  },
+  "data": {
+    "localDiskKind": "",
+    "objectStorageKind": "",
+    "localDisk": "",
+    "configuredStorage": "",
+    "objectStorage": "",
+    "pglite": ""
+  },
+  "connections": {
+    "default": "",
+    "apiKeyStored": "",
+    "reportModel": "",
+    "fromEnvironment": "",
+    "smtp": "",
+    "smtpSends": "",
+    "smtpNotConfigured": "",
+    "officeEditor": "",
+    "officeEditorWith": "",
+    "browserAddress": "",
+    "notConfigured": "",
+    "officeConverter": "",
+    "officeConverterWith": "",
+    "localLibreOffice": "",
+    "google": "",
+    "googleSends": "",
+    "googleNotConfigured": "",
+    "license": "",
+    "licenseSends": "",
+    "licenseNotUsed": "",
+    "autodesk": "",
+    "autodeskSends": "",
+    "personalClaude": "",
+    "personalCursor": "",
+    "personalAiSends": "",
+    "mcp": "",
+    "writeTokensOn": "",
+    "readOnly": "",
+    "accessTokens_one": "",
+    "accessTokens_other": "",
+    "aiQueue": "",
+    "externalClientsAllowed": "",
+    "stoppedByKillSwitch": "",
+    "suspendedByKillSwitch": "",
+    "oauth": "",
+    "oauthApps_one": "",
+    "oauthApps_other": "",
+    "oauthManaged": "",
+    "comingSoon": "",
+    "oidc": "",
+    "oidcSends": "",
+    "oidcProviderOff": "",
+    "updates": "",
+    "updatesSends": "",
+    "updatesNotUsed": "",
+    "bridges": "",
+    "bridgesNotes": "",
+    "odata": "",
+    "odataNotes": "",
+    "share": "",
+    "shareLinks_one": "",
+    "shareLinks_other": "",
+    "shareManaged": "",
+    "webdav": "",
+    "webdavNotes": "",
+    "webdavWrite": "",
+    "webdavWriteNotes": "",
+    "webdavWriteForcedOff": ""
+  },
+  "csv": {
+    "fileName": "",
+    "columns": {
+      "time": "",
+      "purpose": "",
+      "connection": "",
+      "host": "",
+      "method": "",
+      "location": "",
+      "blocked": "",
+      "bytesOut": "",
+      "bytesIn": "",
+      "status": "",
+      "error": "",
+      "duration": "",
+      "user": "",
+      "project": "",
+      "details": ""
+    },
+    "local": "",
+    "external": "",
+    "yes": "",
+    "no": ""
+  },
+  "entities": {
+    "export": ""
+  },
+  "anonymise": {
+    "name": ""
+  },
+  "export": {
+    "readme": "",
+    "filesIncluded": "",
+    "filesListed": ""
+  },
+  "disposal": {
+    "fileName": "",
+    "columns": {
+      "time": "",
+      "run": "",
+      "category": "",
+      "description": "",
+      "count": "",
+      "oldest": "",
+      "newest": "",
+      "basis": "",
+      "method": "",
+      "details": ""
+    },
+    "methods": {
+      "delete": "",
+      "deleteStorage": ""
+    },
+    "categories": {
+      "trash_files": "",
+      "trash_folders": "",
+      "audit_log": "",
+      "audit_personal": "",
+      "outbound_log": "",
+      "sessions": "",
+      "api_tokens": "",
+      "oauth_tokens": "",
+      "oauth_codes": "",
+      "oauth_refresh_tokens": "",
+      "invitations": "",
+      "personal_exports": "",
+      "feedback": ""
+    }
+  },
+  "feedback": {
+    "tooManyPages": "",
+    "adminOnly": ""
+  }
+}

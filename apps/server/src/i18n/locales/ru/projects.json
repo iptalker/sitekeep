@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "project": "",
+    "userCreateFirst": "",
+    "role": "",
+    "member": "",
+    "template": "",
+    "namedFolder": ""
+  },
+  "errors": {
+    "createAdminOnly": "",
+    "deleteAdminOnly": "",
+    "cannotRemoveSelf": "",
+    "codeTaken": "",
+    "templateRequired": "",
+    "invalidFolderName": "",
+    "roleNotInTemplate": "",
+    "companyNotFound": "",
+    "companyNotInProject": "",
+    "companyInUse": "",
+    "companyCodeTaken": "",
+    "adminOnly": "",
+    "templateNameTaken": "",
+    "menuHidden": "",
+    "menuReadOnly": "",
+    "menuAlwaysOn": "",
+    "menuUnknownRole": ""
+  },
+  "warnings": {
+    "rolesWithoutCompany": "",
+    "attributeRuleWithoutCompany": "",
+    "stepWithoutCompany": "",
+    "copyFolderMissing": ""
+  },
+  "export": {
+    "name": "",
+    "description": "",
+    "skippedGrants_one": "",
+    "skippedGrants_other": "",
+    "droppedAssignees_one": "",
+    "droppedAssignees_other": "",
+    "lostCopyFolders_one": "",
+    "lostCopyFolders_other": ""
+  },
+  "parts": {
+    "transmittalMissing": "",
+    "numberingRefused": "",
+    "transmittalAttributes": "",
+    "issueFields": ""
+  },
+  "seed": {
+    "rootFolder": "",
+    "isoFolders": {
+      "wip": "",
+      "shared": "",
+      "published": "",
+      "archived": ""
+    }
+  }
+}

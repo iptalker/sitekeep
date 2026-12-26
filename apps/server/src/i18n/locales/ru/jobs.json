@@ -1,0 +1,66 @@
+{
+  "queue": {
+    "indexNotCreated": "",
+    "indexFailed": "",
+    "ifcTimeout": "",
+    "ifcExit": "",
+    "noModelConverter": "",
+    "ifcReaderError": "",
+    "unknownError": "",
+    "retrying": ""
+  },
+  "spatial": {
+    "versionNotFound": "",
+    "timeout": "",
+    "exit": ""
+  },
+  "clash": {
+    "timeLimit": "",
+    "tooManyElements": "",
+    "tooManyElementsAB": "",
+    "geometryTooLarge": "",
+    "tooManyPairs": "",
+    "tooManyClashes": "",
+    "failed": ""
+  },
+  "ids": {
+    "restriction": "",
+    "empty": "",
+    "entityExpected": "",
+    "predefinedTypeExpected": "",
+    "attributeProhibited": "",
+    "attributeMissing": "",
+    "valueExpected": "",
+    "propertyProhibited": "",
+    "propertyMissing": "",
+    "dataTypeExpected": "",
+    "schemaSkipped": "",
+    "applicabilityUnsupported": "",
+    "prohibited": "",
+    "noApplicable": "",
+    "unsupportedFacets": "",
+    "failed": ""
+  },
+  "paramChange": {
+    "notBoolean": "",
+    "notNumberTyped": "",
+    "notInteger": "",
+    "notNumber": "",
+    "kindNotEditable": "",
+    "elementNotFound": "",
+    "duplicate": "",
+    "quantity": "",
+    "valueUpdated": "",
+    "typeOverridden": "",
+    "typeOverriddenNewSet": "",
+    "typeChanged": "",
+    "typePropertyAdded": "",
+    "typeSetAdded": "",
+    "propertyAdded": "",
+    "setAndPropertyAdded": "",
+    "sharedSetSplit": "",
+    "typeConflict": "",
+    "notApplied": "",
+    "ifcOpenFailed": ""
+  }
+}

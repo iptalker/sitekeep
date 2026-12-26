@@ -1,0 +1,77 @@
+{
+  "title": "",
+  "toggle": "",
+  "panel": "",
+  "actions": {
+    "pin": "",
+    "draw": "",
+    "save": "",
+    "cancel": "",
+    "undo": "",
+    "show": "",
+    "closeMarkup": "",
+    "reopen": "",
+    "share": "",
+    "makePrivate": "",
+    "delete": "",
+    "toIssue": "",
+    "carryOver": "",
+    "send": "",
+    "back": "",
+    "closePanel": ""
+  },
+  "kind": {
+    "pin": "",
+    "drawing": ""
+  },
+  "status": {
+    "open": "",
+    "closed": ""
+  },
+  "visibility": {
+    "private": "",
+    "project": ""
+  },
+  "visibilityHint": {
+    "private": "",
+    "project": ""
+  },
+  "fields": {
+    "title": "",
+    "colour": "",
+    "visibility": "",
+    "description": "",
+    "priority": ""
+  },
+  "colour": "",
+  "untitled": "",
+  "empty": "",
+  "noModels": "",
+  "noPermission": "",
+  "older": "",
+  "olderHint": "",
+  "olderBadge": "",
+  "olderDetail": "",
+  "carried": "",
+  "anchorMissing": "",
+  "pickPin": "",
+  "drawHint": "",
+  "hidden": "",
+  "saveTitle": "",
+  "saving": "",
+  "meta": "",
+  "versionMeta": "",
+  "issueBadge": "",
+  "issueTitle": "",
+  "issueHint": "",
+  "issueCreated": "",
+  "openIssue": "",
+  "comments": "",
+  "commentCount_one": "",
+  "commentCount_other": "",
+  "noComments": "",
+  "commentPlaceholder": "",
+  "confirmDelete": "",
+  "textPlaceholder": "",
+  "shapes": ""
+}

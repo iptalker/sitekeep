@@ -1,0 +1,67 @@
+{
+  "errors": {
+    "aiOff": "",
+    "aiProjectOff": "",
+    "noProvider": "",
+    "promptCaptured": "",
+    "noEmbeddingsHere": "",
+    "candidateInvalid": "",
+    "hostEmpty": "",
+    "hostInvalidRange": "",
+    "hostInvalidName": "",
+    "clientLocalOnly": "",
+    "clientProjectNoExternal": "",
+    "adminOnly": "",
+    "urlScheme": "",
+    "writeTokensDisabled": "",
+    "summaryFailed": ""
+  },
+  "messages": {
+    "invalidAddress": "",
+    "aiOffSystem": "",
+    "aiOffProject": "",
+    "noProviderSelected": "",
+    "localOnlySelectedExternal": "",
+    "projectNoExternal": "",
+    "systemNoExternal": "",
+    "queueClient": "",
+    "aiClient": "",
+    "noAnswer": ""
+  },
+  "entities": {
+    "question": "",
+    "task": "",
+    "provider": ""
+  },
+  "steps": {
+    "reading": "",
+    "tool": "",
+    "fetching": "",
+    "writing": "",
+    "evaluating": "",
+    "refusedTool": ""
+  },
+  "summary": {
+    "today": ""
+  },
+  "notifications": {
+    "taskDone": "",
+    "taskDoneBy": ""
+  },
+  "features": {
+    "reportGenerate": "",
+    "reportRepair": "",
+    "formFlow": "",
+    "formFieldsNaming": "",
+    "formTemplateFromText": "",
+    "letterTranslate": "",
+    "docCompareSummary": "",
+    "modelAsk": "",
+    "ask": "",
+    "minutesActions": "",
+    "rfiDraft": "",
+    "todaySummary": "",
+    "recordFromFile": "",
+    "paramChange": ""
+  }
+}

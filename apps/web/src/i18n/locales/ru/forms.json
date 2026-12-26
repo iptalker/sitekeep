@@ -1,0 +1,178 @@
+{
+  "page": {
+    "title": "",
+    "tabs": {
+      "forms": "",
+      "templates": ""
+    },
+    "actions": {
+      "report": ""
+    }
+  },
+  "list": {
+    "messages": {
+      "draftsSent_one": "",
+      "draftsSent_other": ""
+    },
+    "actions": {
+      "syncNow": "",
+      "newForm": ""
+    },
+    "options": {
+      "allStatuses": "",
+      "openOnly": ""
+    },
+    "fields": {
+      "from": "",
+      "to": ""
+    },
+    "empty": "",
+    "columns": {
+      "number": ""
+    }
+  },
+  "newForm": {
+    "title": ""
+  },
+  "templates": {
+    "messages": {
+      "draftReady": "",
+      "draftReadyRepaired": ""
+    },
+    "fromPdf": {
+      "heading": "",
+      "description": "",
+      "actions": {
+        "create": ""
+      }
+    },
+    "fromText": {
+      "heading": "",
+      "description": "",
+      "placeholder": "",
+      "generating": "",
+      "actions": {
+        "generate": ""
+      }
+    },
+    "actions": {
+      "library": "",
+      "blank": "",
+      "workflow": "",
+      "archive": ""
+    },
+    "similar": {
+      "heading": "",
+      "description": "",
+      "mergeTitle": "",
+      "confirm": "",
+      "actions": {
+        "merge": ""
+      },
+      "differences": ""
+    },
+    "itemCount_one": "",
+    "itemCount_other": "",
+    "formCount_one": "",
+    "formCount_other": "",
+    "withWorkflow": "",
+    "archiveTitle": "",
+    "archiveConfirm": "",
+    "empty": "",
+    "emptyAdmin": "",
+    "workflowTitle": ""
+  },
+  "library": {
+    "title": "",
+    "itemCount_one": "",
+    "itemCount_other": "",
+    "actions": {
+      "add": ""
+    }
+  },
+  "editor": {
+    "defaultSection": "",
+    "newSection": "",
+    "messages": {
+      "savedNewVersion": "",
+      "saved": "",
+      "created": ""
+    },
+    "editTitle": "",
+    "newTitle": "",
+    "hint": "",
+    "categoryPlaceholder": "",
+    "fields": {
+      "numberPattern": "",
+      "workflow": ""
+    },
+    "options": {
+      "noWorkflow": ""
+    },
+    "sectionUp": "",
+    "sectionDown": "",
+    "actions": {
+      "deleteSection": "",
+      "addItem": "",
+      "addSection": ""
+    }
+  },
+  "item": {
+    "dragHint": "",
+    "labelPlaceholder": "",
+    "moveUp": "",
+    "moveDown": "",
+    "options": {
+      "allowNa": "",
+      "multiline": ""
+    },
+    "unitPlaceholder": "",
+    "minPlaceholder": "",
+    "maxPlaceholder": "",
+    "optionsPlaceholder": "",
+    "failOptions": "",
+    "maxPhotosBefore": "",
+    "maxPhotosAfter": "",
+    "scoreHelp": ""
+  },
+  "media": {
+    "actions": {
+      "addPhoto": "",
+      "resign": "",
+      "saveSignature": ""
+    },
+    "signature": "",
+    "pendingHint": "",
+    "pending": ""
+  },
+  "workflow": {
+    "issue": "",
+    "issueOnRow": "",
+    "actions": {
+      "createIssue": "",
+      "createIssueOnRow": ""
+    },
+    "step": "",
+    "stepWithDue": "",
+    "notePlaceholder": ""
+  },
+  "inputs": {
+    "outOfRange": "",
+    "deleteRow": "",
+    "actions": {
+      "addRow": ""
+    }
+  },
+  "filePicker": {
+    "placeholder": ""
+  },
+  "flow": {
+    "steps": {
+      "heading": "",
+      "badges": {
+        "saved": "",
+        "unsaved": ""
+      }
+    }
+  }
+}

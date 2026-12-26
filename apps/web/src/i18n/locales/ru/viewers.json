@@ -1,0 +1,433 @@
+{
+  "actions": {
+    "fit": "",
+    "zoomIn": "",
+    "zoomOut": "",
+    "previous": "",
+    "next": ""
+  },
+  "messages": {
+    "notFound": ""
+  },
+  "open": {
+    "loading": "",
+    "bar": {
+      "backHint": "",
+      "actions": {
+        "folder": ""
+      },
+      "breadcrumb": "",
+      "version": "",
+      "currentVersion": "",
+      "fullScreen": "",
+      "exitFullScreen": ""
+    },
+    "badges": {
+      "oldVersion": ""
+    },
+    "fields": {
+      "version": "",
+      "uploaded": ""
+    },
+    "currentVersion": "",
+    "preview": {
+      "messages": {
+        "queued": "",
+        "processing": "",
+        "unavailable": "",
+        "askAdmin": ""
+      },
+      "errors": {
+        "failed": "",
+        "failedWith": ""
+      }
+    },
+    "converter": {
+      "title": "",
+      "description": "",
+      "hintDocx": "",
+      "hintPptx": "",
+      "adminHint": "",
+      "userHint": "",
+      "errors": {
+        "failed": "",
+        "failedWith": ""
+      }
+    },
+    "noPreview": {
+      "title": "",
+      "description": ""
+    },
+    "messages": {
+      "noDownload": ""
+    }
+  },
+  "office": {
+    "pdfLayout": {
+      "hint": "",
+      "actions": {
+        "open": "",
+        "retry": ""
+      },
+      "status": {
+        "preparing": ""
+      }
+    },
+    "print": {
+      "hint": "",
+      "title": "",
+      "actions": {
+        "menu": "",
+        "print": ""
+      },
+      "help": "",
+      "noExactPdf": "",
+      "exactPdf": ""
+    },
+    "zoom": {
+      "fields": {
+        "zoom": ""
+      },
+      "fitHint": ""
+    },
+    "find": {
+      "placeholder": ""
+    },
+    "largeFile": {
+      "title": "",
+      "description": "",
+      "actions": {
+        "openAnyway": ""
+      }
+    }
+  },
+  "document": {
+    "pagesHint": "",
+    "pages_one": "",
+    "pages_other": "",
+    "simpleViewHint": "",
+    "badges": {
+      "simpleView": ""
+    },
+    "messages": {
+      "preparing": ""
+    },
+    "errors": {
+      "noContent": "",
+      "openFailed": ""
+    },
+    "failed": {
+      "title": "",
+      "description": ""
+    },
+    "empty": "",
+    "pageBreak": ""
+  },
+  "sheet": {
+    "messages": {
+      "loading": ""
+    },
+    "empty": "",
+    "hiddenSheet": "",
+    "find": {
+      "placeholder": ""
+    },
+    "freezeHint": "",
+    "actions": {
+      "freeze": ""
+    },
+    "size": "",
+    "truncated": "",
+    "print": {
+      "options": {
+        "thisSheet": "",
+        "allSheets": ""
+      },
+      "help": "",
+      "rowLimit": "",
+      "moreRows": ""
+    }
+  },
+  "slides": {
+    "errors": {
+      "openFailed": "",
+      "browserFailed": "",
+      "slideFailed": ""
+    },
+    "messages": {
+      "loading": "",
+      "preparingBrowser": ""
+    },
+    "previousSlide": "",
+    "nextSlide": "",
+    "slideLabel": "",
+    "presentHint": "",
+    "browserViewHint": "",
+    "browserViewButtonHint": "",
+    "markupHint": "",
+    "exactPdfTab": "",
+    "presentExit": "",
+    "actions": {
+      "present": "",
+      "notes": "",
+      "browserView": "",
+      "markup": ""
+    },
+    "badges": {
+      "browserView": ""
+    }
+  },
+  "simple": {
+    "image": {
+      "error": ""
+    },
+    "text": {
+      "actions": {
+        "source": "",
+        "wrap": ""
+      },
+      "summary": "",
+      "truncated": ""
+    },
+    "media": {
+      "videoError": "",
+      "audioError": ""
+    },
+    "email": {
+      "noSubject": "",
+      "noBody": "",
+      "attachmentName": "",
+      "attachmentsHint": "",
+      "fields": {
+        "from": "",
+        "to": "",
+        "cc": ""
+      }
+    }
+  },
+  "modelMore": {
+    "actions": {
+      "pinIssue": "",
+      "viewIssue": "",
+      "fourD": ""
+    }
+  },
+  "cad": {
+    "messages": {
+      "loading": "",
+      "missingGlyphs": ""
+    },
+    "errors": {
+      "webgl": "",
+      "openFailed": "",
+      "sceneUnknown": "",
+      "sceneFormat": "",
+      "sceneDownload": ""
+    },
+    "phases": {
+      "font": "",
+      "fetch": "",
+      "parse": "",
+      "prepare": ""
+    },
+    "progress": "",
+    "progressPercent": "",
+    "notices": {
+      "civil3dPartial": "",
+      "converterPartial_one": "",
+      "converterPartial_other": ""
+    },
+    "toolbar": {
+      "fitHint": "",
+      "fitAllHint": "",
+      "snapHint": "",
+      "backgroundHint": "",
+      "space": "",
+      "model": "",
+      "spaceHint": "",
+      "modelOnlyHint": "",
+      "actions": {
+        "fitAll": "",
+        "snap": "",
+        "lightBackground": "",
+        "darkBackground": "",
+        "modelSpaceOnly": "",
+        "layers": "",
+        "markups": ""
+      }
+    },
+    "layers": {
+      "placeholder": "",
+      "actions": {
+        "allOn": "",
+        "allOff": "",
+        "showFrozen": ""
+      },
+      "empty": "",
+      "noMatch": "",
+      "frozenHint": "",
+      "state": {
+        "frozen": "",
+        "off": "",
+        "locked": ""
+      }
+    },
+    "tools": {
+      "length": "",
+      "chain": "",
+      "area": "",
+      "angle": "",
+      "coord": "",
+      "info": ""
+    },
+    "hints": {
+      "lengthFirst": "",
+      "lengthSecond": "",
+      "chainStart": "",
+      "chainNext": "",
+      "chainNextOrFinish": "",
+      "areaCorners": "",
+      "areaNextOrClose": "",
+      "angleFirstArm": "",
+      "angleVertex": "",
+      "angleSecondArm": "",
+      "coord": "",
+      "info": ""
+    },
+    "snapKinds": {
+      "end": "",
+      "mid": "",
+      "center": "",
+      "near": ""
+    },
+    "shapes": {
+      "line": "",
+      "polyline": "",
+      "arc": "",
+      "circle": "",
+      "point": ""
+    },
+    "units": {
+      "unknown": "",
+      "unitShort": "",
+      "names": {
+        "unitless": "",
+        "inch": "",
+        "foot": "",
+        "mile": "",
+        "millimetre": "",
+        "centimetre": "",
+        "metre": "",
+        "kilometre": "",
+        "microinch": "",
+        "mil": "",
+        "yard": "",
+        "angstrom": "",
+        "nanometre": "",
+        "micron": "",
+        "decimetre": "",
+        "decametre": "",
+        "hectometre": "",
+        "gigametre": "",
+        "astronomicalUnit": "",
+        "lightYear": "",
+        "parsec": "",
+        "usSurveyFoot": "",
+        "usSurveyInch": "",
+        "usSurveyYard": "",
+        "usSurveyMile": ""
+      }
+    },
+    "measure": {
+      "title": "",
+      "segments_one": "",
+      "segments_other": "",
+      "perimeter": "",
+      "unitManual": "",
+      "unitAssumed": "",
+      "clipboardHeading": "",
+      "unitSummary": "",
+      "infoHit": "",
+      "deleteLabel": "",
+      "empty": "",
+      "fields": {
+        "drawingUnit": "",
+        "displayUnit": ""
+      },
+      "options": {
+        "fromFile": ""
+      },
+      "messages": {
+        "copied": "",
+        "preparingSnap": "",
+        "noLineNearby": ""
+      },
+      "errors": {
+        "copyFailed": ""
+      },
+      "actions": {
+        "finish": "",
+        "undo": "",
+        "copy": "",
+        "clearAll": ""
+      },
+      "takeoff": {
+        "add": "",
+        "addLabel": "",
+        "saved": "",
+        "open": ""
+      }
+    },
+    "gate": {
+      "phases": {
+        "parse": "",
+        "build": "",
+        "compress": ""
+      },
+      "civil3d": {
+        "title": "",
+        "description": ""
+      },
+      "empty": {
+        "title": "",
+        "description": ""
+      },
+      "tooBig": "",
+      "preparingLarge": "",
+      "openRawDxfHint": "",
+      "actions": {
+        "openRawDxf": ""
+      },
+      "errors": {
+        "sceneFailed": "",
+        "sceneFailedWith": "",
+        "sceneUnavailable": ""
+      },
+      "messages": {
+        "preparing": "",
+        "preparingQueued": "",
+        "preparingPhase": ""
+      },
+      "fields": {
+        "objects": "",
+        "civil3dClasses": "",
+        "converterErrors": ""
+      }
+    }
+  },
+  "pdf": {
+    "thumbnails": "",
+    "page": "",
+    "find": {
+      "open": "",
+      "hint": "",
+      "placeholder": "",
+      "searching": "",
+      "count": "",
+      "none": "",
+      "previous": "",
+      "next": "",
+      "close": ""
+    }
+  }
+}

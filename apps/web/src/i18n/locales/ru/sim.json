@@ -1,0 +1,210 @@
+{
+  "rule": {
+    "fields": {
+      "storey": "",
+      "class": "",
+      "nameContains": "",
+      "property": ""
+    },
+    "noStoreys": "",
+    "classSearch": "",
+    "namePlaceholder": "",
+    "propertyCondition": "",
+    "options": {
+      "noProperty": "",
+      "propertyValue": "",
+      "propertyItemCode": "",
+      "propertyActivity": "",
+      "contains": ""
+    },
+    "propertyPlaceholder": "",
+    "comparison": "",
+    "valuePlaceholder": "",
+    "matchedField": ""
+  },
+  "linkRules": {
+    "errors": {
+      "failed": "",
+      "apply": "",
+      "suggest": "",
+      "add": "",
+      "remove": ""
+    },
+    "messages": {
+      "applied": "",
+      "suggested_one": "",
+      "suggested_other": "",
+      "noSuggestions": "",
+      "added_one": "",
+      "added_other": "",
+      "removed": "",
+      "ruleAdded": ""
+    },
+    "title": "",
+    "description": "",
+    "fields": {
+      "model": "",
+      "activity": ""
+    },
+    "options": {
+      "noModel": "",
+      "chooseActivity": ""
+    },
+    "previewStats": "",
+    "multiTarget_one": "",
+    "multiTarget_other": "",
+    "stale": "",
+    "empty": "",
+    "byProperty": "",
+    "unknownValues": "",
+    "matchedHint": "",
+    "elements_one": "",
+    "elements_other": "",
+    "removeRule": "",
+    "suggestedHeading": "",
+    "skipped_one": "",
+    "skipped_other": "",
+    "actions": {
+      "addSelected": "",
+      "suggest": "",
+      "add": ""
+    },
+    "newRule": "",
+    "activitySearch": "",
+    "chooseCondition": ""
+  },
+  "cost": {
+    "title": "",
+    "tabs": {
+      "summary": "",
+      "items": "",
+      "rules": "",
+      "learned": ""
+    },
+    "summary": {
+      "calculating": "",
+      "kpis": {
+        "total": "",
+        "elements": "",
+        "lines": "",
+        "missing": ""
+      },
+      "models": "",
+      "groups": {
+        "category": "",
+        "storey": "",
+        "class": "",
+        "activity": ""
+      },
+      "missingElements": ""
+    },
+    "columns": {
+      "quantity": "",
+      "amount": "",
+      "element": "",
+      "rule": ""
+    },
+    "chart": {
+      "title": "",
+      "forecast": "",
+      "unscheduled": ""
+    },
+    "items": {
+      "deleteTitle": "",
+      "deleteConfirm": "",
+      "searchPlaceholder": "",
+      "count_one": "",
+      "count_other": "",
+      "empty": "",
+      "codePlaceholder": "",
+      "pricePlaceholder": "",
+      "actions": {
+        "add": ""
+      }
+    },
+    "rules": {
+      "total": "",
+      "noItems": "",
+      "empty": "",
+      "codeFromProperty": "",
+      "activity": "",
+      "missing_one": "",
+      "missing_other": "",
+      "added": "",
+      "actions": {
+        "add": ""
+      }
+    },
+    "newRule": {
+      "title": "",
+      "missing_one": "",
+      "missing_other": "",
+      "options": {
+        "chooseItem": "",
+        "otherProperty": "",
+        "from4d": ""
+      },
+      "quantitySource": "",
+      "propertyName": "",
+      "multiplier": "",
+      "multiplierHint": ""
+    }
+  },
+  "poz": {
+    "title": "",
+    "intro": "",
+    "useAi": "",
+    "aiUsed": "",
+    "aiNotUsed": "",
+    "aiError": "",
+    "loading": "",
+    "covered_one": "",
+    "covered_other": "",
+    "empty": "",
+    "elements_one": "",
+    "elements_other": "",
+    "badge": "",
+    "changed": "",
+    "confidence": "",
+    "selectedTotal": "",
+    "selectRow": "",
+    "itemFor": "",
+    "rejectRow": "",
+    "rejected": "",
+    "accepted_one": "",
+    "accepted_other": "",
+    "unmatched": "",
+    "columns": {
+      "select": "",
+      "group": "",
+      "item": "",
+      "source": ""
+    },
+    "source": {
+      "memory": "",
+      "ai": "",
+      "keywords": ""
+    },
+    "actions": {
+      "open": "",
+      "refresh": "",
+      "reject": "",
+      "accept_one": "",
+      "accept_other": ""
+    },
+    "learned": {
+      "intro": "",
+      "empty": "",
+      "decision": "",
+      "uses": "",
+      "decisions": {
+        "accepted": "",
+        "rejected": ""
+      },
+      "remove": "",
+      "deleteTitle": "",
+      "deleteConfirm": ""
+    },
+    "noItems": ""
+  }
+}

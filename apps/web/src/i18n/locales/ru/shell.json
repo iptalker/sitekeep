@@ -1,0 +1,410 @@
+{
+  "language": {
+    "title": "",
+    "choose": "",
+    "beta": ""
+  },
+  "nav": {
+    "items": {
+      "bugun": "",
+      "isler": "",
+      "dokumanlar": "",
+      "model": "",
+      "raporlar": "",
+      "ayarlar": ""
+    },
+    "workSections": {
+      "yazismalar": "",
+      "yazismalarNew": "",
+      "bilgiTalepleri": "",
+      "bilgiTalepleriNew": "",
+      "teknikOnaylar": "",
+      "teknikOnaylarNew": "",
+      "toplantilar": "",
+      "toplantilarNew": "",
+      "gonderimler": "",
+      "gonderimlerNew": ""
+    },
+    "quickFilters": {
+      "rfi": "",
+      "submittal": "",
+      "meeting": "",
+      "action": "",
+      "rfiLog": "",
+      "register": "",
+      "awaiting": "",
+      "unmailed": "",
+      "archived": "",
+      "cancelled": ""
+    },
+    "hubViews": {
+      "bana": "",
+      "tum": "",
+      "yazismalar": "",
+      "bilgiTalepleri": "",
+      "teknikOnaylar": "",
+      "toplantilar": "",
+      "gonderimler": "",
+      "sorunlar": "",
+      "incelemeler": "",
+      "formlar": "",
+      "fotograflar": ""
+    },
+    "modelTabs": {
+      "viewer": "",
+      "coordination": "",
+      "schedule": "",
+      "params": ""
+    },
+    "settingsTabs": {
+      "uyeler": "",
+      "roller": "",
+      "moduller": "",
+      "konumlar": "",
+      "sablon": "",
+      "yapayZeka": "",
+      "isimlendirme": "",
+      "isAkislari": "",
+      "otomatikInceleme": "",
+      "isTipleri": "",
+      "sorunAlanlari": "",
+      "oznitelikler": "",
+      "cde": "",
+      "aktivite": "",
+      "sistemDurumu": "",
+      "kapanis": "",
+      "disaAktarma": ""
+    },
+    "hub": {
+      "views": "",
+      "savedViews": "",
+      "saveView": "",
+      "manageViews": "",
+      "newRecord": "",
+      "filters": "",
+      "clearFilters": "",
+      "shareWithProject": ""
+    },
+    "ask": "",
+    "showAdvanced": ""
+  },
+  "projectNav": {
+    "groups": {
+      "work": "",
+      "model": "",
+      "planning": "",
+      "admin": ""
+    },
+    "items": {
+      "today": "",
+      "works": "",
+      "files": "",
+      "sheets": "",
+      "deliveryPlan": "",
+      "reviews": "",
+      "forms": "",
+      "viewer": "",
+      "coordination": "",
+      "issues": "",
+      "paramChanges": "",
+      "schedule": "",
+      "contracts": "",
+      "quantities": "",
+      "locations": "",
+      "reports": "",
+      "spec": "",
+      "deleted": "",
+      "settings": "",
+      "sistemDurumu": "",
+      "formaEsitleme": "",
+      "delegations": "",
+      "bridges": "",
+      "assets": ""
+    }
+  },
+  "topbar": {
+    "homeLabel": "",
+    "tour": "",
+    "myTasks": "",
+    "project": "",
+    "chooseProject": "",
+    "projects": "",
+    "noProjects": "",
+    "allProjects": "",
+    "searchPages": "",
+    "searchProjects": "",
+    "search": "",
+    "noResults": "",
+    "accountSettings": "",
+    "systemAdmin": "",
+    "signOut": "",
+    "about": "",
+    "update": "",
+    "updateTitle": "",
+    "updateDismiss": "",
+    "help": "",
+    "shortcuts": ""
+  },
+  "projectShell": {
+    "navLabel": "",
+    "closeMenu": "",
+    "openMenu": "",
+    "ask": "",
+    "askTitle": "",
+    "askBlocked": "",
+    "dismissMenu": "",
+    "projectAdmin": "",
+    "projectMember": "",
+    "expand": "",
+    "collapse": "",
+    "expandShort": "",
+    "breadcrumbs": "",
+    "projects": "",
+    "closed": "",
+    "menuHidden": "",
+    "menuReadOnly": ""
+  },
+  "app": {
+    "loading": ""
+  },
+  "notifications": {
+    "title": "",
+    "unreadLabel": "",
+    "actions": {
+      "readAll": "",
+      "seeAll": "",
+      "settings": "",
+      "readAllFiltered": "",
+      "clearFilters": "",
+      "myTasks": "",
+      "more": ""
+    },
+    "otherProject": "",
+    "empty": "",
+    "allTitle": "",
+    "settingsHint": "",
+    "accountLink": "",
+    "filter": {
+      "project": "",
+      "allProjects": "",
+      "noProject": "",
+      "state": "",
+      "allStates": "",
+      "unread": "",
+      "read": "",
+      "type": "",
+      "allTypes": "",
+      "otherType": ""
+    },
+    "emptyHint": "",
+    "emptyFiltered": "",
+    "emptyFilteredHint": ""
+  },
+  "privacyBanner": {
+    "message": "",
+    "link": ""
+  },
+  "assignee": {
+    "types": {
+      "user": "",
+      "company": "",
+      "role": ""
+    },
+    "deletedRole": "",
+    "roleMembers_one": "",
+    "roleMembers_other": "",
+    "none": "",
+    "remove": "",
+    "choose": ""
+  },
+  "filterBar": {
+    "placeholder": "",
+    "search": "",
+    "removeFilter": "",
+    "remove": ""
+  },
+  "location": {
+    "field": "",
+    "none": ""
+  },
+  "moreMenu": {
+    "label": ""
+  },
+  "attribute": {
+    "invalid": ""
+  },
+  "about": {
+    "viewer": ""
+  },
+  "apiErrors": {
+    "sheet": "",
+    "file": ""
+  },
+  "recordCard": {
+    "due": ""
+  },
+  "offline": {
+    "queuedMessage": "",
+    "badge": {
+      "offline": "",
+      "syncing": "",
+      "attention": "",
+      "title": ""
+    },
+    "notice": {
+      "sent": "",
+      "failed": "",
+      "conflicts": ""
+    },
+    "status": {
+      "pending": "",
+      "error": "",
+      "conflict": ""
+    },
+    "kinds": {
+      "issue_create": "",
+      "issue_update": "",
+      "issue_comment": "",
+      "issue_photo": "",
+      "form_update": "",
+      "form_submit": "",
+      "form_photo": ""
+    },
+    "conflict": {
+      "title": "",
+      "body": "",
+      "server": "",
+      "theirs": "",
+      "mine": ""
+    },
+    "page": {
+      "title": "",
+      "online": "",
+      "offline": "",
+      "disabled": "",
+      "sendNow": "",
+      "stillOffline": "",
+      "retry": "",
+      "discard": "",
+      "discardTitle": "",
+      "discardMessage": "",
+      "discardAll": "",
+      "discardAllTitle": "",
+      "discardAllMessage": "",
+      "empty": "",
+      "emptyHint": "",
+      "withPhoto": "",
+      "open": ""
+    }
+  },
+  "search": {
+    "title": "",
+    "open": "",
+    "placeholder": "",
+    "results": "",
+    "searching": "",
+    "none": "",
+    "hint": "",
+    "groups": {
+      "files": "",
+      "issues": "",
+      "works": "",
+      "elements": ""
+    }
+  },
+  "columnChooser": {
+    "button": "",
+    "hint": "",
+    "reset": ""
+  },
+  "shortcuts": {
+    "title": "",
+    "list": "",
+    "new": "",
+    "topSearch": "",
+    "projectSearch": "",
+    "ask": "",
+    "escape": "",
+    "tab": "",
+    "then": "",
+    "note": "",
+    "go": {
+      "today": "",
+      "works": "",
+      "files": "",
+      "issues": "",
+      "viewer": "",
+      "reports": ""
+    },
+    "feedback": ""
+  },
+  "feedback": {
+    "open": "",
+    "tab": "",
+    "tabTitle": "",
+    "title": "",
+    "subtitle": "",
+    "close": "",
+    "cancel": "",
+    "send": "",
+    "sending": "",
+    "kinds": {
+      "problem": {
+        "title": "",
+        "titlePlaceholder": "",
+        "messagePlaceholder": ""
+      },
+      "idea": {
+        "title": "",
+        "titlePlaceholder": "",
+        "messagePlaceholder": ""
+      }
+    },
+    "categories": {
+      "bug": "",
+      "idea": "",
+      "question": "",
+      "ux": "",
+      "other": ""
+    },
+    "form": {
+      "kind": "",
+      "category": "",
+      "title": "",
+      "optional": "",
+      "message": "",
+      "images": "",
+      "pick": "",
+      "dropOrPaste": "",
+      "imageLimits": "",
+      "screenshot": "",
+      "capturing": "",
+      "screenshotTag": "",
+      "remove": "",
+      "noScreenshot": "",
+      "imageProblem": {
+        "type": "",
+        "size": ""
+      },
+      "screenshotInstead": ""
+    },
+    "context": {
+      "title": "",
+      "page": "",
+      "project": "",
+      "version": "",
+      "devBuild": "",
+      "browser": "",
+      "language": "",
+      "screen": "",
+      "never": ""
+    },
+    "sent": ""
+  },
+  "theme": {
+    "title": "",
+    "system": "",
+    "light": "",
+    "dark": ""
+  }
+}

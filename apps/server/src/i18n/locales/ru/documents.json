@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "folder": "",
+    "file": "",
+    "fileVersion": "",
+    "version": "",
+    "role": "",
+    "attributeDefinition": "",
+    "externalSource": "",
+    "externalFolder": "",
+    "namingStandard": "",
+    "modelDerivative": "",
+    "trashFile": "",
+    "trashFolder": "",
+    "savedSearch": ""
+  },
+  "errors": {
+    "rootFolderMove": "",
+    "folderIntoItself": "",
+    "rootFolderRename": "",
+    "rootFolderDelete": "",
+    "searchTooLong": "",
+    "searchQueryInvalid": "",
+    "searchQueryOperator": "",
+    "searchQueryParens": "",
+    "searchQueryEmpty": "",
+    "searchBadDate": "",
+    "searchBadVersion": "",
+    "savedSearchNameRequired": "",
+    "savedSearchShareSubject": "",
+    "restoreFolderDeleted": "",
+    "restoreParentDeleted": "",
+    "restoreFileExists": "",
+    "restoreFolderExists": "",
+    "purgeLiveFolders": "",
+    "purgeLiveFiles": "",
+    "purgeAdminOnly": "",
+    "invalidFileName": "",
+    "nameNotStandard": "",
+    "zipNothingSelected": "",
+    "zipTooMany": "",
+    "multipartExpected": "",
+    "duplicateInRequest": "",
+    "fileTooLarge": "",
+    "attributesNotObject": "",
+    "saveFailed": "",
+    "noFile": "",
+    "copyNeedsDownload": "",
+    "existsInTarget": "",
+    "noDownloadPermission": "",
+    "modelNotReady": "",
+    "ifcNotKept": "",
+    "notConvertible": "",
+    "conversionBusy": "",
+    "promoteCurrent": "",
+    "elementSearchQuery": "",
+    "namingStandardRequired": "",
+    "namingStandardWithMode": ""
+  },
+  "messages": {
+    "copiedFrom": ""
+  },
+  "zip": {
+    "intro": "",
+    "noDownload": "",
+    "notFound": "",
+    "missingContent": ""
+  },
+  "promote": {
+    "comment": ""
+  },
+  "share": {
+    "entity": "",
+    "disabled": "",
+    "unavailable": "",
+    "tooMany": "",
+    "wrongPassword": "",
+    "fileMissing": "",
+    "mail": {
+      "subject": "",
+      "body": "",
+      "passwordNote": ""
+    },
+    "workNeedsRecipients": "",
+    "workNotTransmittal": ""
+  },
+  "upload": {
+    "folderNotAllowed": "",
+    "tooManyFolders": ""
+  },
+  "securityClass": {
+    "unknownClass": "",
+    "lowerNeedsAdmin": "",
+    "downloadDenied": "",
+    "shareDenied": "",
+    "outboundDenied": "",
+    "listInvalid": "",
+    "classInUse": "",
+    "unknownRole": "",
+    "watermark": "",
+    "hidingNeedsAdmin": "",
+    "watermarkFailed": ""
+  }
+}

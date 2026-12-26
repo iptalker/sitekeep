@@ -1,0 +1,515 @@
+{
+  "tour": {
+    "navigateNote": "",
+    "label": "",
+    "progress": "",
+    "loadingModel": "",
+    "actions": {
+      "skip": "",
+      "finish": ""
+    },
+    "steps": {
+      "navToday": {
+        "title": "",
+        "body": ""
+      },
+      "todayGrid": {
+        "title": "",
+        "body": ""
+      },
+      "navFiles": {
+        "title": "",
+        "body": ""
+      },
+      "filesTree": {
+        "title": "",
+        "body": "",
+        "bodyModel": ""
+      },
+      "filesUpload": {
+        "title": "",
+        "body": ""
+      },
+      "folder": {
+        "title": "",
+        "bodyFirst": "",
+        "bodyNext": "",
+        "bodyModel": ""
+      },
+      "docsMeta": {
+        "title": "",
+        "body": ""
+      },
+      "openModel": {
+        "title": "",
+        "body": ""
+      },
+      "navViewer": {
+        "title": "",
+        "body": ""
+      },
+      "viewerModels": {
+        "title": "",
+        "body": ""
+      },
+      "viewerHud": {
+        "title": "",
+        "body": "",
+        "bodyEmpty": ""
+      },
+      "modules": {
+        "works": {
+          "title": "",
+          "body": ""
+        },
+        "issues": {
+          "title": "",
+          "body": ""
+        },
+        "forms": {
+          "title": "",
+          "body": ""
+        },
+        "coordination": {
+          "title": "",
+          "body": ""
+        },
+        "schedule": {
+          "title": "",
+          "body": ""
+        },
+        "contracts": {
+          "title": "",
+          "body": ""
+        },
+        "quantities": {
+          "title": "",
+          "body": ""
+        }
+      },
+      "pageTours": {
+        "title": "",
+        "body": ""
+      }
+    }
+  },
+  "pageTour": {
+    "start": "",
+    "again": "",
+    "label": "",
+    "progress": "",
+    "next": "",
+    "back": "",
+    "done": "",
+    "nothing": "",
+    "common": {
+      "create": {
+        "title": ""
+      },
+      "filters": {
+        "title": "",
+        "body": ""
+      },
+      "list": {
+        "title": ""
+      }
+    },
+    "works": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "issues": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "reviews": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "sheets": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "deliveryPlan": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "coordination": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "reports": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "files": {
+      "tree": {
+        "title": "",
+        "body": ""
+      },
+      "upload": {
+        "title": "",
+        "body": ""
+      },
+      "toolbar": "",
+      "list": ""
+    },
+    "viewer": {
+      "motor": {
+        "title": "",
+        "body": ""
+      },
+      "models": {
+        "title": "",
+        "body": ""
+      },
+      "hud": {
+        "title": "",
+        "body": ""
+      },
+      "tools": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "today": {
+      "title": "",
+      "body": "",
+      "summary": {
+        "title": "",
+        "body": ""
+      },
+      "cards": {
+        "title": "",
+        "body": ""
+      },
+      "create": ""
+    },
+    "forms": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "photos": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "paramChanges": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "schedule": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": "",
+      "picker": {
+        "body": ""
+      },
+      "modes": {
+        "title": "",
+        "body": ""
+      },
+      "more": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "contracts": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "quantities": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "locations": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "assets": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "bridges": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": "",
+      "incoming": {
+        "title": "",
+        "body": ""
+      },
+      "outgoing": {
+        "title": "",
+        "body": ""
+      },
+      "form": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "spec": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "deleted": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "settings": {
+      "title": "",
+      "body": "",
+      "tabs": {
+        "title": "",
+        "body": ""
+      },
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "systemStatus": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": "",
+      "health": {
+        "title": "",
+        "body": ""
+      },
+      "queue": {
+        "title": "",
+        "body": ""
+      },
+      "backup": {
+        "title": "",
+        "body": ""
+      },
+      "errors": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "formaSync": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    },
+    "delegations": {
+      "title": "",
+      "body": "",
+      "create": "",
+      "list": ""
+    },
+    "notifyRules": {
+      "title": "",
+      "body": "",
+      "actionTitle": "",
+      "create": "",
+      "list": ""
+    }
+  },
+  "help": {
+    "button": "",
+    "open": "",
+    "title": "",
+    "close": "",
+    "firstSteps": "",
+    "startTour": "",
+    "shortcuts": "",
+    "video": "",
+    "glossaryTitle": "",
+    "pages": {
+      "general": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "home": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "tasks": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "today": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "works": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "files": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "sheets": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "delivery-plan": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": ""
+      },
+      "reviews": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": ""
+      },
+      "viewer": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": "",
+        "tip4": ""
+      },
+      "coordination": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": ""
+      },
+      "issues": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": "",
+        "tip3": ""
+      },
+      "locations": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": ""
+      },
+      "assets": {
+        "title": "",
+        "body": "",
+        "tip1": ""
+      },
+      "reports": {
+        "title": "",
+        "body": "",
+        "tip1": ""
+      },
+      "bridges": {
+        "title": "",
+        "body": "",
+        "tip1": ""
+      },
+      "deleted": {
+        "title": "",
+        "body": "",
+        "tip1": ""
+      },
+      "settings": {
+        "title": "",
+        "body": "",
+        "tip1": "",
+        "tip2": ""
+      }
+    },
+    "glossary": {
+      "is": {
+        "term": "",
+        "text": ""
+      },
+      "kayit": {
+        "term": "",
+        "text": ""
+      },
+      "gorev": {
+        "term": "",
+        "text": ""
+      },
+      "sorun": {
+        "term": "",
+        "text": ""
+      },
+      "inceleme": {
+        "term": "",
+        "text": ""
+      },
+      "onay": {
+        "term": "",
+        "text": ""
+      },
+      "form": {
+        "term": "",
+        "text": ""
+      },
+      "durum": {
+        "term": "",
+        "text": ""
+      }
+    },
+    "feedback": "",
+    "feedbackHint": ""
+  }
+}

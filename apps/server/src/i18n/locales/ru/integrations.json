@@ -1,0 +1,41 @@
+{
+  "errors": {
+    "apiRequestFailed": "",
+    "connectionNotFound": "",
+    "reauthorise": "",
+    "invalidTokenResponse": "",
+    "oauthRequestFailed": "",
+    "noProjectMember": "",
+    "notConfigured": "",
+    "oauthNotConfigured": "",
+    "callbackMissing": "",
+    "oauthStateInvalid": "",
+    "oauthStateExpired": "",
+    "invalidJobPayload": "",
+    "unavailableModules": "",
+    "mcpDisabled": "",
+    "mcpTokenRequired": "",
+    "mcpPostOnly": "",
+    "hubNotFound": "",
+    "noStoredContent": "",
+    "noDownloadUrl": "",
+    "downloadFailed": ""
+  },
+  "entities": {
+    "connection": ""
+  },
+  "files": {
+    "alreadyQueued": "",
+    "requesterInactive": "",
+    "versionMismatch": "",
+    "folderGone": "",
+    "versionComment": "",
+    "browseFailed": ""
+  },
+  "catalog": {
+    "failed": ""
+  },
+  "records": {
+    "syncing": ""
+  }
+}

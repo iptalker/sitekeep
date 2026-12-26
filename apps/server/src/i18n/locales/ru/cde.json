@@ -1,0 +1,131 @@
+{
+  "errors": {
+    "archiveFolderUnknown": "",
+    "namingStandardUnknown": "",
+    "duplicateTransition": "",
+    "sameState": "",
+    "workflowOnlyForReview": "",
+    "workflowUnknown": ""
+  },
+  "documentCode": {
+    "taken": "",
+    "renameLocked": "",
+    "renameReasonRequired": ""
+  },
+  "teams": {
+    "errors": {
+      "reasonRequired": "",
+      "notWip": ""
+    },
+    "entities": {
+      "team": ""
+    }
+  },
+  "codes": {
+    "errors": {
+      "suitabilityUnknown": "",
+      "suitabilityState": "",
+      "revisionFormat": "",
+      "revisionState": "",
+      "reasonRequired": "",
+      "adminRequired": "",
+      "noEditPermission": ""
+    },
+    "states": {
+      "wip": "",
+      "shared": "",
+      "published": "",
+      "archived": "",
+      "none": ""
+    },
+    "schemes": {
+      "iso_uk_na": "",
+      "legacy_r": "",
+      "custom": "",
+      "letter_rev": ""
+    },
+    "fields": {
+      "suitability": "",
+      "revision": ""
+    }
+  },
+  "transitions": {
+    "uploadNeedsReview": "",
+    "uploadForbidden": "",
+    "moveNeedsReview": "",
+    "moveAutomatic": "",
+    "moveForbidden": "",
+    "leaveForbidden": "",
+    "reasonRequired": "",
+    "namedWorkflow": "",
+    "anyReview": "",
+    "reviewNotAllowed": "",
+    "reviewWrongWorkflow": "",
+    "overrideReasonRequired": "",
+    "overrideSameFolder": ""
+  },
+  "notifications": {
+    "returned": "",
+    "outcome": {
+      "rejected": "",
+      "revise": ""
+    }
+  },
+  "deliveryPlan": {
+    "entities": {
+      "milestone": "",
+      "deliverable": "",
+      "team": ""
+    },
+    "errors": {
+      "notAllowed": "",
+      "noTeam": "",
+      "codeRequired": "",
+      "titleRequired": "",
+      "codeTaken": "",
+      "codeNaming": "",
+      "dueOrder": "",
+      "milestoneUnknown": "",
+      "milestoneTaken": "",
+      "suitabilityUnknown": "",
+      "revisionUnknown": "",
+      "leadNotMember": "",
+      "fileType": "",
+      "fileUnreadable": "",
+      "noCodeColumn": "",
+      "empty": "",
+      "tooManyRows": "",
+      "rowTeamUnknown": "",
+      "rowDate": "",
+      "rowTarget": "",
+      "rowDuplicate": ""
+    },
+    "columns": {
+      "code": "",
+      "title": "",
+      "team": "",
+      "discipline": "",
+      "docType": "",
+      "dueShared": "",
+      "duePublished": "",
+      "notes": "",
+      "status": "",
+      "late": "",
+      "document": ""
+    },
+    "statuses": {
+      "not_started": "",
+      "wip": "",
+      "shared": "",
+      "published": ""
+    },
+    "late": {
+      "shared": "",
+      "published": ""
+    },
+    "sheetName": "",
+    "fileName": "",
+    "milestonesSheet": "",
+    "noTeam": ""
+  }
+}

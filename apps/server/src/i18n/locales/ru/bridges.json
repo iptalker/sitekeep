@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "bridge": "",
+    "project": "",
+    "folder": "",
+    "issue": "",
+    "file": "",
+    "record": ""
+  },
+  "errors": {
+    "adminBoth": "",
+    "sameProject": "",
+    "exists": "",
+    "unknownKind": "",
+    "badOptions": ""
+  },
+  "kinds": {
+    "folder": "",
+    "issue": ""
+  }
+}

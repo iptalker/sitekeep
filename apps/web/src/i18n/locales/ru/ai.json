@@ -1,0 +1,147 @@
+{
+  "actions": {
+    "cancel": ""
+  },
+  "mode": {
+    "options": {
+      "off": "",
+      "localOnly": "",
+      "allowExternal": ""
+    },
+    "badges": {
+      "off": "",
+      "localOnly": "",
+      "allowExternal": ""
+    },
+    "localOnlyHint": "",
+    "allowExternalHint": ""
+  },
+  "presets": {
+    "localName": "",
+    "custom": {
+      "label": "",
+      "dataLocation": ""
+    },
+    "cost": {
+      "low": "",
+      "medium": "",
+      "high": ""
+    }
+  },
+  "tasks": {
+    "defaultClient": "",
+    "messages": {
+      "working": "",
+      "waiting": ""
+    }
+  },
+  "provider": {
+    "aria": {
+      "provider": "",
+      "model": ""
+    },
+    "project": "",
+    "projectWith": "",
+    "keyNeeded": "",
+    "notAllowed": "",
+    "useOwnKey": ""
+  },
+  "ask": {
+    "actions": {
+      "ask": ""
+    }
+  },
+  "modelAsk": {
+    "title": "",
+    "compareTitle": "",
+    "aria": {
+      "model": "",
+      "question": "",
+      "display": "",
+      "remove": ""
+    },
+    "placeholder": "",
+    "placeholderCompare": "",
+    "examples": {
+      "notEi60": "",
+      "slabArea": "",
+      "wallsByStorey": "",
+      "fireDoors": ""
+    },
+    "compareExamples": {
+      "changedDoors": "",
+      "deletedWalls": "",
+      "addedByStorey": ""
+    },
+    "messages": {
+      "searching": "",
+      "aiWorking": "",
+      "keywordAnswer": "",
+      "aiFailed": "",
+      "reportSaved": "",
+      "more_one": "",
+      "more_other": ""
+    },
+    "errors": {
+      "waitCurrent": "",
+      "tooShort": ""
+    },
+    "badges": {
+      "ai": "",
+      "quick": "",
+      "filter": ""
+    },
+    "cached": "",
+    "allModels": "",
+    "matchCount": "",
+    "empty": "",
+    "unnamed": "",
+    "firstElementsHint": "",
+    "defaultIssueTitle": "",
+    "actions": {
+      "addFilter": "",
+      "closeBuilder": "",
+      "buildWithoutAi": "",
+      "saveReport": "",
+      "createIssue": ""
+    },
+    "display": {
+      "options": {
+        "color": "",
+        "isolate": "",
+        "none": ""
+      }
+    },
+    "fields": {
+      "type": "",
+      "name": "",
+      "material": "",
+      "storey": "",
+      "class": ""
+    }
+  },
+  "filterBuilder": {
+    "loading": "",
+    "aria": {
+      "addClass": "",
+      "addStorey": "",
+      "changeKind": "",
+      "field": "",
+      "condition": "",
+      "value": "",
+      "groupBy": "",
+      "total": ""
+    },
+    "options": {
+      "addClass": "",
+      "addStorey": "",
+      "addChange": "",
+      "property": "",
+      "noGrouping": "",
+      "groupByField": "",
+      "countOnly": "",
+      "aggregate": ""
+    },
+    "placeholder": ""
+  }
+}

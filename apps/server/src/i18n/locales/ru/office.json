@@ -1,0 +1,120 @@
+{
+  "errors": {
+    "adminOnly": "",
+    "urlScheme": "",
+    "basicAuthFormat": "",
+    "browserOnly": ""
+  },
+  "entities": {
+    "file": "",
+    "version": ""
+  },
+  "converter": {
+    "unreachable": "",
+    "outputTooLarge": "",
+    "notPdf": "",
+    "timeout": "",
+    "fileTooLarge": "",
+    "localLabel": "",
+    "onlyoffice": {
+      "running": "",
+      "noAnswer": "",
+      "serviceNotFound": "",
+      "failed": "",
+      "errorCode": "",
+      "noResultUrl": "",
+      "resultDownload": "",
+      "codes": {
+        "unknown": "",
+        "timeout": "",
+        "conversion": "",
+        "download": "",
+        "password": "",
+        "database": "",
+        "invalidRequest": "",
+        "invalidJwt": "",
+        "format": "",
+        "size": ""
+      }
+    },
+    "collabora": {
+      "convertToOff": "",
+      "running": "",
+      "runningVersion": "",
+      "noAnswer": "",
+      "failed": "",
+      "notFound": ""
+    },
+    "gotenberg": {
+      "running": "",
+      "noAnswer": "",
+      "failed": ""
+    }
+  },
+  "service": {
+    "converterHint": "",
+    "converterOff": "",
+    "converterUrlMissing": "",
+    "onlyofficeNeedsWopiBase": "",
+    "editorNotConfigured": "",
+    "discoveryFailed": "",
+    "discoveryFailedAt": ""
+  },
+  "test": {
+    "steps": {
+      "editor": "",
+      "discovery": "",
+      "proofKey": "",
+      "cdeAddress": "",
+      "pdfConverter": "",
+      "converterStatus": "",
+      "trial": "",
+      "settings": ""
+    },
+    "editorUrlMissing": "",
+    "editableFormats_one": "",
+    "editableFormats_other": "",
+    "noEditAction": "",
+    "proofKeyRead": "",
+    "proofKeyMissing": "",
+    "proofOff": "",
+    "cdeAddressEmpty": "",
+    "trialFileText": "",
+    "trialOk": "",
+    "trialTimeout": "",
+    "allOff": ""
+  },
+  "wopi": {
+    "proofFailed": "",
+    "noAccessToken": "",
+    "invalidToken": "",
+    "wrongFile": "",
+    "userDisabled": "",
+    "fileNotFound": "",
+    "versionNotFound": "",
+    "viewSession": "",
+    "fileTooLarge": "",
+    "serverError": "",
+    "largerThanExpected": "",
+    "notSupported": "",
+    "noWrite": "",
+    "noLockHeader": "",
+    "lockTooLong": "",
+    "lockAscii": "",
+    "noOverrideHeader": "",
+    "notFound": "",
+    "versionComment": "",
+    "versionCommentAutosave": ""
+  },
+  "discovery": {
+    "notXml": ""
+  },
+  "proof": {
+    "unknownFormat": "",
+    "short": "",
+    "noProof": "",
+    "badTimestamp": "",
+    "tooOld": "",
+    "badSignature": ""
+  }
+}

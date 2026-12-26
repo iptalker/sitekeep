@@ -1,0 +1,586 @@
+{
+  "list": {
+    "title": "",
+    "description": "",
+    "actions": {
+      "new": "",
+      "refresh": "",
+      "copyName": ""
+    },
+    "searchPlaceholder": "",
+    "filterLabel": "",
+    "count_one": "",
+    "count_other": "",
+    "filteredCount_one": "",
+    "filteredCount_other": "",
+    "columns": {
+      "project": "",
+      "description": "",
+      "myRole": "",
+      "created": "",
+      "actions": ""
+    },
+    "copyNameLabel": "",
+    "status": {
+      "projectAdmin": "",
+      "member": ""
+    },
+    "emptyFiltered": "",
+    "empty": "",
+    "emptyAdminHint": "",
+    "emptyMemberHint": ""
+  },
+  "delete": {
+    "title": "",
+    "label": "",
+    "confirm": "",
+    "hint": "",
+    "deleting": "",
+    "actions": {
+      "confirm": ""
+    }
+  },
+  "wizard": {
+    "title": "",
+    "steps": {
+      "template": "",
+      "details": "",
+      "companies": "",
+      "preview": ""
+    },
+    "template": {
+      "lead": "",
+      "folders_one": "",
+      "folders_other": "",
+      "onDemand_one": "",
+      "onDemand_other": "",
+      "workflows_one": "",
+      "workflows_other": "",
+      "fromFile": {
+        "title": "",
+        "description": "",
+        "actions": {
+          "change": "",
+          "choose": ""
+        }
+      },
+      "blank": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "details": {
+      "fields": {
+        "code": "",
+        "name": ""
+      },
+      "codeHint": "",
+      "namePlaceholder": ""
+    },
+    "companies": {
+      "lead": "",
+      "empty": "",
+      "columns": {
+        "role": "",
+        "company": "",
+        "code": ""
+      },
+      "options": {
+        "leaveEmpty": "",
+        "newCompany": ""
+      },
+      "companyNamePlaceholder": "",
+      "companyCodeHint": ""
+    },
+    "preview": {
+      "dimensions": {
+        "heading": "",
+        "hint": ""
+      },
+      "actions": {
+        "refresh": ""
+      },
+      "loading": "",
+      "stats": {
+        "foldersNow_one": "",
+        "foldersNow_other": "",
+        "foldersOnDemand_one": "",
+        "foldersOnDemand_other": "",
+        "grants_one": "",
+        "grants_other": "",
+        "workflows_one": "",
+        "workflows_other": "",
+        "namingStandards_one": "",
+        "namingStandards_other": "",
+        "attributes_one": "",
+        "attributes_other": ""
+      },
+      "onDemandHint": "",
+      "allRoles": "",
+      "namingStandard": "",
+      "badges": {
+        "gate": ""
+      },
+      "grant": "",
+      "collapse": "",
+      "expand": ""
+    },
+    "errors": {
+      "templateProblem": "",
+      "invalidJson": ""
+    },
+    "progress": "",
+    "creating": "",
+    "actions": {
+      "create": ""
+    }
+  },
+  "setup": {
+    "entry": {
+      "lead": "",
+      "wizard": "",
+      "wizardHint": "",
+      "quick": "",
+      "quickHint": "",
+      "copy": "",
+      "copyHint": ""
+    },
+    "quick": {
+      "template": "",
+      "companyTemplate": ""
+    },
+    "stepsLabel": "",
+    "steps": {
+      "language": "",
+      "template": "",
+      "basics": "",
+      "parties": "",
+      "people": "",
+      "folders": "",
+      "naming": "",
+      "codes": "",
+      "workflows": "",
+      "rules": "",
+      "summary": ""
+    },
+    "stepHeading": "",
+    "restored": "",
+    "actions": {
+      "startOver": ""
+    },
+    "leads": {
+      "language": "",
+      "template": "",
+      "basics": "",
+      "parties": "",
+      "people": "",
+      "folders": "",
+      "naming": "",
+      "codes": "",
+      "workflows": "",
+      "rules": "",
+      "summary": ""
+    },
+    "language": {
+      "legend": "",
+      "hint": {
+        "en": "",
+        "tr": ""
+      },
+      "uiNote": ""
+    },
+    "template": {
+      "listLabel": "",
+      "partCount_one": "",
+      "partCount_other": "",
+      "brings": "",
+      "slots_one": "",
+      "slots_other": "",
+      "naming_one": "",
+      "naming_other": "",
+      "workflowList_one": "",
+      "workflowList_other": "",
+      "isoRules": ""
+    },
+    "parts": {
+      "part": "",
+      "appliedBy": "",
+      "include": "",
+      "core": "",
+      "byModule": "",
+      "requiresModule": "",
+      "willSkip": "",
+      "always": "",
+      "expected": "",
+      "willApply": "",
+      "names": {
+        "roles": "",
+        "issues": "",
+        "transmittal": "",
+        "rfi": "",
+        "submittals": "",
+        "meetings": "",
+        "forms": ""
+      },
+      "reasons": {
+        "module_not_installed": "",
+        "module_off": "",
+        "unsupported": "",
+        "error": ""
+      }
+    },
+    "basics": {
+      "codeHint": "",
+      "codeHintPlain": "",
+      "startDate": "",
+      "endDate": "",
+      "location": "",
+      "locationPlaceholder": "",
+      "client": "",
+      "csbProjectCode": "",
+      "csbProjectCodeHint": ""
+    },
+    "parties": {
+      "team": "",
+      "lead": "",
+      "hasTeam": "",
+      "isLead": "",
+      "companyFor": "",
+      "codeFor": "",
+      "teamsHint": "",
+      "addHeading": "",
+      "partyName": "",
+      "partyType": "",
+      "add": ""
+    },
+    "people": {
+      "emails": "",
+      "emailsPlaceholder": "",
+      "add": "",
+      "hint": "",
+      "empty": "",
+      "email": "",
+      "party": "",
+      "partyFor": "",
+      "roles": "",
+      "rolesChosen_one": "",
+      "rolesChosen_other": "",
+      "rolesNone": "",
+      "noRoles": "",
+      "admin": "",
+      "isAdmin": "",
+      "ownCompany": "",
+      "noAccount": "",
+      "groupAddress": "",
+      "invite": "",
+      "inviteLanguage": "",
+      "inviteLanguageDefault": "",
+      "languages": {
+        "en": "",
+        "tr": ""
+      },
+      "inviteHint": "",
+      "noInviteHint": "",
+      "willInvite": "",
+      "namePlaceholder": "",
+      "nameFor": "",
+      "import": {
+        "choose": "",
+        "file": "",
+        "hint": "",
+        "reading": "",
+        "tooBig": "",
+        "summary_one": "",
+        "summary_other": "",
+        "line": "",
+        "outcome": "",
+        "outcomes": {
+          "error": "",
+          "group_address": "",
+          "added": "",
+          "invite": "",
+          "no_account": ""
+        },
+        "add_one": "",
+        "add_other": ""
+      }
+    },
+    "folders": {
+      "addHeading": "",
+      "parent": "",
+      "chooseParent": "",
+      "name": "",
+      "add": "",
+      "removeHeading": "",
+      "removeLabel": "",
+      "chooseRemove": "",
+      "leaveOut": "",
+      "keep": "",
+      "limits": "",
+      "preview": "",
+      "counts": ""
+    },
+    "naming": {
+      "none": "",
+      "fields_one": "",
+      "fields_other": "",
+      "show": "",
+      "field": "",
+      "type": "",
+      "values": "",
+      "types": {
+        "list": "",
+        "text": "",
+        "number": ""
+      },
+      "codesOf": "",
+      "codesHint_one": "",
+      "codesHint_other": "",
+      "fromParties": "",
+      "digits_one": "",
+      "digits_other": "",
+      "freeText": "",
+      "sample": "",
+      "sampleOk": "",
+      "textLength_one": "",
+      "textLength_other": "",
+      "charset": {
+        "alphanumeric": "",
+        "alphabetic": "",
+        "numeric": ""
+      },
+      "suggested": "",
+      "dependsOn": "",
+      "notInCode": "",
+      "fromCsbCode": "",
+      "maxLength": ""
+    },
+    "codes": {
+      "suitability": "",
+      "revision": "",
+      "customHint": ""
+    },
+    "workflows": {
+      "transitions": "",
+      "transitionWorkflow": "",
+      "team": "",
+      "role": "",
+      "days": "",
+      "rule": "",
+      "approvers": "",
+      "removeApprover": "",
+      "addApprover": "",
+      "addApproverTo": "",
+      "byAttribute": ""
+    },
+    "rules": {
+      "enforceOff": "",
+      "adminSeesWipHint": ""
+    },
+    "summary": {
+      "project": "",
+      "language": "",
+      "template": "",
+      "dates": "",
+      "people": "",
+      "teams": "",
+      "noCompany": "",
+      "check": "",
+      "ready": "",
+      "parts": "",
+      "invitations": "",
+      "inviteOn": "",
+      "inviteOff": "",
+      "peopleCheck": ""
+    },
+    "report": {
+      "created": "",
+      "parts": "",
+      "status": "",
+      "notes": "",
+      "count_one": "",
+      "count_other": "",
+      "statuses": {
+        "applied": "",
+        "partial": "",
+        "skipped": "",
+        "failed": ""
+      },
+      "people": "",
+      "personStatus": {
+        "added": "",
+        "no_account": "",
+        "group_address": "",
+        "invite": "",
+        "invited": ""
+      },
+      "open": "",
+      "moduleSteps": ""
+    },
+    "problems": {
+      "language": "",
+      "template": "",
+      "templateLoading": "",
+      "codeRequired": "",
+      "codeChars": "",
+      "codeLength": "",
+      "nameRequired": "",
+      "teamSlot": "",
+      "slotCode": "",
+      "emailRequired": "",
+      "standard": ""
+    },
+    "copy": {
+      "lead": "",
+      "source": "",
+      "chooseSource": "",
+      "members": "",
+      "notCopied": ""
+    }
+  },
+  "restore": {
+    "action": "",
+    "title": "",
+    "hint": "",
+    "file": "",
+    "code": "",
+    "name": "",
+    "start": "",
+    "uploading": "",
+    "verifying": "",
+    "importing": "",
+    "queued": "",
+    "failed": "",
+    "done": "",
+    "unknownUsers": "",
+    "unknownCompanies": "",
+    "skippedGrants_one": "",
+    "skippedGrants_other": "",
+    "missingVersions": "",
+    "warnings": "",
+    "open": "",
+    "close": ""
+  },
+  "bridges": {
+    "title": "",
+    "help": "",
+    "off": "",
+    "incoming": "",
+    "outgoing": "",
+    "noIncoming": "",
+    "noFiles": "",
+    "noView": "",
+    "from": "",
+    "readOnly": "",
+    "revoked": "",
+    "choose": "",
+    "noTargets": "",
+    "share": "",
+    "downloadOf": "",
+    "kinds": {
+      "folder": "",
+      "issue": ""
+    },
+    "fields": {
+      "kind": "",
+      "source": "",
+      "target": ""
+    },
+    "columns": {
+      "name": "",
+      "path": "",
+      "version": "",
+      "size": "",
+      "download": ""
+    },
+    "revoke": {
+      "title": "",
+      "message": "",
+      "action": "",
+      "label": ""
+    }
+  },
+  "assets": {
+    "title": "",
+    "help": "",
+    "new": "",
+    "export": "",
+    "search": "",
+    "allStatuses": "",
+    "empty": "",
+    "noMatch": "",
+    "actions": "",
+    "showInModel": "",
+    "documentsCount_one": "",
+    "documentsCount_other": "",
+    "editOf": "",
+    "deleteOf": "",
+    "removeDoc": "",
+    "noDocs": "",
+    "docSearch": "",
+    "fields": {
+      "code": "",
+      "name": "",
+      "category": "",
+      "status": "",
+      "location": "",
+      "modelGuid": "",
+      "manufacturer": "",
+      "modelNo": "",
+      "serialNo": "",
+      "installedOn": "",
+      "warrantyUntil": "",
+      "notes": "",
+      "documents": ""
+    },
+    "status": {
+      "planned": "",
+      "installed": "",
+      "in_service": "",
+      "out_of_service": "",
+      "removed": ""
+    },
+    "dialog": {
+      "new": "",
+      "edit": ""
+    },
+    "delete": {
+      "title": "",
+      "message": "",
+      "action": ""
+    }
+  },
+  "gettingStarted": {
+    "title": "",
+    "progress": "",
+    "hide": "",
+    "done": "",
+    "steps": {
+      "members": {
+        "title": "",
+        "body": "",
+        "action": ""
+      },
+      "folderStructure": {
+        "title": "",
+        "body": "",
+        "action": ""
+      },
+      "naming": {
+        "title": "",
+        "body": "",
+        "action": ""
+      },
+      "upload": {
+        "title": "",
+        "body": "",
+        "action": ""
+      },
+      "review": {
+        "title": "",
+        "body": "",
+        "action": ""
+      }
+    }
+  }
+}

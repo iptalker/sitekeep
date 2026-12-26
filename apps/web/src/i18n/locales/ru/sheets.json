@@ -1,0 +1,244 @@
+{
+  "title": "",
+  "description": "",
+  "count_one": "",
+  "count_other": "",
+  "noTitle": "",
+  "pageOf": "",
+  "rescan": "",
+  "rescanHint": "",
+  "rescanQueued_one": "",
+  "rescanQueued_other": "",
+  "export": {
+    "xlsx": "",
+    "csv": "",
+    "zip": ""
+  },
+  "filters": {
+    "search": "",
+    "discipline": "",
+    "allDisciplines": "",
+    "revision": "",
+    "allRevisions": "",
+    "state": "",
+    "allStates": ""
+  },
+  "view": {
+    "label": "",
+    "grid": "",
+    "list": ""
+  },
+  "columns": {
+    "number": "",
+    "title": "",
+    "discipline": "",
+    "revision": "",
+    "suitability": "",
+    "date": "",
+    "state": "",
+    "file": "",
+    "version": ""
+  },
+  "numberSource": {
+    "titleblock": "",
+    "code": "",
+    "filename": "",
+    "manual": ""
+  },
+  "selection": {
+    "count_one": "",
+    "count_other": "",
+    "all": "",
+    "newSet": "",
+    "addTo": "",
+    "remove": "",
+    "clear": ""
+  },
+  "empty": {
+    "title": "",
+    "set": "",
+    "hint": ""
+  },
+  "sets": {
+    "title": "",
+    "all": "",
+    "new": "",
+    "namePrompt": "",
+    "create": "",
+    "created": "",
+    "added_one": "",
+    "added_other": "",
+    "removed_one": "",
+    "removed_other": "",
+    "rename": "",
+    "delete": "",
+    "deleteConfirm": "",
+    "none": "",
+    "notPublished": "",
+    "issueShort": "",
+    "lastIssue": "",
+    "count_one": "",
+    "count_other": "",
+    "hidden_one": "",
+    "hidden_other": ""
+  },
+  "publish": {
+    "action": "",
+    "title": "",
+    "explain_one": "",
+    "explain_other": "",
+    "note": "",
+    "confirm": "",
+    "done": "",
+    "issues_one": "",
+    "issues_other": "",
+    "issue": "",
+    "date": "",
+    "by": ""
+  },
+  "detail": {
+    "title": "",
+    "open": "",
+    "edit": "",
+    "edited": "",
+    "history": ""
+  },
+  "settings": {
+    "title": "",
+    "description": "",
+    "states": "",
+    "folders": "",
+    "addFolder": "",
+    "removeFolder": "",
+    "saved": "",
+    "template": "",
+    "templateNone": "",
+    "templateSet": "",
+    "templateHow": "",
+    "templateRemove": "",
+    "templateRemoved": "",
+    "orientations": {
+      "landscape": "",
+      "portrait": ""
+    },
+    "ocr": "",
+    "ocrHint": "",
+    "ocrInstanceOff": "",
+    "confirmAfterReading": "",
+    "confirmAfterReadingHint": ""
+  },
+  "ocr": {
+    "badge": "",
+    "badgeHint": "",
+    "readBy": "",
+    "readByValues": {
+      "text": "",
+      "ocr": "",
+      "none": ""
+    },
+    "fromTemplate": "",
+    "admin": {
+      "title": "",
+      "description": "",
+      "enabled": "",
+      "disabledByEnv": ""
+    }
+  },
+  "template": {
+    "open": "",
+    "title": "",
+    "appliesTo": {
+      "landscape": "",
+      "portrait": ""
+    },
+    "drawRegion": "",
+    "redrawRegion": "",
+    "zoom": "",
+    "wholeSheet": "",
+    "hintRegion": "",
+    "hintField": "",
+    "noRegion": "",
+    "field": "",
+    "area": "",
+    "label": "",
+    "draw": "",
+    "redraw": "",
+    "clearArea": "",
+    "labelFor": "",
+    "fields": {
+      "number": "",
+      "shortNumber": "",
+      "title": "",
+      "revision": "",
+      "discipline": "",
+      "date": ""
+    },
+    "labelExamples": {
+      "number": "",
+      "shortNumber": "",
+      "title": "",
+      "revision": "",
+      "discipline": "",
+      "date": ""
+    },
+    "fallback": "",
+    "test": "",
+    "previewTitle": "",
+    "saveAndRead": "",
+    "remove": "",
+    "clear": "",
+    "saved": "",
+    "savedReading_one": "",
+    "savedReading_other": ""
+  },
+  "thumb": {
+    "unavailable": ""
+  },
+  "suitabilityEmpty": "",
+  "check": {
+    "banner_one": "",
+    "banner_other": "",
+    "bannerHint": "",
+    "open": "",
+    "title": "",
+    "hint": "",
+    "page": "",
+    "number": "",
+    "shortNumber": "",
+    "name": "",
+    "numberOf": "",
+    "shortNumberOf": "",
+    "nameOf": "",
+    "confirm_one": "",
+    "confirm_other": "",
+    "noRight": "",
+    "allDone": ""
+  },
+  "merge": {
+    "action": "",
+    "working_one": "",
+    "working_other": "",
+    "download_one": "",
+    "download_other": "",
+    "failed": ""
+  },
+  "compare": {
+    "openDialog": "",
+    "title": "",
+    "from": "",
+    "to": "",
+    "run": "",
+    "current": "",
+    "issue": "",
+    "onlyChanges": "",
+    "none": "",
+    "changeColumn": "",
+    "open": "",
+    "change": {
+      "added": "",
+      "removed": "",
+      "changed": "",
+      "same": ""
+    }
+  }
+}

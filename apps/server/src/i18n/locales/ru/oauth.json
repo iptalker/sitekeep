@@ -1,0 +1,34 @@
+{
+  "errors": {
+    "sessionRequired": "",
+    "adminRequired": "",
+    "redirectUriRequired": "",
+    "scopeRequired": "",
+    "invalidClientRequest": "",
+    "publicClientNoSecret": "",
+    "clientIdMissing": "",
+    "clientNotRegistered": "",
+    "clientDisabled": "",
+    "redirectRepeated": "",
+    "redirectMismatch": "",
+    "redirectMissing": "",
+    "redirectNotRegistered": "",
+    "bearerRequired": "",
+    "resourceNotFound": "",
+    "redirectTooLong": "",
+    "redirectInvalid": "",
+    "redirectFragment": "",
+    "redirectUserInfo": "",
+    "redirectHttpLoopback": "",
+    "redirectScheme": "",
+    "tooManyAttempts": ""
+  },
+  "entities": {
+    "connectedApp": "",
+    "client": ""
+  },
+  "errorPage": {
+    "title": "",
+    "heading": ""
+  }
+}

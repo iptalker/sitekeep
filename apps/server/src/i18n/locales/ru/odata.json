@@ -1,0 +1,11 @@
+{
+  "entities": {
+    "feed": "",
+    "set": ""
+  },
+  "errors": {
+    "filter": "",
+    "unknownProperty": "",
+    "paging": ""
+  }
+}

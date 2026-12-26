@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "member": "",
+    "folder": "",
+    "areaFolder": "",
+    "role": "",
+    "file": "",
+    "company": ""
+  },
+  "errors": {
+    "roleInUseTemplates": "",
+    "roleInUseRunning_one": "",
+    "roleInUseRunning_other": "",
+    "roleInUseBoth_one": "",
+    "roleInUseBoth_other": "",
+    "areaFolderIsRoot": ""
+  }
+}

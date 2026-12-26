@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "location": "",
+    "job": "",
+    "issue": "",
+    "form": "",
+    "file": ""
+  },
+  "errors": {
+    "kmStartAfterEnd": "",
+    "moveUnderItself": "",
+    "linkedRecords_one": "",
+    "linkedRecords_other": "",
+    "csvErrors_one": "",
+    "csvErrors_other": "",
+    "parentCodesUnresolved": "",
+    "ifcOnly": "",
+    "locationOrTargetRequired": "",
+    "issueLinkForbidden": "",
+    "formLinkForbidden": ""
+  },
+  "csv": {
+    "parentNotFound": "",
+    "ownParent": "",
+    "parentCycle": "",
+    "empty": "",
+    "noNameColumn": "",
+    "nameEmpty": "",
+    "nameTooLong": "",
+    "codeTooLong": "",
+    "duplicateCode": "",
+    "kmStartAfterEnd": "",
+    "orderNotInteger": "",
+    "noDataRows": ""
+  }
+}

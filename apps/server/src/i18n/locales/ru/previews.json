@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "adminOnly": "",
+    "notForFile": "",
+    "notReady": "",
+    "noFile": "",
+    "pdfNotReady": "",
+    "unsupportedType": ""
+  },
+  "entities": {
+    "preview": "",
+    "pdfPreview": ""
+  },
+  "status": {
+    "none": ""
+  },
+  "converter": {
+    "sofficeHint": "",
+    "dwg2dxfHint": "",
+    "timeout": "",
+    "libreofficeFailed": "",
+    "acadrustHint": "",
+    "dwgFailed": ""
+  },
+  "jobs": {
+    "timeout": "",
+    "workerExit": "",
+    "dxfFirst": "",
+    "nothingToShow": ""
+  }
+}

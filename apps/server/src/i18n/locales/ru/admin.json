@@ -1,0 +1,206 @@
+{
+  "errors": {
+    "adminOnly": "",
+    "invalidDomain": "",
+    "codeInUse": "",
+    "companyExists": "",
+    "invalidEmail": "",
+    "selfLockout": "",
+    "loadTestOff": "",
+    "reportWhileRunning": "",
+    "runActive": "",
+    "adminOrAuditorOnly": ""
+  },
+  "entities": {
+    "user": "",
+    "capacityRun": "",
+    "company": "",
+    "securityAlert": ""
+  },
+  "capacity": {
+    "stage": {
+      "starting": "",
+      "done": "",
+      "stopped": "",
+      "error": "",
+      "hardware": "",
+      "cpu": "",
+      "disk": "",
+      "database": "",
+      "ifc": "",
+      "memory": "",
+      "users_one": "",
+      "users_other": "",
+      "limitReached": ""
+    },
+    "check": {
+      "hardware": "",
+      "cpu": "",
+      "disk": "",
+      "database": "",
+      "ifc": "",
+      "memory": ""
+    },
+    "value": {
+      "hardware": "",
+      "hardwareDisk": "",
+      "cpu": "",
+      "disk": "",
+      "database": "",
+      "ifc": "",
+      "memory": ""
+    },
+    "stop": {
+      "p95": "",
+      "p99": "",
+      "errorRate": "",
+      "cpu": "",
+      "freeMemory": ""
+    },
+    "report": {
+      "percent": "",
+      "level": {
+        "ok": "",
+        "warn": "",
+        "danger": ""
+      },
+      "status": {
+        "running": "",
+        "passed": "",
+        "limited": "",
+        "cancelled": "",
+        "failed": ""
+      },
+      "chartLabel": "",
+      "chartLimit": "",
+      "chartUsers": "",
+      "modeQuick": "",
+      "modeLoad": "",
+      "pageTitle": "",
+      "heading": "",
+      "demoTitle": "",
+      "demoText": "",
+      "result": "",
+      "resultBig": "",
+      "resultNoteStopped": "",
+      "resultNoteNoLimit": "",
+      "server": "",
+      "cpu": "",
+      "memory": "",
+      "dataDisk": "",
+      "diskValue": "",
+      "diskUnreadable": "",
+      "os": "",
+      "users": "",
+      "usersValue": "",
+      "findings": "",
+      "colStatus": "",
+      "colTopic": "",
+      "colAction": "",
+      "measurements": "",
+      "steps": "",
+      "colUsers": "",
+      "colRps": "",
+      "colError": "",
+      "colCpu": "",
+      "colRam": "",
+      "stepPassed": "",
+      "stepLimit": "",
+      "limits": "",
+      "tiers": "",
+      "colTier": "",
+      "colRegistered": "",
+      "colConcurrent": "",
+      "colDisk": "",
+      "measuredAt": "",
+      "estimated": "",
+      "concurrencyRatio": ""
+    }
+  },
+  "license": {
+    "adminOnly": "",
+    "fileRequired": "",
+    "problems": {
+      "format": "",
+      "unknown_key": "",
+      "dev_key_in_production": "",
+      "signature": "",
+      "payload": "",
+      "other_installation": "",
+      "build_after_support": ""
+    },
+    "online": {
+      "keyRequired": "",
+      "unreachable": "",
+      "reasons": {
+        "key_format": "",
+        "not_found": "",
+        "revoked": "",
+        "expired": "",
+        "bound_to_other_installation": "",
+        "trial_used": "",
+        "not_online": "",
+        "rejected": ""
+      }
+    }
+  },
+  "securityAlerts": {
+    "rules": {
+      "failed_sign_ins_account": {
+        "title": "",
+        "body": ""
+      },
+      "failed_sign_ins_global": {
+        "title": "",
+        "body": ""
+      },
+      "bulk_download": {
+        "title": "",
+        "body": ""
+      },
+      "new_admin": {
+        "title": "",
+        "body": ""
+      },
+      "kill_switch_off": {
+        "title": "",
+        "body": ""
+      },
+      "two_factor_off": {
+        "title": "",
+        "body": ""
+      },
+      "audit_chain_broken": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "mail": {
+      "subject": "",
+      "body": ""
+    }
+  },
+  "updates": {
+    "adminOnly": "",
+    "invalid": "",
+    "unreachable": ""
+  },
+  "smtp": {
+    "errors": {
+      "host": "",
+      "port": "",
+      "control": "",
+      "fromAddress": "",
+      "replyTo": "",
+      "testTo": "",
+      "locked": "",
+      "notConfigured": "",
+      "timeout": "",
+      "testRateLimited": ""
+    },
+    "test": {
+      "subject": "",
+      "body": ""
+    }
+  }
+}

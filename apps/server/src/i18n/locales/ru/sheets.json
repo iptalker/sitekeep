@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "sheet": "",
+    "set": "",
+    "issue": "",
+    "version": "",
+    "merge": "",
+    "thumbnail": ""
+  },
+  "errors": {
+    "editDenied": "",
+    "setManageDenied": "",
+    "setNameTaken": "",
+    "emptySet": "",
+    "notDrawing": "",
+    "unknownFolder": "",
+    "notPdf": "",
+    "badTemplate": "",
+    "badFormat": "",
+    "downloadDenied": "",
+    "mergePdfOnly": ""
+  },
+  "export": {
+    "listName": "",
+    "sheetName": ""
+  },
+  "columns": {
+    "no": "",
+    "number": "",
+    "title": "",
+    "discipline": "",
+    "revision": "",
+    "suitability": "",
+    "date": "",
+    "status": "",
+    "file": "",
+    "page": ""
+  },
+  "states": {
+    "wip": "",
+    "shared": "",
+    "published": "",
+    "archived": ""
+  },
+  "flags": {
+    "returned": "",
+    "superseded": "",
+    "withdrawn": ""
+  }
+}

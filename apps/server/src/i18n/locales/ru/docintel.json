@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "register": ""
+  },
+  "errors": {
+    "pdfTimeout": "",
+    "pdfPassword": "",
+    "pdfInvalid": "",
+    "pdfWorkerExit": "",
+    "folderIdRequired": "",
+    "multipartExpected": "",
+    "tooManyFiles_one": "",
+    "tooManyFiles_other": "",
+    "invalidFileName": "",
+    "tooBigForAntet": "",
+    "noFile": "",
+    "antetPdfOnly": "",
+    "antetNotRead": "",
+    "aiUnavailable": "",
+    "specPdfOnly": "",
+    "registerEditDenied": "",
+    "duplicateItemIds": "",
+    "badFormat": ""
+  },
+  "antet": {
+    "revisionTable": "",
+    "noPages": "",
+    "noText": "",
+    "notFound": ""
+  },
+  "revision": {
+    "sameContent": "",
+    "sameRevisionChanged": "",
+    "backwards": "",
+    "tableMismatch": "",
+    "nameMismatch": "",
+    "attributeMismatch": ""
+  },
+  "columns": {
+    "no": "",
+    "sectionCode": "",
+    "sectionTitle": "",
+    "page": "",
+    "type": "",
+    "typeName": "",
+    "discipline": "",
+    "description": "",
+    "excerpt": "",
+    "confidence": "",
+    "keywords": "",
+    "untyped": ""
+  },
+  "export": {
+    "fileSuffix": "",
+    "sheet": ""
+  },
+  "register": {
+    "types": {
+      "mos": "",
+      "num": "",
+      "ucz": "",
+      "yb": "",
+      "ip": "",
+      "isg": "",
+      "tr": "",
+      "pmr": "",
+      "ks": "",
+      "ikof": "",
+      "bas": "",
+      "mkf": "",
+      "untyped": ""
+    },
+    "noAmbiguousItems": ""
+  },
+  "suggest": {
+    "fromAntetLabel": "",
+    "fromAntetDocCode": "",
+    "fromAntet": "",
+    "fromAntetCode": "",
+    "fromFileName": "",
+    "fromFolder": "",
+    "fromCurrentName": "",
+    "labelsTurkish": "",
+    "labelsEnglish": "",
+    "singleValue": "",
+    "fromAntetText": "",
+    "noEvidence": "",
+    "otherCandidate": "",
+    "undetermined": "",
+    "fromRevisionTableRow": "",
+    "freeForm": "",
+    "revisionFromAntet": "",
+    "revisionFromTable": "",
+    "revisionFromFileName": "",
+    "revisionAttributeName": "",
+    "revisionFromAttribute": ""
+  },
+  "ai": {
+    "noAmbiguousFields": "",
+    "unreadable": "",
+    "notAllowed": "",
+    "noChoice": "",
+    "chosen": "",
+    "chosenWithCandidates": "",
+    "nameInvalid": ""
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "comparison": ""
+  },
+  "errors": {
+    "versionIdsRequired": "",
+    "sameVersion": "",
+    "textNotReady": "",
+    "notReady": "",
+    "aiUnavailable": "",
+    "notInReview": "",
+    "unsupportedType": "",
+    "mixedTypes": "",
+    "fileTooLarge": "",
+    "preparing": "",
+    "xlsxNoSheets": "",
+    "docxInvalid": ""
+  },
+  "notes": {
+    "noText": "",
+    "pagesLimited": ""
+  },
+  "antet": {
+    "revisionTableRow": ""
+  },
+  "flags": {
+    "identical": "",
+    "noText": "",
+    "pageCountChanged": "",
+    "revisionUnknown": "",
+    "revisionNotUpdated": "",
+    "revisionBackwards": "",
+    "revisionWithoutChange": "",
+    "revisionTableNotUpdated": "",
+    "revisionTableEmpty": ""
+  },
+  "changes": {
+    "added": "",
+    "removed": "",
+    "rowChanged": "",
+    "rowAdded": "",
+    "rowRemoved": ""
+  },
+  "counts": {
+    "changed": "",
+    "added": "",
+    "removed": "",
+    "of": {
+      "row": "",
+      "text": "",
+      "paragraph": ""
+    },
+    "noDiff": {
+      "row": "",
+      "text": "",
+      "paragraph": ""
+    }
+  },
+  "summary": {
+    "antet": "",
+    "sheetAdded": "",
+    "sheetRemoved": "",
+    "sheetChanged": "",
+    "sheetChangedExamples": "",
+    "visualRegions_one": "",
+    "visualRegions_other": "",
+    "page": "",
+    "pageExamples": "",
+    "text": "",
+    "textExamples": "",
+    "noTextDiffVisualPending": "",
+    "noDiff": ""
+  },
+  "ai": {
+    "interrupted": "",
+    "externalProvider": "",
+    "writing": "",
+    "thinking": "",
+    "emptySummary": ""
+  },
+  "reviewNote": {
+    "title": "",
+    "titleAi": ""
+  },
+  "report": {
+    "fileSuffix": "",
+    "docTitle": "",
+    "title": "",
+    "file": "",
+    "oldFile": "",
+    "versions": "",
+    "versionsWithRevision": "",
+    "newFile": "",
+    "preparedBy": "",
+    "summary": "",
+    "aiSummary": "",
+    "ruleSummary": "",
+    "ruleSummaryWithNote": "",
+    "checks": "",
+    "antetChanges": "",
+    "columns": {
+      "field": "",
+      "old": "",
+      "new": ""
+    },
+    "sheetChanges": "",
+    "sheetCounts": "",
+    "rowChanged": "",
+    "rowAdded": "",
+    "rowRemoved": "",
+    "textChanges": "",
+    "pageCounts": "",
+    "textCounts": "",
+    "inAntet": "",
+    "more_one": "",
+    "more_other": "",
+    "visual": "",
+    "legend": "",
+    "page": "",
+    "pageOnlyNew": "",
+    "pageNotInNew": "",
+    "pageRegions_one": "",
+    "pageRegions_other": "",
+    "footer": ""
+  },
+  "modelReport": {
+    "title": "",
+    "print": "",
+    "added": "",
+    "changed": "",
+    "removed": "",
+    "unchanged": "",
+    "summary": "",
+    "aiModel": "",
+    "noChanges": "",
+    "oldIndex": "",
+    "byClass": "",
+    "groups": "",
+    "columns": {
+      "class": "",
+      "kind": "",
+      "storey": "",
+      "property": "",
+      "count": "",
+      "elements": ""
+    }
+  },
+  "versionDiff": {
+    "errors": {
+      "timeout": "",
+      "binaryDxf": "",
+      "workerExit": "",
+      "versionGone": "",
+      "notPrepared": "",
+      "dxfFailed": "",
+      "needsQueue": "",
+      "notVersionComparison": "",
+      "notReady": "",
+      "noAiSummary": "",
+      "useExport": ""
+    },
+    "summary": {
+      "cadTotals": "",
+      "matchedByGeometry": "",
+      "layer_added_one": "",
+      "layer_added_other": "",
+      "layer_removed_one": "",
+      "layer_removed_other": "",
+      "layerChanged": "",
+      "modelTotals": "",
+      "classChanged": "",
+      "noGeometry": ""
+    },
+    "kinds": {
+      "added": "",
+      "removed": "",
+      "changed": "",
+      "unchanged": ""
+    },
+    "status": {
+      "added": "",
+      "removed": "",
+      "changed": "",
+      "same": ""
+    },
+    "aspects": {
+      "layer": "",
+      "geometry": "",
+      "text": "",
+      "style": ""
+    },
+    "categories": {
+      "attribute": "",
+      "property": "",
+      "quantity": "",
+      "type": "",
+      "placement": "",
+      "geometry": ""
+    },
+    "props": {
+      "layer": "",
+      "geometry": "",
+      "text": "",
+      "color": "",
+      "linetype": "",
+      "lineweight": "",
+      "ltscale": "",
+      "visibility": "",
+      "trueColor": "",
+      "colorName": "",
+      "transparency": "",
+      "textStyle": "",
+      "class": "",
+      "name": "",
+      "storey": "",
+      "material": "",
+      "type": "",
+      "placement": "",
+      "other": ""
+    },
+    "layerProps": {
+      "color": "",
+      "linetype": "",
+      "lineweight": "",
+      "frozen": "",
+      "off": "",
+      "locked": "",
+      "plot": "",
+      "trueColor": ""
+    },
+    "columns": {
+      "kind": "",
+      "layer": "",
+      "class": "",
+      "entityType": "",
+      "storey": "",
+      "handle": "",
+      "globalId": "",
+      "content": "",
+      "name": "",
+      "aspects": "",
+      "changes": "",
+      "status": "",
+      "entitiesA": "",
+      "entitiesB": "",
+      "types": "",
+      "layerProps": ""
+    },
+    "sheets": {
+      "differences": "",
+      "layers": "",
+      "classes": "",
+      "storeys": ""
+    },
+    "noStorey": "",
+    "fileSuffix": ""
+  }
+}

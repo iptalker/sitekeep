@@ -1,0 +1,80 @@
+{
+  "page": {
+    "badges": {
+      "baseline": ""
+    },
+    "actions": {
+      "import": "",
+      "more": "",
+      "compare": "",
+      "summary": "",
+      "sCurve": "",
+      "sim4d": "",
+      "cost": "",
+      "makeBaseline": ""
+    },
+    "costHint": "",
+    "empty": ""
+  },
+  "view": {
+    "actions": {
+      "today": ""
+    }
+  },
+  "drawer": {
+    "actions": {
+      "showInModel": ""
+    }
+  },
+  "import": {
+    "title": "",
+    "description": "",
+    "stats": "",
+    "mappingHeading": "",
+    "previewHeading": "",
+    "options": {
+      "none": "",
+      "newSchedule": "",
+      "newVersion": "",
+      "makeBaseline": ""
+    },
+    "actions": {
+      "basicFields": "",
+      "otherFields": ""
+    },
+    "warnings_one": "",
+    "warnings_other": "",
+    "fields": {
+      "target": "",
+      "name": "",
+      "dataDate": ""
+    }
+  },
+  "compare": {
+    "title": "",
+    "fields": {
+      "from": ""
+    },
+    "empty": "",
+    "projectFinish": "",
+    "slipped_one": "",
+    "slipped_other": "",
+    "improved_one": "",
+    "improved_other": "",
+    "becameCritical_one": "",
+    "becameCritical_other": "",
+    "addedRemoved": "",
+    "columns": {
+      "fromFinish": "",
+      "toFinish": "",
+      "startSlip": "",
+      "finishSlip": ""
+    },
+    "critical": "",
+    "becameCriticalList": "",
+    "noLongerCriticalList": ""
+  },
+  "summary": {
+    "title": ""
+  }
+}

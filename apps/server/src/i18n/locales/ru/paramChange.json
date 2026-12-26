@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "request": ""
+  },
+  "errors": {
+    "changedMeanwhile": ""
+  },
+  "warnings": {
+    "noElements": "",
+    "unknownSelected_one": "",
+    "unknownSelected_other": "",
+    "newProperty_one": "",
+    "newProperty_other": ""
+  },
+  "guard": {
+    "classMissing": "",
+    "storeyMissing": "",
+    "propertyMissing": "",
+    "valueMissing": "",
+    "inventedProperty": "",
+    "noBoolean": "",
+    "newValueMissing": "",
+    "noScope": "",
+    "notJson": "",
+    "answer": ""
+  },
+  "jobs": {
+    "timeout": "",
+    "workerExit": ""
+  },
+  "notifications": {
+    "pending": "",
+    "approved": "",
+    "rejected": "",
+    "authoring": "",
+    "verified": ""
+  }
+}

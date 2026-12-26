@@ -1,0 +1,86 @@
+{
+  "framed": "",
+  "consent": {
+    "failed": {
+      "title": ""
+    },
+    "request": "",
+    "intro": "",
+    "after": "",
+    "actions": {
+      "deny": "",
+      "approve": "",
+      "switchAccount": ""
+    },
+    "notYou": "",
+    "redirecting": ""
+  },
+  "opencde": {
+    "errors": {
+      "missingKey": ""
+    },
+    "returning": {
+      "title": "",
+      "description": ""
+    },
+    "failed": {
+      "title": ""
+    },
+    "done": {
+      "title": "",
+      "description": ""
+    },
+    "options": {
+      "selectFolder": "",
+      "selectProject": "",
+      "notSelected": ""
+    },
+    "actions": {
+      "cancel": "",
+      "startUpload": "",
+      "sendSelection": "",
+      "sendSelectionCount": ""
+    },
+    "upload": {
+      "frameTitle": "",
+      "request_one": "",
+      "request_other": "",
+      "intro": "",
+      "fields": {
+        "targetFolder": "",
+        "revision": "",
+        "suitability": ""
+      },
+      "noWritable": "",
+      "standard": "",
+      "noStandard": "",
+      "columns": {
+        "incoming": "",
+        "cdeName": ""
+      },
+      "newVersion": "",
+      "matches": "",
+      "placeholder": {
+        "revision": "",
+        "comment": ""
+      },
+      "errors": {
+        "emptyName": "",
+        "keepExtension": ""
+      },
+      "footnote": ""
+    },
+    "select": {
+      "frameTitle": "",
+      "request": "",
+      "description": "",
+      "placeholder": "",
+      "options": {
+        "onlyExts": ""
+      },
+      "empty": "",
+      "pickFolder": "",
+      "noDownload": ""
+    }
+  }
+}

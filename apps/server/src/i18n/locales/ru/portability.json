@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "export": "",
+    "import": ""
+  },
+  "errors": {
+    "busy": "",
+    "notReady": "",
+    "expired": "",
+    "fullExportAdminOnly": "",
+    "importAdminOnly": "",
+    "noFile": "",
+    "fileTooLarge": "",
+    "codeRequired": ""
+  },
+  "import": {
+    "notZip": "",
+    "tooManyEntries": "",
+    "unsafePath": "",
+    "duplicateEntry": "",
+    "missingEntry": "",
+    "unlistedEntry": "",
+    "partTooLarge": "",
+    "badJson": "",
+    "badSums": "",
+    "checksumMismatch": "",
+    "wrongSchema": "",
+    "uploadGone": "",
+    "fileWithoutFolder": "",
+    "hashDiffers": "",
+    "transitionsOff": "",
+    "worksNotRestored": "",
+    "moduleNotRestored": "",
+    "moduleFailedInPackage": ""
+  },
+  "notifications": {
+    "exportReady": "",
+    "exportReadyBody": "",
+    "exportFailed": "",
+    "importReady": "",
+    "importReadyBody": "",
+    "importFailed": "",
+    "exportReadyModuleFailures": "",
+    "exportReadyModuleFailuresBody": ""
+  },
+  "readme": {
+    "title": "",
+    "project": "",
+    "created": "",
+    "scopeFull": "",
+    "scopeVisible": "",
+    "counts": "",
+    "purpose": "",
+    "contents": "",
+    "manifest": "",
+    "sums": "",
+    "projectJson": "",
+    "folders": "",
+    "filesJson": "",
+    "files": "",
+    "members": "",
+    "reviews": "",
+    "transmittals": "",
+    "supersessions": "",
+    "issues": "",
+    "audit": "",
+    "check": "",
+    "works": "",
+    "modules": "",
+    "module": "",
+    "moduleFailed": ""
+  }
+}

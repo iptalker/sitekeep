@@ -1,0 +1,351 @@
+{
+  "audit": {
+    "history": {
+      "heading": "",
+      "empty": "",
+      "when": "",
+      "who": "",
+      "what": "",
+      "system": "",
+      "loading": "",
+      "more": "",
+      "personalRemoved": {
+        "retention": "",
+        "erased": ""
+      }
+    },
+    "viewKinds": {
+      "preview": "",
+      "pdf": "",
+      "media": "",
+      "model": ""
+    }
+  },
+  "settings": {
+    "description": "",
+    "general": {
+      "enforceOff": ""
+    },
+    "codes": {
+      "heading": "",
+      "scheme": ""
+    },
+    "transitions": {
+      "heading": "",
+      "from": "",
+      "to": "",
+      "mode": "",
+      "workflow": "",
+      "reason": "",
+      "upload": "",
+      "empty": "",
+      "anyReview": ""
+    },
+    "teams": {
+      "heading": "",
+      "wipPolicy": "",
+      "adminSeesWip": ""
+    },
+    "yes": "",
+    "no": ""
+  },
+  "states": {
+    "wip": "",
+    "shared": "",
+    "published": "",
+    "archived": ""
+  },
+  "modes": {
+    "direct": "",
+    "review": "",
+    "auto": "",
+    "forbidden": ""
+  },
+  "schemes": {
+    "iso_uk_na": "",
+    "legacy_r": "",
+    "custom": "",
+    "letter_rev": ""
+  },
+  "wipPolicies": {
+    "grants": "",
+    "team_only": ""
+  },
+  "statuses": {
+    "returned": "",
+    "superseded": "",
+    "withdrawn": ""
+  },
+  "documentCode": {
+    "upload": {
+      "taken": "",
+      "duplicate": "",
+      "heldBy": "",
+      "hint": ""
+    },
+    "standard": {
+      "label": "",
+      "none": "",
+      "help": "",
+      "save": "",
+      "saved": ""
+    },
+    "conflicts": {
+      "heading": "",
+      "description": "",
+      "empty": "",
+      "code": "",
+      "holder": "",
+      "others": ""
+    }
+  },
+  "teams": {
+    "description": "",
+    "policyHelp": {
+      "grants": "",
+      "team_only": ""
+    },
+    "empty": "",
+    "lead": "",
+    "columns": {
+      "team": "",
+      "code": "",
+      "company": "",
+      "members": ""
+    },
+    "fields": {
+      "name": "",
+      "code": "",
+      "company": "",
+      "noCompany": ""
+    },
+    "actions": {
+      "create": "",
+      "delete": "",
+      "seed": "",
+      "addMember": "",
+      "removeMember": "",
+      "setLead": "",
+      "unsetLead": ""
+    },
+    "deleteConfirm": "",
+    "seeded_one": "",
+    "seeded_other": "",
+    "ownerTeam": {
+      "label": "",
+      "none": "",
+      "help": ""
+    },
+    "reason": {
+      "title": "",
+      "message": "",
+      "confirm": ""
+    },
+    "whoCanSee": {
+      "via": "",
+      "note": ""
+    }
+  },
+  "codes": {
+    "suitability": "",
+    "revision": "",
+    "chipSuitability": "",
+    "chipRevision": "",
+    "warning": "",
+    "panel": {
+      "heading": "",
+      "current": "",
+      "none": "",
+      "edit": "",
+      "override": ""
+    },
+    "editor": {
+      "title": "",
+      "stateHelp": "",
+      "noStateHelp": "",
+      "nextRevision": "",
+      "useNext": "",
+      "reason": "",
+      "reasonHelp": "",
+      "reasonRequired": "",
+      "save": "",
+      "clear": ""
+    },
+    "upload": {
+      "heading": "",
+      "help": "",
+      "noStateHelp": "",
+      "autoFill": "",
+      "multipleVersions": ""
+    },
+    "errors": {
+      "suitabilityUnknown": "",
+      "suitabilityState": "",
+      "revisionFormat": "",
+      "revisionState": ""
+    },
+    "settings": {
+      "schemeHelp": {
+        "iso_uk_na": "",
+        "legacy_r": "",
+        "custom": "",
+        "letter_rev": ""
+      },
+      "save": "",
+      "apply": "",
+      "applyHelp": "",
+      "applied": "",
+      "saved": "",
+      "allowedHeading": "",
+      "state": "",
+      "ownList": "",
+      "unmappedHeading": "",
+      "unmappedHelp": "",
+      "unmappedEmpty": "",
+      "unmappedTruncated": "",
+      "file": "",
+      "field": "",
+      "value": ""
+    }
+  },
+  "transitions": {
+    "heading": "",
+    "sendToShared": "",
+    "publish": "",
+    "next": "",
+    "dialog": {
+      "heading": "",
+      "suitability": "",
+      "revisions": "",
+      "notEnforced": ""
+    },
+    "override": {
+      "open": "",
+      "title": "",
+      "description": "",
+      "target": "",
+      "reason": "",
+      "save": ""
+    }
+  },
+  "statusHints": {
+    "returned": "",
+    "superseded": "",
+    "withdrawn": ""
+  },
+  "transitionEditor": {
+    "enforce": "",
+    "enforceHelp": "",
+    "archiveFolder": "",
+    "archiveHelp": "",
+    "noFolder": "",
+    "defaultsNote": "",
+    "add": "",
+    "remove": "",
+    "defaults": "",
+    "save": "",
+    "saved": "",
+    "anyWorkflow": ""
+  },
+  "supersession": {
+    "supersededBy": "",
+    "supersedes": "",
+    "noAccess": "",
+    "summaryBy": "",
+    "summarySupersedes": ""
+  },
+  "deliveryPlan": {
+    "title": "",
+    "description": "",
+    "tabs": {
+      "label": "",
+      "midp": "",
+      "tidp": ""
+    },
+    "export": {
+      "xlsx": "",
+      "csv": ""
+    },
+    "filters": {
+      "search": "",
+      "team": "",
+      "allTeams": "",
+      "status": "",
+      "allStatuses": "",
+      "late": ""
+    },
+    "columns": {
+      "code": "",
+      "title": "",
+      "team": "",
+      "discipline": "",
+      "docType": "",
+      "dueShared": "",
+      "duePublished": "",
+      "status": "",
+      "document": "",
+      "actions": ""
+    },
+    "statuses": {
+      "not_started": "",
+      "wip": "",
+      "shared": "",
+      "published": ""
+    },
+    "late": {
+      "shared": "",
+      "published": ""
+    },
+    "summary": "",
+    "empty": "",
+    "emptyFiltered": "",
+    "noTeams": "",
+    "notMember": "",
+    "noTeam": "",
+    "notVisible": "",
+    "notRegistered": "",
+    "milestones": {
+      "heading": "",
+      "none": "",
+      "add": "",
+      "edit": "",
+      "code": "",
+      "name": "",
+      "dueDate": "",
+      "noDate": "",
+      "deleteConfirm": ""
+    },
+    "lead": {
+      "label": "",
+      "none": "",
+      "hint": ""
+    },
+    "deliverable": {
+      "add": "",
+      "edit": "",
+      "delete": "",
+      "deleteConfirm": "",
+      "codeHint": "",
+      "targets": "",
+      "suitability": "",
+      "revision": "",
+      "notes": "",
+      "save": "",
+      "saved": ""
+    },
+    "import": {
+      "button": "",
+      "title": "",
+      "hint": "",
+      "file": "",
+      "into": "",
+      "check": "",
+      "apply": "",
+      "report": "",
+      "errors": "",
+      "row": "",
+      "done": ""
+    },
+    "cancel": ""
+  }
+}

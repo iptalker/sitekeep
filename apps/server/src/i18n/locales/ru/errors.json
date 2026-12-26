@@ -1,0 +1,33 @@
+{
+  "notFound": "",
+  "forbidden": "",
+  "validation": "",
+  "generic": "",
+  "duplicate": "",
+  "internal": "",
+  "entities": {
+    "record": "",
+    "folder": "",
+    "project": ""
+  },
+  "unauthorized": "",
+  "routeNotFound": "",
+  "projectAdminRequired": "",
+  "passwordTooShort": "",
+  "passwordChangeRequired": "",
+  "tokenScope": {
+    "consentSessionOnly": "",
+    "sessionRequired": "",
+    "tokensSessionOnly": "",
+    "openCdeOnly": "",
+    "projectLimited": "",
+    "readOnly": ""
+  },
+  "moduleOff": "",
+  "licenseReadOnly": "",
+  "passwordCommon": "",
+  "passwordPersonal": "",
+  "idempotencyKeyInvalid": "",
+  "idempotencyInProgress": "",
+  "idempotencyKeyReused": ""
+}

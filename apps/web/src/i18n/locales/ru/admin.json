@@ -1,0 +1,1639 @@
+{
+  "title": "",
+  "adminOnly": "",
+  "messages": {
+    "saved": ""
+  },
+  "shared": {
+    "actions": {
+      "testConnection": "",
+      "removeKey": ""
+    },
+    "placeholder": {
+      "keyStored": ""
+    }
+  },
+  "tabs": {
+    "users": "",
+    "ai": "",
+    "office": "",
+    "oauth": "",
+    "privacy": "",
+    "status": "",
+    "forma": "",
+    "license": "",
+    "security": "",
+    "securityLog": "",
+    "projects": "",
+    "smtp": "",
+    "feedback": ""
+  },
+  "users": {
+    "companyOf": "",
+    "pendingHint": "",
+    "companyChange": {
+      "title": "",
+      "message": ""
+    },
+    "title": "",
+    "actions": {
+      "add": "",
+      "setPassword": "",
+      "revokeAdmin": "",
+      "makeAdmin": "",
+      "endSessions": "",
+      "resetTwoFactor": "",
+      "makeAuditor": "",
+      "revokeAuditor": "",
+      "exportCsv": "",
+      "importCsv": ""
+    },
+    "columns": {
+      "systemAdmin": "",
+      "lastLogin": ""
+    },
+    "passwordPrompt": "",
+    "pending": "",
+    "anonymised": "",
+    "personal": {
+      "open": "",
+      "title": "",
+      "emailTitle": "",
+      "changeEmail": "",
+      "changeEmailPrompt": "",
+      "emailChanged": "",
+      "emailHelp": "",
+      "exportTitle": "",
+      "exportHelp": "",
+      "includeFiles": "",
+      "export": "",
+      "download": "",
+      "columns": {
+        "requested": "",
+        "status": "",
+        "size": ""
+      },
+      "status": {
+        "queued": "",
+        "running": "",
+        "done": "",
+        "failed": ""
+      },
+      "anonymise": "",
+      "anonymiseHelp": "",
+      "anonymiseWarning": "",
+      "anonymiseContinue": "",
+      "anonymiseType": "",
+      "anonymiseConfirm": "",
+      "anonymised": ""
+    },
+    "twoFactorBadge": "",
+    "twoFactorOn": "",
+    "endSessionsConfirm": "",
+    "resetTwoFactorConfirm": "",
+    "auditorBadge": "",
+    "auditorHelp": "",
+    "search": "",
+    "neverSignedIn": "",
+    "filter": {
+      "label": "",
+      "company": "",
+      "all": "",
+      "admin": "",
+      "auditor": "",
+      "pending": "",
+      "twoFactor": "",
+      "neverSignedIn": ""
+    },
+    "csv": {
+      "title": "",
+      "hint": "",
+      "action_one": "",
+      "action_other": ""
+    }
+  },
+  "companies": {
+    "title": "",
+    "help": "",
+    "columns": {
+      "shortCode": "",
+      "address": "",
+      "people": "",
+      "projects": "",
+      "actions": ""
+    },
+    "placeholder": {
+      "name": "",
+      "code": ""
+    },
+    "projectFilter": {
+      "label": "",
+      "all": "",
+      "none": ""
+    },
+    "edit": {
+      "title": "",
+      "label": "",
+      "name": "",
+      "codeHelp": ""
+    },
+    "gaps": {
+      "noCodeBadge": "",
+      "withoutCode_one": "",
+      "withoutCode_other": "",
+      "peopleWithoutCompany_one": "",
+      "peopleWithoutCompany_other": ""
+    }
+  },
+  "googleDomain": {
+    "title": "",
+    "description": "",
+    "options": {
+      "autoCreate": ""
+    },
+    "empty": "",
+    "placeholder": "",
+    "inputLabel": "",
+    "actions": {
+      "addDomain": ""
+    }
+  },
+  "newUser": {
+    "title": "",
+    "capacityWarning": "",
+    "fields": {
+      "fullName": "",
+      "initialPassword": "",
+      "systemAdmin": "",
+      "auditor": ""
+    }
+  },
+  "capacity": {
+    "title": "",
+    "badges": {
+      "ok": "",
+      "warn": "",
+      "danger": "",
+      "sampleData": "",
+      "estimatedTable": "",
+      "thisServer": "",
+      "needed": "",
+      "sample": ""
+    },
+    "findingNames": {
+      "users": "",
+      "memory": "",
+      "cpu": "",
+      "disk": "",
+      "test": "",
+      "measured": ""
+    },
+    "findingAction": "",
+    "modes": {
+      "quick": "",
+      "load": ""
+    },
+    "status": {
+      "running": "",
+      "passed": "",
+      "limited": "",
+      "cancelled": "",
+      "failed": "",
+      "stepPassed": "",
+      "stepLimit": ""
+    },
+    "tierWithMax": "",
+    "tierUnbounded": "",
+    "tierBelow": "",
+    "summary": "",
+    "lastTest": "",
+    "lastTestWithResult": "",
+    "noTest": "",
+    "actions": {
+      "watchTest": "",
+      "runTest": "",
+      "guide": "",
+      "reports": "",
+      "startTest": "",
+      "stop": "",
+      "downloadReport": "",
+      "downloadPackage": "",
+      "newTest": "",
+      "report": ""
+    },
+    "test": {
+      "title": "",
+      "description": "",
+      "demoNotice": "",
+      "quickMeta": "",
+      "quickText": "",
+      "loadMeta": "",
+      "loadText": "",
+      "loadWarning": "",
+      "options": {
+        "afterHours": ""
+      },
+      "disabledHere": ""
+    },
+    "run": {
+      "progressLabel": "",
+      "result": "",
+      "stopReason": "",
+      "noLimit": "",
+      "firstStepOver": "",
+      "findings": {
+        "title": ""
+      },
+      "waiting": ""
+    },
+    "charts": {
+      "responseTime": "",
+      "virtualUsers": "",
+      "requestsPerSecond": "",
+      "cpu": "",
+      "chartLabel": "",
+      "limitCaption": "",
+      "columns": {
+        "users": "",
+        "p95": "",
+        "rps": "",
+        "errors": "",
+        "cpu": ""
+      }
+    },
+    "guide": {
+      "title": "",
+      "intro": "",
+      "measuredOn": "",
+      "estimated": "",
+      "concurrency": "",
+      "tiers": {
+        "title": ""
+      },
+      "columns": {
+        "tier": "",
+        "registered": "",
+        "concurrent": "",
+        "vcpu": "",
+        "ram": "",
+        "disk": "",
+        "database": ""
+      },
+      "perProject": "",
+      "serverSummary": "",
+      "serverSummaryDisk": "",
+      "everyTier": {
+        "title": ""
+      },
+      "disk": {
+        "title": "",
+        "description": ""
+      },
+      "operations": {
+        "title": "",
+        "whenToTest": "",
+        "oldTest": "",
+        "plan": "",
+        "afterHours": "",
+        "disk": "",
+        "office": ""
+      },
+      "meaning": {
+        "title": "",
+        "ok": "",
+        "warn": "",
+        "danger": ""
+      }
+    },
+    "runs": {
+      "title": "",
+      "empty": "",
+      "columns": {
+        "test": ""
+      },
+      "result": "",
+      "footnote": ""
+    }
+  },
+  "systemStatus": {
+    "title": "",
+    "badges": {
+      "ok": "",
+      "warn": "",
+      "danger": "",
+      "up": "",
+      "down": "",
+      "valid": "",
+      "latest": "",
+      "allExternalOff": "",
+      "externalOn": "",
+      "queued": "",
+      "running": "",
+      "failed": "",
+      "done": ""
+    },
+    "time": {
+      "ago": "",
+      "in": "",
+      "seconds": "",
+      "minutes": "",
+      "hours": "",
+      "hoursMinutes": ""
+    },
+    "checked": "",
+    "health": {
+      "title": "",
+      "app": "",
+      "appDetail": "",
+      "database": "",
+      "databaseDown": "",
+      "licence": "",
+      "daysLeft_one": "",
+      "daysLeft_other": "",
+      "licenceLoading": ""
+    },
+    "resources": {
+      "title": "",
+      "cpu": "",
+      "cpuUsage": "",
+      "memory": "",
+      "disk": "",
+      "usage": "",
+      "process": "",
+      "unreadable": "",
+      "last24": "",
+      "storage": ""
+    },
+    "queue": {
+      "title": "",
+      "description": "",
+      "actions": {
+        "view": ""
+      },
+      "spark": "",
+      "dialogDescription": "",
+      "columns": {
+        "job": "",
+        "target": ""
+      },
+      "status": {
+        "queued": "",
+        "running": "",
+        "done": "",
+        "failed": ""
+      }
+    },
+    "demo": {
+      "kinds": {
+        "preview": "",
+        "clash": "",
+        "backup": ""
+      },
+      "targets": {
+        "estimate": "",
+        "facade": "",
+        "clash": "",
+        "localDisk": "",
+        "meetingNote": "",
+        "now": ""
+      },
+      "sources": {
+        "queue": "",
+        "backup": "",
+        "preview": ""
+      },
+      "logs": {
+        "ifcStarted": "",
+        "backupDone": "",
+        "ifcTimeout": "",
+        "noDwg": ""
+      }
+    },
+    "backup": {
+      "title": "",
+      "nightly": "",
+      "nightlyAt": "",
+      "stale": "",
+      "hostNote": "",
+      "lastSuccess": "",
+      "next": "",
+      "copies_one": "",
+      "copies_other": "",
+      "notScheduled": "",
+      "queued": "",
+      "actions": {
+        "viewCopies": "",
+        "backupNow": "",
+        "delete": ""
+      },
+      "copiesTitle": "",
+      "copiesDescription": "",
+      "columns": {
+        "taken": ""
+      },
+      "minutes": "",
+      "deleteConfirm": "",
+      "summaryOn": "",
+      "summaryOff": ""
+    },
+    "maintenance": {
+      "title": "",
+      "cleaned": "",
+      "description": "",
+      "actions": {
+        "clean": ""
+      },
+      "confirm": ""
+    },
+    "recentErrors": {
+      "title": "",
+      "description": "",
+      "actions": {
+        "view": ""
+      },
+      "dialogDescription": "",
+      "columns": {
+        "level": "",
+        "source": "",
+        "message": ""
+      },
+      "levels": {
+        "info": "",
+        "warn": "",
+        "error": ""
+      }
+    },
+    "external": {
+      "title": ""
+    },
+    "failedJobs": {
+      "title": "",
+      "description": "",
+      "none": "",
+      "summary": "",
+      "columns": {
+        "kind": "",
+        "error": "",
+        "count": "",
+        "last": "",
+        "project": "",
+        "file": "",
+        "created": "",
+        "finished": "",
+        "attempts": ""
+      },
+      "details": "",
+      "hide": "",
+      "retry": "",
+      "retryGroup": "",
+      "clear": "",
+      "clearGroup": "",
+      "notRetryable": "",
+      "retried": "",
+      "cleared": "",
+      "clearTitle": "",
+      "clearConfirm": "",
+      "previous": "",
+      "page": "",
+      "lastFailure": "",
+      "kinds": {
+        "ifc_to_frag": "",
+        "ifc_index": "",
+        "ifc_locations": "",
+        "autodesk_sync": "",
+        "autodesk_file_import": "",
+        "version_preview": "",
+        "version_compare": "",
+        "docintel_extract": "",
+        "sheets_extract": "",
+        "ids_check": "",
+        "closeout_archive": "",
+        "project_export": "",
+        "project_import": "",
+        "personal_data_export": ""
+      }
+    },
+    "storage": {
+      "driver": {
+        "local": "",
+        "s3": "",
+        "gcs": ""
+      },
+      "reachable": "",
+      "unreachable": "",
+      "cache": ""
+    }
+  },
+  "privacy": {
+    "tabs": {
+      "summary": "",
+      "connections": "",
+      "log": "",
+      "retention": "",
+      "notice": ""
+    },
+    "kill": {
+      "title": "",
+      "reopenTitle": "",
+      "actions": {
+        "turnOffAll": "",
+        "reopenAll": "",
+        "turnOff": "",
+        "reopen": ""
+      },
+      "confirmOff": "",
+      "confirmOn": "",
+      "on": "",
+      "onSince": "",
+      "onSinceBy": "",
+      "off": ""
+    },
+    "summary": {
+      "fields": {
+        "aiMode": "",
+        "externalProjects": "",
+        "database": "",
+        "files": ""
+      },
+      "selectedMode": "",
+      "noExternal": "",
+      "permissionsInvalid": ""
+    },
+    "aiModes": {
+      "off": "",
+      "localOnly": "",
+      "allowExternal": ""
+    },
+    "settings": {
+      "title": "",
+      "options": {
+        "redactLocal": "",
+        "redactNames": "",
+        "usageMetrics": ""
+      },
+      "redactLocalHint": "",
+      "redactNamesHint": "",
+      "always": "",
+      "fields": {
+        "retention": "",
+        "lanHosts": "",
+        "auditRetention": ""
+      },
+      "lanPlaceholder": "",
+      "lanHelp": "",
+      "auditRetentionHelp": "",
+      "usageMetricsHint": ""
+    },
+    "location": {
+      "local": "",
+      "external": "",
+      "inbound": "",
+      "cloud": "",
+      "localShort": "",
+      "localHint": "",
+      "externalHint": "",
+      "inboundHint": ""
+    },
+    "connections": {
+      "columns": {
+        "connection": "",
+        "server": "",
+        "lastUsed": ""
+      },
+      "options": {
+        "on": ""
+      },
+      "badges": {
+        "on": "",
+        "off": ""
+      },
+      "stoppedHint": ""
+    },
+    "log": {
+      "chars_one": "",
+      "chars_other": "",
+      "redacted": "",
+      "redactions": {
+        "eposta": "",
+        "telefon": "",
+        "tckn": "",
+        "iban": "",
+        "kisi": ""
+      },
+      "fields": {
+        "purpose": "",
+        "server": ""
+      },
+      "options": {
+        "aiAll": "",
+        "onlyBlocked": ""
+      },
+      "actions": {
+        "downloadCsv": ""
+      },
+      "description": "",
+      "columns": {
+        "purpose": "",
+        "server": "",
+        "outIn": "",
+        "user": "",
+        "details": ""
+      },
+      "badges": {
+        "local": "",
+        "external": "",
+        "blocked": "",
+        "ok": ""
+      },
+      "empty": "",
+      "count": ""
+    },
+    "retention": {
+      "title": "",
+      "intro": "",
+      "fields": {
+        "trash": "",
+        "auditLog": "",
+        "feedback": ""
+      },
+      "off": "",
+      "unlimited": "",
+      "days_one": "",
+      "days_other": "",
+      "years_one": "",
+      "years_other": "",
+      "trashHelp": "",
+      "auditLogHelp": "",
+      "alwaysTitle": "",
+      "always": {
+        "outbound": "",
+        "auditPersonal": "",
+        "credentials": "",
+        "invitations": "",
+        "exports": ""
+      },
+      "disposalTitle": "",
+      "disposalHelp": "",
+      "disposalCsv": "",
+      "months_one": "",
+      "months_other": "",
+      "feedbackHelp": ""
+    },
+    "notice": {
+      "title": "",
+      "intro": "",
+      "fields": {
+        "enabled": "",
+        "requireAck": "",
+        "reask": "",
+        "text_en": "",
+        "text_tr": ""
+      },
+      "actions": {
+        "preview": "",
+        "hidePreview": ""
+      },
+      "markupHelp": "",
+      "version": "",
+      "noVersion": "",
+      "newVersion": "",
+      "newVersionReask": ""
+    },
+    "offline": {
+      "title": "",
+      "description": "",
+      "enabled": ""
+    }
+  },
+  "ai": {
+    "mode": {
+      "title": "",
+      "killSwitch": "",
+      "projectsLimit": "",
+      "current": "",
+      "order": ""
+    },
+    "queue": {
+      "options": {
+        "allowWrite": "",
+        "everyone": "",
+        "projectAdmins": "",
+        "admins": "",
+        "unlimited": ""
+      },
+      "fields": {
+        "tokenCreators": "",
+        "maxTokenDays": ""
+      },
+      "days_one": "",
+      "days_other": ""
+    },
+    "provider": {
+      "embedding": "",
+      "actions": {
+        "makeDefault": ""
+      }
+    }
+  },
+  "office": {
+    "editorNames": {
+      "none": "",
+      "onlyoffice": "",
+      "collabora": ""
+    },
+    "editorTexts": {
+      "none": "",
+      "onlyoffice": "",
+      "collabora": ""
+    },
+    "converterNames": {
+      "auto": "",
+      "none": "",
+      "onlyoffice": "",
+      "collabora": "",
+      "gotenberg": "",
+      "local": ""
+    },
+    "converterTexts": {
+      "auto": "",
+      "onlyoffice": "",
+      "collabora": "",
+      "gotenberg": "",
+      "local": "",
+      "none": ""
+    },
+    "overview": {
+      "title": "",
+      "testHint": "",
+      "testing": "",
+      "fields": {
+        "browserEditing": "",
+        "officeToPdf": ""
+      },
+      "editableWithProof_one": "",
+      "editableWithProof_other": "",
+      "editableNoProof_one": "",
+      "editableNoProof_other": "",
+      "off": "",
+      "converterAuto": "",
+      "fromEnv": ""
+    },
+    "wopi": {
+      "title": "",
+      "fields": {
+        "editorUrl": "",
+        "publicUrl": "",
+        "wopiBase": "",
+        "jwt": "",
+        "sessionTtl": ""
+      },
+      "placeholder": {
+        "publicUrl": "",
+        "wopiBase": ""
+      },
+      "options": {
+        "verifyProof": ""
+      },
+      "actions": {
+        "useThis": ""
+      },
+      "help": "",
+      "hours_one": "",
+      "hours_other": "",
+      "minutes_one": "",
+      "minutes_other": ""
+    },
+    "converter": {
+      "title": "",
+      "description": "",
+      "fields": {
+        "url": "",
+        "gotenbergAuth": "",
+        "timeout": "",
+        "maxFile": "",
+        "concurrency": "",
+        "retries": ""
+      },
+      "placeholder": {
+        "sameAsEditor": "",
+        "stored": ""
+      },
+      "actions": {
+        "removeStored": ""
+      }
+    },
+    "actions": {
+      "revert": ""
+    }
+  },
+  "oauth": {
+    "values": {
+      "baseUrl": "",
+      "versions": "",
+      "auth": "",
+      "token": "",
+      "clientId": "",
+      "redirect": ""
+    },
+    "connection": {
+      "title": "",
+      "description": "",
+      "notConfigured": ""
+    },
+    "secretNotice": "",
+    "apps": {
+      "title": "",
+      "aecPilotHint": "",
+      "description": "",
+      "actions": {
+        "addAecPilot": "",
+        "add": "",
+        "connectionDetails": "",
+        "disable": "",
+        "enable": "",
+        "rotate": "",
+        "regenerate": ""
+      },
+      "columns": {
+        "app": "",
+        "clientId": "",
+        "scopes": "",
+        "usage": ""
+      },
+      "badges": {
+        "disabled": ""
+      },
+      "users_one": "",
+      "users_other": "",
+      "lastUsed": "",
+      "neverUsed": "",
+      "rotateTitle": "",
+      "rotateConfirm": "",
+      "deleteTitle": "",
+      "deleteConfirm": "",
+      "empty": ""
+    },
+    "info": {
+      "title": "",
+      "description": "",
+      "secretHint": "",
+      "copyAll": {
+        "title": ""
+      }
+    },
+    "dialog": {
+      "editTitle": "",
+      "newTitle": "",
+      "placeholder": {
+        "name": "",
+        "description": "",
+        "redirects": ""
+      },
+      "fields": {
+        "redirects": "",
+        "scopes": ""
+      },
+      "redirectHelp": "",
+      "scopesHelp": ""
+    },
+    "tokens": {
+      "title": ""
+    }
+  },
+  "forma": {
+    "title": "",
+    "description": "",
+    "status": {
+      "ok": "",
+      "warn": "",
+      "paused": ""
+    },
+    "fileActions": {
+      "new": "",
+      "version": "",
+      "skipped": "",
+      "error": ""
+    },
+    "syncNow": {
+      "title": "",
+      "confirm": "",
+      "queued": ""
+    },
+    "actions": {
+      "queue": "",
+      "syncNow": "",
+      "addMapping": "",
+      "openList": ""
+    },
+    "badges": {
+      "sample": "",
+      "live": "",
+      "apsConfigured": "",
+      "apsMissing": "",
+      "issues": "",
+      "reviews": "",
+      "rfis": "",
+      "forms": "",
+      "pending": "",
+      "lastCopied": ""
+    },
+    "connection": {
+      "none": "",
+      "meta": "",
+      "hint": ""
+    },
+    "metrics": {
+      "lastRecordSync": "",
+      "nextScan": "",
+      "lastFileRun": ""
+    },
+    "mappings": {
+      "title": "",
+      "columns": {
+        "forma": "",
+        "cde": "",
+        "direction": "",
+        "lastRun": ""
+      },
+      "added": ""
+    },
+    "recent": {
+      "title": "",
+      "description": "",
+      "columns": {
+        "action": ""
+      }
+    },
+    "addDialog": {
+      "title": "",
+      "fields": {
+        "formaFolder": "",
+        "cdeFolder": "",
+        "direction": "",
+        "kinds": ""
+      },
+      "sampleFolder": "",
+      "hint": ""
+    }
+  },
+  "license": {
+    "title": "",
+    "status": {
+      "none": "",
+      "not_yet": "",
+      "active": "",
+      "expiring": "",
+      "grace": "",
+      "read_only": "",
+      "invalid": ""
+    },
+    "statusText": {
+      "none": "",
+      "not_yet": "",
+      "active": "",
+      "expiring": "",
+      "grace": "",
+      "read_only": "",
+      "invalid": ""
+    },
+    "notEnforced": "",
+    "clockBehind": "",
+    "installationTitle": "",
+    "installationText": "",
+    "copy": "",
+    "copied": "",
+    "detailsTitle": "",
+    "fields": {
+      "customer": "",
+      "lid": "",
+      "modules": "",
+      "seats": "",
+      "validUntil": "",
+      "supportUntil": "",
+      "plan": ""
+    },
+    "seatsOf": "",
+    "seatsUnlimited": "",
+    "perpetual": "",
+    "moduleNames": {
+      "field": "",
+      "coordinate": "",
+      "planning": "",
+      "cost": "",
+      "ai": "",
+      "manage": "",
+      "connect": "",
+      "platform": ""
+    },
+    "uploadTitle": "",
+    "replaceTitle": "",
+    "uploadText": "",
+    "fileLabel": "",
+    "installed": "",
+    "remove": "",
+    "removeTitle": "",
+    "removeText": "",
+    "problems": {
+      "format": "",
+      "unknown_key": "",
+      "dev_key_in_production": "",
+      "signature": "",
+      "payload": "",
+      "other_installation": "",
+      "build_after_support": ""
+    },
+    "seatsOver": "",
+    "online": {
+      "onlineTitle": "",
+      "onlineText": "",
+      "keyLabel": "",
+      "activate": "",
+      "activated": "",
+      "trial": "",
+      "trialText": "",
+      "checkNow": "",
+      "checked": "",
+      "lastCheck": "",
+      "lastOk": "",
+      "results": {
+        "valid": "",
+        "unchanged": "",
+        "invalid": "",
+        "unreachable": ""
+      },
+      "offlineHint": "",
+      "onlineProblems": {
+        "revoked": "",
+        "offline_too_long": ""
+      },
+      "plans": {
+        "standard": "",
+        "plus": "",
+        "trial": "",
+        "internal": ""
+      }
+    }
+  },
+  "invitations": {
+    "title": "",
+    "description": "",
+    "projectAdmins": "",
+    "pickerScope": {
+      "title": "",
+      "help": "",
+      "options": {
+        "company": "",
+        "projects": "",
+        "everyone": ""
+      }
+    }
+  },
+  "security": {
+    "title": "",
+    "description": "",
+    "saved": "",
+    "twoFactor": {
+      "heading": "",
+      "require": "",
+      "options": {
+        "off": "",
+        "admins": "",
+        "all": ""
+      },
+      "help": "",
+      "companies": "",
+      "companiesHelp": "",
+      "projects": "",
+      "projectsHelp": "",
+      "add": "",
+      "remove": ""
+    },
+    "limits": {
+      "heading": ""
+    },
+    "fields": {
+      "failureLimit": "",
+      "ipFailureLimit": "",
+      "failureWindowMinutes": "",
+      "sessionAbsoluteDays": "",
+      "sessionIdleHours": ""
+    },
+    "help": {
+      "failureLimit": "",
+      "ipFailureLimit": "",
+      "failureWindowMinutes": "",
+      "sessionAbsoluteDays": "",
+      "sessionIdleHours": ""
+    },
+    "unlock": {
+      "heading": "",
+      "description": "",
+      "action": "",
+      "done": ""
+    }
+  },
+  "auditor": {
+    "notice": ""
+  },
+  "securityLog": {
+    "title": "",
+    "description": "",
+    "allDescription": "",
+    "scopes": {
+      "security": "",
+      "all": ""
+    },
+    "onlyEntry": "",
+    "filters": {
+      "type": "",
+      "ip": "",
+      "project": ""
+    },
+    "types": {
+      "sign_in": "",
+      "two_factor": "",
+      "users": "",
+      "permissions": "",
+      "settings": "",
+      "connections": "",
+      "api_access": "",
+      "audit": "",
+      "alerts": ""
+    },
+    "columns": {
+      "project": ""
+    }
+  },
+  "securityAlerts": {
+    "badge": "",
+    "person": "",
+    "occurrences_one": "",
+    "occurrences_other": "",
+    "mailed": "",
+    "notification": "",
+    "actions": {
+      "acknowledge": "",
+      "dismiss": "",
+      "showEvent": ""
+    },
+    "history": "",
+    "columns": {
+      "time": "",
+      "alert": "",
+      "person": "",
+      "status": ""
+    },
+    "status": {
+      "open": "",
+      "acknowledged": "",
+      "dismissed": ""
+    },
+    "handledBy": "",
+    "rules": {
+      "failed_sign_ins_account": {
+        "title": "",
+        "body": ""
+      },
+      "failed_sign_ins_global": {
+        "title": "",
+        "body": ""
+      },
+      "bulk_download": {
+        "title": "",
+        "body": ""
+      },
+      "new_admin": {
+        "title": "",
+        "body": ""
+      },
+      "kill_switch_off": {
+        "title": "",
+        "body": ""
+      },
+      "two_factor_off": {
+        "title": "",
+        "body": ""
+      },
+      "audit_chain_broken": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "settings": {
+      "title": "",
+      "description": "",
+      "rules": "",
+      "thresholds": "",
+      "fields": {
+        "failedSignInsAccount": "",
+        "failedSignInsGlobal": "",
+        "failedSignInsWindowMinutes": "",
+        "bulkDownloadFiles": "",
+        "bulkDownloadWindowMinutes": ""
+      },
+      "email": "",
+      "emailTo": "",
+      "emailHelp": "",
+      "mail": {
+        "ok": "",
+        "smtp_not_configured": "",
+        "smtp_disabled": ""
+      }
+    }
+  },
+  "oidc": {
+    "title": "",
+    "description": "",
+    "empty": "",
+    "off": "",
+    "saved": "",
+    "testOk": "",
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "secretStored": "",
+    "secretNone": "",
+    "noCompany": "",
+    "actions": {
+      "add": "",
+      "test": ""
+    },
+    "columns": {
+      "provider": "",
+      "issuer": "",
+      "accounts": ""
+    },
+    "accounts": {
+      "create": "",
+      "existing": ""
+    },
+    "dialog": {
+      "newTitle": "",
+      "editTitle": ""
+    },
+    "sections": {
+      "button": "",
+      "accounts": "",
+      "claims": "",
+      "trust": ""
+    },
+    "fields": {
+      "id": "",
+      "name": "",
+      "issuer": "",
+      "clientId": "",
+      "clientSecret": "",
+      "scopes": "",
+      "redirectUri": "",
+      "buttonLabel": "",
+      "buttonColor": "",
+      "allowedDomains": "",
+      "defaultCompany": "",
+      "emailClaim": "",
+      "nameClaim": "",
+      "groupsClaim": "",
+      "adminGroup": ""
+    },
+    "placeholder": {
+      "buttonLabel": "",
+      "adminGroup": ""
+    },
+    "options": {
+      "enabled": "",
+      "createAccounts": "",
+      "trustUnverifiedEmail": "",
+      "trustProviderMfa": ""
+    },
+    "help": {
+      "id": "",
+      "issuer": "",
+      "redirectUri": "",
+      "allowedDomains": "",
+      "createAccounts": "",
+      "adminGroup": "",
+      "trustUnverifiedEmail": "",
+      "trustProviderMfa": ""
+    }
+  },
+  "saml": {
+    "title": "",
+    "description": "",
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "metadataRead": "",
+    "actions": {
+      "add": "",
+      "metadata": "",
+      "readMetadata": ""
+    },
+    "columns": {
+      "provider": "",
+      "entityId": "",
+      "domains": ""
+    },
+    "dialog": {
+      "newTitle": ""
+    },
+    "sections": {
+      "idp": "",
+      "attributes": ""
+    },
+    "fields": {
+      "name": "",
+      "acsUrl": "",
+      "spEntityId": "",
+      "metadata": "",
+      "idpEntityId": "",
+      "idpSsoUrl": "",
+      "idpCertificates": "",
+      "buttonLabel": "",
+      "emailAttribute": "",
+      "nameAttribute": "",
+      "groupsAttribute": ""
+    },
+    "help": {
+      "id": "",
+      "spUrls": "",
+      "metadata": "",
+      "idpCertificates": "",
+      "allowedDomains": "",
+      "emailAttribute": "",
+      "twoFactor": ""
+    },
+    "publicUrlWarning": "",
+    "certificate": {
+      "expires": "",
+      "expired": "",
+      "unreadable": ""
+    }
+  },
+  "ssoDomains": {
+    "title": "",
+    "description": "",
+    "noProviders": "",
+    "empty": "",
+    "add": "",
+    "requiredShort": "",
+    "help": "",
+    "columns": {
+      "domain": "",
+      "provider": "",
+      "required": ""
+    }
+  },
+  "updates": {
+    "title": "",
+    "running": "",
+    "development": "",
+    "latest": "",
+    "unknown": "",
+    "fromGithub": "",
+    "fromLicence": "",
+    "lastCheck": "",
+    "never": "",
+    "succeeded": "",
+    "failed": "",
+    "automatic": "",
+    "automaticLabel": "",
+    "privacy": "",
+    "check": "",
+    "upToDate": "",
+    "devBuild": "",
+    "nothingFound": "",
+    "prompt": {
+      "title": "",
+      "text": "",
+      "turnOn": "",
+      "notNow": ""
+    },
+    "available": {
+      "title": "",
+      "published": "",
+      "notes": "",
+      "how": "",
+      "bundle": "",
+      "bundleDir": "",
+      "compose": "",
+      "docs": "",
+      "backup": ""
+    },
+    "release": "",
+    "developmentCommit": ""
+  },
+  "projects": {
+    "title": "",
+    "help": "",
+    "searchPlaceholder": "",
+    "searchLabel": "",
+    "statusLabel": "",
+    "status": {
+      "active": "",
+      "archived": "",
+      "all": "",
+      "closed": ""
+    },
+    "columns": {
+      "project": "",
+      "status": "",
+      "members": "",
+      "created": "",
+      "actions": ""
+    },
+    "empty": "",
+    "archive": {
+      "title": "",
+      "message": "",
+      "action": "",
+      "label": ""
+    },
+    "unarchive": {
+      "title": "",
+      "message": "",
+      "action": "",
+      "label": ""
+    }
+  },
+  "templates": {
+    "title": "",
+    "help": "",
+    "columns": {
+      "name": "",
+      "source": "",
+      "contents": "",
+      "created": ""
+    },
+    "counts": "",
+    "empty": "",
+    "save": {
+      "open": "",
+      "title": "",
+      "hint": "",
+      "project": "",
+      "chooseProject": "",
+      "name": "",
+      "description": "",
+      "noFiles": ""
+    },
+    "edit": {
+      "title": "",
+      "label": ""
+    },
+    "delete": {
+      "title": "",
+      "message": "",
+      "label": ""
+    }
+  },
+  "smtp": {
+    "title": "",
+    "intro": "",
+    "source": {
+      "fromEnv": "",
+      "fromSettings": "",
+      "none": ""
+    },
+    "lockedNotice": "",
+    "privacyOff": "",
+    "fields": {
+      "host": "",
+      "port": "",
+      "security": "",
+      "auth": "",
+      "user": "",
+      "password": "",
+      "fromName": "",
+      "fromAddress": "",
+      "replyTo": ""
+    },
+    "security": {
+      "none": "",
+      "starttls": "",
+      "ssl": ""
+    },
+    "auth": {
+      "none": "",
+      "password": ""
+    },
+    "passwordStored": "",
+    "passwordRemoved": "",
+    "replyToPlaceholder": "",
+    "actions": {
+      "changePassword": "",
+      "removePassword": ""
+    },
+    "saved": "",
+    "test": {
+      "title": "",
+      "help": "",
+      "helpLocked": "",
+      "placeholder": "",
+      "send": "",
+      "sending": "",
+      "ok": "",
+      "failed": ""
+    },
+    "placeholder": {
+      "host": "",
+      "fromName": "",
+      "fromAddress": ""
+    }
+  },
+  "sharing": {
+    "title": "",
+    "description": "",
+    "enabled": "",
+    "maxDays": "",
+    "days_one": "",
+    "days_other": ""
+  },
+  "feedback": {
+    "title": "",
+    "description": "",
+    "empty": "",
+    "noMatch": "",
+    "truncated": "",
+    "all": "",
+    "screenshot": "",
+    "delete": "",
+    "deleteTitle": "",
+    "deleteText": "",
+    "close": "",
+    "save": "",
+    "openLink": "",
+    "github": "",
+    "unknownUser": "",
+    "columns": {
+      "ref": "",
+      "feedback": "",
+      "date": "",
+      "user": "",
+      "project": "",
+      "status": ""
+    },
+    "filters": {
+      "search": "",
+      "kind": "",
+      "category": "",
+      "project": "",
+      "company": "",
+      "from": "",
+      "to": "",
+      "allKinds": "",
+      "allCategories": "",
+      "allProjects": "",
+      "allCompanies": "",
+      "clear": ""
+    },
+    "counts": {
+      "images_one": "",
+      "images_other": ""
+    },
+    "kind": {
+      "problem": "",
+      "idea": ""
+    },
+    "category": {
+      "bug": "",
+      "idea": "",
+      "question": "",
+      "ux": "",
+      "other": ""
+    },
+    "status": {
+      "new": "",
+      "reviewing": "",
+      "planned": "",
+      "done": "",
+      "closed": ""
+    },
+    "context": {
+      "title": "",
+      "page": "",
+      "project": "",
+      "version": "",
+      "browser": "",
+      "language": "",
+      "screen": ""
+    },
+    "githubPlaceholder": "",
+    "excel": "",
+    "note": "",
+    "notePlaceholder": "",
+    "noteHint": "",
+    "saveNote": ""
+  },
+  "usage": {
+    "title": "",
+    "period": "",
+    "days_one": "",
+    "days_other": "",
+    "off": "",
+    "empty": "",
+    "columns": {
+      "page": "",
+      "views": "",
+      "exits": "",
+      "exitRate": ""
+    },
+    "note": ""
+  }
+}

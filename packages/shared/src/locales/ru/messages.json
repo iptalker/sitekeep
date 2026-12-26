@@ -1,0 +1,581 @@
+{
+  "aiPresets": {
+    "ollama": {
+      "dataLocation": "",
+      "note": ""
+    },
+    "vllm": {
+      "dataLocation": "",
+      "note": ""
+    },
+    "lmstudio": {
+      "dataLocation": ""
+    },
+    "deepseek": {
+      "dataLocation": "",
+      "kvkk": "",
+      "note": ""
+    },
+    "openai": {
+      "dataLocation": "",
+      "kvkk": ""
+    },
+    "gemini": {
+      "dataLocation": "",
+      "kvkk": "",
+      "note": ""
+    },
+    "anthropic": {
+      "dataLocation": "",
+      "kvkk": "",
+      "note": ""
+    },
+    "mistral": {
+      "dataLocation": "",
+      "kvkk": ""
+    },
+    "groq": {
+      "dataLocation": "",
+      "kvkk": ""
+    },
+    "openrouter": {
+      "dataLocation": "",
+      "kvkk": "",
+      "note": ""
+    },
+    "azure-openai": {
+      "dataLocation": "",
+      "kvkk": "",
+      "note": ""
+    }
+  },
+  "attributes": {
+    "required": "",
+    "notDefined": "",
+    "notAnOption": "",
+    "date": "",
+    "number": "",
+    "tooLong": "",
+    "definition": {
+      "nameEmpty": "",
+      "noOptions": "",
+      "emptyOption": "",
+      "duplicateOption": ""
+    }
+  },
+  "capacity": {
+    "tiers": {
+      "trial": "",
+      "small": "",
+      "medium": "",
+      "large": "",
+      "enterprise": ""
+    },
+    "tierDatabase": {
+      "trial": "",
+      "small": "",
+      "medium": "",
+      "large": "",
+      "enterprise": ""
+    },
+    "requirements": {
+      "os64": "",
+      "network": "",
+      "ssd": "",
+      "backup": "",
+      "fixedCores": ""
+    },
+    "findings": {
+      "usersBelowSmallest_one": "",
+      "usersBelowSmallest_other": "",
+      "users_one": "",
+      "users_other": "",
+      "overLimit": "",
+      "nearLimit": "",
+      "ok": "",
+      "upgrade": "",
+      "upgradeEnterprise": "",
+      "memory": "",
+      "memoryOk": "",
+      "memoryAction": "",
+      "cpu": "",
+      "cpuOk": "",
+      "cpuAction": "",
+      "disk": "",
+      "diskAction": "",
+      "testMissing": "",
+      "testMissingAction": "",
+      "testOld_one": "",
+      "testOld_other": "",
+      "testOldAction": "",
+      "testRecent": "",
+      "measured": "",
+      "measuredAction": ""
+    }
+  },
+  "chains": {
+    "pattern": {
+      "empty": "",
+      "braces": "",
+      "counter": "",
+      "noCounter": "",
+      "dotDot": ""
+    },
+    "partyOutcomeLabel": "",
+    "partyPrefix": {
+      "designer": "",
+      "contractor": "",
+      "consultant": "",
+      "client": ""
+    },
+    "partyOutcome": {
+      "approved": "",
+      "approved_with_comments": "",
+      "info": "",
+      "revise": "",
+      "rejected": ""
+    }
+  },
+  "companyCode": {
+    "invalid": ""
+  },
+  "documents": {
+    "submittalTypes": {
+      "MOS": "",
+      "NUM": "",
+      "UCZ": "",
+      "YB": "",
+      "IP": "",
+      "ISG": "",
+      "TR": "",
+      "PMR": "",
+      "KS": "",
+      "IKOF": "",
+      "BAS": "",
+      "MKF": ""
+    },
+    "submittalDisciplines": {
+      "MIM": "",
+      "INS": "",
+      "GEO": "",
+      "MEK": "",
+      "ELK": "",
+      "ALT": "",
+      "PEY": "",
+      "GNL": ""
+    },
+    "suitability": {
+      "S0": "",
+      "S1": "",
+      "S2": "",
+      "S3": "",
+      "S4": "",
+      "A": "",
+      "B": "",
+      "A1": "",
+      "B1": "",
+      "CR": ""
+    }
+  },
+  "forms": {
+    "template": {
+      "noSections": "",
+      "duplicateSectionId": "",
+      "emptySectionTitle": "",
+      "duplicateItemId": "",
+      "emptyItemLabel": "",
+      "emptyOptions": "",
+      "duplicateOption": "",
+      "failOptionMissing": "",
+      "minAboveMax": "",
+      "noColumns": "",
+      "duplicateColumnId": "",
+      "emptyColumnLabel": "",
+      "columnNoOptions": "",
+      "scoreSource": ""
+    },
+    "values": {
+      "cell": "",
+      "notNumber": "",
+      "belowMin": "",
+      "aboveMax": "",
+      "required": "",
+      "yesNo": "",
+      "naNotAllowed": "",
+      "notText": "",
+      "textTooLong_one": "",
+      "textTooLong_other": "",
+      "dateFormat": "",
+      "date": "",
+      "choice": "",
+      "multiChoice": "",
+      "invalid": "",
+      "tooManyPhotos_one": "",
+      "tooManyPhotos_other": "",
+      "tableRows": "",
+      "tooManyRows_one": "",
+      "tooManyRows_other": ""
+    },
+    "numberPattern": {
+      "unknownToken": "",
+      "noSequence": "",
+      "tooLong_one": "",
+      "tooLong_other": ""
+    },
+    "print": {
+      "km": "",
+      "score": ""
+    },
+    "flow": {
+      "opener": "",
+      "filler": "",
+      "byAttribute": "",
+      "toStep": "",
+      "closes": "",
+      "returnsTo": "",
+      "days_one": "",
+      "days_other": "",
+      "fills": "",
+      "notifyApproved": "",
+      "notifyReturned": "",
+      "statusNote": "",
+      "outcome": {
+        "approved": "",
+        "approved_with_comments": "",
+        "info": "",
+        "revise": "",
+        "rejected": ""
+      }
+    }
+  },
+  "intake": {
+    "noText": ""
+  },
+  "letters": {
+    "translationMissing": ""
+  },
+  "locations": {
+    "invalidKm": "",
+    "invalidKmValue": ""
+  },
+  "modelQuery": {
+    "fields": {
+      "class": "",
+      "storey": "",
+      "type": "",
+      "name": "",
+      "material": "",
+      "globalId": "",
+      "change": ""
+    },
+    "chips": {
+      "class": "",
+      "storey": "",
+      "filter": "",
+      "filterNoValue": "",
+      "groupBy": "",
+      "aggregate": ""
+    }
+  },
+  "modules": {
+    "offMessage": "",
+    "help": {
+      "correspondence": "",
+      "rfi": "",
+      "submittals": "",
+      "meetings": "",
+      "transmittals": "",
+      "issues": "",
+      "reviews": "",
+      "forms": "",
+      "coordination": "",
+      "schedule": "",
+      "spec": "",
+      "reports": ""
+    }
+  },
+  "naming": {
+    "partCount_one": "",
+    "partCount_other": "",
+    "fieldProblem": "",
+    "noMatch": "",
+    "tooLong": "",
+    "field": {
+      "missing": "",
+      "notAllowed": "",
+      "digits": "",
+      "minLength_one": "",
+      "minLength_other": "",
+      "maxLength_one": "",
+      "maxLength_other": "",
+      "notForParent": "",
+      "charset": {
+        "alphanumeric": "",
+        "alphabetic": "",
+        "numeric": ""
+      }
+    },
+    "standard": {
+      "nameEmpty": "",
+      "delimiter": "",
+      "noFields": "",
+      "noNameField": "",
+      "fieldNameEmpty": "",
+      "duplicateField": "",
+      "emptyList": "",
+      "codeHasDelimiter": "",
+      "codeDelimiterEdge": "",
+      "digits": "",
+      "digitRange": "",
+      "maxLength": "",
+      "dependsOn": "",
+      "parentCodes": "",
+      "charset": ""
+    }
+  },
+  "oauth": {
+    "scopeHints": {
+      "bcf": "",
+      "documents": "",
+      "documentsRead": "",
+      "read": "",
+      "write": ""
+    },
+    "clientTypeHints": {
+      "public": "",
+      "confidential": ""
+    }
+  },
+  "office": {
+    "editors": {
+      "none": "",
+      "onlyoffice": "",
+      "collabora": ""
+    },
+    "converters": {
+      "auto": "",
+      "none": "",
+      "onlyoffice": "",
+      "collabora": "",
+      "gotenberg": "",
+      "local": ""
+    }
+  },
+  "paramChange": {
+    "lost_one": "",
+    "lost_other": ""
+  },
+  "privacy": {
+    "statement": ""
+  },
+  "register": {
+    "typeEmpty": "",
+    "typeUnknown": "",
+    "disciplineEmpty": "",
+    "disciplineUnknown": "",
+    "descriptionEmpty": ""
+  },
+  "roles": {
+    "packages": {
+      "idare": {
+        "label": "",
+        "description": ""
+      },
+      "musavir": {
+        "label": "",
+        "description": ""
+      },
+      "tasarimci": {
+        "label": "",
+        "description": ""
+      },
+      "yuklenici": {
+        "label": "",
+        "description": ""
+      }
+    },
+    "access": {
+      "reason": {
+        "projectAdmin": "",
+        "systemAdmin": "",
+        "grant": ""
+      },
+      "via": {
+        "user": "",
+        "namedCompany": "",
+        "company": "",
+        "namedRole": "",
+        "role": ""
+      },
+      "inheritedFrom": "",
+      "inherited": "",
+      "noAccess": "",
+      "head": {
+        "fileUploadOnly": "",
+        "uploadOnly": "",
+        "canSee": ""
+      },
+      "sentence": "",
+      "sentenceWithLower_one": "",
+      "sentenceWithLower_other": ""
+    }
+  },
+  "sim": {
+    "rule": {
+      "storeys": "",
+      "classes": "",
+      "nameContains": "",
+      "equalsCostCode": "",
+      "equalsActivityWbs": "",
+      "equalsActivityCode": "",
+      "propertyContains": "",
+      "propertyEquals": "",
+      "propertyExists": "",
+      "allElements": ""
+    }
+  },
+  "template": {
+    "unknownDimension": "",
+    "tooManyFolders": "",
+    "skeletonTooDeep": "",
+    "dimensionNotDefined": "",
+    "badOnDemand": "",
+    "duplicateSubfolder": "",
+    "duplicateTopFolder": "",
+    "nameEmpty": "",
+    "slotKeyEmpty": "",
+    "slotKeyStar": "",
+    "duplicateSlot": "",
+    "duplicateStandard": "",
+    "duplicateAttribute": "",
+    "grantSlotUnknown": "",
+    "standardUnknown": "",
+    "attributeUnknown": "",
+    "projectRoot": "",
+    "folderNameEmpty": "",
+    "folderNameSpaces": "",
+    "folderNameTooLong": "",
+    "folderNameForbidden": "",
+    "duplicateWorkflow": "",
+    "workflowNoSteps": "",
+    "stepNoAssignee": "",
+    "stepSlotUnknown": "",
+    "copyTargetInvalid": "",
+    "cdeWorkflowUnknown": "",
+    "cdeDuplicateTransition": "",
+    "partSlotUnknown": "",
+    "duplicateTaskTeam": "",
+    "duplicateMilestone": "",
+    "duplicateProjectRole": "",
+    "stepProjectRoleUnknown": "",
+    "partWorkflowUnknown": "",
+    "rfiDefaultTypeUnknown": "",
+    "duplicateMeeting": "",
+    "duplicateForm": ""
+  },
+  "viewers": {
+    "kinds": {
+      "pdf": "",
+      "ifc": "",
+      "document": "",
+      "slides": "",
+      "sheet": "",
+      "cad": "",
+      "image": "",
+      "text": "",
+      "markdown": "",
+      "video": "",
+      "audio": "",
+      "email": "",
+      "none": ""
+    }
+  },
+  "workFields": {
+    "unknown": "",
+    "required": "",
+    "number": "",
+    "boolean": "",
+    "date": "",
+    "list": "",
+    "text": "",
+    "tooLong": "",
+    "def": {
+      "key": "",
+      "duplicateKey": "",
+      "labelEmpty": "",
+      "noOptions": ""
+    }
+  },
+  "workNumbering": {
+    "empty": "",
+    "counter": "",
+    "unknownToken": "",
+    "tokens": {
+      "project": "",
+      "type": "",
+      "sender": "",
+      "recipient": "",
+      "year": "",
+      "year2": "",
+      "month": "",
+      "sequence": "",
+      "fields": "",
+      "subject": ""
+    }
+  },
+  "cde": {
+    "teams": {
+      "access": {
+        "closed": "",
+        "closedNamed": "",
+        "noAccess": ""
+      }
+    }
+  },
+  "setup": {
+    "tooManyParties": "",
+    "partyKeyInvalid": "",
+    "partyKeyTaken": "",
+    "partyLabelEmpty": "",
+    "oneLead": "",
+    "tooManyFolderEdits": "",
+    "folderNotFound": "",
+    "folderHasState": "",
+    "folderReferenced": "",
+    "folderNameInvalid": "",
+    "folderExists": "",
+    "namingFieldNotFound": "",
+    "namingFieldNotList": "",
+    "namingValuesEmpty": "",
+    "namingValueDuplicate": "",
+    "stepNotFound": "",
+    "stepNoAssignee": "",
+    "stepDays": "",
+    "transitionNotFound": "",
+    "transitionNotReview": "",
+    "dateInvalid": "",
+    "endBeforeStart": "",
+    "csbProjectCodeInvalid": "",
+    "tooLong": "",
+    "tooManyPeople": "",
+    "emailInvalid": "",
+    "emailDuplicate": "",
+    "personSlotUnknown": "",
+    "personRoleUnknown": "",
+    "codeTaken": "",
+    "noAccount": "",
+    "groupAddress": ""
+  },
+  "peopleImport": {
+    "empty": "",
+    "noEmailColumn": "",
+    "noRows": "",
+    "tooManyRows": "",
+    "emailMissing": "",
+    "partyUnknown": "",
+    "teamUnknown": "",
+    "teamOtherParty": "",
+    "roleUnknown": "",
+    "roleOtherParty": ""
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "schedule": "",
+    "link": "",
+    "file": "",
+    "folder": "",
+    "issue": "",
+    "modelVersion": ""
+  },
+  "errors": {
+    "plannerOnly": "",
+    "multipartExpected": "",
+    "noFile": "",
+    "mappingFormat": ""
+  },
+  "parse": {
+    "notZip": "",
+    "zipDirectoryCorrupt": "",
+    "zipEntryCorrupt": "",
+    "zipCompression": ""
+  },
+  "warnings": {
+    "duplicateKey": "",
+    "duplicateCode": "",
+    "finishBeforeStart": "",
+    "danglingDependency": "",
+    "xerProjects": "",
+    "dateUnreadable": "",
+    "predecessorNotFound": "",
+    "formulasFailed_one": "",
+    "formulasFailed_other": ""
+  },
+  "columns": {
+    "fallback": ""
+  },
+  "links": {
+    "elements_one": "",
+    "elements_other": "",
+    "work": ""
+  },
+  "summary": {
+    "aiNotRequested": "",
+    "aiFailed": "",
+    "overview": "",
+    "finishVariance_one": "",
+    "finishVariance_other": "",
+    "finishSameAsBaseline": "",
+    "finish": "",
+    "criticalOpen_one": "",
+    "criticalOpen_other": "",
+    "finishSlip_one": "",
+    "finishSlip_other": "",
+    "slipped_one": "",
+    "slipped_other": "",
+    "slippedTop_one": "",
+    "slippedTop_other": "",
+    "noSlips": "",
+    "improved_one": "",
+    "improved_other": "",
+    "becameCritical": "",
+    "noLongerCritical": "",
+    "addedRemoved": "",
+    "topLate": "",
+    "lateItem": "",
+    "lookahead_one": "",
+    "lookahead_other": ""
+  }
+}

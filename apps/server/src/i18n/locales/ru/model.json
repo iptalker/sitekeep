@@ -1,0 +1,98 @@
+{
+  "errors": {
+    "indexUpgrading": "",
+    "indexUpgradeFailed": "",
+    "indexPreparing": "",
+    "indexFailed": "",
+    "unknownError": "",
+    "notIfc": "",
+    "compareNotReport": "",
+    "aiQueryInvalid": "",
+    "aiQueryRejected": "",
+    "aiSummaryInvalid": "",
+    "aiInventedNumbers": "",
+    "valueRequired": "",
+    "fieldRequired": "",
+    "datasetUnavailable": "",
+    "datasetNeedsFile": "",
+    "modelNotFound": "",
+    "indexNotReady": "",
+    "modelQueryNotJson": "",
+    "modelQueryInvalid": ""
+  },
+  "warnings": {
+    "propertyMissing": "",
+    "propertyApprox": "",
+    "storeyMissing": "",
+    "oldIndex": "",
+    "changeFilterIgnored": "",
+    "tableTruncated": "",
+    "noNumericValue": ""
+  },
+  "answer": {
+    "element": "",
+    "inChanges": "",
+    "inChangesKinds": "",
+    "noneFound": "",
+    "found": "",
+    "distribution": "",
+    "fromGeometry": ""
+  },
+  "diff": {
+    "noStorey": "",
+    "added": "",
+    "removed": "",
+    "changed_one": "",
+    "changed_other": "",
+    "moved_one": "",
+    "moved_other": "",
+    "reshaped_one": "",
+    "reshaped_other": "",
+    "otherChanged_one": "",
+    "otherChanged_other": "",
+    "propChanged_one": "",
+    "propChanged_other": "",
+    "propMixed_one": "",
+    "propMixed_other": ""
+  },
+  "datasets": {
+    "modelElements": {
+      "label": "",
+      "description": "",
+      "fields": {
+        "fileId": "",
+        "versionId": "",
+        "modelQuery": "",
+        "fileName": "",
+        "version": "",
+        "globalId": "",
+        "expressId": "",
+        "class": "",
+        "classLabel": "",
+        "storey": "",
+        "type": "",
+        "name": "",
+        "material": "",
+        "value": ""
+      },
+      "hints": {
+        "value": "",
+        "dynamic": ""
+      }
+    }
+  },
+  "draft": {
+    "defaultTitle": "",
+    "newestVersion": "",
+    "question": "",
+    "elements": "",
+    "element": "",
+    "total": "",
+    "by": "",
+    "name": "",
+    "class": "",
+    "storey": "",
+    "type": "",
+    "description": ""
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "accessVia": {
+    "user": "",
+    "company": "",
+    "role": "",
+    "project_admin": "",
+    "system_admin": "",
+    "task_team_wip": ""
+  },
+  "antetField": {
+    "projectNo": "",
+    "projectName": "",
+    "drawingNo": "",
+    "docNo": "",
+    "sheetNo": "",
+    "title": "",
+    "revision": "",
+    "date": "",
+    "scale": "",
+    "drawnBy": "",
+    "checkedBy": "",
+    "approvedBy": "",
+    "discipline": "",
+    "status": "",
+    "company": ""
+  },
+  "approvalStatus": {
+    "approved": "",
+    "approved_with_comments": "",
+    "reviewed": "",
+    "revise_resubmit": "",
+    "rejected": "",
+    "in_review": ""
+  },
+  "attributeType": {
+    "text": "",
+    "list": "",
+    "date": "",
+    "number": ""
+  },
+  "bcfImportState": {
+    "new": "",
+    "update": "",
+    "unchanged": "",
+    "conflict": ""
+  },
+  "clashGroupBy": {
+    "elementA": "",
+    "storey": "",
+    "classPair": "",
+    "system": ""
+  },
+  "deliveryStatus": {
+    "pending": "",
+    "sent": "",
+    "delivered": "",
+    "failed": ""
+  },
+  "diffRegion": {
+    "added": "",
+    "removed": "",
+    "changed": ""
+  },
+  "folderState": {
+    "wip": "",
+    "shared": "",
+    "published": "",
+    "archived": ""
+  },
+  "formItemType": {
+    "yes_no": "",
+    "text": "",
+    "number": "",
+    "km": "",
+    "date": "",
+    "choice": "",
+    "multi_choice": "",
+    "signature": "",
+    "photo": "",
+    "location": "",
+    "file": "",
+    "table": "",
+    "score": ""
+  },
+  "formStatus": {
+    "draft": "",
+    "submitted": "",
+    "in_review": "",
+    "closed": ""
+  },
+  "formTemplateOrigin": {
+    "pdf": "",
+    "library": "",
+    "manual": ""
+  },
+  "ifcClass": {
+    "IfcWall": "",
+    "IfcWallStandardCase": "",
+    "IfcWallElementedCase": "",
+    "IfcCurtainWall": "",
+    "IfcDoor": "",
+    "IfcDoorStandardCase": "",
+    "IfcWindow": "",
+    "IfcWindowStandardCase": "",
+    "IfcSlab": "",
+    "IfcSlabStandardCase": "",
+    "IfcRoof": "",
+    "IfcColumn": "",
+    "IfcColumnStandardCase": "",
+    "IfcBeam": "",
+    "IfcBeamStandardCase": "",
+    "IfcMember": "",
+    "IfcPlate": "",
+    "IfcStair": "",
+    "IfcStairFlight": "",
+    "IfcRamp": "",
+    "IfcRampFlight": "",
+    "IfcRailing": "",
+    "IfcCovering": "",
+    "IfcFooting": "",
+    "IfcPile": "",
+    "IfcFurnishingElement": "",
+    "IfcFurniture": "",
+    "IfcBuildingElementProxy": "",
+    "IfcPipeSegment": "",
+    "IfcPipeFitting": "",
+    "IfcDuctSegment": "",
+    "IfcDuctFitting": "",
+    "IfcFlowSegment": "",
+    "IfcFlowFitting": "",
+    "IfcFlowTerminal": "",
+    "IfcAirTerminal": "",
+    "IfcSanitaryTerminal": "",
+    "IfcLightFixture": "",
+    "IfcCableCarrierSegment": "",
+    "IfcValve": "",
+    "IfcPump": "",
+    "IfcTransportElement": "",
+    "IfcSpace": "",
+    "IfcOpeningElement": ""
+  },
+  "issuePriority": {
+    "low": "",
+    "normal": "",
+    "high": "",
+    "critical": ""
+  },
+  "issueStatus": {
+    "open": "",
+    "in_progress": "",
+    "in_review": "",
+    "closed": ""
+  },
+  "letterLayout": {
+    "columns": "",
+    "stacked": ""
+  },
+  "level": {
+    "none": "",
+    "view": "",
+    "view_download": "",
+    "view_download_markup": "",
+    "upload_only": "",
+    "edit": "",
+    "manage": ""
+  },
+  "locationLinkKind": {
+    "issue": "",
+    "form": "",
+    "file": ""
+  },
+  "modelAgg": {
+    "count": "",
+    "sum": "",
+    "avg": "",
+    "min": "",
+    "max": ""
+  },
+  "modelChange": {
+    "added": "",
+    "changed": "",
+    "removed": ""
+  },
+  "modelOp": {
+    "=": "",
+    "!=": "",
+    "contains": "",
+    ">": "",
+    "<": "",
+    ">=": "",
+    "<=": "",
+    "exists": "",
+    "missing": ""
+  },
+  "newRecordKind": {
+    "gelen-yazi": "",
+    "giden-yazi": "",
+    "rfi": "",
+    "submittal": "",
+    "meeting": "",
+    "action": "",
+    "transmittal": "",
+    "issue": "",
+    "form": "",
+    "review": "",
+    "param-change": "",
+    "upload": ""
+  },
+  "oauthClientType": {
+    "public": "",
+    "confidential": ""
+  },
+  "oauthScope": {
+    "bcf": "",
+    "documents": "",
+    "documents:read": "",
+    "read": "",
+    "write": ""
+  },
+  "outcomeKind": {
+    "approved": "",
+    "approved_with_comments": "",
+    "info": "",
+    "revise": "",
+    "rejected": ""
+  },
+  "outcome": {
+    "approved": "",
+    "approved_with_comments": "",
+    "reviewed": "",
+    "revise_resubmit": "",
+    "rejected": ""
+  },
+  "paramChangeOwnership": {
+    "revit": "",
+    "cde_only": ""
+  },
+  "paramChangeSource": {
+    "selection": "",
+    "query": "",
+    "ai": ""
+  },
+  "paramChangeStatus": {
+    "draft": "",
+    "pending": "",
+    "approved": "",
+    "applying": "",
+    "applied": "",
+    "rejected": "",
+    "cancelled": "",
+    "authoring": "",
+    "values_lost": ""
+  },
+  "paramItemResult": {
+    "pending": "",
+    "ok": "",
+    "failed": "",
+    "lost": "",
+    "skipped": ""
+  },
+  "paramItemSource": {
+    "instance": "",
+    "type": "",
+    "missing": ""
+  },
+  "paramTypeMode": {
+    "instance": "",
+    "type": ""
+  },
+  "paramValueType": {
+    "text": "",
+    "number": "",
+    "boolean": "",
+    "enum": ""
+  },
+  "party": {
+    "client": "",
+    "consultant": "",
+    "contractor": "",
+    "designer": "",
+    "subcontractor": "",
+    "other": ""
+  },
+  "pdfDetection": {
+    "acroform": "",
+    "text": "",
+    "scanned": ""
+  },
+  "projectModule": {
+    "correspondence": "",
+    "rfi": "",
+    "submittals": "",
+    "meetings": "",
+    "transmittals": "",
+    "issues": "",
+    "reviews": "",
+    "forms": "",
+    "coordination": "",
+    "schedule": "",
+    "spec": "",
+    "reports": ""
+  },
+  "reportModule": {
+    "documents": "",
+    "issues": "",
+    "works": "",
+    "correspondence": "",
+    "rfi": "",
+    "submittals": "",
+    "meetings": "",
+    "transmittals": "",
+    "reviews": "",
+    "forms": "",
+    "locations": "",
+    "schedule": "",
+    "coordination": "",
+    "doccompare": "",
+    "spec": "",
+    "models": "",
+    "project": ""
+  },
+  "reportSharing": {
+    "private": "",
+    "project": "",
+    "company": "",
+    "admins": ""
+  },
+  "reportValue": {
+    "status": {
+      "open": "",
+      "in_progress": "",
+      "in_review": "",
+      "closed": ""
+    },
+    "priority": {
+      "low": "",
+      "normal": "",
+      "high": "",
+      "critical": ""
+    },
+    "derivativeStatus": {
+      "none": "",
+      "pending": "",
+      "processing": "",
+      "ready": "",
+      "failed": ""
+    },
+    "folderState": {
+      "wip": "",
+      "shared": "",
+      "published": "",
+      "archived": ""
+    },
+    "markupStatus": {
+      "draft": "",
+      "published": ""
+    }
+  },
+  "reviewParty": {
+    "designer": "",
+    "contractor": "",
+    "consultant": "",
+    "client": "",
+    "other": ""
+  },
+  "rolePackageAction": {
+    "create": "",
+    "upgrade": "",
+    "unchanged": "",
+    "kept_higher": "",
+    "covered_by_inherited": "",
+    "rejected_lower_than_inherited": "",
+    "no_grant": ""
+  },
+  "ruleTarget": {
+    "code": "",
+    "wbs": ""
+  },
+  "scheduleSource": {
+    "mspdi": "",
+    "xer": "",
+    "csv": "",
+    "xlsx": ""
+  },
+  "simMode": {
+    "planned": "",
+    "actual": ""
+  },
+  "stageRevise": {
+    "stop": "",
+    "continue": ""
+  },
+  "stepRule": {
+    "any": "",
+    "all": ""
+  },
+  "todayMineGroup": {
+    "tasks": "",
+    "works": "",
+    "actions": "",
+    "replies": "",
+    "receipts": "",
+    "forms": "",
+    "issues": ""
+  },
+  "transmittalPurpose": {
+    "bilgi": "",
+    "onay": "",
+    "uygulama": ""
+  },
+  "workflowKind": {
+    "review": "",
+    "rfi": "",
+    "submittal": "",
+    "transmittal": "",
+    "form": "",
+    "progress_payment": ""
+  },
+  "workflowRole": {
+    "project_admin": "",
+    "starter": ""
+  },
+  "workflowStatus": {
+    "running": "",
+    "completed": "",
+    "cancelled": ""
+  },
+  "workCategory": {
+    "correspondence": "",
+    "transmittal": "",
+    "generic": "",
+    "rfi": "",
+    "submittal": "",
+    "submittal_package": "",
+    "meeting": "",
+    "action": ""
+  },
+  "workFieldType": {
+    "text": "",
+    "textarea": "",
+    "date": "",
+    "number": "",
+    "list": "",
+    "boolean": ""
+  },
+  "workLinkRole": {
+    "ilgi": "",
+    "ek": "",
+    "kaynak": "",
+    "kapak": ""
+  },
+  "yesNo": {
+    "yes": "",
+    "no": "",
+    "na": ""
+  },
+  "workTypeText": {
+    "gelen-yazi": {
+      "name": "",
+      "fields": {
+        "sayi": "",
+        "tarih": "",
+        "konu": "",
+        "ozet": "",
+        "proje_kodu": "",
+        "seri": "",
+        "departman": "",
+        "sube": ""
+      },
+      "help": {
+        "sayi": "",
+        "proje_kodu": "",
+        "seri": ""
+      },
+      "statuses": {
+        "taslak": "",
+        "gonderildi": "",
+        "alindi": "",
+        "cevaplandi": "",
+        "kapandi": "",
+        "arsivlendi": "",
+        "iptal": ""
+      }
+    },
+    "giden-yazi": {
+      "name": "",
+      "fields": {
+        "belge_no": "",
+        "tarih": "",
+        "konu": "",
+        "ozet": "",
+        "proje_kodu": "",
+        "seri": "",
+        "departman": "",
+        "sube": ""
+      },
+      "help": {
+        "belge_no": "",
+        "proje_kodu": "",
+        "seri": ""
+      },
+      "statuses": {
+        "taslak": "",
+        "gonderildi": "",
+        "alindi": "",
+        "cevaplandi": "",
+        "kapandi": "",
+        "arsivlendi": "",
+        "iptal": ""
+      }
+    },
+    "transmittal": {
+      "name": "",
+      "fields": {
+        "amac": "",
+        "not": ""
+      },
+      "help": {},
+      "statuses": {
+        "taslak": "",
+        "gonderildi": "",
+        "alindi": "",
+        "kapandi": ""
+      }
+    },
+    "rfi": {
+      "name": "",
+      "fields": {
+        "soru": "",
+        "kategori": "",
+        "disiplin": "",
+        "oncelik": "",
+        "maliyet_etkisi": "",
+        "takvim_etkisi": "",
+        "onerilen_cozum": "",
+        "model_elemanlari": "",
+        "resmi_cevap": ""
+      },
+      "help": {
+        "model_elemanlari": "",
+        "resmi_cevap": ""
+      },
+      "statuses": {
+        "taslak": "",
+        "acik": "",
+        "cevaplandi": "",
+        "kapandi": "",
+        "iptal": ""
+      }
+    },
+    "submittal-kalemi": {
+      "name": "",
+      "fields": {
+        "bolum_kodu": "",
+        "bolum_adi": "",
+        "tur": "",
+        "disiplin": "",
+        "aciklama": "",
+        "sayfa": "",
+        "alinti": "",
+        "sahada_gerekli": "",
+        "temin_suresi": "",
+        "faaliyet": ""
+      },
+      "help": {
+        "bolum_kodu": "",
+        "sahada_gerekli": "",
+        "temin_suresi": "",
+        "faaliyet": ""
+      },
+      "statuses": {
+        "taslak": "",
+        "incelemede": "",
+        "onaylandi": "",
+        "notlu_onay": "",
+        "goruldu": "",
+        "revize": "",
+        "reddedildi": "",
+        "kapandi": "",
+        "iptal": ""
+      }
+    },
+    "submittal-paketi": {
+      "name": "",
+      "fields": {
+        "bolum": "",
+        "disiplin": "",
+        "aciklama": ""
+      },
+      "help": {
+        "bolum": ""
+      },
+      "statuses": {
+        "taslak": "",
+        "incelemede": "",
+        "revize": "",
+        "kismen": "",
+        "onaylandi": "",
+        "reddedildi": "",
+        "kapandi": ""
+      }
+    },
+    "toplanti": {
+      "name": "",
+      "fields": {
+        "tur": "",
+        "tarih": "",
+        "saat": "",
+        "yer": "",
+        "cevrimici": ""
+      },
+      "help": {
+        "saat": ""
+      },
+      "statuses": {
+        "planlandi": "",
+        "yapildi": "",
+        "kapandi": "",
+        "iptal": ""
+      }
+    },
+    "aksiyon": {
+      "name": "",
+      "fields": {
+        "aciklama": "",
+        "karar": ""
+      },
+      "help": {},
+      "statuses": {
+        "acik": "",
+        "kapandi": "",
+        "iptal": ""
+      }
+    }
+  },
+  "workStatus": {
+    "taslak": "",
+    "gonderildi": "",
+    "alindi": "",
+    "cevaplandi": "",
+    "kapandi": "",
+    "arsivlendi": "",
+    "iptal": "",
+    "acik": "",
+    "incelemede": "",
+    "onaylandi": "",
+    "notlu_onay": "",
+    "goruldu": "",
+    "revize": "",
+    "reddedildi": "",
+    "kismen": "",
+    "planlandi": "",
+    "yapildi": ""
+  },
+  "seededText": {
+    "Proje Dosyaları": "",
+    "Gönderim formları": "",
+    "Yazılar": "",
+    "Gelen belgeler": "",
+    "Transmittaller": "",
+    "01-WIP (Çalışmada)": "",
+    "02-SHARED (Paylaşılan)": "",
+    "03-PUBLISHED (Yayınlanan)": "",
+    "04-ARCHIVED (Arşiv)": "",
+    "Görüntüleyici": "",
+    "Dosyaları görüntüler ve indirir; yükleme yok.": "",
+    "Düzenleyici": "",
+    "Dosya yükler ve düzenler.": "",
+    "Yönetici": "",
+    "Klasör yetkilerini yönetir ve proje ayarlarına girer.": "",
+    "G - Genel": "",
+    "A - Mimari": "",
+    "S - Statik": "",
+    "M - Mekanik": "",
+    "E - Elektrik": "",
+    "I - Altyapı": "",
+    "H - Harita": "",
+    "Z - Zemin": "",
+    "P - Peyzaj": "",
+    "Tasarım Koordinasyonu": "",
+    "Saha Uygulaması": "",
+    "Malzeme": "",
+    "Diğer": "",
+    "Düşük": "",
+    "Normal": "",
+    "Yüksek": "",
+    "Acil": "",
+    "Yok": "",
+    "Var": "",
+    "Belirsiz": "",
+    "MOS - Malzeme Onay": "",
+    "NUM - Numune": "",
+    "UCZ - Uygulama / Atölye Çizimi": "",
+    "YB - Yöntem Beyanı": "",
+    "IP - İş Programı": "",
+    "ISG - İSG": "",
+    "TR - Teknik Rapor": "",
+    "PMR - Periyodik Muayene": "",
+    "KS - Kalite": "",
+    "IKOF - İmalat Kontrol Onay Formu": "",
+    "BAS - Bilgi Amaçlı": "",
+    "MKF - Saha Malzeme Kabul": "",
+    "Malzeme Onay": "",
+    "Numune": "",
+    "Uygulama / Atölye Çizimi": "",
+    "Yöntem Beyanı": "",
+    "İş Programı": "",
+    "İSG": "",
+    "Teknik Rapor": "",
+    "Periyodik Muayene": "",
+    "Kalite": "",
+    "İmalat Kontrol Onay Formu": "",
+    "Bilgi Amaçlı": "",
+    "Saha Malzeme Kabul": "",
+    "Koordinasyon": "",
+    "İlerleme": "",
+    "Tasarım": "",
+    "BIM": "",
+    "bilgi": "",
+    "onay": "",
+    "uygulama": "",
+    "Saha": "",
+    "Form": ""
+  }
+}

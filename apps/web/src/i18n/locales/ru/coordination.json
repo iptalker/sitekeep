@@ -1,0 +1,665 @@
+{
+  "clash": {
+    "penetration": "",
+    "side": "",
+    "unnamed": "",
+    "fields": {
+      "class": "",
+      "storey": "",
+      "system": ""
+    },
+    "title": "",
+    "closeView": "",
+    "options": {
+      "isolatePair": ""
+    },
+    "actions": {
+      "active": "",
+      "resolved": "",
+      "approve": "",
+      "createIssue": ""
+    },
+    "approveHint": "",
+    "issueLink": "",
+    "assignedCompany": ""
+  },
+  "issueForms": {
+    "title": "",
+    "item": "",
+    "itemRow": ""
+  },
+  "issueLinks": {
+    "title": "",
+    "clashGroup": "",
+    "clashGroupMeta": "",
+    "markupMeta": "",
+    "versionMeta": "",
+    "empty": "",
+    "remove": ""
+  },
+  "paramFile": {
+    "hint": "",
+    "actions": {
+      "open": ""
+    },
+    "lostHint_one": "",
+    "lostHint_other": "",
+    "lost": ""
+  },
+  "setPanel": {
+    "closeSet": "",
+    "modelCount_one": "",
+    "modelCount_other": "",
+    "coordination": "",
+    "messages": {
+      "hiddenModel": "",
+      "missingFile": "",
+      "derivative": ""
+    },
+    "views": "",
+    "noViews": "",
+    "ruleCount_one": "",
+    "ruleCount_other": "",
+    "modelsOff_one": "",
+    "modelsOff_other": "",
+    "actions": {
+      "saveView": ""
+    }
+  },
+  "saveView": {
+    "title": "",
+    "placeholder": "",
+    "hint": "",
+    "columns": {
+      "classes": "",
+      "action": "",
+      "colour": ""
+    },
+    "options": {
+      "color": "",
+      "hide": "",
+      "isolate": ""
+    },
+    "actions": {
+      "addRule": "",
+      "preview": ""
+    }
+  },
+  "bcfExport": {
+    "title": "",
+    "descriptionSelected_one": "",
+    "descriptionSelected_other": "",
+    "descriptionList_one": "",
+    "descriptionList_other": "",
+    "options": {
+      "v21": ""
+    },
+    "v21Hint": "",
+    "messages": {
+      "downloaded": ""
+    },
+    "status": {
+      "preparing": ""
+    },
+    "actions": {
+      "export": ""
+    }
+  },
+  "bcfImport": {
+    "title": "",
+    "result": "",
+    "resultSkipped_one": "",
+    "resultSkipped_other": "",
+    "hint": "",
+    "status": {
+      "reading": "",
+      "importing": ""
+    },
+    "summary_one": "",
+    "summary_other": "",
+    "summaryWithProject_one": "",
+    "summaryWithProject_other": "",
+    "stateCount_one": "",
+    "stateCount_other": "",
+    "columns": {
+      "title": "",
+      "status": "",
+      "import": "",
+      "commentsViews": ""
+    },
+    "importTopic": "",
+    "warningCount_one": "",
+    "warningCount_other": "",
+    "commentsOnly": "",
+    "mapping": {
+      "title": "",
+      "status": "",
+      "priority": "",
+      "type": "",
+      "person": "",
+      "model": "",
+      "noType": "",
+      "unmatched": "",
+      "notLinked": "",
+      "hint": ""
+    },
+    "conflicts_one": "",
+    "conflicts_other": "",
+    "options": {
+      "keep": "",
+      "overwrite": ""
+    },
+    "actions": {
+      "import": "",
+      "importCount": ""
+    }
+  },
+  "issues": {
+    "title": "",
+    "options": {
+      "allStatuses": ""
+    },
+    "actions": {
+      "newInModel": "",
+      "report": "",
+      "exportBcfCount": "",
+      "new": "",
+      "bulkEdit": "",
+      "exportExcel": "",
+      "exportExcelCount": "",
+      "fromPhoto": ""
+    },
+    "empty": "",
+    "columns": {
+      "number": "",
+      "title": "",
+      "status": "",
+      "priority": "",
+      "assignee": "",
+      "due": "",
+      "updated": "",
+      "nextParty": "",
+      "responsible": "",
+      "responsibleFirm": "",
+      "type": ""
+    },
+    "selectIssue": "",
+    "form": {
+      "documents": "",
+      "addDocument": "",
+      "removeDocument": "",
+      "hint": ""
+    },
+    "filters": {
+      "search": "",
+      "nextParty": "",
+      "responsible": "",
+      "all": "",
+      "clear": "",
+      "chipNextParty": "",
+      "chipResponsible": "",
+      "chipStatus": ""
+    },
+    "noMatch": "",
+    "assignee": {
+      "people": "",
+      "companies": "",
+      "company": "",
+      "imported": "",
+      "formerMember": "",
+      "notMember": ""
+    },
+    "hints": {
+      "priority": "",
+      "assignee": "",
+      "due": "",
+      "rootCause": ""
+    },
+    "emptyActions": {
+      "first": "",
+      "clearFilters": ""
+    },
+    "rowMenu": {
+      "label": "",
+      "copyLink": "",
+      "copied": "",
+      "select": "",
+      "unselect": "",
+      "status": "",
+      "statusChanged": ""
+    }
+  },
+  "issue": {
+    "viewpoint": "",
+    "viewpointN": "",
+    "actions": {
+      "openInModel": "",
+      "delete": ""
+    },
+    "importedFrom": "",
+    "importedFromFile": "",
+    "assignedInFile": "",
+    "editHint": "",
+    "comments": "",
+    "noComments": "",
+    "commentPlaceholder": "",
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "deleted": ""
+  },
+  "paramChanges": {
+    "title": "",
+    "description": "",
+    "options": {
+      "open": ""
+    },
+    "actions": {
+      "new": ""
+    },
+    "fileFilter": "",
+    "selectedIfc": "",
+    "removeFileFilter": "",
+    "empty": "",
+    "columns": {
+      "number": "",
+      "title": "",
+      "file": "",
+      "status": "",
+      "elements": "",
+      "date": ""
+    }
+  },
+  "run": {
+    "queued": "",
+    "running": "",
+    "done": "",
+    "failed": ""
+  },
+  "page": {
+    "title": "",
+    "tabs": {
+      "sets": "",
+      "tests": "",
+      "ids": ""
+    }
+  },
+  "sets": {
+    "description": "",
+    "actions": {
+      "new": "",
+      "openInViewer": ""
+    },
+    "columns": {
+      "name": "",
+      "models": "",
+      "views": "",
+      "createdBy": ""
+    },
+    "hiddenModel": "",
+    "missingFile": "",
+    "pinnedVersion": "",
+    "latestVersion": "",
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "empty": ""
+  },
+  "setDialog": {
+    "editTitle": "",
+    "newTitle": "",
+    "namePlaceholder": "",
+    "fields": {
+      "ifcFiles": ""
+    },
+    "noIfc": "",
+    "options": {
+      "latest": "",
+      "pinned": ""
+    }
+  },
+  "tests": {
+    "allModels": "",
+    "allElements": "",
+    "description": "",
+    "needSet": "",
+    "actions": {
+      "new": "",
+      "run": ""
+    },
+    "columns": {
+      "test": "",
+      "type": "",
+      "lastRun": "",
+      "clashes": ""
+    },
+    "hard": "",
+    "clearance": "",
+    "runStats": "",
+    "notRun": "",
+    "status": {
+      "running": ""
+    },
+    "deleteTitle": "",
+    "deleteConfirm": "",
+    "empty": "",
+    "typeTolerance": ""
+  },
+  "results": {
+    "statuses": "",
+    "groups": "",
+    "choose": ""
+  },
+  "ids": {
+    "description": "",
+    "fields": {
+      "idsFile": "",
+      "ifcVersion": ""
+    },
+    "versionLatest": "",
+    "actions": {
+      "check": "",
+      "downloadCsv": ""
+    },
+    "columns": {
+      "status": "",
+      "result": "",
+      "date": "",
+      "spec": "",
+      "applicable": "",
+      "passed": "",
+      "failed": "",
+      "class": "",
+      "name": "",
+      "reason": ""
+    },
+    "passedN": "",
+    "failedN": "",
+    "skippedN": "",
+    "empty": "",
+    "status": {
+      "pass": "",
+      "fail": "",
+      "skipped": ""
+    },
+    "back": "",
+    "specCount": "",
+    "elementsChecked": "",
+    "truncated": ""
+  },
+  "viewer": {
+    "motor": {
+      "label": "",
+      "ifc": "",
+      "autodesk": ""
+    },
+    "errors": {
+      "init": "",
+      "view": "",
+      "clash": "",
+      "clashElementMissing": "",
+      "selectMissing": "",
+      "compareColours": ""
+    },
+    "status": {
+      "loadingModel": "",
+      "loadStage": {
+        "downloading": "",
+        "reading": "",
+        "drawing": ""
+      },
+      "loadBytes": "",
+      "loadBytesUnknown": "",
+      "comparing": "",
+      "pickPin": ""
+    },
+    "models": "",
+    "selectedCount": "",
+    "selectHint": "",
+    "noModels": "",
+    "issues": "",
+    "actions": {
+      "models": "",
+      "modelsCount": "",
+      "fit": "",
+      "pinIssue": "",
+      "viewIssue": "",
+      "fourD": "",
+      "ask": ""
+    },
+    "fourDHint": "",
+    "askHint": "",
+    "emptyWide": "",
+    "emptyNarrow": "",
+    "compareHint": "",
+    "list": {
+      "searchPlaceholder": "",
+      "searchLabel": "",
+      "statusLabel": "",
+      "status": {
+        "hazir": "",
+        "isleniyor": "",
+        "hata": ""
+      },
+      "filters": "",
+      "filtersCount": "",
+      "typeLabel": "",
+      "disciplineLabel": "",
+      "folderLabel": "",
+      "allFolders": "",
+      "dateLabel": "",
+      "dateFrom": "",
+      "dateTo": "",
+      "shown": "",
+      "clear": "",
+      "all": "",
+      "none": "",
+      "allHint": "",
+      "noneHint": "",
+      "noMatch": "",
+      "folderToggle": "",
+      "bulkTitle": "",
+      "bulkBody": "",
+      "bulkConfirm": "",
+      "loadFailed": "",
+      "loadFailedTitle": "",
+      "loadMissing": "",
+      "retry": "",
+      "retryHint": "",
+      "closeModel": "",
+      "gone_one": "",
+      "gone_other": "",
+      "failedNoReason": "",
+      "reconvertHint": "",
+      "reconvertQueued": "",
+      "back": "",
+      "backHint": ""
+    }
+  },
+  "newIssue": {
+    "title": "",
+    "created": "",
+    "types": {
+      "coordination": "",
+      "design": "",
+      "site": "",
+      "quality": "",
+      "ohs": "",
+      "other": ""
+    },
+    "viewpoint": "",
+    "capturing": "",
+    "saved": "",
+    "savedWithSelection": "",
+    "pinAdded": "",
+    "sectionsSaved": "",
+    "measurementsSaved": ""
+  },
+  "bulk": {
+    "title": "",
+    "hint": "",
+    "unchanged": "",
+    "apply": "",
+    "done": "",
+    "skipped": ""
+  },
+  "issueFields": {
+    "firm": "",
+    "role": "",
+    "watchers": "",
+    "addWatcher": "",
+    "removeWatcher": "",
+    "location": "",
+    "rootCause": "",
+    "photos": "",
+    "photo": "",
+    "addPhoto": "",
+    "removePhoto": "",
+    "photoFailed": ""
+  },
+  "sheetPreview": {
+    "alt": "",
+    "unavailable": ""
+  },
+  "noPreview": {
+    "label": "",
+    "reasons": {
+      "format": "",
+      "none": "",
+      "pending": "",
+      "processing": "",
+      "failed": ""
+    }
+  },
+  "folderBinding": {
+    "label": "",
+    "help": "",
+    "none": "",
+    "add": "",
+    "remove": "",
+    "viaFolder": ""
+  },
+  "issueFieldSettings": {
+    "heading": "",
+    "hint": "",
+    "empty": "",
+    "name": "",
+    "type": "",
+    "options": "",
+    "required": "",
+    "active": "",
+    "inactive": "",
+    "add": "",
+    "saved": "",
+    "up": "",
+    "down": "",
+    "inUse_one": "",
+    "inUse_other": "",
+    "types": {
+      "text": "",
+      "number": "",
+      "date": "",
+      "list": "",
+      "checkbox": ""
+    }
+  },
+  "photos": {
+    "title": "",
+    "intro": "",
+    "source": "",
+    "allSources": "",
+    "sources": {
+      "issue": "",
+      "file": "",
+      "form": ""
+    },
+    "from": "",
+    "to": "",
+    "tag": "",
+    "allTags": "",
+    "location": "",
+    "allLocations": "",
+    "empty": "",
+    "emptyHint": "",
+    "emptyFiltered": "",
+    "truncated": "",
+    "open": "",
+    "tags": "",
+    "tagsPlaceholder": "",
+    "saveTags": "",
+    "tagsSaved": "",
+    "close": "",
+    "previous": "",
+    "next": "",
+    "count_one": "",
+    "count_other": "",
+    "noLocation": ""
+  },
+  "viewerSaved": {
+    "panels": {
+      "tree": "",
+      "search": "",
+      "views": ""
+    },
+    "openFailed": "",
+    "share": {
+      "open": "",
+      "title": "",
+      "help": "",
+      "empty": "",
+      "visibilityOf": "",
+      "visibility": {
+        "private": "",
+        "project": "",
+        "restricted": ""
+      },
+      "targets": "",
+      "pickTarget": "",
+      "kind": {
+        "view": "",
+        "set": ""
+      }
+    }
+  },
+  "split": {
+    "toggle": "",
+    "label": "",
+    "pick": "",
+    "choose": "",
+    "loading": "",
+    "none": "",
+    "hint": "",
+    "close": "",
+    "frameTitle": ""
+  },
+  "clashList": {
+    "toggle": "",
+    "title": "",
+    "close": "",
+    "showClosed": "",
+    "empty": "",
+    "ungrouped": "",
+    "status": {
+      "new": "",
+      "active": "",
+      "resolved": "",
+      "approved": ""
+    }
+  },
+  "compareLegend": {
+    "label": "",
+    "added": "",
+    "changed": "",
+    "removed": "",
+    "unchanged": ""
+  },
+  "measures": {
+    "title": "",
+    "loading": "",
+    "preparing": "",
+    "unavailable": "",
+    "volume": "",
+    "area": "",
+    "length": "",
+    "box": "",
+    "none": ""
+  }
+}

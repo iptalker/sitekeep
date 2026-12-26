@@ -1,0 +1,643 @@
+{
+  "today": {
+    "title": "",
+    "mine": {
+      "title": "",
+      "empty": ""
+    },
+    "overdue": {
+      "title": "",
+      "empty": ""
+    },
+    "upcoming": {
+      "title": "",
+      "description_one": "",
+      "description_other": "",
+      "empty": ""
+    },
+    "changes": {
+      "title": "",
+      "description_one": "",
+      "description_other": "",
+      "empty": "",
+      "system": "",
+      "more_one": "",
+      "more_other": ""
+    },
+    "days": {
+      "today": "",
+      "yesterday": ""
+    },
+    "showMore": "",
+    "showLess": "",
+    "focus": {
+      "label": "",
+      "all": "",
+      "field": "",
+      "approver": "",
+      "design": ""
+    }
+  },
+  "summary": {
+    "title": "",
+    "modelTitle": "",
+    "badges": {
+      "ai": "",
+      "auto": ""
+    },
+    "messages": {
+      "writing": "",
+      "waitingClient": ""
+    },
+    "stale": ""
+  },
+  "myTasks": {
+    "title": "",
+    "description": "",
+    "groups": {
+      "overdue": "",
+      "dueSoon": "",
+      "awaitingReply": "",
+      "toReceive": "",
+      "assigned": ""
+    },
+    "metrics": {
+      "tasks": ""
+    },
+    "tasks": {
+      "title": "",
+      "empty": ""
+    },
+    "columns": {
+      "record": "",
+      "step": ""
+    },
+    "empty": "",
+    "followedNote": ""
+  },
+  "list": {
+    "columns": {
+      "type": "",
+      "party": "",
+      "ball": "",
+      "assignee": "",
+      "names": {
+        "type": "",
+        "party": "",
+        "ball": "",
+        "assignee": "",
+        "due": "",
+        "date": ""
+      }
+    },
+    "badges": {
+      "replyAwaited": ""
+    },
+    "options": {
+      "groupBy": {
+        "none": "",
+        "type": "",
+        "status": "",
+        "company": "",
+        "month": ""
+      },
+      "due": {
+        "overdue": "",
+        "soon": ""
+      },
+      "openOnly": "",
+      "allStatuses": "",
+      "allDueDates": "",
+      "list": "",
+      "showCancelled": "",
+      "me": ""
+    },
+    "fields": {
+      "quickFilter": "",
+      "groupBy": "",
+      "display": ""
+    },
+    "groups": {
+      "expand": "",
+      "collapse": "",
+      "expandAll": "",
+      "collapseAll": ""
+    },
+    "noCompany": "",
+    "chips": {
+      "search": "",
+      "type": "",
+      "status": "",
+      "party": "",
+      "assignee": ""
+    },
+    "empty": {
+      "filtered": "",
+      "all": "",
+      "sections": {
+        "correspondence": "",
+        "rfi": "",
+        "submittal": "",
+        "meeting": "",
+        "transmittal": ""
+      }
+    },
+    "placeholder": "",
+    "specRegisterHint": "",
+    "actions": {
+      "specRegister": "",
+      "export": ""
+    },
+    "bulk": {
+      "title": "",
+      "selectAll": "",
+      "select": "",
+      "selected": "",
+      "apply": "",
+      "clear": "",
+      "done": ""
+    }
+  },
+  "hub": {
+    "sharedBy": "",
+    "badges": {
+      "shared": ""
+    },
+    "saveViewHint": "",
+    "moduleOff": "",
+    "saveDialog": {
+      "description": "",
+      "shareHint": ""
+    },
+    "manage": {
+      "fields": {
+        "viewName": ""
+      },
+      "private": "",
+      "sharedBy": "",
+      "actions": {
+        "moveUp": "",
+        "up": "",
+        "moveDown": "",
+        "down": "",
+        "unshare": "",
+        "share": ""
+      },
+      "delete": {
+        "title": "",
+        "confirm": ""
+      }
+    }
+  },
+  "newRecord": {
+    "title": "",
+    "placeholder": "",
+    "inputLabel": "",
+    "suggestion": "",
+    "suggestionFrom": "",
+    "suggestionTo": "",
+    "suggestionTitle": "",
+    "notUnderstood": "",
+    "hint": "",
+    "loadingTypes": "",
+    "actions": {
+      "continue": ""
+    },
+    "kindHelp": {
+      "incomingLetter": "",
+      "outgoingLetter": "",
+      "rfi": "",
+      "submittal": "",
+      "meeting": "",
+      "action": "",
+      "transmittal": "",
+      "issue": "",
+      "form": "",
+      "review": "",
+      "paramChange": "",
+      "upload": ""
+    }
+  },
+  "newIssue": {
+    "title": "",
+    "fields": {
+      "title": ""
+    },
+    "pinHint": ""
+  },
+  "newForm": {
+    "title": "",
+    "noTemplates": ""
+  },
+  "createWork": {
+    "title": "",
+    "titleOfType": "",
+    "fields": {
+      "title": "",
+      "fromCompany": "",
+      "toIncoming": "",
+      "to": "",
+      "cc": "",
+      "coReviewers": "",
+      "watchers": ""
+    },
+    "options": {
+      "replyRequired": ""
+    },
+    "numberHint": "",
+    "noCompanies": "",
+    "coReviewersHint": "",
+    "sheetPinned": "",
+    "addAttachment": "",
+    "hints": {
+      "title": "",
+      "fromCompany": "",
+      "to": "",
+      "toIncoming": "",
+      "cc": "",
+      "owner": "",
+      "dueDate": "",
+      "replyRequired": "",
+      "coReviewers": "",
+      "watchers": "",
+      "attachments": ""
+    }
+  },
+  "send": {
+    "title": "",
+    "fields": {
+      "reference": "",
+      "note": ""
+    },
+    "referencePlaceholder": "",
+    "signedRequired": "",
+    "transmittalHint": "",
+    "letterHint": ""
+  },
+  "filePicker": {
+    "title": "",
+    "placeholder": "",
+    "columns": {
+      "version": ""
+    },
+    "selected_one": "",
+    "selected_other": ""
+  },
+  "linkPicker": {
+    "title": "",
+    "options": {
+      "work": "",
+      "issue": "",
+      "review": ""
+    },
+    "placeholder": "",
+    "empty": ""
+  },
+  "editWork": {
+    "title": "",
+    "fields": {
+      "title": "",
+      "to": "",
+      "cc": ""
+    },
+    "sentRecipientsLocked": ""
+  },
+  "detail": {
+    "badges": {
+      "due": ""
+    },
+    "actions": {
+      "send": "",
+      "receive": "",
+      "reply": "",
+      "refreshCover": "",
+      "addFileVersion": "",
+      "link": ""
+    },
+    "fields": {
+      "from": ""
+    },
+    "receipts": {
+      "title": ""
+    },
+    "attachments": {
+      "empty": ""
+    },
+    "links": {
+      "title": "",
+      "backlinksHeading": "",
+      "replyToThis": "",
+      "refersToThis": "",
+      "empty": "",
+      "officialLetterPdf": "",
+      "reply": "",
+      "signedPdf": ""
+    },
+    "options": {
+      "signedPdf": ""
+    },
+    "timeline": {
+      "title": ""
+    },
+    "commentPlaceholder": "",
+    "delivery": {
+      "heading": "",
+      "referencePlaceholder": "",
+      "reference": "",
+      "channels": {
+        "cde": "",
+        "elden": "",
+        "eposta": "",
+        "kep": ""
+      }
+    },
+    "thread": {
+      "title_one": "",
+      "title_other": ""
+    },
+    "events": {
+      "created": "",
+      "createdWithNote": "",
+      "updated": "",
+      "status": "",
+      "linked": "",
+      "unlinked": "",
+      "sent": "",
+      "sentWithReference": "",
+      "delivery": "",
+      "deliveryWithStatus": "",
+      "received": "",
+      "replied": "",
+      "answered": "",
+      "coverPdf": "",
+      "comment": "",
+      "minutes": "",
+      "minutesWithNote": "",
+      "submitted": "",
+      "submittedWithNote": "",
+      "responded": "",
+      "respondedWithResult": "",
+      "respondedWithNote": "",
+      "respondedWithResultAndNote": "",
+      "decided": "",
+      "revised": "",
+      "cancelled": "",
+      "cancelledWithNote": "",
+      "archived": "",
+      "reopened": "",
+      "letter": "",
+      "letterPdf": "",
+      "mail": ""
+    },
+    "people": {
+      "title": ""
+    },
+    "externalSends": {
+      "title": ""
+    }
+  },
+  "letter": {
+    "title": "",
+    "dialogTitle": "",
+    "actions": {
+      "edit": "",
+      "previewPdf": "",
+      "prepareEml": "",
+      "sendMail": "",
+      "markMailed": "",
+      "archive": "",
+      "cancel": "",
+      "reopen": "",
+      "fillFromCompany": "",
+      "translateWithAi": ""
+    },
+    "fields": {
+      "language": "",
+      "recipient": "",
+      "signature": "",
+      "letterLanguage": "",
+      "secondLanguage": "",
+      "layout": "",
+      "recipientName": "",
+      "address": "",
+      "ccEmails": "",
+      "signerName": "",
+      "signerTitleTr": "",
+      "signerTitle": "",
+      "referenceTextLong": "",
+      "referenceText": "",
+      "body": "",
+      "bodyRequired": "",
+      "body2Long": "",
+      "body2": "",
+      "subjectRequired": ""
+    },
+    "badges": {
+      "mailSent": "",
+      "mailNotSent": ""
+    },
+    "mailPreparedOnSend": "",
+    "emlHint": "",
+    "emlNeedsEmail": "",
+    "errors": {
+      "noRecipientEmail": ""
+    },
+    "cancel": {
+      "title": "",
+      "confirm": ""
+    },
+    "delete": {
+      "title": "",
+      "confirm": ""
+    },
+    "messages": {
+      "suggestionApplied": ""
+    },
+    "tabs": {
+      "general": "",
+      "text": "",
+      "translations": "",
+      "translationsCount": ""
+    },
+    "options": {
+      "singleLanguage": ""
+    },
+    "languageHint": "",
+    "fillFromCompanyHint": "",
+    "noCounterpart": "",
+    "ccPlaceholder": "",
+    "formattingHint": "",
+    "turkishOnly": "",
+    "status": {
+      "translating": ""
+    },
+    "translationHint": ""
+  },
+  "build": {
+    "badges": {
+      "rev": "",
+      "ballInCourt": ""
+    },
+    "parent": "",
+    "submitNotePlaceholder": "",
+    "actions": {
+      "submitItems": "",
+      "submit": "",
+      "revise": "",
+      "cancel": "",
+      "cancelRfi": "",
+      "cancelSubmittal": "",
+      "reviseResubmit": ""
+    },
+    "cancel": {
+      "title": "",
+      "confirm": ""
+    },
+    "rfi": {
+      "question": "",
+      "proposedSolution": "",
+      "officialResponse": "",
+      "notAnswered": ""
+    },
+    "revisions": {
+      "title": "",
+      "inReview": "",
+      "cancelled": ""
+    },
+    "columns": {
+      "rev": "",
+      "submission": ""
+    },
+    "flow": {
+      "title": "",
+      "due": "",
+      "onBehalfOf": "",
+      "fields": {
+        "officialResponseRequired": ""
+      },
+      "actions": {
+        "respond": ""
+      },
+      "delegated": ""
+    },
+    "resubmitAtOnce": "",
+    "resubmitFailed": ""
+  },
+  "meeting": {
+    "title": "",
+    "actions": {
+      "minutesPdf": "",
+      "createNext": "",
+      "openNext": ""
+    },
+    "attendees": {
+      "title": "",
+      "namePlaceholder": "",
+      "options": {
+        "present": "",
+        "addMember": ""
+      },
+      "actions": {
+        "addExternal": ""
+      }
+    },
+    "agenda": {
+      "title": "",
+      "actions": {
+        "add": ""
+      }
+    },
+    "messages": {
+      "saved": "",
+      "minutesSaved": ""
+    },
+    "minutes": {
+      "title": "",
+      "hint": "",
+      "subjectPlaceholder": "",
+      "decisionPlaceholder": "",
+      "options": {
+        "ownerPerson": "",
+        "ownerCompany": ""
+      },
+      "fields": {
+        "notes": ""
+      },
+      "actions": {
+        "addItem": "",
+        "save": ""
+      }
+    },
+    "ai": {
+      "title": "",
+      "placeholder": "",
+      "actions": {
+        "addToMinutes": ""
+      },
+      "empty": ""
+    },
+    "actionsList": {
+      "title": "",
+      "empty": ""
+    },
+    "carried": {
+      "title": ""
+    }
+  },
+  "register": {
+    "rfi": {
+      "title": "",
+      "summary_one": "",
+      "summary_other": "",
+      "empty": ""
+    },
+    "submittal": {
+      "title": "",
+      "count_one": "",
+      "count_other": "",
+      "empty": ""
+    },
+    "actions": {
+      "excel": "",
+      "import": ""
+    },
+    "columns": {
+      "subject": "",
+      "discipline": "",
+      "ballInCourt": "",
+      "daysOpen": "",
+      "package": ""
+    },
+    "options": {
+      "groupBy": {
+        "section": "",
+        "kind": "",
+        "discipline": ""
+      }
+    }
+  },
+  "import": {
+    "messages": {
+      "created": ""
+    },
+    "description": "",
+    "options": {
+      "bySection": "",
+      "byKind": "",
+      "none": ""
+    },
+    "preview": "",
+    "columns": {
+      "section": "",
+      "problem": ""
+    },
+    "actions": {
+      "create_one": "",
+      "create_other": ""
+    }
+  },
+  "delegation": {
+    "badge": "",
+    "onBehalfOf": ""
+  }
+}

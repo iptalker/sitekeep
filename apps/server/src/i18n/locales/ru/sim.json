@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "schedule": "",
+    "modelVersion": "",
+    "model": ""
+  },
+  "errors": {
+    "plannerOnly": "",
+    "ruleNeedsCondition": "",
+    "activityNotInSchedule": "",
+    "multipartExpected": "",
+    "noFile": "",
+    "notIfc": "",
+    "indexUpgradeFailed": "",
+    "indexUpgrading": "",
+    "datasetUnavailable": ""
+  },
+  "import": {
+    "fields": {
+      "code": "",
+      "description": "",
+      "unit": "",
+      "unitPrice": "",
+      "category": "",
+      "currency": "",
+      "pozCode": ""
+    },
+    "unsupportedFormat": "",
+    "unreadable": "",
+    "noTable": "",
+    "columnFallback": "",
+    "columnRequired": "",
+    "unknownUnit": "",
+    "duplicateCode": ""
+  },
+  "warnings": {
+    "oldIndex": "",
+    "targetNotFound": "",
+    "noTarget": "",
+    "noMatches": ""
+  },
+  "groups": {
+    "noStorey": "",
+    "noCategory": "",
+    "noActivity": ""
+  },
+  "suggest": {
+    "noElements": "",
+    "noElementsOnStorey": "",
+    "reasonStorey": "",
+    "reasonAllStoreys": "",
+    "reasonBaseSlabStorey": "",
+    "reasonBaseSlabAllStoreys": "",
+    "propertyCode_one": "",
+    "propertyCode_other": "",
+    "propertyWbs_one": "",
+    "propertyWbs_other": ""
+  },
+  "poz": {
+    "reason": {
+      "memory1": "",
+      "memory2": "",
+      "memory3": "",
+      "memory4": "",
+      "keywords": "",
+      "ai": "",
+      "aiPlain": ""
+    },
+    "unmatched": {
+      "noItem": "",
+      "inexact": ""
+    },
+    "errors": {
+      "aiInvalid": "",
+      "otherProject": ""
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "form": ""
+  },
+  "errors": {
+    "aiUnavailable": "",
+    "assigneeNotMember": "",
+    "editNotAllowed": "",
+    "multipartExpected": "",
+    "noFile": "",
+    "noRunningWorkflow": "",
+    "notInReview": "",
+    "numberFailed": "",
+    "outcomeNotAllowed": "",
+    "workflowTemplateNotFound": ""
+  },
+  "messages": {
+    "issueDescription": "",
+    "issueDescriptionRow": "",
+    "mergeAlmostSame": "",
+    "mergeSimilar": "",
+    "records_one": "",
+    "records_other": "",
+    "reservedByStep": "",
+    "root": ""
+  },
+  "notifications": {
+    "approved": "",
+    "awaitingApproval": "",
+    "infoApproved": "",
+    "infoReturned": "",
+    "returnedForCorrection": "",
+    "returnedToYou": ""
+  },
+  "pdf": {
+    "approvalRecords": "",
+    "deletedLocation": "",
+    "errors": {
+      "encrypted": "",
+      "notPdf": "",
+      "password": "",
+      "timeout": "",
+      "unreadable": "",
+      "workerExit": ""
+    },
+    "extraPage": "",
+    "footer": "",
+    "formNo": "",
+    "issues": "",
+    "messages": {
+      "acroForm_one": "",
+      "acroForm_other": "",
+      "textFound_one": "",
+      "textFound_other": "",
+      "textNone": "",
+      "tooManyPages": ""
+    },
+    "meta": {
+      "date": "",
+      "location": "",
+      "preparedBy": "",
+      "score": "",
+      "submittedBy": ""
+    },
+    "noImage": "",
+    "percent": "",
+    "photoAppendix": "",
+    "photoNote_one": "",
+    "photoNote_other": "",
+    "scanned": "",
+    "signatures": "",
+    "signed": "",
+    "stamp": {
+      "filled": "",
+      "step": "",
+      "stepUnnamed": "",
+      "submitted": ""
+    },
+    "tableContinued": "",
+    "templateLine": "",
+    "unknownFile": "",
+    "visionNote": ""
+  },
+  "status": {
+    "closed": "",
+    "draft": "",
+    "inReview": "",
+    "submitted": ""
+  },
+  "warnings": {
+    "attributeMissing": "",
+    "fieldNotFound": ""
+  },
+  "yesNo": {
+    "na": "",
+    "no": "",
+    "yes": ""
+  }
+}

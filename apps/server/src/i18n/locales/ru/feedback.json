@@ -1,0 +1,60 @@
+{
+  "entity": "",
+  "attachmentEntity": "",
+  "errors": {
+    "adminOnly": "",
+    "tooMany": "",
+    "attachmentType": "",
+    "attachmentSize": "",
+    "attachmentCount": "",
+    "attachmentTotal": "",
+    "githubUrl": "",
+    "exportFormat": ""
+  },
+  "notify": {
+    "problem": "",
+    "idea": ""
+  },
+  "kind": {
+    "problem": "",
+    "idea": ""
+  },
+  "category": {
+    "bug": "",
+    "idea": "",
+    "question": "",
+    "ux": "",
+    "other": ""
+  },
+  "status": {
+    "new": "",
+    "reviewing": "",
+    "planned": "",
+    "done": "",
+    "closed": ""
+  },
+  "export": {
+    "sheetName": "",
+    "fileName": "",
+    "columns": {
+      "ref": "",
+      "date": "",
+      "kind": "",
+      "category": "",
+      "status": "",
+      "title": "",
+      "message": "",
+      "user": "",
+      "email": "",
+      "company": "",
+      "project": "",
+      "page": "",
+      "browser": "",
+      "version": "",
+      "attachments": "",
+      "note": "",
+      "github": "",
+      "updated": ""
+    }
+  }
+}
