@@ -1,572 +1,572 @@
 {
   "datasets": {
     "blank": {
-      "unassigned": ""
+      "unassigned": "Не назначено"
     },
     "files": {
-      "label": "",
-      "description": "",
+      "label": "Файлы",
+      "description": "Файлы в доступных вам папках (одна строка на файл, с текущей версией).",
       "fields": {
-        "id": "",
-        "name": "",
-        "extension": "",
-        "folder": "",
-        "folderPath": "",
-        "folderState": "",
-        "currentVersion": "",
-        "size": "",
-        "uploader": "",
-        "uploaderCompany": "",
-        "uploadedAt": "",
-        "createdBy": "",
-        "createdAt": "",
-        "securityClass": "",
-        "markupCount": "",
-        "issueCount": "",
-        "openIssueCount": ""
+        "id": "Идентификатор файла",
+        "name": "Имя файла",
+        "extension": "Расширение",
+        "folder": "Папка",
+        "folderPath": "Путь к папке",
+        "folderState": "Состояние по ISO 19650",
+        "currentVersion": "Номер текущей версии",
+        "size": "Размер (байты)",
+        "uploader": "Кем загружено последним",
+        "uploaderCompany": "Компания последнего загрузившего",
+        "uploadedAt": "Дата последней загрузки",
+        "createdBy": "Кем загружено впервые",
+        "createdAt": "Дата первой загрузки",
+        "securityClass": "Класс безопасности",
+        "markupCount": "Количество пометок",
+        "issueCount": "Количество замечаний",
+        "openIssueCount": "Количество открытых замечаний"
       },
       "hints": {
-        "extension": "",
-        "folderPath": "",
-        "size": "",
-        "securityClass": "",
-        "markupCount": "",
-        "issueCount": ""
+        "extension": "строчные буквы, без точки: pdf, ifc, dwg",
+        "folderPath": "без корневой папки, разделитель — « / »",
+        "size": "размер текущей версии",
+        "securityClass": "класс безопасности по ISO 19650-5 (собственный класс файла или класс его папки).",
+        "markupCount": "видимые пометки текущей версии (опубликованные и ваши собственные черновики)",
+        "issueCount": "замечания, связанные с текущей версией или её пометками"
       },
-      "dynamicDescription": ""
+      "dynamicDescription": "Атрибуты файла, например attributes.Status, attributes.Revision, attributes.Discipline"
     },
     "versions": {
-      "label": "",
-      "description": "",
+      "label": "Версии",
+      "description": "Все версии доступных вам файлов (одна строка на загрузку). Подходит для анализа активности загрузок.",
       "fields": {
-        "fileId": "",
-        "file": "",
-        "extension": "",
-        "folderPath": "",
-        "folderState": "",
-        "version": "",
-        "isLatest": "",
-        "uploader": "",
-        "uploaderCompany": "",
-        "uploadedAt": "",
-        "size": "",
-        "derivativeStatus": ""
+        "fileId": "Идентификатор файла",
+        "file": "Имя файла",
+        "extension": "Расширение",
+        "folderPath": "Путь к папке",
+        "folderState": "Состояние по ISO 19650",
+        "version": "Номер версии",
+        "isLatest": "Текущая версия",
+        "uploader": "Кем загружено",
+        "uploaderCompany": "Компания загрузившего",
+        "uploadedAt": "Дата загрузки",
+        "size": "Размер (байты)",
+        "derivativeStatus": "Статус преобразования модели"
       }
     },
     "markups": {
-      "label": "",
-      "description": "",
+      "label": "Пометки",
+      "description": "Пометки на доступных вам файлах (одна строка на пометку, все версии). Черновики видны только автору; пометки, созданные в ходе проверки и не переданные в файл, не включаются.",
       "fields": {
-        "id": "",
-        "fileId": "",
-        "file": "",
-        "folderPath": "",
-        "folderState": "",
-        "version": "",
-        "isLatest": "",
-        "page": "",
-        "shapeCount": "",
-        "author": "",
-        "authorCompany": "",
-        "createdAt": "",
-        "updatedAt": "",
-        "status": "",
-        "fromReview": "",
-        "issueCount": "",
-        "openIssueCount": ""
+        "id": "Идентификатор пометки",
+        "fileId": "Идентификатор файла",
+        "file": "Имя файла",
+        "folderPath": "Путь к папке",
+        "folderState": "Состояние по ISO 19650",
+        "version": "Номер версии",
+        "isLatest": "Текущая версия",
+        "page": "Страница",
+        "shapeCount": "Количество фигур",
+        "author": "Автор",
+        "authorCompany": "Компания автора",
+        "createdAt": "Создано",
+        "updatedAt": "Обновлено",
+        "status": "Статус",
+        "fromReview": "Из проверки",
+        "issueCount": "Количество связанных замечаний",
+        "openIssueCount": "Количество связанных открытых замечаний"
       },
       "hints": {
-        "isLatest": "",
-        "status": "",
-        "fromReview": "",
-        "shapeCount": ""
+        "isLatest": "пометка относится к текущей версии файла",
+        "status": "черновик или опубликована",
+        "fromReview": "создана в ходе проверки и передана в файл",
+        "shapeCount": "количество фигур в пометке: облака, стрелки, тексты, измерения"
       }
     },
     "issues": {
-      "label": "",
-      "description": "",
+      "label": "Замечания",
+      "description": "Замечания в проекте (одна строка на замечание).",
       "fields": {
-        "number": "",
-        "title": "",
-        "status": "",
-        "isOpen": "",
-        "priority": "",
-        "type": "",
-        "assignee": "",
-        "assigneeCompany": "",
-        "createdBy": "",
-        "createdByCompany": "",
-        "dueDate": "",
-        "createdAt": "",
-        "updatedAt": "",
-        "overdue": "",
-        "daysOverdue": "",
-        "file": "",
-        "folderPath": ""
+        "number": "№",
+        "title": "Название",
+        "status": "Статус",
+        "isOpen": "Открыто",
+        "priority": "Приоритет",
+        "type": "Тип",
+        "assignee": "Исполнитель",
+        "assigneeCompany": "Компания исполнителя",
+        "createdBy": "Автор",
+        "createdByCompany": "Компания автора",
+        "dueDate": "Срок",
+        "createdAt": "Создано",
+        "updatedAt": "Обновлено",
+        "overdue": "Просрочено",
+        "daysOverdue": "Задержка (дни)",
+        "file": "Связанный файл",
+        "folderPath": "Путь к папке связанного файла"
       },
       "hints": {
-        "isOpen": "",
-        "assigneeCompany": "",
-        "dueDate": "",
-        "overdue": "",
-        "daysOverdue": "",
-        "file": "",
-        "folderPath": ""
+        "isOpen": "true, если статус не «closed»",
+        "assigneeCompany": "назначенная компания или компания исполнителя",
+        "dueDate": "YYYY-MM-DD",
+        "overdue": "срок раньше сегодняшнего дня, а замечание не закрыто",
+        "daysOverdue": "дней после срока; иначе null",
+        "file": "файл или файлы, с которыми связано замечание, через запятую; только доступные вам файлы",
+        "folderPath": "без корневой папки, разделитель — « / »"
       }
     },
     "activity": {
-      "label": "",
-      "description": "",
+      "label": "Журнал аудита",
+      "description": "Журнал аудита проекта: загрузки, скачивания, изменения замечаний и прав доступа. Только для администраторов проекта.",
       "fields": {
-        "targetType": "",
-        "user": "",
-        "userCompany": "",
-        "at": "",
-        "action": ""
+        "targetType": "Тип объекта",
+        "user": "Пользователь",
+        "userCompany": "Компания пользователя",
+        "at": "Время",
+        "action": "Действие"
       },
       "hints": {
-        "targetType": "",
-        "action": ""
+        "targetType": "Возможные значения: file, folder, issue, user, dashboard",
+        "action": "например: file.uploaded, file.version_added, file.downloaded, file.deleted, issue.created, issue.updated, issue.commented, folder.permissions_set, member.added, report.saved"
       }
     },
     "members": {
-      "label": "",
-      "description": "",
+      "label": "Участники проекта",
+      "description": "Участники проекта и их компании.",
       "fields": {
-        "name": "",
-        "company": "",
-        "projectAdmin": ""
+        "name": "Имя",
+        "company": "Компания",
+        "projectAdmin": "Администратор проекта"
       }
     },
     "models": {
-      "label": "",
-      "description": "",
+      "label": "Модели (IFC)",
+      "description": "Доступные вам версии IFC; одна строка на класс IFC (ifcClass, classCount). Для разбивки по классам используйте sum(classCount); elementCount повторяется в каждой строке.",
       "fields": {
-        "fileId": "",
-        "file": "",
-        "folderPath": "",
-        "version": "",
-        "isLatest": "",
-        "uploadedAt": "",
-        "uploader": "",
-        "uploaderCompany": "",
-        "derivativeStatus": "",
-        "schema": "",
-        "elementCount": "",
-        "ifcClass": "",
-        "classCount": ""
+        "fileId": "Идентификатор файла",
+        "file": "Имя файла",
+        "folderPath": "Путь к папке",
+        "version": "Номер версии",
+        "isLatest": "Текущая версия",
+        "uploadedAt": "Дата загрузки",
+        "uploader": "Кем загружено",
+        "uploaderCompany": "Компания загрузившего",
+        "derivativeStatus": "Статус преобразования",
+        "schema": "Схема IFC",
+        "elementCount": "Всего элементов в версии",
+        "ifcClass": "Класс IFC",
+        "classCount": "Элементов в этом классе"
       },
       "hints": {
-        "schema": "",
-        "ifcClass": ""
+        "schema": "IFC2X3, IFC4, IFC4X3",
+        "ifcClass": "например, IfcWall, IfcSlab, IfcDoor"
       }
     },
     "workCommon": {
       "fields": {
-        "number": "",
-        "title": "",
-        "type": "",
-        "status": "",
-        "statusLabel": "",
-        "isOpen": "",
-        "fromCompany": "",
-        "toCompany": "",
-        "toCompanies": "",
-        "ballInCourt": "",
-        "assignee": "",
-        "assigneeCompany": "",
-        "createdBy": "",
-        "dueDate": "",
-        "overdue": "",
-        "daysOverdue": "",
-        "daysOpen": "",
-        "createdAt": "",
-        "sentAt": "",
-        "answeredAt": "",
-        "closedAt": "",
-        "replyRequired": "",
-        "awaitingReply": "",
-        "deliveryChannel": "",
-        "deliveryStatus": "",
-        "mailSent": "",
-        "letterLanguage": "",
-        "discipline": ""
+        "number": "Номер",
+        "title": "Название",
+        "type": "Вид работ",
+        "status": "Статус",
+        "statusLabel": "Название статуса",
+        "isOpen": "Открыто",
+        "fromCompany": "Компания-отправитель",
+        "toCompany": "Компания-получатель",
+        "toCompanies": "Компании-получатели",
+        "ballInCourt": "Следующая сторона",
+        "assignee": "Исполнитель",
+        "assigneeCompany": "Компания исполнителя",
+        "createdBy": "Автор",
+        "dueDate": "Срок",
+        "overdue": "Просрочено",
+        "daysOverdue": "Задержка (дни)",
+        "daysOpen": "Дней в работе",
+        "createdAt": "Создано",
+        "sentAt": "Отправлено",
+        "answeredAt": "Дата ответа",
+        "closedAt": "Дата закрытия",
+        "replyRequired": "Требуется ответ",
+        "awaitingReply": "Ожидает ответа",
+        "deliveryChannel": "Канал доставки",
+        "deliveryStatus": "Статус доставки",
+        "mailSent": "Письмо отправлено по эл. почте",
+        "letterLanguage": "Язык письма",
+        "discipline": "Дисциплина"
       },
       "hints": {
-        "isOpen": "",
-        "toCompany": "",
-        "toCompanies": "",
-        "ballInCourt": "",
-        "dueDate": "",
-        "overdue": "",
-        "daysOverdue": "",
-        "daysOpen": "",
-        "awaitingReply": "",
-        "discipline": "",
-        "status": ""
+        "isOpen": "true, если статус не закрыт",
+        "toCompany": "первая компания-получатель (для поручения)",
+        "toCompanies": "через запятую",
+        "ballInCourt": "компания (или компании), за которой сейчас ход; для закрытых записей — пусто",
+        "dueDate": "YYYY-MM-DD",
+        "overdue": "открыто, а срок раньше сегодняшнего дня",
+        "daysOverdue": "дней после срока; иначе null",
+        "daysOpen": "дней от отправки до ответа или закрытия либо до сегодняшнего дня",
+        "awaitingReply": "требуется ответ, а статус — sent или received",
+        "discipline": "например, «A - Architecture»",
+        "status": "код статуса; statusLabel содержит его название"
       }
     },
     "works": {
-      "label": "",
-      "description": "",
+      "label": "Все работы",
+      "description": "Все доступные вам записи: переписка, запросы информации (RFI), технические согласования, совещания, поручения, сопроводительные письма. Одна строка на запись.",
       "fields": {
-        "category": "",
-        "parent": ""
+        "category": "Категория",
+        "parent": "Родительская запись"
       },
       "hints": {
-        "parent": ""
+        "parent": "номер комплекта или совещания"
       }
     },
     "correspondence": {
-      "label": "",
-      "description": "",
+      "label": "Переписка",
+      "description": "Входящие и исходящие письма (одна строка на письмо): ожидание ответа, срок, компания, канал доставки, язык.",
       "fields": {
-        "title": "",
-        "direction": "",
-        "counterparty": "",
-        "letterDate": ""
+        "title": "Тема",
+        "direction": "Направление",
+        "counterparty": "Контрагент",
+        "letterDate": "Дата письма"
       },
       "hints": {
-        "counterparty": ""
+        "counterparty": "отправитель входящего письма или компания-получатель исходящего"
       }
     },
     "rfis": {
-      "label": "",
-      "description": "",
+      "label": "RFI",
+      "description": "RFI (одна строка на запрос): следующая сторона, сколько дней открыт, дисциплина, категория, влияние, ответ.",
       "fields": {
-        "title": "",
-        "answered": "",
-        "rfiCategory": "",
-        "priority": "",
-        "costImpact": "",
-        "scheduleImpact": "",
-        "submittedAt": "",
-        "revisionCount": ""
+        "title": "Тема",
+        "answered": "Есть ответ",
+        "rfiCategory": "Категория",
+        "priority": "Приоритет",
+        "costImpact": "Влияние на стоимость",
+        "scheduleImpact": "Влияние на график работ",
+        "submittedAt": "Отправлено",
+        "revisionCount": "Количество отправок"
       },
       "hints": {
-        "rfiCategory": "",
-        "priority": "",
-        "costImpact": "",
-        "scheduleImpact": ""
+        "rfiCategory": "например, «Координация проектирования», «Производство работ»",
+        "priority": "Низкий, Обычный, Высокий, Срочный",
+        "costImpact": "Нет, Есть, Неясно",
+        "scheduleImpact": "Нет, Есть, Неясно"
       }
     },
     "submittals": {
-      "label": "",
-      "description": "",
+      "label": "Технические согласования",
+      "description": "Позиции технических согласований (одна строка на позицию): редакция, последний результат, раздел спецификации, тип, дисциплина, комплект, следующая сторона, задержка.",
       "fields": {
-        "sectionCode": "",
-        "sectionTitle": "",
-        "kind": "",
-        "package": "",
-        "rev": "",
-        "outcome": "",
-        "outcomeLabel": "",
-        "decided": "",
-        "submittedAt": "",
-        "decidedAt": "",
-        "reviewDays": ""
+        "sectionCode": "Код раздела спецификации",
+        "sectionTitle": "Название раздела спецификации",
+        "kind": "Тип",
+        "package": "Комплект",
+        "rev": "Редакция",
+        "outcome": "Результат",
+        "outcomeLabel": "Название результата",
+        "decided": "Решение принято",
+        "submittedAt": "Отправлено",
+        "decidedAt": "Дата решения",
+        "reviewDays": "Длительность проверки (дни)"
       },
       "hints": {
-        "sectionCode": "",
-        "package": "",
-        "rev": "",
-        "submittedAt": "",
-        "reviewDays": "",
-        "outcome": ""
+        "sectionCode": "например, 05 12 00",
+        "package": "номер комплекта технического согласования",
+        "rev": "0 — первая отправка",
+        "submittedAt": "отправка последней редакции",
+        "reviewDays": "последняя редакция: от отправки до решения либо до сегодняшнего дня",
+        "outcome": "код последнего решения; null, если решения нет"
       }
     },
     "meetings": {
-      "label": "",
-      "description": "",
+      "label": "Совещания",
+      "description": "Совещания (одна строка на совещание): тип, дата, участники, количество пунктов протокола и поручений.",
       "fields": {
-        "kind": "",
-        "date": "",
-        "place": "",
-        "attendeeCount": "",
-        "presentCount": "",
-        "minutesItemCount": "",
-        "actionCount": "",
-        "openActionCount": ""
+        "kind": "Тип совещания",
+        "date": "Дата совещания",
+        "place": "Место",
+        "attendeeCount": "Участники",
+        "presentCount": "Присутствовали",
+        "minutesItemCount": "Пункты протокола",
+        "actionCount": "Поручения",
+        "openActionCount": "Открытые поручения"
       },
       "hints": {
-        "kind": ""
+        "kind": "например, «Координация», «Ход работ», «Охрана труда и безопасность»"
       }
     },
     "actions": {
-      "label": "",
-      "description": "",
+      "label": "Поручения",
+      "description": "Поручения совещаний (одна строка на поручение): ответственное лицо и компания, срок, задержка, совещание.",
       "fields": {
-        "title": "",
-        "assignee": "",
-        "responsibleCompany": "",
-        "meeting": "",
-        "meetingTitle": "",
-        "meetingDate": ""
+        "title": "Поручение",
+        "assignee": "Ответственное лицо",
+        "responsibleCompany": "Ответственная компания",
+        "meeting": "Номер совещания",
+        "meetingTitle": "Совещание",
+        "meetingDate": "Дата совещания"
       }
     },
     "transmittals": {
-      "label": "",
-      "description": "",
+      "label": "Сопроводительные письма",
+      "description": "Сопроводительные письма (одна строка на письмо): назначение, получатель, даты отправки и получения, количество приложенных файлов.",
       "fields": {
-        "purpose": "",
-        "received": "",
-        "receivedAt": "",
-        "fileCount": ""
+        "purpose": "Назначение",
+        "received": "Получено",
+        "receivedAt": "Дата получения",
+        "fileCount": "Количество файлов"
       },
       "hints": {
-        "received": "",
-        "receivedAt": ""
+        "received": "хотя бы одна компания-получатель подтвердила получение",
+        "receivedAt": "первое подтверждение получения"
       }
     },
     "reviews": {
-      "label": "",
-      "description": "",
+      "label": "Проверки",
+      "description": "Проверки документов (одна строка на проверку): статус, текущий этап, срок этапа, задержка, результаты по файлам, общее время, ограничение целевой папки.",
       "fields": {
-        "number": "",
-        "name": "",
-        "code": "",
-        "workflow": "",
-        "status": "",
-        "isOpen": "",
-        "currentStep": "",
-        "stepNo": "",
-        "stepCount": "",
-        "stepDueAt": "",
-        "overdue": "",
-        "daysInStep": "",
-        "totalDays": "",
-        "fileCount": "",
-        "approvedCount": "",
-        "reviseCount": "",
-        "rejectedCount": "",
-        "targetFolder": "",
-        "gated": "",
-        "startedBy": "",
-        "startedByCompany": "",
-        "startedAt": "",
-        "completedAt": ""
+        "number": "№",
+        "name": "Название",
+        "code": "Код проверки",
+        "workflow": "Шаблон рабочего процесса",
+        "status": "Статус",
+        "isOpen": "Выполняется",
+        "currentStep": "Текущий этап",
+        "stepNo": "Номер этапа",
+        "stepCount": "Количество этапов",
+        "stepDueAt": "Срок этапа",
+        "overdue": "Просрочено",
+        "daysInStep": "Дней на этапе",
+        "totalDays": "Общее время (дни)",
+        "fileCount": "Количество файлов",
+        "approvedCount": "Согласованные файлы",
+        "reviseCount": "Файлы на доработку",
+        "rejectedCount": "Отклонённые файлы",
+        "targetFolder": "Целевая папка",
+        "gated": "Только через согласованную проверку",
+        "startedBy": "Кем запущено",
+        "startedByCompany": "Компания инициатора",
+        "startedAt": "Начало",
+        "completedAt": "Окончание"
       },
       "hints": {
-        "currentStep": "",
-        "stepNo": "",
-        "overdue": "",
-        "totalDays": "",
-        "gated": ""
+        "currentStep": "название этапа, пока проверка выполняется",
+        "stepNo": "начинается с 1",
+        "overdue": "проверка выполняется, а срок этапа уже прошёл",
+        "totalDays": "от начала до окончания либо до сегодняшнего дня",
+        "gated": "файлы попадают в целевую папку только через согласованную проверку"
       }
     },
     "reviewFiles": {
-      "label": "",
-      "description": "",
+      "label": "Файлы проверок",
+      "description": "Файлы в проверках (одна строка на пару «проверка × файл»): последний результат и дата решения по каждому файлу.",
       "fields": {
-        "review": "",
-        "reviewName": "",
-        "reviewStatus": "",
-        "file": "",
-        "extension": "",
-        "folderPath": "",
-        "version": "",
-        "outcome": "",
-        "outcomeLabel": "",
-        "decided": "",
-        "decidedAt": "",
-        "stoppedAtStep": "",
-        "copied": ""
+        "review": "№ проверки",
+        "reviewName": "Проверка",
+        "reviewStatus": "Статус проверки",
+        "file": "Имя файла",
+        "extension": "Расширение",
+        "folderPath": "Папка-источник",
+        "version": "Номер версии",
+        "outcome": "Результат",
+        "outcomeLabel": "Название результата",
+        "decided": "Решение принято",
+        "decidedAt": "Дата решения",
+        "stoppedAtStep": "Остановлено на этапе",
+        "copied": "Скопировано в целевую папку"
       },
       "hints": {
-        "outcomeLabel": "",
-        "stoppedAtStep": "",
-        "outcome": ""
+        "outcomeLabel": "название из шаблона (например, «A - Approved»)",
+        "stoppedAtStep": "если цепочка остановилась на этом этапе (начинается с 1)",
+        "outcome": "последний результат по файлу; null, если решения нет"
       }
     },
     "workflowSteps": {
-      "label": "",
-      "description": "",
+      "label": "Этапы рабочих процессов",
+      "description": "Этапы маршрутов согласования проверок, RFI, технических согласований и форм (одна строка на прохождение этапа): ответственный, ответственная компания, начало, окончание, длительность (дни), просрочка. Сумма или среднее по дням покажет, кто и сколько держал запись.",
       "fields": {
-        "subjectType": "",
-        "subject": "",
-        "workflow": "",
-        "stepNo": "",
-        "stepName": "",
-        "responsible": "",
-        "responsibleCompany": "",
-        "status": "",
-        "outcome": "",
-        "startedAt": "",
-        "endedAt": "",
-        "days": "",
-        "dueAt": "",
-        "late": "",
-        "onBehalfOf": ""
+        "subjectType": "Тип записи",
+        "subject": "Запись",
+        "workflow": "Рабочий процесс",
+        "stepNo": "Номер этапа",
+        "stepName": "Этап",
+        "responsible": "Ответственный",
+        "responsibleCompany": "Ответственная компания",
+        "status": "Статус этапа",
+        "outcome": "Результат этапа",
+        "startedAt": "Начало этапа",
+        "endedAt": "Окончание этапа",
+        "days": "Длительность (дни)",
+        "dueAt": "Срок этапа",
+        "late": "С опозданием",
+        "onBehalfOf": "От имени"
       },
       "hints": {
-        "subject": "",
-        "stepNo": "",
-        "responsible": "",
-        "endedAt": "",
-        "days": "",
-        "late": "",
-        "onBehalfOf": ""
+        "subject": "название проверки / номер записи / номер формы",
+        "stepNo": "начинается с 1",
+        "responsible": "человек, компания или группа, назначенные на этап (через запятую)",
+        "endedAt": "null, пока этап выполняется",
+        "days": "до окончания или до сегодняшнего дня, с десятичными знаками",
+        "late": "срок этапа прошёл (для завершённого или идущего этапа)",
+        "onBehalfOf": "ответы, данные как делегатом: «B от имени A»; пусто, если делегата нет"
       },
       "values": {
-        "onBehalfOf": ""
+        "onBehalfOf": "{{delegate}} от имени {{person}}"
       }
     },
     "locations": {
-      "label": "",
-      "description": "",
+      "label": "Локации",
+      "description": "Дерево локаций (корпус, этаж, помещение, пикетаж; одна строка на локацию) с количеством связанных форм и замечаний.",
       "fields": {
-        "name": "",
-        "code": "",
-        "type": "",
-        "path": "",
-        "level": "",
-        "parent": "",
-        "kmStart": "",
-        "kmEnd": "",
-        "formCount": "",
-        "openFormCount": "",
-        "failedItemCount": "",
-        "issueCount": "",
-        "openIssueCount": ""
+        "name": "Название",
+        "code": "Код",
+        "type": "Тип",
+        "path": "Путь",
+        "level": "Глубина",
+        "parent": "Родительская локация",
+        "kmStart": "Пикетаж начала (км)",
+        "kmEnd": "Пикетаж конца (км)",
+        "formCount": "Формы",
+        "openFormCount": "Открытые формы",
+        "failedItemCount": "Несоответствия",
+        "issueCount": "Замечания",
+        "openIssueCount": "Открытые замечания"
       },
       "hints": {
-        "type": "",
-        "level": "",
-        "failedItemCount": ""
+        "type": "например, «Корпус», «Этаж», «Помещение», «Станция»",
+        "level": "1 — верхний уровень",
+        "failedItemCount": "суммарное количество по формам этой локации"
       }
     },
     "docComparisons": {
-      "label": "",
-      "description": "",
+      "label": "Сравнения документов",
+      "description": "Сравнения двух версий (одна строка на сравнение): количество изменённых страниц и строк, изменения основной надписи, предупреждения о редакциях.",
       "fields": {
-        "file": "",
-        "extension": "",
-        "folderPath": "",
-        "fromVersion": "",
-        "toVersion": "",
-        "fromRevision": "",
-        "toRevision": "",
-        "status": "",
-        "identical": "",
-        "contentChanged": "",
-        "pagesChanged": "",
-        "added": "",
-        "removed": "",
-        "changed": "",
-        "antetChanges": "",
-        "warningCount": "",
-        "hasWarnings": "",
-        "warnings": "",
-        "createdBy": "",
-        "createdAt": ""
+        "file": "Имя файла",
+        "extension": "Расширение",
+        "folderPath": "Путь к папке",
+        "fromVersion": "Старая версия",
+        "toVersion": "Новая версия",
+        "fromRevision": "Старая редакция",
+        "toRevision": "Новая редакция",
+        "status": "Статус",
+        "identical": "Идентично",
+        "contentChanged": "Содержимое изменилось",
+        "pagesChanged": "Изменённые страницы",
+        "added": "Добавлено",
+        "removed": "Удалено",
+        "changed": "Изменено",
+        "antetChanges": "Изменения основной надписи",
+        "warningCount": "Количество предупреждений",
+        "hasWarnings": "Есть предупреждения",
+        "warnings": "Предупреждения",
+        "createdBy": "Кем сравнено",
+        "createdAt": "Дата сравнения"
       },
       "hints": {
-        "contentChanged": "",
-        "antetChanges": "",
-        "warningCount": ""
+        "contentChanged": "изменение текста за пределами основной надписи",
+        "antetChanges": "количество изменённых полей основной надписи",
+        "warningCount": "например, редакция не обновлена, таблица редакций не обновлена"
       }
     },
     "specRegisters": {
-      "label": "",
-      "description": "",
+      "label": "Реестры технических согласований из спецификаций",
+      "description": "Позиции технических согласований, извлечённые из спецификаций (одна строка на позицию): исходный файл, раздел, тип, дисциплина, страница.",
       "fields": {
-        "file": "",
-        "version": "",
-        "sectionCode": "",
-        "sectionTitle": "",
-        "description": "",
-        "kind": "",
-        "discipline": "",
-        "page": "",
-        "excluded": "",
-        "usedAi": "",
-        "updatedAt": ""
+        "file": "Файл спецификации",
+        "version": "Номер версии",
+        "sectionCode": "Код раздела",
+        "sectionTitle": "Название раздела",
+        "description": "Позиция",
+        "kind": "Тип",
+        "discipline": "Дисциплина",
+        "page": "Страница",
+        "excluded": "Исключено",
+        "usedAi": "С помощью ИИ",
+        "updatedAt": "Обновлено"
       },
       "hints": {
-        "description": ""
+        "description": "краткое описание, например «Паспорт / каталог — приточная установка»"
       }
     }
   },
   "values": {
     "subject": {
-      "review": "",
-      "rfi": "",
-      "submittal": "",
-      "form": "",
-      "work": ""
+      "review": "Проверка документа",
+      "rfi": "RFI",
+      "submittal": "Техническое согласование",
+      "form": "Форма",
+      "work": "Запись"
     },
     "stepStatus": {
-      "running": "",
-      "done": "",
-      "cancelled": ""
+      "running": "В работе",
+      "done": "Завершено",
+      "cancelled": "Отменено"
     },
     "compareStatus": {
-      "running": "",
-      "done": "",
-      "failed": ""
+      "running": "Выполняется",
+      "done": "Готово",
+      "failed": "Ошибка"
     },
     "direction": {
-      "gelen": "",
-      "giden": ""
+      "gelen": "Входящее",
+      "giden": "Исходящее"
     },
     "specDiscipline": {
-      "MIM": "",
-      "INS": "",
-      "GEO": "",
-      "MEK": "",
-      "ELK": "",
-      "ALT": "",
-      "PEY": "",
-      "GNL": ""
+      "MIM": "Архитектура",
+      "INS": "Строительство и конструкции",
+      "GEO": "Геотехника",
+      "MEK": "Механика",
+      "ELK": "Электрика",
+      "ALT": "Инфраструктура",
+      "PEY": "Ландшафт",
+      "GNL": "Общие"
     },
     "specKind": {
-      "MOS": "",
-      "NUM": "",
-      "UCZ": "",
-      "YB": "",
-      "IP": "",
-      "ISG": "",
-      "TR": "",
-      "PMR": "",
-      "KS": "",
-      "IKOF": "",
-      "BAS": "",
-      "MKF": ""
+      "MOS": "Согласование материала (паспорт / каталог)",
+      "NUM": "Образец",
+      "UCZ": "Рабочий / монтажный чертёж",
+      "YB": "Технологическая карта",
+      "IP": "График работ",
+      "ISG": "Документ по охране труда и безопасности",
+      "TR": "Технический отчёт / расчёт",
+      "PMR": "Периодическое обследование",
+      "KS": "Протокол испытаний / сертификат",
+      "IKOF": "Акт освидетельствования работ",
+      "BAS": "Представление для ознакомления",
+      "MKF": "Приёмка материалов на площадке"
     }
   },
   "errors": {
-    "queryProblem": ""
+    "queryProblem": "{{id}}: {{problems}}"
   },
   "messages": {
-    "invalidSavedQuery": ""
+    "invalidSavedQuery": "Сохранённый запрос больше не соответствует текущей структуре данных (возможно, поле было удалено или переименовано): {{problems}}"
   },
   "validation": {
-    "at": "",
-    "unknownField": "",
-    "unknownFieldSimilar": "",
-    "unknownFieldBrief": "",
-    "unknownFieldSimilarBrief": "",
-    "inNeedsArray": "",
-    "betweenNeedsPair": "",
-    "isNullNeedsBoolean": "",
-    "singleValue": "",
-    "valueMissing": "",
-    "containsNeedsText": "",
-    "notOnBoolean": "",
-    "bucketNeedsDate": "",
-    "fieldRequired": "",
-    "needsNumber": "",
-    "needsNumberOrDate": "",
-    "duplicateOutput": "",
-    "notAnOutput": "",
-    "unknownDataset": "",
-    "adminOnly": ""
+    "at": "{{where}}: {{problem}}",
+    "unknownField": "В наборе данных «{{dataset}}» нет поля «{{field}}» (поля: {{fields}}).",
+    "unknownFieldSimilar": "В наборе данных «{{dataset}}» нет поля «{{field}}» (похожее поле: «{{similar}}»; поля: {{fields}}).",
+    "unknownFieldBrief": "В наборе данных «{{dataset}}» нет поля «{{field}}».",
+    "unknownFieldSimilarBrief": "В наборе данных «{{dataset}}» нет поля «{{field}}» (похожее поле: «{{similar}}»).",
+    "inNeedsArray": "Для «in» значение должно быть массивом.",
+    "betweenNeedsPair": "Для «between» значение должно быть в виде [минимум, максимум].",
+    "isNullNeedsBoolean": "Для «isNull» значение должно быть true/false.",
+    "singleValue": "Для «{{op}}» нужно одно значение (для массива используйте «in»).",
+    "valueMissing": "Значение не указано.",
+    "containsNeedsText": "«contains» работает только с текстовыми полями.",
+    "notOnBoolean": "«{{op}}» нельзя использовать для поля «да/нет».",
+    "bucketNeedsDate": "«bucket» работает только с полями дат (поле «{{field}}» имеет тип {{type}}).",
+    "fieldRequired": "Поле обязательно для «{{op}}».",
+    "needsNumber": "«{{op}}» работает только с числовыми полями (поле «{{field}}» имеет тип {{type}}).",
+    "needsNumberOrDate": "Для «{{op}}» нужно числовое поле или поле даты.",
+    "duplicateOutput": "Повторяющийся столбец результата: «{{column}}» (укажите для метрики псевдоним через «as»).",
+    "notAnOutput": "«{{field}}» не является столбцом результата (доступны: {{outputs}}).",
+    "unknownDataset": "Набора данных «{{dataset}}» не существует (доступны: {{datasets}}).",
+    "adminOnly": "Набор данных «{{dataset}}» доступен только администраторам проекта."
   },
   "entities": {
-    "dataset": ""
+    "dataset": "Набор данных"
   },
   "lists": {
-    "yes": "",
-    "no": ""
+    "yes": "Да",
+    "no": "Нет"
   }
 }
