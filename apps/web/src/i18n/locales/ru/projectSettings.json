@@ -2,1277 +2,1301 @@
   "activity": {
     "events": {
       "project": {
-        "created": "",
-        "updated": "",
-        "ai_updated": "",
-        "created_from_template": "",
-        "closeout_archive_created": "",
-        "closeout_archive_downloaded": "",
-        "closeout_archive_deleted": "",
-        "closed": "",
-        "reopened": "",
-        "exported": "",
-        "export_downloaded": "",
-        "export_deleted": "",
-        "imported": "",
-        "security_classes_updated": "",
-        "letterhead_updated": "",
-        "documents_columns_default": ""
+        "created": "Проект создан",
+        "updated": "Проект обновлён",
+        "ai_updated": "Настройка ИИ изменена",
+        "created_from_template": "Проект создан по шаблону",
+        "closeout_archive_created": "Архив закрытия проекта создан",
+        "closeout_archive_downloaded": "Архив закрытия проекта скачан",
+        "closeout_archive_deleted": "Архив закрытия проекта удалён",
+        "closed": "Проект закрыт (только для чтения)",
+        "reopened": "Проект открыт повторно",
+        "exported": "Проект экспортирован",
+        "export_downloaded": "Экспорт проекта скачан",
+        "export_deleted": "Экспорт проекта удалён",
+        "imported": "Проект восстановлен из экспорта",
+        "security_classes_updated": "Классы безопасности изменены",
+        "letterhead_updated": "Официальный бланк изменён",
+        "documents_columns_default": "Столбцы списка документов по умолчанию изменены"
       },
       "member": {
-        "added": "",
-        "updated": "",
-        "removed": "",
-        "roles_set": ""
+        "added": "Участник добавлен",
+        "updated": "Участник изменён",
+        "removed": "Участник удалён",
+        "roles_set": "Роли участника изменены"
       },
       "folder": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "permissions_set": "",
-        "restored": "",
-        "purged": "",
-        "attributes_bound": "",
-        "attribute_bound": "",
-        "attribute_unbound": "",
-        "settings_updated": "",
-        "materialized": "",
-        "owner_team_set": "",
-        "naming_changed": "",
-        "security_class_changed": ""
+        "created": "Папка создана",
+        "updated": "Папка обновлена",
+        "deleted": "Папка удалена",
+        "permissions_set": "Права доступа к папке изменены",
+        "restored": "Папка восстановлена",
+        "purged": "Папка удалена безвозвратно",
+        "attributes_bound": "Атрибуты папки изменены",
+        "attribute_bound": "Атрибут привязан к папке",
+        "attribute_unbound": "Атрибут отвязан от папки",
+        "settings_updated": "Настройки папки изменены",
+        "materialized": "Папка создана (при первом файле)",
+        "owner_team_set": "Ответственная группа по задаче изменена",
+        "naming_changed": "Стандарт именования папки изменён",
+        "security_class_changed": "Класс безопасности папки изменён"
       },
       "naming": {
-        "created": "",
-        "updated": ""
+        "created": "Стандарт именования добавлен",
+        "updated": "Стандарт именования обновлён"
       },
       "file": {
-        "uploaded": "",
-        "version_added": "",
-        "updated": "",
-        "deleted": "",
-        "downloaded": "",
-        "zip_downloaded": "",
-        "model_reconverted": "",
-        "model_retry_failed": "",
-        "restored": "",
-        "purged": "",
-        "attributes_updated": "",
-        "viewed": "",
-        "moved": "",
-        "codes_changed": "",
-        "class_access": "",
-        "security_class_changed": ""
+        "uploaded": "Файл загружен",
+        "version_added": "Загружена новая версия",
+        "updated": "Файл обновлён",
+        "deleted": "Файл удалён",
+        "downloaded": "Файл скачан",
+        "zip_downloaded": "Массовое скачивание (zip)",
+        "model_reconverted": "Преобразование модели запущено повторно",
+        "model_retry_failed": "Неудачные преобразования модели запущены повторно",
+        "restored": "Файл восстановлен",
+        "purged": "Файл удалён безвозвратно",
+        "attributes_updated": "Атрибуты файла изменены",
+        "viewed": "Файл просмотрен",
+        "moved": "Файл перемещён",
+        "codes_changed": "Коды изменены",
+        "class_access": "Открыт файл с классом безопасности",
+        "security_class_changed": "Класс безопасности файла изменён"
       },
       "attribute": {
-        "created": "",
-        "updated": "",
-        "deleted": ""
+        "created": "Атрибут добавлен",
+        "updated": "Атрибут обновлён",
+        "deleted": "Атрибут удалён"
       },
       "issue": {
-        "created": "",
-        "updated": "",
-        "commented": "",
-        "linked": "",
-        "unlinked": ""
+        "created": "Замечание создано",
+        "updated": "Замечание обновлено",
+        "commented": "Комментарий добавлен к замечанию",
+        "linked": "Связь замечания добавлена",
+        "unlinked": "Связь замечания удалена"
       },
       "workflow_template": {
-        "created": "",
-        "updated": "",
-        "deleted": ""
+        "created": "Шаблон маршрута согласования добавлен",
+        "updated": "Шаблон маршрута согласования обновлён",
+        "deleted": "Шаблон маршрута согласования удалён"
       },
       "review": {
-        "started": "",
-        "submitted": "",
-        "step_completed": "",
-        "completed": "",
-        "cancelled": "",
-        "reassigned": "",
-        "file_copied": "",
-        "files_returned": ""
+        "started": "Проверка запущена",
+        "submitted": "Дан ответ на этапе проверки",
+        "step_completed": "Этап проверки завершён",
+        "completed": "Проверка завершена",
+        "cancelled": "Проверка отменена",
+        "reassigned": "Исполнители проверки изменены",
+        "file_copied": "Согласованный файл скопирован",
+        "files_returned": "Файлы проверки возвращены"
       },
       "role": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "member_added": "",
-        "member_removed": ""
+        "created": "Роль добавлена",
+        "updated": "Роль обновлена",
+        "deleted": "Роль удалена",
+        "member_added": "Роль назначена участнику",
+        "member_removed": "Роль снята с участника"
       },
       "role_package": {
-        "applied": ""
+        "applied": "Комплект ролей применён к компании"
       },
       "mcp": {
-        "tool": ""
+        "tool": "Вызван инструмент MCP"
       },
       "markup": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "published": ""
+        "created": "Пометка добавлена",
+        "updated": "Пометка обновлена",
+        "deleted": "Пометка удалена",
+        "published": "Пометка опубликована"
       },
       "report": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "restored": "",
-        "generated": ""
+        "created": "Панель мониторинга отчётов создана",
+        "updated": "Панель мониторинга отчётов обновлена",
+        "deleted": "Панель мониторинга отчётов удалена",
+        "restored": "Восстановлена версия панели мониторинга отчётов",
+        "generated": "Панель мониторинга отчётов создана с помощью ИИ"
       },
       "work": {
-        "created": "",
-        "updated": "",
-        "sent": "",
-        "received": "",
-        "submitted": "",
-        "responded": "",
-        "cancelled": "",
-        "minutes_saved": ""
+        "created": "Запись работы создана",
+        "updated": "Запись работы обновлена",
+        "sent": "Запись работы отправлена",
+        "received": "Запись работы получена",
+        "submitted": "Запись работы отправлена на согласование",
+        "responded": "Дан ответ на запись работы",
+        "cancelled": "Запись работы отменена",
+        "minutes_saved": "Протокол совещания сохранён"
       },
       "work_type": {
-        "created": "",
-        "updated": "",
-        "archived": "",
-        "numbering_preset": ""
+        "created": "Вид работ добавлен",
+        "updated": "Вид работ обновлён",
+        "archived": "Вид работ архивирован",
+        "numbering_preset": "Шаблон нумерации применён"
       },
       "work_automation": {
-        "updated": ""
+        "updated": "Автоматизация работы изменена"
       },
       "submittal": {
-        "register_imported": ""
+        "register_imported": "Реестр технических согласований импортирован"
       },
       "schedule": {
-        "imported": "",
-        "updated": "",
-        "deleted": "",
-        "link_added": "",
-        "link_removed": "",
-        "summary": ""
+        "imported": "График работ импортирован",
+        "updated": "График работ обновлён",
+        "deleted": "График работ удалён",
+        "link_added": "Связь добавлена к работе",
+        "link_removed": "Связь удалена из работы",
+        "summary": "Сводка графика работ сформирована"
       },
       "model_set": {
-        "created": "",
-        "updated": "",
-        "deleted": ""
+        "created": "Набор моделей добавлен",
+        "updated": "Набор моделей обновлён",
+        "deleted": "Набор моделей удалён"
       },
       "clash_test": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "run": ""
+        "created": "Проверка коллизий добавлена",
+        "updated": "Проверка коллизий обновлена",
+        "deleted": "Проверка коллизий удалена",
+        "run": "Проверка коллизий выполнена"
       },
       "clash_group": {
-        "updated": ""
+        "updated": "Группа коллизий обновлена"
       },
       "clash": {
-        "status": ""
+        "status": "Статус коллизии изменён"
       },
       "ids": {
-        "check": ""
+        "check": "Выполнена проверка информационных требований (IDS)"
       },
       "form": {
-        "created": "",
-        "saved": "",
-        "submitted": "",
-        "reviewed": "",
-        "returned": "",
-        "closed": "",
-        "deleted": "",
-        "pdf": "",
-        "attachment_added": ""
+        "created": "Форма создана",
+        "saved": "Форма сохранена",
+        "submitted": "Форма отправлена",
+        "reviewed": "Форма проверена",
+        "returned": "Форма возвращена",
+        "closed": "Форма закрыта",
+        "deleted": "Форма удалена",
+        "pdf": "PDF формы сформирован",
+        "attachment_added": "Вложение добавлено к форме"
       },
       "form_template": {
-        "created": "",
-        "updated": "",
-        "archived": "",
-        "merged": ""
+        "created": "Шаблон формы добавлен",
+        "updated": "Шаблон формы обновлён",
+        "archived": "Шаблон формы архивирован",
+        "merged": "Шаблоны форм объединены"
       },
       "location": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "imported_csv": "",
-        "import_ifc_queued": "",
-        "linked": ""
+        "created": "Локация добавлена",
+        "updated": "Локация обновлена",
+        "deleted": "Локация удалена",
+        "imported_csv": "Локации импортированы из CSV",
+        "import_ifc_queued": "Локации импортируются из IFC",
+        "linked": "Связь локации изменена"
       },
       "docintel": {
-        "spec_register": "",
-        "spec_register_updated": "",
-        "ai_suggest": ""
+        "spec_register": "Спецификация проанализирована",
+        "spec_register_updated": "Реестр спецификаций обновлён",
+        "ai_suggest": "Предложение основной надписи (ИИ)"
       },
       "ai": {
-        "ask": "",
-        "clash_summary": "",
-        "form_template_generated": ""
+        "ask": "Использован помощник «Спросить»",
+        "clash_summary": "Сводка коллизий (ИИ)",
+        "form_template_generated": "Шаблон формы сформирован с помощью ИИ"
       },
       "cde": {
-        "settings_updated": "",
-        "transition": "",
-        "override": "",
-        "teams_seeded": "",
-        "codes_migrated": "",
-        "codes_applied": "",
-        "migration_unmapped": "",
-        "superseded": "",
-        "returned": "",
-        "withdrawn": ""
+        "settings_updated": "Настройки СОД изменены",
+        "transition": "Статус изменён",
+        "override": "Исключение из правила (с указанием причины)",
+        "teams_seeded": "Группы по задачам созданы",
+        "codes_migrated": "Коды перенесены из атрибутов",
+        "codes_applied": "Коды применены к существующим файлам",
+        "migration_unmapped": "Значения атрибутов не преобразованы в коды",
+        "superseded": "Публикация заархивирована (заменена новой версией)",
+        "returned": "Документ возвращён своей группе",
+        "withdrawn": "Общая копия отозвана"
       },
       "audit": {
-        "exported": "",
-        "chain_started": "",
-        "personal_split": "",
-        "personal_expired": "",
-        "personal_erased": "",
-        "resealed": "",
-        "truncated": ""
+        "exported": "Журнал аудита экспортирован",
+        "chain_started": "Цепочка аудита запущена",
+        "personal_split": "Персональные данные вынесены из цепочки",
+        "personal_expired": "Персональные данные по истечении срока хранения удалены",
+        "personal_erased": "Персональные данные человека удалены",
+        "resealed": "Цепочка аудита повторно запечатана",
+        "truncated": "Старые записи аудита удалены (срок хранения)"
       },
       "sheet": {
-        "updated": "",
-        "settings_updated": "",
-        "rescanned": ""
+        "updated": "Данные листа изменены",
+        "settings_updated": "Настройки листов изменены",
+        "rescanned": "Листы прочитаны повторно"
       },
       "sheet_set": {
-        "created": "",
-        "updated": "",
-        "deleted": "",
-        "items_added": "",
-        "items_removed": "",
-        "published": "",
-        "downloaded": ""
+        "created": "Комплект листов создан",
+        "updated": "Комплект листов обновлён",
+        "deleted": "Комплект листов удалён",
+        "items_added": "Листы добавлены в комплект",
+        "items_removed": "Листы удалены из комплекта",
+        "published": "Комплект листов опубликован",
+        "downloaded": "Комплект листов скачан"
       },
       "doc_compare": {
-        "run": "",
-        "export": "",
-        "ai_summary": "",
-        "report": "",
-        "review_note": ""
+        "run": "Версии сравнены",
+        "export": "Результат сравнения экспортирован",
+        "ai_summary": "Сводка сравнения (ИИ)",
+        "report": "Отчёт о сравнении",
+        "review_note": "Сравнение добавлено к проверке"
       },
       "invitation": {
-        "created": "",
-        "resent": "",
-        "accepted": "",
-        "revoked": "",
-        "settings": ""
+        "created": "Пользователь приглашён",
+        "resent": "Приглашение отправлено повторно",
+        "accepted": "Приглашение принято",
+        "revoked": "Приглашение отозвано",
+        "settings": "Настройка приглашений изменена"
       },
       "delivery_plan": {
-        "milestone_created": "",
-        "milestone_updated": "",
-        "milestone_deleted": "",
-        "lead_set": "",
-        "deliverable_created": "",
-        "deliverable_updated": "",
-        "deliverable_deleted": "",
-        "imported": "",
-        "exported": ""
+        "milestone_created": "Веха поставки добавлена",
+        "milestone_updated": "Веха поставки изменена",
+        "milestone_deleted": "Веха поставки удалена",
+        "lead_set": "Ведущий плана поставки информации назначен",
+        "deliverable_created": "Планируемая поставка добавлена",
+        "deliverable_updated": "Планируемая поставка изменена",
+        "deliverable_deleted": "Планируемая поставка удалена",
+        "imported": "План поставки информации импортирован",
+        "exported": "План поставки информации экспортирован"
       },
       "auth": {
-        "login": "",
-        "login_failed": "",
-        "locked": "",
-        "locks_cleared": "",
-        "password_changed": "",
-        "security_settings": "",
-        "google_settings": "",
-        "oidc_login": "",
-        "oidc_provider_created": "",
-        "oidc_provider_updated": "",
-        "oidc_provider_deleted": "",
-        "saml_login": "",
-        "saml_provider_created": "",
-        "saml_provider_updated": "",
-        "saml_provider_deleted": "",
-        "sso_domains": "",
-        "sso_break_glass": "",
-        "sso_sessions_ended": "",
-        "sessions_ended": "",
-        "token_created": "",
-        "two_factor_enabled": "",
-        "two_factor_disabled": "",
-        "two_factor_recovery_codes": "",
-        "two_factor_reset": ""
+        "login": "Вход выполнен",
+        "login_failed": "Неудачная попытка входа",
+        "locked": "Вход заблокирован",
+        "locks_cleared": "Блокировки входа сняты",
+        "password_changed": "Пароль изменён",
+        "security_settings": "Настройки безопасности входа изменены",
+        "google_settings": "Настройки входа через Google изменены",
+        "oidc_login": "Вход выполнен через OpenID Connect",
+        "oidc_provider_created": "Поставщик OpenID Connect добавлен",
+        "oidc_provider_updated": "Поставщик OpenID Connect изменён",
+        "oidc_provider_deleted": "Поставщик OpenID Connect удалён",
+        "saml_login": "Вход выполнен через SAML",
+        "saml_provider_created": "Поставщик SAML добавлен",
+        "saml_provider_updated": "Поставщик SAML изменён",
+        "saml_provider_deleted": "Поставщик SAML удалён",
+        "sso_domains": "Правила доменов единого входа изменены",
+        "sso_break_glass": "Администратор вошёл по паролю, несмотря на обязательный единый вход (аварийный доступ)",
+        "sso_sessions_ended": "Сеансы завершены: единый вход стал обязательным",
+        "sessions_ended": "Сеансы завершены",
+        "token_created": "Ключ доступа создан",
+        "two_factor_enabled": "Двухфакторная аутентификация включена",
+        "two_factor_disabled": "Двухфакторная аутентификация отключена",
+        "two_factor_recovery_codes": "Новые коды восстановления",
+        "two_factor_reset": "Двухфакторная аутентификация сброшена администратором"
       },
       "user": {
-        "created": "",
-        "updated": "",
-        "anonymised": "",
-        "email_changed": "",
-        "data_exported": "",
-        "data_export_downloaded": ""
+        "created": "Пользователь создан",
+        "updated": "Пользователь изменён",
+        "anonymised": "Пользователь удалён и обезличен",
+        "email_changed": "Адрес эл. почты исправлен",
+        "data_exported": "Экспорт персональных данных подготовлен",
+        "data_export_downloaded": "Экспорт персональных данных скачан"
       },
       "privacy": {
-        "kill_switch_on": "",
-        "kill_switch_off": "",
-        "connection_updated": "",
-        "disposals_exported": ""
+        "kill_switch_on": "Все внешние подключения отключены",
+        "kill_switch_off": "Внешние подключения снова включены",
+        "connection_updated": "Внешнее подключение изменено",
+        "disposals_exported": "Реестр удаления данных экспортирован"
       },
       "security": {
-        "alert_raised": "",
-        "alert_acknowledged": "",
-        "alert_dismissed": "",
-        "alert_settings": ""
+        "alert_raised": "Оповещение безопасности создано",
+        "alert_acknowledged": "Оповещение безопасности подтверждено",
+        "alert_dismissed": "Оповещение безопасности отклонено",
+        "alert_settings": "Настройки оповещений безопасности изменены"
       },
       "settings": {
-        "privacy_updated": "",
-        "mcp_updated": "",
-        "office_updated": "",
-        "office_tested": "",
-        "sheets_ocr_updated": "",
-        "offline_updated": ""
+        "privacy_updated": "Настройки конфиденциальности изменены",
+        "mcp_updated": "Настройки MCP изменены",
+        "office_updated": "Настройки Office изменены",
+        "office_tested": "Подключение к Office проверено",
+        "sheets_ocr_updated": "Настройки распознавания текста листов изменены",
+        "offline_updated": "Автономный режим изменён"
       },
       "oauth": {
-        "authorize": "",
-        "consent_granted": "",
-        "consent_denied": "",
-        "revoked": "",
-        "client_created": "",
-        "client_deleted": "",
-        "client_secret_rotated": "",
-        "code_reused": "",
-        "refresh_reused": "",
-        "token_issued": "",
-        "token_refreshed": ""
+        "authorize": "Запрошена авторизация OAuth",
+        "consent_granted": "Доступ OAuth предоставлен",
+        "consent_denied": "В доступе OAuth отказано",
+        "revoked": "Доступ OAuth отозван",
+        "client_created": "Приложение OAuth добавлено",
+        "client_deleted": "Приложение OAuth удалено",
+        "client_secret_rotated": "Секрет приложения OAuth обновлён",
+        "code_reused": "Повторно использован код OAuth",
+        "refresh_reused": "Повторно использован токен обновления OAuth",
+        "token_issued": "Токен OAuth выпущен",
+        "token_refreshed": "Токен OAuth обновлён"
       },
       "license": {
-        "installed": "",
-        "activated": "",
-        "refreshed": "",
-        "removed": ""
+        "installed": "Лицензия установлена",
+        "activated": "Лицензия активирована онлайн",
+        "refreshed": "Лицензия продлена онлайн",
+        "removed": "Лицензия удалена"
       },
       "retention": {
-        "completed": ""
+        "completed": "Данные удалены по сроку хранения"
       },
       "trash": {
-        "auto_purged": ""
+        "auto_purged": "Корзина очищена автоматически"
       },
       "auto_review": {
-        "started": "",
-        "denied": "",
-        "failed": ""
+        "started": "Проверка запущена автоматическим правилом",
+        "denied": "Автоматическая проверка отклонена (недостаточно прав)",
+        "failed": "Не удалось запустить автоматическую проверку"
       },
       "auto_review_rule": {
-        "created": "",
-        "updated": "",
-        "deleted": ""
+        "created": "Правило автоматической проверки создано",
+        "updated": "Правило автоматической проверки изменено",
+        "deleted": "Правило автоматической проверки удалено"
       },
       "share": {
-        "refused": ""
+        "refused": "Ссылка для общего доступа отклонена классом безопасности"
       },
       "documents": {
-        "exported": ""
+        "exported": "Список документов экспортирован в Excel"
       }
     },
     "columns": {
-      "time": "",
-      "person": "",
-      "action": "",
-      "details": ""
+      "time": "Время",
+      "person": "Пользователь",
+      "action": "Действие",
+      "details": "Подробности"
     },
-    "onBehalfOf": "",
+    "onBehalfOf": "от имени {{name}} (как делегат)",
     "detailKeys": {
-      "tool": "",
-      "name": "",
-      "title": "",
-      "number": "",
-      "version": "",
-      "email": "",
-      "count": "",
-      "provider": "",
-      "provisioned": "",
-      "scopes": "",
-      "scope": "",
-      "kind": "",
-      "type": "",
-      "via": "",
-      "remembered": "",
-      "isAdmin": "",
-      "grantType": "",
-      "error": "",
-      "reason": "",
-      "code": "",
-      "domain": "",
-      "domains": "",
-      "domainAllowlistEnabled": "",
-      "language": "",
-      "issuer": "",
-      "sessionsEnded": "",
-      "byAdmin": "",
-      "atSignIn": "",
-      "pending": "",
-      "demo": "",
-      "includeFiles": "",
-      "rows": "",
-      "removed": "",
-      "from": "",
-      "to": "",
-      "expiresAt": "",
-      "invitation": "",
-      "self": "",
-      "password": "",
-      "clientSecretChanged": "",
-      "redirectUris": "",
-      "group": "",
-      "address": "",
-      "skipped": "",
-      "mode": "",
-      "method": "",
-      "securityClass": ""
+      "tool": "Инструмент",
+      "name": "Название",
+      "title": "Заголовок",
+      "number": "Номер",
+      "version": "Версия",
+      "email": "Эл. почта",
+      "count": "Количество",
+      "provider": "Способ входа",
+      "provisioned": "Учётная запись создана",
+      "scopes": "Области действия",
+      "scope": "Область действия",
+      "kind": "Вид",
+      "type": "Тип",
+      "via": "Через",
+      "remembered": "Запомненное устройство",
+      "isAdmin": "Системный администратор",
+      "grantType": "Тип предоставления доступа",
+      "error": "Ошибка",
+      "reason": "Причина",
+      "code": "Код",
+      "domain": "Домен",
+      "domains": "Домены",
+      "domainAllowlistEnabled": "Разрешённые домены включены",
+      "language": "Язык",
+      "issuer": "Издатель",
+      "sessionsEnded": "Сеансы завершены",
+      "byAdmin": "Администратором",
+      "atSignIn": "При входе",
+      "pending": "Ожидает",
+      "demo": "Демо",
+      "includeFiles": "Файлы включены",
+      "rows": "Строки",
+      "removed": "Удалено",
+      "from": "С",
+      "to": "По",
+      "expiresAt": "Действует до",
+      "invitation": "Приглашение",
+      "self": "Сам",
+      "password": "Пароль",
+      "clientSecretChanged": "Секрет клиента изменён",
+      "redirectUris": "URI перенаправления",
+      "group": "Группа",
+      "address": "Адрес",
+      "skipped": "Пропущено",
+      "mode": "Режим",
+      "method": "Метод",
+      "securityClass": "Класс безопасности"
     },
     "detailValues": {
       "provider": {
-        "google": "",
-        "oidc": "",
-        "password": "",
-        "autodesk": "",
-        "totp": "",
-        "recovery": ""
+        "google": "Google",
+        "oidc": "Единый вход (OIDC)",
+        "password": "Пароль",
+        "autodesk": "Autodesk",
+        "totp": "Приложение-аутентификатор",
+        "recovery": "Код восстановления"
       }
     }
   },
   "modules": {
     "help": {
-      "correspondence": "",
-      "rfi": "",
-      "submittals": "",
-      "meetings": "",
-      "transmittals": "",
-      "issues": "",
-      "reviews": "",
-      "forms": "",
-      "coordination": "",
-      "schedule": "",
-      "spec": "",
-      "reports": ""
+      "correspondence": "Входящие и исходящие официальные письма, цепочки ответов, заказная эл. почта (KEP) и эл. почта.",
+      "rfi": "Запросы информации (RFI) и реестр RFI.",
+      "submittals": "Позиции и комплекты технического согласования, а также реестр технических согласований.",
+      "meetings": "Совещания, протоколы и поручения.",
+      "transmittals": "Сопроводительные письма и титульные листы.",
+      "issues": "Замечания, выявленные на площадке и в модели.",
+      "reviews": "Проверки документов и цепочки согласования.",
+      "forms": "Формы на площадке, контрольные листы и шаблоны форм.",
+      "coordination": "Наборы моделей, проверки коллизий и проверки информационных требований (IDS).",
+      "schedule": "График работ, диаграмма Ганта и 4D.",
+      "spec": "Черновой реестр технических согласований по PDF спецификации.",
+      "reports": "Отчёты: список по каждой области с экспортом в CSV; с модулем Platform — также панели мониторинга отчётов и шаблоны."
     },
     "messages": {
-      "saved": ""
+      "saved": "Сохранено."
     },
-    "description": ""
+    "description": "Отключённый модуль не отображается в меню, в разделах «Работа», при создании новой записи, на вкладках модели, у помощника «Спросить» и в отчётах. Его данные не удаляются: существующие записи по-прежнему открываются, нельзя создавать только новые. Документы доступны всегда."
   },
-  "title": "",
+  "title": "Настройки проекта",
   "members": {
     "columns": {
-      "name": "",
-      "email": "",
-      "company": "",
-      "roles": "",
-      "projectAdmin": ""
+      "name": "Имя",
+      "email": "Эл. почта",
+      "company": "Компания (в этом проекте)",
+      "roles": "Роли",
+      "projectAdmin": "Администратор проекта"
     },
-    "projectAdminLabel": "",
+    "projectAdminLabel": "{{name}} — администратор проекта",
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить участника",
+      "confirm": "Удалить {{name}} из проекта?"
     },
     "actions": {
-      "remove": ""
+      "remove": "Удалить"
     },
     "add": {
-      "heading": "",
+      "heading": "Добавить участника",
       "options": {
-        "chooseUser": "",
-        "noneInScope": ""
+        "chooseUser": "Выберите пользователя…",
+        "noneInScope": "Выбирать некого — добавьте по эл. почте"
       },
-      "roleLabel": "",
-      "searchPlaceholder": "",
-      "emailPlaceholder": "",
+      "roleLabel": "Роль",
+      "searchPlaceholder": "Поиск по имени или эл. почте…",
+      "emailPlaceholder": "или точный адрес эл. почты",
       "hintScope": {
-        "company": "",
-        "projects": "",
-        "everyone": ""
+        "company": "В списке — люди вашей компании. Остальных добавьте по точному адресу эл. почты (пригласите людей без учётной записи ниже).",
+        "projects": "В списке — люди вашей компании и проектов, которые вы администрируете. Остальных добавьте по точному адресу эл. почты (пригласите людей без учётной записи ниже).",
+        "everyone": "В списке — все активные учётные записи на сервере. Людей без учётной записи пригласите ниже."
       }
     },
-    "pending": "",
-    "pendingHint": "",
+    "pending": "Приглашён",
+    "pendingHint": "Приглашение ещё не принято; вход недоступен.",
     "invite": {
-      "heading": "",
-      "email": "",
-      "emailPlaceholder": "",
-      "name": "",
-      "namePlaceholder": "",
-      "company": "",
-      "noCompany": "",
-      "role": "",
-      "noRole": "",
-      "team": "",
-      "teamFromCompany": "",
-      "language": "",
-      "languageDefault": "",
+      "heading": "Пригласить по эл. почте",
+      "email": "Адрес эл. почты для приглашения",
+      "emailPlaceholder": "name@company.com",
+      "name": "Имя приглашаемого",
+      "namePlaceholder": "Имя (необязательно)",
+      "company": "Компания приглашаемого",
+      "noCompany": "Без компании",
+      "role": "Роль приглашаемого в проекте",
+      "noRole": "Без роли",
+      "team": "Группа по задаче приглашаемого",
+      "teamFromCompany": "Группа по задаче компании",
+      "language": "Язык приглашения",
+      "languageDefault": "Язык установки",
       "languages": {
-        "en": "",
-        "tr": ""
+        "en": "Английский",
+        "tr": "Турецкий"
       },
-      "submit": "",
-      "mailOn": "",
-      "mailOff": "",
-      "mailSwitchedOff": "",
-      "notAllowed": "",
-      "added": "",
-      "invited": "",
-      "resent": "",
-      "status": "",
-      "expires": "",
-      "mailedOn": "",
+      "submit": "Пригласить",
+      "mailOn": "Адрес с учётной записью добавляется сразу; на остальные адреса отправляется приглашение по эл. почте со сроком действия 14 дней.",
+      "mailOff": "Почтовый сервер не настроен: адрес с учётной записью добавляется сразу; для остальных вы получаете ссылку-приглашение (действует 14 дней), чтобы передать её.",
+      "mailSwitchedOff": "Эл. почта отключена в центре конфиденциальности: приглашение по почте не отправляется; вы получаете ссылку-приглашение (действует 14 дней), чтобы передать её.",
+      "notAllowed": "Приглашать людей без учётной записи могут только системные администраторы. Системный администратор может разрешить это администраторам проектов в разделе «Администрирование» → «Пользователи».",
+      "added": "Участник с адресом {{email}} добавлен в проект.",
+      "invited": "Приглашение для {{email}} отправлено.",
+      "resent": "Приглашение для {{email}} отправлено повторно; прежняя ссылка больше не действует.",
+      "status": "Статус",
+      "expires": "Действует до",
+      "mailedOn": "отправлено по эл. почте {{date}}",
       "statuses": {
-        "open": "",
-        "expired": "",
-        "accepted": "",
-        "revoked": ""
+        "open": "Действует",
+        "expired": "Истекло",
+        "accepted": "Принято",
+        "revoked": "Отозвано"
       },
-      "resend": "",
-      "revoke": "",
-      "revokeTitle": "",
-      "revokeConfirm": ""
+      "resend": "Отправить ещё раз",
+      "revoke": "Отозвать",
+      "revokeTitle": "Отозвать приглашение",
+      "revokeConfirm": "Отозвать приглашение для {{email}}? Ссылка перестанет работать, а человек будет удалён из проекта."
     },
-    "search": "",
+    "search": "Поиск по имени или эл. почте",
     "filter": {
-      "company": "",
-      "role": "",
-      "state": "",
-      "pending": "",
-      "admin": ""
+      "company": "Все компании",
+      "role": "Все роли",
+      "state": "Все участники",
+      "pending": "Приглашённые, ещё не принявшие",
+      "admin": "Администраторы проекта"
     },
     "bulk": {
-      "label": "",
-      "selected_one": "",
-      "selected_other": "",
-      "company": "",
-      "setCompany": "",
-      "role": "",
-      "addRole": "",
-      "removeRole": "",
-      "clear": "",
-      "selectAll": "",
-      "selectOne": "",
-      "selectAllText": ""
+      "label": "Массовые действия",
+      "selected_one": "{{count}} участник выбран",
+      "selected_few": "{{count}} участника выбраны",
+      "selected_many": "{{count}} участников выбрано",
+      "selected_other": "{{count}} участника выбрано",
+      "company": "Компания…",
+      "setCompany": "Назначить компанию",
+      "role": "Роль…",
+      "addRole": "Добавить роль",
+      "removeRole": "Убрать роль",
+      "clear": "Снять выделение",
+      "selectAll": "Выбрать всех показанных участников",
+      "selectOne": "Выбрать {{name}}",
+      "selectAllText": "Выбрать всех показанных"
     },
     "csv": {
-      "open": "",
-      "title": "",
-      "hint": "",
-      "action_one": "",
-      "action_other": ""
+      "open": "Пригласить из CSV",
+      "title": "Приглашение людей из CSV",
+      "hint": "Столбцы: эл. почта, имя, компания, роль. Люди с учётной записью добавляются сразу; остальные получают приглашение. Ничего не отправляется, пока вы не нажмёте кнопку.",
+      "action_one": "Пригласить {{count}} человека",
+      "action_few": "Пригласить {{count}} человека",
+      "action_many": "Пригласить {{count}} человек",
+      "action_other": "Пригласить {{count}} человека"
     },
     "companyChange": {
-      "title": "",
-      "confirm": "",
-      "go": ""
+      "title": "Сменить компанию?",
+      "confirm": "{{name}} перейдёт из компании «{{from}}» в «{{to}}». Права, выданные компании, следуют за этим изменением.",
+      "go": "Сменить компанию"
     },
     "adminChange": {
-      "grantTitle": "",
-      "grant": "",
-      "revokeTitle": "",
-      "revoke": ""
+      "grantTitle": "Сделать администратором проекта?",
+      "grant": "{{name}} сможет управлять участниками, правами доступа и настройками этого проекта.",
+      "revokeTitle": "Снять права администратора проекта?",
+      "revoke": "{{name}} больше не сможет управлять участниками, правами доступа и настройками этого проекта."
     }
   },
   "naming": {
-    "description": "",
+    "description": "Свяжите стандарт с папкой в разделе «Документы» → «Настройки папки». Имена файлов проверяются при загрузке в связанную папку и её подпапки.",
     "actions": {
-      "add": ""
+      "add": "+ Стандарт"
     },
     "badges": {
-      "delimiter": ""
+      "delimiter": "Разделитель «{{delimiter}}»"
     },
-    "example": "",
-    "empty": "",
-    "exampleText": "",
+    "example": "Пример: {{example}}",
+    "empty": "Стандарты не заданы.",
+    "exampleText": "Текст",
     "editor": {
-      "editTitle": "",
-      "newTitle": "",
+      "editTitle": "Изменить стандарт",
+      "newTitle": "Новый стандарт именования",
       "fields": {
-        "delimiter": "",
-        "fields": ""
+        "delimiter": "Разделитель",
+        "fields": "Поля — по одному в строке: „Название | list | КОД=Описание, КОД2“ · „Название | number | 4“ (или „2-3“) · „Название | text“ · добавьте „| meta“ в конце для поля, не входящего в имя"
       },
-      "exampleName": "",
-      "defaultFields": ""
+      "exampleName": "Пример названия: {{example}}",
+      "defaultFields": "Проект | list | PRJ\nКомпания | list | ABC, XYZ\nДисциплина | list | A, S, M, E\nТип | list | M3, DR\nНомер | number | 4"
     }
   },
   "templateExport": {
-    "heading": "",
-    "description": "",
-    "preparing": "",
+    "heading": "Экспорт в виде шаблона",
+    "description": "Структура этого проекта записывается в один файл JSON: папки (с их статусами и подстатусами, включая ещё не созданные папки «при первом файле»), права доступа к папкам по ролям компаний, стандарты именования, атрибуты и маршруты согласования. Файлы, записи и участники не включаются. Используйте его при создании нового проекта с параметром «Из файла JSON».",
+    "preparing": "Подготовка…",
     "actions": {
-      "export": ""
+      "export": "Экспортировать как шаблон (.json)"
     }
   },
   "roles": {
-    "builtInHint": "",
+    "builtInHint": "Встроенные роли удалить нельзя.",
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить роль",
+      "confirm": "Удалить роль «{{name}}»? Права доступа этой роли к папкам также будут удалены."
     },
     "messages": {
-      "grantsRemoved_one": "",
-      "grantsRemoved_other": ""
+      "grantsRemoved_one": "{{count}} право доступа к папкам удалено.",
+      "grantsRemoved_few": "{{count}} права доступа к папкам удалено.",
+      "grantsRemoved_many": "{{count}} прав доступа к папкам удалено.",
+      "grantsRemoved_other": "{{count}} права доступа к папкам удалено."
     },
-    "description": "",
+    "description": "В каждом проекте готовы роли «Наблюдатель», «Редактор» и «Администратор» (право доступа ко всем папкам начиная с корня). Выберите одну из них при добавлении участника; дополнительные роли, создаваемые кнопкой «+ Роль», также используются в правах доступа к папкам и на этапах согласования.",
     "actions": {
-      "applyPackage": "",
-      "add": ""
+      "applyPackage": "Применить комплект ролей к компании",
+      "add": "+ Роль"
     },
     "columns": {
-      "role": "",
-      "description": "",
-      "members": ""
+      "role": "Роль",
+      "description": "Описание",
+      "members": "Участники"
     },
-    "empty": "",
+    "empty": "Роли не заданы.",
     "matrix": {
-      "heading": "",
+      "heading": "Соответствие участников и ролей",
       "columns": {
-        "member": ""
+        "member": "Участник"
       },
-      "noCompany": "",
-      "cellLabel": ""
+      "noCompany": "Без компании",
+      "cellLabel": "{{member}} — {{role}}"
     },
     "editor": {
-      "editTitle": "",
-      "newTitle": "",
-      "namePlaceholder": "",
-      "descriptionPlaceholder": "",
+      "editTitle": "Изменить роль",
+      "newTitle": "Новая роль",
+      "namePlaceholder": "например, Группа архитекторов-консультантов",
+      "descriptionPlaceholder": "например, проверяет архитектурные листы",
       "actions": {
-        "defaultColour": ""
+        "defaultColour": "По умолчанию"
       },
-      "previewName": ""
+      "previewName": "Предварительный просмотр"
     }
   },
   "rolePackage": {
-    "title": "",
-    "description": "",
+    "title": "Применить комплект ролей к компании",
+    "description": "Комплект записывает права компании на папки со статусом ISO 19650 (В работе / Общий доступ / Опубликовано / Архив). Существующие права не понижаются и не удаляются; подпапка никогда не получает право ниже унаследованного сверху. Сначала посмотрите предварительный просмотр, затем примените.",
     "fields": {
-      "package": "",
-      "ownArea": ""
+      "package": "Комплект",
+      "ownArea": "Собственная зона"
     },
     "options": {
-      "choose": "",
-      "hasOwnArea": ""
+      "choose": "Выберите…",
+      "hasOwnArea": "У компании есть собственная зона (например, 01-WIP / 99-Tasarımcı Ortak Alan)"
     },
-    "stateLevel": "",
-    "noAccess": "",
-    "ownAreaLevel": "",
-    "notSelected": "",
-    "resultHeading": "",
+    "stateLevel": "{{state}}: {{level}}",
+    "noAccess": "нет доступа",
+    "ownAreaLevel": "Собственная зона: {{level}}",
+    "notSelected": "Не выбрано",
+    "resultHeading": "{{status}} — {{company}}",
     "status": {
-      "applied": "",
-      "preview": ""
+      "applied": "Применено",
+      "preview": "Предварительный просмотр"
     },
-    "written_one": "",
-    "written_other": "",
-    "toWrite_one": "",
-    "toWrite_other": "",
-    "noMembers": "",
+    "written_one": "{{count}} право доступа записано.",
+    "written_few": "{{count}} права доступа записано.",
+    "written_many": "{{count}} прав доступа записано.",
+    "written_other": "{{count}} права доступа записано.",
+    "toWrite_one": "{{count}} право доступа будет записано.",
+    "toWrite_few": "{{count}} права доступа будет записано.",
+    "toWrite_many": "{{count}} прав доступа будет записано.",
+    "toWrite_other": "{{count}} права доступа будет записано.",
+    "noMembers": "В этой компании нет участников проекта; пока эти права никому не предоставляются.",
     "columns": {
-      "folder": "",
-      "state": "",
-      "packageLevel": "",
-      "current": "",
-      "result": ""
+      "folder": "Папка",
+      "state": "Статус",
+      "packageLevel": "Право из комплекта",
+      "current": "Сейчас (напрямую)",
+      "result": "Результат"
     },
     "badges": {
-      "ownArea": ""
+      "ownArea": "собственная зона"
     },
-    "inherited": "",
-    "empty": "",
+    "inherited": "сверху: {{level}}",
+    "empty": "В проекте нет папок со статусом ISO 19650. Назначьте статусы в настройках папок.",
     "actions": {
-      "preview": "",
-      "apply": ""
+      "preview": "Предварительный просмотр",
+      "apply": "Применить"
     }
   },
   "attributes": {
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить атрибут",
+      "confirm": "Удалить атрибут «{{name}}»? Значения в файлах останутся как свободные атрибуты."
     },
-    "description": "",
+    "description": "Связывайте атрибуты с папкой в разделе «Документы» → «Настройки папки». В связанной папке и её подпапках они отображаются как столбцы таблицы и запрашиваются при загрузке; обязательные нельзя оставить пустыми.",
     "actions": {
-      "add": ""
+      "add": "+ Атрибут"
     },
     "columns": {
-      "name": "",
-      "type": "",
-      "options": "",
-      "required": ""
+      "name": "Название",
+      "type": "Тип",
+      "options": "Варианты",
+      "required": "Обязательный"
     },
     "badges": {
-      "required": ""
+      "required": "Обязательный"
     },
-    "notRequired": "",
-    "empty": "",
+    "notRequired": "Нет",
+    "empty": "Атрибуты не заданы.",
     "editor": {
-      "editTitle": "",
-      "newTitle": "",
-      "namePlaceholder": "",
+      "editTitle": "Изменить атрибут",
+      "newTitle": "Новый атрибут",
+      "namePlaceholder": "например, Статус, Редакция, Дата поставки",
       "fields": {
-        "options": ""
+        "options": "Варианты — по одному значению в строке"
       },
       "options": {
-        "required": ""
+        "required": "Обязательный (нельзя оставить пустым при загрузке в связанные папки)"
       },
-      "renameNotice": ""
+      "renameNotice": "При изменении названия ключ этого атрибута в файлах проекта также обновляется на новое название."
     },
     "freeAttributes": {
-      "label": "",
-      "hint": ""
+      "label": "Свободные атрибуты",
+      "hint": "Если включено, файлам можно назначать и атрибуты, не заданные здесь. Если выключено, принимаются только заданные выше атрибуты; значения, уже сохранённые в файлах, остаются."
     }
   },
   "ai": {
     "personal": {
-      "heading": "",
-      "description": "",
-      "notAllowed": "",
+      "heading": "Мои собственные ключи API",
+      "description": "Ключи шифруются на сервере алгоритмом AES-256-GCM; они никогда не показываются в открытом виде в интерфейсе и в ответах API. Хеширование не используется, потому что ключ, который нужно снова передать поставщику, нельзя восстановить из хеша.",
+      "notAllowed": "Вы можете сохранить ключ и проверить подключение. Для работы с данными проекта: {{reason}}",
       "badges": {
-        "hasKey": "",
-        "noKey": ""
+        "hasKey": "Ключ сохранён",
+        "noKey": "Ключа нет"
       },
-      "createKey": "",
+      "createKey": "Создать ключ API ↗",
       "fields": {
-        "apiKey": "",
-        "model": "",
-        "workspaceId": ""
+        "apiKey": "Ключ API",
+        "model": "Модель",
+        "workspaceId": "Идентификатор рабочего пространства (необязательно)"
       },
-      "replacePlaceholder": "",
-      "pastePlaceholder": "",
+      "replacePlaceholder": "{{masked}} · введите новый ключ, чтобы заменить его",
+      "pastePlaceholder": "Вставьте ключ API",
       "actions": {
-        "test": "",
-        "deleteKey": "",
-        "loadModels": ""
+        "test": "Проверить",
+        "deleteKey": "Удалить ключ",
+        "loadModels": "Загрузить модели"
       },
-      "verifying": "",
-      "workspaceHelp": "",
-      "workspacePlaceholder": "",
-      "loadingModels": "",
-      "modelsHelp": ""
+      "verifying": "Проверка…",
+      "workspaceHelp": "Нужно, если ваш ключ действует более чем в одном рабочем пространстве; передаётся как anthropic-workspace-id в каждом запросе. Найти можно в Anthropic Console → Workspaces.",
+      "workspacePlaceholder": "wrkspc_…",
+      "loadingModels": "Загрузка моделей…",
+      "modelsHelp": "Список загружается из Anthropic: модели, доступные вашему ключу."
     }
   },
   "workTypes": {
-    "heading": "",
+    "heading": "Виды работ",
     "actions": {
-      "add": "",
-      "restore": "",
-      "archive": ""
+      "add": "+ Новый вид",
+      "restore": "Восстановить",
+      "archive": "Архивировать"
     },
     "columns": {
-      "name": "",
-      "category": "",
-      "pattern": "",
-      "fields": ""
+      "name": "Название",
+      "category": "Вид",
+      "pattern": "Шаблон номера",
+      "fields": "Поля"
     },
     "badges": {
-      "builtIn": "",
-      "archived": ""
+      "builtIn": "встроенный",
+      "archived": "в архиве"
     },
-    "tokensHint": "",
+    "tokensHint": "Поля шаблона: {{tokens}}. Порядковый номер увеличивается среди записей с одинаковым остальным шаблоном (например, отдельно для каждого отправителя/получателя/года).",
     "editor": {
-      "editTitle": "",
-      "newTitle": "",
+      "editTitle": "Изменить вид {{name}}",
+      "newTitle": "Новый вид работ",
       "fields": {
-        "key": "",
-        "category": "",
-        "icon": "",
-        "pattern": "",
-        "counterGroup": "",
-        "workflow": "",
-        "dueDays": ""
+        "key": "Ключ",
+        "category": "Вид",
+        "icon": "Значок",
+        "pattern": "Шаблон номера",
+        "counterGroup": "Общая группа счётчика",
+        "workflow": "Маршрут согласования по умолчанию",
+        "dueDays": "Срок ответа (дни)"
       },
-      "counterGroupPlaceholder": "",
-      "dueDaysHint": "",
+      "counterGroupPlaceholder": "(нет)",
+      "dueDaysHint": "При отправке на согласование срок исполнения = сегодня + указанное число дней. Без маршрута согласования отвечающая компания принимает решение за один этап.",
       "options": {
-        "incoming": "",
-        "autoResubmit": ""
+        "incoming": "Входящая запись (не отправляется, фиксируется как полученная)",
+        "autoResubmit": "Отправлять повторно автоматически (исправленное техническое согласование сразу возвращается в тот же маршрут согласования; можно менять при каждой отправке)"
       },
-      "fieldsHeading": "",
+      "fieldsHeading": "Поля",
       "columns": {
-        "key": "",
-        "label": "",
-        "type": "",
-        "options": "",
-        "required": ""
+        "key": "Ключ",
+        "label": "Подпись",
+        "type": "Тип",
+        "options": "Варианты (через запятую)",
+        "required": "Обязательное"
       },
       "actions": {
-        "addField": ""
+        "addField": "+ Поле"
       },
-      "removeField": ""
+      "removeField": "Удалить поле"
     }
   },
   "automation": {
-    "heading": "",
-    "description": "",
+    "heading": "Автоматическое сопроводительное письмо после завершения проверки",
+    "description": "Когда проверка, запущенная по выбранному шаблону проверки, завершается, согласованные файлы (их согласованные копии, если они есть) добавляются в сопроводительное письмо, формируется титульный лист, и оно отправляется компаниям-получателям внутри СОД. Если получатель не выбран, письмо отправляется компании, которая запустила проверку.",
     "columns": {
-      "template": "",
-      "on": "",
-      "recipients": "",
-      "purpose": "",
-      "files": "",
-      "sendNow": ""
+      "template": "Шаблон проверки",
+      "on": "Включено",
+      "recipients": "Компании-получатели",
+      "purpose": "Назначение",
+      "files": "Файлы",
+      "sendNow": "Отправлять сразу"
     },
     "options": {
-      "approved": "",
-      "all": ""
+      "approved": "Только согласованные",
+      "all": "Все"
     },
-    "empty": ""
+    "empty": "Шаблонов проверки нет. Добавьте шаблон на вкладке «Рабочие процессы»."
   },
   "numbering": {
-    "applied": "",
-    "heading": "",
+    "applied": "{{preset}}: применено. Новые номера присваиваются по этому шаблону.",
+    "heading": "Номера RFI и технических согласований",
     "presets": {
-      "standart": "",
-      "proje": ""
+      "standart": "Стандартный",
+      "proje": "Сначала код проекта"
     },
-    "hint": ""
+    "hint": "Стандартный: <code>{{standard}}</code> · Сначала код проекта: <code>{{project}}</code> · ZAVM: <code>{{zavm}}</code>. Счётчик ведётся отдельно по каждой дисциплине; {Konu} не входит в счётчик. {Gönderen} — компания автора в этом проекте; если у автора её нет, подставляется код проекта, а {Alıcı} без получателя — X."
   },
   "locations": {
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить локацию",
+      "confirm": "Удалить «{{name}}» и локации внутри неё?"
     },
     "unlink": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить связи",
+      "confirm": "{{message}} Удалить связи и саму локацию?"
     },
-    "title": "",
+    "title": "Локации",
     "actions": {
-      "add": "",
-      "report": "",
-      "importCsv": "",
-      "fromIfc": ""
+      "add": "+ Локация",
+      "report": "Отчёт",
+      "importCsv": "Импорт CSV",
+      "fromIfc": "Создать из IFC"
     },
-    "description": "",
+    "description": "Станции, зоны, уровни, помещения или участки линий и тоннелей с диапазонами км. К локации привязываются замечания, формы и файлы; фильтры учитывают и вложенные локации.",
     "columns": {
-      "name": "",
-      "code": "",
-      "type": "",
-      "km": "",
-      "ifc": ""
+      "name": "Название",
+      "code": "Код",
+      "type": "Тип",
+      "km": "Км",
+      "ifc": "IFC"
     },
-    "empty": "",
+    "empty": "Локаций пока нет. Добавьте их вручную, импортируйте CSV или создайте по пространственной структуре модели IFC.",
     "new": {
-      "title": ""
+      "title": "Новая локация"
     },
     "form": {
-      "namePlaceholder": "",
-      "codePlaceholder": "",
+      "namePlaceholder": "например, Центральный вокзал Пендик",
+      "codePlaceholder": "например, SG1",
       "fields": {
-        "type": "",
-        "kmStart": "",
-        "kmEnd": "",
-        "parent": ""
+        "type": "Тип",
+        "kmStart": "Км начала",
+        "kmEnd": "Км конца",
+        "parent": "Родительская локация"
       },
       "options": {
-        "topLevel": ""
+        "topLevel": "— Верхний уровень —"
       }
     },
     "detail": {
       "messages": {
-        "saved": ""
+        "saved": "Сохранено."
       },
       "actions": {
-        "addChild": ""
+        "addChild": "+ Вложенная локация"
       },
-      "linksHeading": "",
-      "noLinks": ""
+      "linksHeading": "Связанные записи (включая вложенные локации)",
+      "noLinks": "Нет связанных замечаний, форм или файлов."
     },
     "csv": {
-      "title": "",
-      "description": "",
-      "template": "",
+      "title": "Импорт локаций из CSV",
+      "description": "Требуется строка заголовка. Столбцы: <code>Code</code>, <code>Name</code>, <code>Type</code>, <code>Parent code</code>, <code>Km start</code>, <code>Km end</code>, <code>Order</code> (разделитель ; , или табуляция; турецкие названия столбцов тоже работают). Локации с одинаковым кодом обновляются. Если в какой-либо строке есть ошибка, ни одна запись не изменяется.",
+      "template": "Code;Name;Type;Parent code;Km start;Km end",
       "fields": {
-        "parent": ""
+        "parent": "Строки с пустым кодом родителя добавляются в"
       },
-      "lineError": "",
-      "result": "",
+      "lineError": "Строка {{line}}: {{message}}",
+      "result": "Добавлено локаций: {{created}}, обновлено: {{updated}}.",
       "actions": {
-        "import": ""
+        "import": "Импортировать"
       }
     },
     "ifc": {
-      "done": "",
-      "failed": "",
-      "reading": "",
-      "queued": "",
-      "title": "",
-      "description": "",
+      "done": "Готово: добавлено локаций — {{created}}, обновлено — {{updated}}.",
+      "failed": "Операция не выполнена.",
+      "reading": "Чтение IFC…",
+      "queued": "В очереди…",
+      "title": "Создание локаций из IFC",
+      "description": "Пространственная структура модели (Site → Building → Storey → Space, объекты и части в IFC 4.3) переносится в дерево локаций. Повторный импорт той же модели обновляет названия и не создаёт дубликаты.",
       "fields": {
-        "model": "",
-        "parent": ""
+        "model": "Модель IFC",
+        "parent": "Добавить в"
       },
       "options": {
-        "choose": ""
+        "choose": "— Выберите —"
       }
     }
   },
   "workflows": {
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить шаблон",
+      "confirm": "Удалить шаблон «{{name}}»? На продолжающиеся проверки это не повлияет."
     },
-    "byAttribute": "",
-    "description": "",
+    "byAttribute": "по значению {{attribute}}",
+    "description": "Шаблоны маршрутов согласования выбираются при запуске проверки. Запущенная проверка выполняется с тем шаблоном, каким он был в тот момент; последующие изменения применяются только к новым проверкам.",
     "actions": {
-      "add": ""
+      "add": "+ Шаблон"
     },
-    "originBadge": "",
-    "days_one": "",
-    "days_other": "",
-    "stopBadge": "",
-    "stepSummary": "",
-    "stepBadge": "",
-    "stepRule": "",
-    "copySubfolder": "",
-    "empty": "",
+    "originBadge": "{{party}} (инициатор)",
+    "days_one": " · {{count}} день",
+    "days_few": " · {{count}} дня",
+    "days_many": " · {{count}} дней",
+    "days_other": " · {{count}} дня",
+    "stopBadge": " · возврат",
+    "stepSummary": "{{name}} ({{assignees}})",
+    "stepBadge": "{{n}}. {{name}}",
+    "stepRule": "{{assignees}} · {{rule}}",
+    "copySubfolder": "Копировать подпапку: <code>{{pattern}}</code>",
+    "empty": "Шаблоны не заданы.",
     "editor": {
-      "editTitle": "",
-      "newTitle": "",
-      "namePlaceholder": "",
+      "editTitle": "Изменить шаблон",
+      "newTitle": "Новый шаблон маршрута согласования",
+      "namePlaceholder": "например, PAS → CNS → HLL → ZRT",
       "fields": {
-        "kind": "",
-        "originParty": "",
-        "party": "",
-        "displayName": "",
-        "days": "",
-        "onRevise": "",
-        "namePattern": "",
-        "copyFolder": "",
-        "subfolderPattern": ""
+        "kind": "Использование",
+        "originParty": "Инициирующая сторона",
+        "party": "Сторона",
+        "displayName": "Отображаемое название",
+        "days": "Время (дни)",
+        "onRevise": "На доработку / отклонение",
+        "namePattern": "Шаблон номера проверки (необязательно)",
+        "copyFolder": "Папка для копирования согласованных файлов",
+        "subfolderPattern": "Шаблон подпапки"
       },
-      "stagesHeading": "",
-      "stagesHint": "",
-      "stageN": "",
+      "stagesHeading": "Этапы (стороны)",
+      "stagesHint": "Необязательно. Этапы привязаны к сторонам (Проектировщик → Подрядчик → Консультант → Заказчик). Время этапа отсчитывается с его первого шага; на этапе «возврат» файл, получивший доработку или отклонение, покидает цепочку и возвращается инициатору.",
+      "stageN": "Этап {{n}}",
       "actions": {
-        "remove": "",
-        "addStage": "",
-        "addStep": "",
-        "choose": ""
+        "remove": "Удалить",
+        "addStage": "+ Этап",
+        "addStep": "+ Добавить шаг",
+        "choose": "Выбрать"
       },
-      "stepsHeading": "",
-      "numberHeading": "",
-      "namePatternHint": "",
-      "namePatternPlaceholder": "",
-      "subfolderPatternPlaceholder": "",
-      "copyFolderNotSet": "",
+      "stepsHeading": "Шаги",
+      "numberHeading": "Номер и папка назначения",
+      "namePatternHint": "Можно использовать {Project}, {Year}, {Month}, {Day} и поля файла (атрибут или поле именования); {0000} — счётчик. Счётчик уникален для каждого проекта и префикса.",
+      "namePatternPlaceholder": "{Project}-{Type}-{0000}",
+      "subfolderPatternPlaceholder": "{Zone}/{Discipline}/{Type}",
+      "copyFolderNotSet": "Не выбрано (выбирается при запуске проверки)",
       "options": {
-        "copyToBase": ""
+        "copyToBase": "Копировать файл с отсутствующими полями прямо в целевую папку (иначе он не копируется и об этом сообщается)"
       },
-      "finalHeading": "",
-      "finalHint": "",
-      "finalMap": ""
+      "finalHeading": "Результат последнего шага → статус согласования файла",
+      "finalHint": "По умолчанию — тот же код. Файлы со статусом «{{approved}}» и «{{approvedWithComments}}» копируются в целевую папку.",
+      "finalMap": "{{outcome}} →"
     },
     "step": {
-      "heading": "",
+      "heading": "Шаг {{n}}",
       "actions": {
-        "up": "",
-        "down": "",
-        "removeOutcome": "",
-        "addOutcome": "",
-        "fillParty": ""
+        "up": "Выше",
+        "down": "Ниже",
+        "removeOutcome": "Удалить результат",
+        "addOutcome": "+ Результат",
+        "fillParty": "Заполнить подписями «{{party}}»"
       },
       "fields": {
-        "name": "",
-        "stage": "",
-        "rule": "",
-        "assignees": "",
-        "outcomes": "",
-        "requiredAttributes": ""
+        "name": "Название шага",
+        "stage": "Этап",
+        "rule": "Правило",
+        "assignees": "Исполнители (человек, компания или роль / группа)",
+        "outcomes": "Допустимые результаты",
+        "requiredAttributes": "Обязательные атрибуты на этом шаге (через запятую; записываются в файл)"
       },
-      "namePlaceholder": "",
-      "stageOption": "",
-      "assigneesHint": "",
+      "namePlaceholder": "например, проверка CNS",
+      "stageOption": "{{n}}. {{name}}",
+      "assigneesHint": "Если назначена компания или группа, отвечает один из её участников под своей учётной записью; в записи указываются человек и «от имени …» вместе. Общая учётная запись не нужна.",
       "options": {
-        "byAttribute": "",
-        "customOutcomes": ""
+        "byAttribute": "Также назначать по полю файла (один шаблон для всех дисциплин)",
+        "customOutcomes": "Свои подписи результатов (например, «İDARE ŞARTLI ONAYLANDI»)"
       },
-      "codePlaceholder": "",
-      "labelPlaceholder": "",
-      "requiredAttributesPlaceholder": ""
+      "codePlaceholder": "Код",
+      "labelPlaceholder": "Подпись",
+      "requiredAttributesPlaceholder": "например, Номер письма, Редакция"
     },
     "rule": {
       "fields": {
-        "attribute": "",
-        "fallback": ""
+        "attribute": "Поле",
+        "fallback": "Для несопоставленных значений (необязательно)"
       },
-      "attributeHint": "",
+      "attributeHint": "Имя атрибута или поля именования. Файлы одной проверки должны попадать к одним и тем же исполнителям.",
       "actions": {
-        "removeValue": "",
-        "addValue": ""
+        "removeValue": "Удалить значение",
+        "addValue": "+ Значение"
       },
-      "valuePlaceholder": ""
+      "valuePlaceholder": "Значение, например S"
     }
   },
   "auditLog": {
-    "description": "",
+    "description": "Каждое изменение, просмотр и скачивание в этом проекте, сначала новые. Записи нельзя изменить или удалить; каждая связана с предыдущей (хешем), поэтому подделка обнаруживается. IP-адрес и браузер каждой записи хранятся отдельно от цепочки и удаляются по истечении срока хранения, заданного в центре конфиденциальности.",
     "filters": {
-      "from": "",
-      "to": "",
-      "action": "",
-      "person": "",
-      "all": "",
-      "target": "",
-      "clear": ""
+      "from": "С",
+      "to": "По",
+      "action": "Действие",
+      "person": "Пользователь",
+      "all": "Все",
+      "target": "Только записи о {{id}}.",
+      "clear": "Показать все"
     },
     "groups": {
-      "file": "",
-      "cde": "",
-      "folder": "",
-      "member": "",
-      "role": "",
-      "review": "",
-      "issue": "",
-      "project": "",
-      "audit": "",
-      "invitation": ""
+      "file": "Все действия с файлами",
+      "cde": "Все действия со статусами",
+      "folder": "Все действия с папками",
+      "member": "Все действия с участниками",
+      "role": "Все действия с ролями",
+      "review": "Все действия с проверками",
+      "issue": "Все действия с замечаниями",
+      "project": "Все действия с проектом",
+      "audit": "Действия с журналом аудита",
+      "invitation": "Все действия с приглашениями"
     },
     "columns": {
-      "client": ""
+      "client": "IP-адрес"
     },
-    "onlyThisTarget": "",
-    "downloadCsv": "",
-    "empty": "",
-    "more": "",
+    "onlyThisTarget": "Показать только записи об этом",
+    "downloadCsv": "Скачать CSV",
+    "empty": "Нет записей, соответствующих фильтрам.",
+    "more": "Загрузить ещё",
     "chain": {
-      "heading": "",
-      "check": "",
-      "ok_one": "",
-      "ok_other": "",
-      "broken": "",
-      "head": "",
+      "heading": "Проверка цепочки",
+      "check": "Проверить цепочку",
+      "ok_one": "Целостность подтверждена: проверена {{count}} запись",
+      "ok_few": "Целостность подтверждена: проверено {{count}} записи",
+      "ok_many": "Целостность подтверждена: проверено {{count}} записей",
+      "ok_other": "Целостность подтверждена: проверено {{count}} записи",
+      "broken": "Нарушение в записи {{id}}: {{reason}}",
+      "head": "Последний хеш {{hash}}…",
       "reasons": {
-        "missing_hash": "",
-        "prev_mismatch": "",
-        "hash_mismatch": "",
-        "personal_mismatch": "",
-        "reseal_archive_mismatch": "",
-        "truncation_mismatch": ""
+        "missing_hash": "запись без хеша",
+        "prev_mismatch": "запись отсутствует или нарушен порядок",
+        "hash_mismatch": "запись была изменена",
+        "personal_mismatch": "изменены IP-адрес, браузер или эл. почта записи",
+        "reseal_archive_mismatch": "архив повторного запечатывания был изменён",
+        "truncation_mismatch": "начало цепочки не охвачено контрольной точкой хранения"
       },
-      "truncated": ""
+      "truncated": "Начинается после отсечения по сроку хранения от {{date}}"
     },
     "personalRemoved": {
-      "retention": "",
-      "erased": ""
+      "retention": "удалено (срок хранения)",
+      "erased": "удалено (по запросу на удаление)"
     }
   },
   "closeout": {
-    "heading": "",
-    "description": "",
+    "heading": "Архив закрытия проекта",
+    "description": "При закрытии проекта (ISO 19650-2 §5.8.1) формируется один ZIP с информацией проекта: файлы в статусах «Опубликовано» и «Архив» в их папках, опись каждой версии (код документа, контейнер, редакция, пригодность, статус, SHA-256, согласования, ссылки на замену, проверка именования), журнал аудита с проверкой его цепочки и SHA256SUMS. Архив собирается в фоне; его можно скачивать в течение {{days}} дней, затем файл удаляется.",
     "options": {
-      "includeShared": "",
-      "versions": "",
-      "latest": "",
-      "all": "",
-      "closeProject": ""
+      "includeShared": "Включать информацию со статусом «Общий доступ»",
+      "versions": "Версии",
+      "latest": "Текущая версия каждого файла",
+      "all": "Все версии",
+      "closeProject": "Закрыть проект (только для чтения), когда архив будет готов"
     },
-    "estimate": "",
-    "limit": "",
-    "create": "",
-    "scope": "",
-    "scopeWithShared": "",
-    "counts": "",
-    "auditHead": "",
-    "download": "",
-    "expires": "",
-    "closedSince": "",
+    "estimate": "Файлов: {{files}}, версий: {{versions}}, {{size}}.",
+    "limit": "Ограничение: {{size}}.",
+    "create": "Создать архив закрытия проекта",
+    "scope": "Опубликовано и Архив",
+    "scopeWithShared": "Общий доступ, Опубликовано и Архив",
+    "counts": "Версий: {{files}}, {{size}}",
+    "auditHead": "Запись аудита {{id}}, хеш {{hash}}…",
+    "download": "Скачать",
+    "expires": "Скачивание возможно до {{date}}",
+    "closedSince": "Проект закрыт (только для чтения) с {{date}} ({{name}}). Файлы можно просматривать и скачивать; загрузка и изменения запрещены.",
     "columns": {
-      "created": "",
-      "contents": "",
-      "status": "",
-      "actions": ""
+      "created": "Создано",
+      "contents": "Содержимое",
+      "status": "Статус",
+      "actions": "Действия"
     },
     "status": {
-      "queued": "",
-      "running": "",
-      "progress": "",
-      "done": "",
-      "problems_one": "",
-      "problems_other": "",
-      "failed": "",
-      "expired": ""
+      "queued": "Ожидает",
+      "running": "Сборка: {{done}} / {{total}} файлов",
+      "progress": "Ход выполнения",
+      "done": "Готово",
+      "problems_one": "Готово: отсутствует или изменён {{count}} файл",
+      "problems_few": "Готово: отсутствуют или изменены {{count}} файла",
+      "problems_many": "Готово: отсутствуют или изменены {{count}} файлов",
+      "problems_other": "Готово: отсутствуют или изменены {{count}} файла",
+      "failed": "Ошибка",
+      "expired": "Срок истёк (файл удалён)"
     },
     "close": {
-      "action": "",
-      "title": "",
-      "confirm": ""
+      "action": "Закрыть проект",
+      "title": "Закрыть проект?",
+      "confirm": "Проект станет доступен только для чтения: файлы можно будет просматривать и скачивать, но никто не сможет загружать или изменять что-либо. Повторно открыть проект может только системный администратор."
     },
     "reopen": {
-      "action": "",
-      "title": "",
-      "reason": ""
+      "action": "Повторно открыть проект",
+      "title": "Повторно открыть проект?",
+      "reason": "Причина (записывается в журнал аудита, необязательно)"
     },
     "remove": {
-      "action": "",
-      "title": "",
-      "confirm": ""
+      "action": "Удалить файл",
+      "title": "Удалить файл архива?",
+      "confirm": "ZIP будет удалён сейчас, а не по окончании срока скачивания. Запись об архиве останется в списке и в журнале аудита."
     }
   },
   "companies": {
-    "heading": "",
-    "hint": "",
+    "heading": "Компании в этом проекте",
+    "hint": "Только эти компании отображаются в списках проекта (компания участника, группы по задачам, права доступа, получатели замечаний и записей). Компании других проектов здесь и в списке ниже не показываются.",
     "columns": {
-      "name": "",
-      "code": ""
+      "name": "Компания",
+      "code": "Код"
     },
-    "empty": "",
+    "empty": "В этом проекте пока нет компаний.",
     "add": {
-      "label": "",
-      "choose": ""
+      "label": "Компания для добавления в проект",
+      "choose": "Выберите компанию…"
     },
     "remove": {
-      "title": "",
-      "confirm": "",
-      "action": ""
+      "title": "Удалить компанию",
+      "confirm": "Удалить {{name}} из этого проекта? В списке компаний она останется.",
+      "action": "Удалить"
     },
     "gaps": {
-      "none": "",
-      "withoutCode_one": "",
-      "withoutCode_other": "",
-      "membersWithoutCompany_one": "",
-      "membersWithoutCompany_other": "",
-      "noCodeBadge": ""
+      "none": "В этом проекте нет компаний. Сначала добавьте их — для компаний участников, групп по задачам, прав доступа и получателей записей.",
+      "withoutCode_one": "{{count}} компания не имеет краткого кода ({{names}}): в номерах используется код, составленный из её названия. Администратор задаёт его в разделе «Администрирование» → «Компании».",
+      "withoutCode_few": "{{count}} компании не имеют краткого кода ({{names}}): в номерах используются коды, составленные из их названий. Администратор задаёт их в разделе «Администрирование» → «Компании».",
+      "withoutCode_many": "{{count}} компаний не имеют краткого кода ({{names}}): в номерах используются коды, составленные из их названий. Администратор задаёт их в разделе «Администрирование» → «Компании».",
+      "withoutCode_other": "{{count}} компании не имеют краткого кода ({{names}}): в номерах используются коды, составленные из их названий. Администратор задаёт их в разделе «Администрирование» → «Компании».",
+      "membersWithoutCompany_one": "{{count}} участник — компания не выбрана.",
+      "membersWithoutCompany_few": "{{count}} участника — компания не выбрана.",
+      "membersWithoutCompany_many": "{{count}} участников — компания не выбрана.",
+      "membersWithoutCompany_other": "{{count}} участника — компания не выбрана.",
+      "noCodeBadge": "Без кода"
     },
     "create": {
-      "name": "",
-      "code": "",
-      "action": "",
-      "hint": ""
+      "name": "Название новой компании",
+      "code": "Код (необязательно)",
+      "action": "Добавить по названию",
+      "hint": "Компания, которой нет в списке выше, добавляется по полному названию. Если компания с таким названием уже существует, добавляется она."
     }
   },
   "export": {
-    "heading": "",
-    "description": "",
+    "heading": "Полный экспорт проекта",
+    "description": "Данные проекта выгружаются из SiteKeep в открытых форматах: один ZIP с деревом папок, каждой версией каждого файла с её атрибутами, кодом документа, кодами пригодности и редакции, статусом СОД и SHA-256, замечаниями в формате BCF 3.0, проверками с их этапами согласования, сопроводительными письмами, журналом аудита (CSV и JSON), участниками, ролями, группами по задачам и правами доступа к папкам, описью и списком контрольных сумм. Экспорт можно восстановить в другой установке SiteKeep. Он собирается в фоне, и по готовности вы получаете уведомление; скачивать его можно в течение {{days}} дней, затем файл удаляется. В нём также хранятся записи раздела «Работа» (RFI, технические согласования, совещания, переписка) и данные установленных модулей (формы, графики работ, панели мониторинга) в виде файлов открытых форматов; восстановление возвращает документы, папки, участников и замечания, а остальное остаётся в пакете как записи.",
     "scope": {
-      "full": "",
-      "visible": "",
-      "fullShort": "",
-      "visibleShort": ""
+      "full": "Область: весь проект (вы — системный администратор).",
+      "visible": "Область: то, что вы видите в этом проекте (действуют права доступа к папкам и правило «В работе» для своей группы по задаче). Экспорт системного администратора содержит всё.",
+      "fullShort": "Весь проект",
+      "visibleShort": "То, что видит экспортирующий"
     },
-    "estimate": "",
-    "limit": "",
-    "module": "",
-    "moduleEstimateFailed": "",
-    "create": "",
+    "estimate": "Файлов: {{files}} ({{versions}} версий, {{size}}).",
+    "limit": "Ограничение: {{size}}.",
+    "module": "{{module}}: записей — {{items}}, вложений — {{size}}",
+    "moduleEstimateFailed": "(не удалось подсчитать: {{error}})",
+    "create": "Создать экспорт",
     "columns": {
-      "created": "",
-      "contents": "",
-      "status": "",
-      "actions": ""
+      "created": "Создано",
+      "contents": "Содержимое",
+      "status": "Статус",
+      "actions": "Действия"
     },
-    "counts": "",
-    "countsPending": "",
-    "download": "",
-    "expires": "",
+    "counts": "Файлов: {{files}}, версий: {{versions}}, замечаний: {{topics}}, {{size}}",
+    "countsPending": "Версий: {{versions}}, {{size}}",
+    "download": "Скачать",
+    "expires": "Скачивание возможно до {{date}}",
     "remove": {
-      "title": "",
-      "confirm": "",
-      "action": ""
+      "title": "Удалить файл экспорта",
+      "confirm": "Удалить ZIP этого экспорта сейчас? Строка останется в списке.",
+      "action": "Удалить файл"
     },
     "status": {
-      "queued": "",
-      "running": "",
-      "progress": "",
-      "failed": "",
-      "expired": "",
-      "done": "",
-      "problems_one": "",
-      "problems_other": "",
-      "moduleFailures_one": "",
-      "moduleFailures_other": ""
+      "queued": "В очереди",
+      "running": "Сборка: {{done}} / {{total}} версий",
+      "progress": "Ход экспорта",
+      "failed": "Ошибка",
+      "expired": "Срок истёк",
+      "done": "Готово",
+      "problems_one": "Готово: отсутствует или изменён {{count}} файл",
+      "problems_few": "Готово: отсутствуют или изменены {{count}} файла",
+      "problems_many": "Готово: отсутствуют или изменены {{count}} файлов",
+      "problems_other": "Готово: отсутствуют или изменены {{count}} файла",
+      "moduleFailures_one": "Отсутствуют данные модулей: {{count}} (см. manifest.json)",
+      "moduleFailures_few": "Отсутствуют данные модулей: {{count}} (см. manifest.json)",
+      "moduleFailures_many": "Отсутствуют данные модулей: {{count}} (см. manifest.json)",
+      "moduleFailures_other": "Отсутствуют данные модулей: {{count}} (см. manifest.json)"
     }
   },
   "menuAccess": {
-    "title": "",
-    "help": "",
-    "others": "",
+    "title": "Меню и права доступа",
+    "help": "Каждый раздел меню проекта: показывается ли он в меню и на каком уровне открывается для каждой роли проекта и для остальных участников. Сервер также это применяет; права доступа к папкам и модулям по-прежнему действуют. Администраторы проекта не ограничиваются никогда.",
+    "others": "Остальные участники",
     "columns": {
-      "entry": "",
-      "inMenu": ""
+      "entry": "Раздел",
+      "inMenu": "В меню"
     },
-    "inMenuOf": "",
-    "levelOf": "",
+    "inMenuOf": "Показывать «{{name}}» в меню",
+    "levelOf": "{{entry}}: доступ для роли {{role}}",
     "levels": {
-      "edit": "",
-      "view": "",
-      "none": ""
+      "edit": "Можно изменять",
+      "view": "Можно просматривать",
+      "none": "Нет доступа"
     },
-    "alwaysOn": "",
-    "adminsOnly": "",
-    "unsaved": ""
+    "alwaysOn": "Всегда включено (к документам применяются права доступа к папкам).",
+    "adminsOnly": "Видят только администраторы проекта.",
+    "unsaved": "Есть несохранённые изменения."
   },
   "autoReviews": {
-    "description": "",
-    "empty": "",
+    "description": "Правило запускает проверку по шаблону проверки, когда файлы появляются в его папках: загрузка нового файла, новой версии, копирование или перемещение в папку. Файлы, поступившие в течение 60 секунд, объединяются в одну проверку (отдельную для каждого, кто её запустил). Импорт через Forma Sync правила не запускает.",
+    "empty": "Правил автоматических проверок пока нет.",
     "actions": {
-      "add": "",
-      "edit": "",
-      "enable": "",
-      "disable": "",
-      "delete": "",
-      "test": "",
-      "runs": "",
-      "addFolder": "",
-      "findFolders": "",
-      "addFound": "",
-      "remove": ""
+      "add": "Добавить правило",
+      "edit": "Изменить",
+      "enable": "Включить",
+      "disable": "Выключить",
+      "delete": "Удалить",
+      "test": "Проверить",
+      "runs": "Последние запуски",
+      "addFolder": "Добавить выбранную папку",
+      "findFolders": "Найти",
+      "addFound": "Добавить папок: {{count}}",
+      "remove": "Удалить"
     },
     "remove": {
-      "title": "",
-      "confirm": ""
+      "title": "Удалить правило",
+      "confirm": "Удалить правило «{{name}}»? Проверки, которые оно запустило, останутся."
     },
     "fields": {
-      "name": "",
-      "folders": "",
-      "includeSubfolders": "",
-      "events": "",
-      "template": "",
-      "title": "",
-      "initiator": "",
-      "enabled": ""
+      "name": "Название правила",
+      "folders": "Папки",
+      "includeSubfolders": "Включая подпапки",
+      "events": "События",
+      "template": "Шаблон проверки",
+      "title": "Название проверки",
+      "initiator": "Кто запускает",
+      "enabled": "Включено"
     },
     "events": {
-      "upload": "",
-      "version": "",
-      "copy": "",
-      "move": ""
+      "upload": "Загрузка (новый файл)",
+      "version": "Новая версия",
+      "copy": "Копирование в папку",
+      "move": "Перемещение в папку"
     },
     "initiator": {
-      "uploader": "",
-      "owner": "",
-      "ownerYou": ""
+      "uploader": "Тот, кто загрузил / скопировал / переместил файл",
+      "owner": "Владелец правила ({{name}})",
+      "ownerYou": "Владелец правила (вы)"
     },
-    "titleHelp": "",
-    "titlePlaceholder": "",
-    "pathHelp": "",
-    "pathPlaceholder": "",
-    "foundFolders": "",
-    "noFolders": "",
-    "noTemplates": "",
-    "summary": "",
-    "owner": "",
-    "off": "",
-    "lastRun": "",
+    "titleHelp": "Подстановки: {discipline}, {file}, {folder}, {date}, {count}, {rule} и поля именования, например {Discipline}. Если оставить пустым — номер проверки из шаблона, иначе название правила.",
+    "titlePlaceholder": "{discipline} — автоматическая проверка",
+    "pathHelp": "Добавьте сразу несколько папок по их пути от корня проекта: * соответствует части имени папки, ** — любому числу папок. Пример: **/01-Paylaşılan (Shared for Review)/**/ARC",
+    "pathPlaceholder": "**/Shared for Review/**",
+    "foundFolders": "Найдено папок: {{count}}.",
+    "noFolders": "Выберите хотя бы одну папку.",
+    "noTemplates": "Шаблонов проверок пока нет: сначала добавьте его в разделе «Рабочие процессы».",
+    "summary": "{{folders}} папок · {{events}} · {{template}}",
+    "owner": "Владелец: {{name}}",
+    "off": "Выключено",
+    "lastRun": "Последний запуск {{at}}: {{status}} (файлов: {{count}})",
     "status": {
-      "pending": "",
-      "started": "",
-      "denied": "",
-      "failed": "",
-      "skipped": ""
+      "pending": "ожидает",
+      "started": "проверка запущена",
+      "denied": "отказано (недостаточно прав)",
+      "failed": "не удалось запустить",
+      "skipped": "пропущено"
     },
     "test": {
-      "title": "",
-      "folders": "",
-      "files": "",
-      "sampleTitle": "",
-      "noTitle": "",
-      "none": ""
+      "title": "Что будет запущено",
+      "folders": "{{count}} папок",
+      "files": "Сейчас в этих папках файлов: {{count}} (новая версия любого из них запустила бы проверку).",
+      "sampleTitle": "Название проверки: {{title}}",
+      "noTitle": "Название проверки: номер из шаблона",
+      "none": "Папок нет."
     },
     "runs": {
-      "title": "",
-      "empty": "",
-      "openReview": ""
+      "title": "Последние запуски",
+      "empty": "Правило ещё не подхватило ни одного файла.",
+      "openReview": "Открыть проверку"
     }
   },
   "letterhead": {
-    "heading": "",
-    "description": "",
-    "enabled": "",
-    "logoLeft": "",
-    "logoRight": "",
-    "noLogo": "",
-    "logoHelp": "",
-    "logoUnreadable": "",
-    "title": "",
-    "footer": "",
-    "footerHelp": "",
-    "preview": "",
-    "saved": ""
+    "heading": "Официальный бланк",
+    "description": "Печатается на каждой странице исходящих писем: логотипы и заголовок сверху, строки вроде адреса — внизу. Если бланк отключён, письма печатаются с названием компании-отправителя, как раньше.",
+    "enabled": "Использовать бланк в исходящих письмах",
+    "logoLeft": "Логотип слева",
+    "logoRight": "Логотип справа",
+    "noLogo": "Без логотипа",
+    "logoHelp": "PNG, JPEG или SVG. SVG и большие изображения преобразуются в PNG высокого разрешения; рекомендуется логотип с прозрачным фоном.",
+    "logoUnreadable": "Не удалось прочитать логотип; выберите файл PNG, JPEG или SVG.",
+    "title": "Заголовок",
+    "footer": "Строки нижнего колонтитула",
+    "footerHelp": "Каждая строка печатается отдельно внизу страницы (не более {{max}} строк): адрес, налоговая инспекция, телефон …",
+    "preview": "Пример PDF",
+    "saved": "Бланк сохранён."
   }
 }
