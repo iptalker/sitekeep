@@ -8,14 +8,14 @@ SiteKeep bir projenin dokümanlarını, BIM modellerini, sorunlarını ve onayla
 ISO 19650'yi izler; buildingSMART OpenCDE ve BCF standartlarını uygular. 3B görüntüleyici
 [That Open Company](https://thatopen.com) bileşenleri üzerine kuruludur.
 
-[English README](README.md)
+[English README](README.md) · [Русский README](README.ru.md)
 
 | Sürüm | Nedir |
 |---|---|
 | **SiteKeep Community** | Bu depo, [AGPL-3.0](LICENSE) ile ücretsiz: dokümanlar, klasör yetkileri, versiyonlar, isimlendirme standartları, onay akışları, ISO 19650 kuralları ve denetim kaydı, paftalar, karşılaştırma ve işaretleme, sorunlar ve BCF, model görüntüleyici, transmittal ve yazışmalar, CSV dışa aktarmalı rapor listeleri, OpenCDE API'leri. Lisans yok, sınır yok. |
 | **SiteKeep Enterprise** | Community ve ücretli modüller: Cost, Field, Coordinate, Planning, AI, Manage, Connect, Platform ([modüller](docs/modules/README.md)). Kurulum başına lisanslanır; modüller bu depoda değildir. |
 
-Arayüz İngilizce ve Türkçedir.
+Arayüz İngilizce, Türkçe ve Rusçadır.
 
 ## Özellikler
 
