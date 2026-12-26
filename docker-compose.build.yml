@@ -1,10 +1,12 @@
-# Build the SiteKeep Community image from this repository instead of pulling it (docs/onprem/docker-compose.md):
+# Explicit build file for automation and existing deploy commands (docs/onprem/docker-compose.md):
 #   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+# The same build is the fork default through docker-compose.override.yml; keep both blocks in sync.
 services:
   app:
     image: sitekeep-local:community
     build:
       context: .
+      dockerfile: Dockerfile
       args:
         EDITION: community
         # 0 skips the LibreDWG build (no DWG previews; faster)

@@ -195,6 +195,12 @@ NODE_AUTH_TOKEN=…                   # read:packages (private packages: viewer 
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
+In the `iptalker/sitekeep` fork, `docker-compose.override.yml` is loaded automatically. Plain
+`docker compose up -d --build`, `docker compose down` and `docker compose logs` therefore use the
+local `sitekeep-local:community` image built from this checkout. After pulling new commits run
+`docker compose up -d --build` again. An explicit `-f docker-compose.yml` disables automatic override
+loading; pass both files as in the command above in that case.
+
 `WITH_LIBREDWG=0` skips building the DWG preview tool (faster; no DWG preview). `WITH_ACADRUST=0` skips the
 opt-in acadrust DWG reader (`sitekeep-dwg`, a Rust build of a few minutes the first time; `CDE_DWG_CONVERTER`, see
 docs/features/VIEWERS.md).

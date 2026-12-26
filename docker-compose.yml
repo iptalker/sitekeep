@@ -1,9 +1,11 @@
 # SiteKeep with Docker Compose: PostgreSQL + SiteKeep (docs/onprem/docker-compose.md).
 #   cp .env.example .env   (set ADMIN_EMAIL, ADMIN_PASSWORD, POSTGRES_PASSWORD)
 #   docker compose up -d
-# The published image is pulled: SiteKeep Community by default (ghcr.io/sitekeephq/sitekeep);
-# SITEKEEP_IMAGE=ghcr.io/sitekeephq/sitekeep-enterprise for SiteKeep Enterprise (licence in
-# Yönetim → Lisans). Build from source instead: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+# Upstream pulls the published Community image (ghcr.io/sitekeephq/sitekeep).
+# This fork ships docker-compose.override.yml, which Compose loads automatically: plain
+# `docker compose up -d --build` builds the local image (sitekeep-local:community).
+# Explicit `-f docker-compose.yml -f docker-compose.build.yml` commands still work.
+# SITEKEEP_IMAGE=ghcr.io/sitekeephq/sitekeep-enterprise selects Enterprise (licence in Yönetim → Lisans).
 # Data: the "pgdata" volume (database) and "cdedata" volume (files and model derivatives).
 #
 # Optional office services (profiles; see docs/features/OFFICE_INTEGRATION.md):

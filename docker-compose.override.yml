@@ -1,0 +1,15 @@
+# Local fork default. Docker Compose loads this file automatically, so plain
+#   docker compose up -d --build
+# builds and runs the checkout instead of pulling the upstream image.
+#
+# Keep the build block in sync with docker-compose.build.yml, which remains for
+# explicit `-f docker-compose.yml -f docker-compose.build.yml` invocations.
+services:
+  app:
+    image: sitekeep-local:community
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        EDITION: community
+        WITH_LIBREDWG: ${WITH_LIBREDWG:-1}

@@ -54,10 +54,12 @@ SiteKeep хранит документы проекта, информацион�
 Нужен Docker 24+ с Compose v2.
 
 ```bash
-git clone https://github.com/sitekeephq/sitekeep.git && cd sitekeep
+git clone https://github.com/iptalker/sitekeep.git && cd sitekeep
 cp .env.example .env      # change ADMIN_EMAIL, ADMIN_PASSWORD and POSTGRES_PASSWORD
-docker compose up -d
+docker compose up -d --build
 ```
+
+В этом форке автоматически подключается `docker-compose.override.yml`, поэтому обычные команды `docker compose up -d --build`, `docker compose down` и `docker compose logs` работают с локальным образом `sitekeep-local:community`, собранным из этого репозитория, а не с образом upstream из GHCR. После получения новых коммитов повторите `docker compose up -d --build`. Не указывайте только `-f docker-compose.yml`: явный `-f` отключает автоматическое подключение override; прежняя команда с двумя файлами (`-f docker-compose.yml -f docker-compose.build.yml`) продолжает работать.
 
 Откройте `http://your-server:8080` и войдите с административной учётной записью из `.env`. Для HTTPS разместите впереди обратный прокси (Caddy, nginx, IIS ARR) и задайте `SECURE_COOKIES=1` ([IP-адрес клиента за прокси](docs/onprem/reverse-proxy.md)).
 
