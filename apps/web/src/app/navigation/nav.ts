@@ -134,7 +134,6 @@ export const SETTINGS_TABS: { key: SettingsTabKey; labelKey: ShellKey; advanced?
   { key: "konumlar", labelKey: "nav.settingsTabs.konumlar", everyone: true },
   { key: "sablon", labelKey: "nav.settingsTabs.sablon" },
   { key: "yapay-zeka", labelKey: "nav.settingsTabs.yapayZeka", everyone: true },
-  { key: "isimlendirme", labelKey: "nav.settingsTabs.isimlendirme", advanced: true },
   { key: "is-akislari", labelKey: "nav.settingsTabs.isAkislari", advanced: true },
   { key: "otomatik-inceleme", labelKey: "nav.settingsTabs.otomatikInceleme", advanced: true },
   { key: "is-tipleri", labelKey: "nav.settingsTabs.isTipleri", advanced: true },

@@ -5,6 +5,7 @@ import {
   checkSearchQuery,
   cleanExcerpt,
   foldTr,
+  NAMING_STANDARDS_ENABLED,
   parseSearchQuery,
   searchParamsFromQuery,
   securityClassAllows,
@@ -431,11 +432,14 @@ async function prepareSearch(
   }
   if (p.locked) filter("locked", sql`exists (select 1 from ${wopiLocks} l where l.file_id = ${files.id} and l.expires_at > now())`);
 
-  // Naming standard fields (#191 B7): codes of one field ORed, fields ANDed (GIN on name_fields).
-  for (const [field, values] of Object.entries(p.codes ?? {}).slice(0, 30)) {
-    const codes = [...new Set((values ?? []).map((v) => v.trim()).filter(Boolean))].slice(0, 50);
-    if (!field.trim() || !codes.length) continue;
-    filter(`code:${field}`, or(...codes.map((c) => sql`${files.nameFields} @> ${JSON.stringify({ [field]: c })}::jsonb`)));
+  // Naming standard fields (#191 B7) are disabled in this fork: old saved searches that still carry
+  // `code:` filters must not narrow the result set.
+  if (NAMING_STANDARDS_ENABLED) {
+    for (const [field, values] of Object.entries(p.codes ?? {}).slice(0, 30)) {
+      const codes = [...new Set((values ?? []).map((v) => v.trim()).filter(Boolean))].slice(0, 50);
+      if (!field.trim() || !codes.length) continue;
+      filter(`code:${field}`, or(...codes.map((c) => sql`${files.nameFields} @> ${JSON.stringify({ [field]: c })}::jsonb`)));
+    }
   }
   // "Only the latest revision" (#191): of the files of one document (review copies share the
   // container), the one whose current version changed last.
@@ -578,11 +582,13 @@ export async function runSearchFacets(db: Db, a: ProjectAccess, p: DocSearchPara
     const values = tally(keyOf(`attr:${d.name}`), (r) => [r.attributes?.[d.name]?.trim() || SEARCH_EMPTY_VALUE]);
     if (values.length) out.attrs[d.name] = values.slice(0, d.type === "text" ? FACET_TEXT_VALUES_MAX : FACET_VALUES_MAX);
   }
-  const fieldNames = new Set<string>();
-  for (const r of rows) for (const k of Object.keys(r.nameFields ?? {})) fieldNames.add(k);
-  for (const f of [...fieldNames].slice(0, 40)) {
-    const values = tally(keyOf(`code:${f}`), (r) => [r.nameFields?.[f]]);
-    if (values.length) out.codes[f] = values.slice(0, FACET_VALUES_MAX);
+  if (NAMING_STANDARDS_ENABLED) {
+    const fieldNames = new Set<string>();
+    for (const r of rows) for (const k of Object.keys(r.nameFields ?? {})) fieldNames.add(k);
+    for (const f of [...fieldNames].slice(0, 40)) {
+      const values = tally(keyOf(`code:${f}`), (r) => [r.nameFields?.[f]]);
+      if (values.length) out.codes[f] = values.slice(0, FACET_VALUES_MAX);
+    }
   }
   return out;
 }

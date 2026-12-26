@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import {
   allowedSuitability,
   defaultSuitability,
@@ -8,7 +8,6 @@ import {
   suggestedCodes,
   validateAttributes,
   validateCodes,
-  validateName,
   type EffectiveAttributeDto,
   type FolderDto,
   type SuggestFileResultDto,
@@ -42,8 +41,7 @@ interface Plan {
 const isPdf = (f: File) => /\.pdf$/i.test(f.name);
 
 /**
- * Checks names against the folder's naming standard first, then uploads the valid files.
- * Same flow the AECPilot delivery uses: validate → upload → report.
+ * Uploads the valid files. Naming standards are disabled in this fork: file names are not checked.
  * PDFs get an "Antetten öneri": a name and attributes read from the title block, which the user
  * accepts per file or for all files at once.
  */
@@ -68,7 +66,7 @@ export function UploadDialog({
 }) {
   const { t, i18n } = useTranslation(["documents", "common"]);
   const { t: tc } = useTranslation("cde");
-  // The pre-upload preview from the server (naming check, new version, required attributes), per file.
+  // The pre-upload preview from the server (new version, required attributes), per file.
   const [preview, setPreview] = useState<Record<string, UploadPreviewRow> | null>(null);
   // Fix in place: a file's new name and its own attribute values, typed in the table before anything is stored.
   const [renames, setRenames] = useState<Record<string, string>>({});
@@ -77,7 +75,6 @@ export function UploadDialog({
   // A dropped or picked folder: the files carry the sub-folder they came from.
   const folderMode = files.some((f) => dirOf(f).length > 0);
   const keyOf = (f: File) => [...dirOf(f), f.name].join("/");
-  const [standard, setStandard] = useState<string | null>(null);
   const [comment, setComment] = useState("");
   const [values, setValues] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState(false);
@@ -107,7 +104,6 @@ export function UploadDialog({
           .uploadPreview(projectId, folder.id, files.map((f) => ({ dir: dirOf(f), name: renames[keyOf(f)] ?? f.name })))
           .then((r) => {
             if (!alive) return;
-            setStandard(r.standards[0] ?? null);
             setPreview(Object.fromEntries(r.results.map((x, i) => [keyOf(files[i]!), x])));
           })
           .catch((e: Error) => alive && setError(e.message));
@@ -178,13 +174,12 @@ export function UploadDialog({
   }, [projectId, folder.id, files]);
 
   const intelOf = (f: File): SuggestFileResultDto | undefined => intel?.byKey[keyOf(f)];
-  const nameProblems = (name: string): string[] => (intel?.standard ? validateName(intel.standard, name, i18n.language).errors : []);
   const planOf = (f: File) => (plans[keyOf(f)]?.accept ? plans[keyOf(f)] : undefined);
   const effectiveName = (f: File) => planOf(f)?.name ?? renames[keyOf(f)] ?? f.name;
   const prior = (name: string) => existing.find((e) => e.name.normalize("NFC") === name.normalize("NFC"));
   const fileErrors = (f: File): string[] | undefined => {
     const p = planOf(f);
-    if (p) return nameProblems(p.name);
+    if (p) return [];
     const row = preview?.[keyOf(f)];
     if (!row) return undefined;
     return row.invalidName ? [t("upload.errors.invalidName")] : row.nameErrors;
@@ -334,13 +329,6 @@ export function UploadDialog({
 
   return (
     <Dialog title={t("upload.title", { folder: folder.name })} onClose={onClose} wide>
-      {standard ? (
-        <p className="notice small">
-          <Trans t={t} i18nKey="upload.standardRequired" values={{ standard }} components={{ b: <strong /> }} />
-        </p>
-      ) : (
-        <p className="muted small">{t("upload.noStandard")}</p>
-      )}
       {pdfs.length > 0 && !result && (
         <div className="row wrap small" style={{ marginBottom: 8 }}>
           {intelBusy === "read" ? (
@@ -499,7 +487,7 @@ export function UploadDialog({
                         info={info}
                         plan={plan}
                         attributes={attributes}
-                        problems={plan.accept ? nameProblems(plan.name) : []}
+                        problems={[]}
                         onChange={(p) => (p.accept !== undefined ? acceptPlan(f, p.accept) : setPlan(key, p))}
                       />
                     </td>

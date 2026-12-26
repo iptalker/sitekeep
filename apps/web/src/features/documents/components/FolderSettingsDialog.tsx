@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type FolderDto, type FolderState } from "@sitekeep/shared";
 import { labelEntries, useLabel } from "../../../i18n";
-import { api } from "../../../shared/api/api";
 import { documentsApi } from "../api";
 import { showToast } from "../../../shared/ui/Toast";
 import { useLoad } from "../../../app/context/project";
@@ -11,9 +10,6 @@ import { Dialog } from "../../../shared/ui/Dialog";
 import { WhoCanSeeDialog } from "./WhoCanSeeDialog";
 import { OwnerTeamField } from "./OwnerTeamField";
 import { SecurityClassSelect, useSecurityClasses } from "./SecurityClass";
-
-const INHERIT = "__inherit";
-const NO_STANDARD = "__none";
 
 export function FolderSettingsDialog({
   projectId,
@@ -36,7 +32,6 @@ export function FolderSettingsDialog({
   const { t } = useTranslation(["documents", "common"]);
   const label = useLabel();
   const { confirm } = useAsk();
-  const { data: standards } = useLoad(() => api.namingStandards(projectId), [projectId]);
   const { data: allDefs } = useLoad(() => documentsApi.attributeDefinitions(projectId), [projectId]);
   const { data: effective } = useLoad(() => documentsApi.folderAttributes(projectId, folder.id), [projectId, folder.id]);
   const [bound, setBound] = useState<Set<string> | null>(null);
@@ -46,9 +41,6 @@ export function FolderSettingsDialog({
   const inheritedIds = new Set((effective ?? []).filter((d) => d.inherited).map((d) => d.id));
   const [name, setName] = useState(folder.name);
   const [state, setState] = useState<FolderState | "">(folder.state ?? "");
-  // One choice for the naming mode (#213): "__inherit", "__none" or a standard's id.
-  const initialNaming = folder.namingMode === "none" ? NO_STANDARD : (folder.namingStandardId ?? INHERIT);
-  const [naming, setNaming] = useState(initialNaming);
   const { data: settings } = useLoad(() => documentsApi.folderSettings(projectId, folder.id), [projectId, folder.id]);
   const [gate, setGate] = useState(false);
   useEffect(() => setGate(!!settings?.requireApprovedReview), [settings]);
@@ -64,13 +56,6 @@ export function FolderSettingsDialog({
       await documentsApi.updateFolder(projectId, folder.id, {
         ...(isRoot || name === folder.name ? {} : { name }),
         state: state || null,
-        ...(naming === initialNaming
-          ? {}
-          : naming === NO_STANDARD
-            ? { namingMode: "none" as const }
-            : naming === INHERIT
-              ? { namingMode: "inherit" as const }
-              : { namingMode: "standard" as const, namingStandardId: naming }),
         ...(securityClass === (folder.securityClassOwn ?? "") ? {} : { securityClass: securityClass || null }),
       });
       if (settings && gate !== settings.requireApprovedReview)
@@ -138,23 +123,12 @@ export function FolderSettingsDialog({
         onChange={setSecurityClass}
       />
       <label>{t("folderSettings.fields.standard")}</label>
-      <select aria-label={t("folderSettings.fields.standard")} value={naming} onChange={(e) => setNaming(e.target.value)}>
-        <option value={INHERIT}>{t("folderSettings.options.inheritStandard")}</option>
-        <option value={NO_STANDARD}>{t("folderSettings.options.noStandard")}</option>
-        {standards?.map((s) => (
-          <option key={s.id} value={s.id}>
-            {s.definition.name}
-          </option>
-        ))}
-      </select>
-      {(naming === NO_STANDARD || naming === INHERIT) && (
-        <p className="muted small" style={{ marginTop: 2 }}>
-          {t(naming === NO_STANDARD ? "folderSettings.namingHelpNone" : "folderSettings.namingHelpInherit")}
-        </p>
-      )}
-      {standards?.length === 0 && (
-        <p className="muted small">{t("folderSettings.noStandards")}</p>
-      )}
+      <input
+        aria-label={t("folderSettings.fields.standard")}
+        value={t("folderSettings.options.noStandard")}
+        readOnly
+        disabled
+      />
       <label className="row" style={{ color: "var(--text)", fontSize: 13, marginTop: 14 }}>
         <input type="checkbox" style={{ width: "auto" }} checked={gate} onChange={(e) => setGate(e.target.checked)} />
         {t("folderSettings.options.gate")}

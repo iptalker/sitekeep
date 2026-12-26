@@ -20,7 +20,6 @@ export const SETUP_STEPS = [
   "parties",
   "people",
   "folders",
-  "naming",
   "codes",
   "workflows",
   "rules",
@@ -124,13 +123,6 @@ export function stepProblems(step: SetupStep, draft: SetupDraft, template: Proje
       const r = applied(["folders"]);
       out.push(...texts(r.errors));
       if (!r.errors.length) out.push(...texts(checkProjectTemplate(r.template, dimensionOverrides(draft, template), lang)));
-      return out;
-    }
-    case "naming": {
-      const r = applied(["naming", "containerStandard"]);
-      out.push(...texts(r.errors));
-      const standards = new Set((r.template.namingStandards ?? []).map((s) => s.name));
-      if (draft.containerStandard && !standards.has(draft.containerStandard)) out.push({ key: "standard", params: { name: draft.containerStandard } });
       return out;
     }
     case "workflows": {

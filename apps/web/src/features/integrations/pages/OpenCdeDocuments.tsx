@@ -1,8 +1,8 @@
 /**
  * OpenCDE Documents API pages (outside the app shell, docs/features/OPENCDE.md). An authoring tool (AEC
  * Pilot, Solibri …) opens one of them in the browser:
- *   /opencde/upload?key=…  "Dış Uygulamadan Yükleme": target folder, names (checked live against
- *                          the naming standard), Revizyon, Durum / Uygunluk, Açıklama, attributes
+ *   /opencde/upload?key=…  "Dış Uygulamadan Yükleme": target folder, names (no naming-standard
+ *                          check in this fork), Revizyon, Durum / Uygunluk, Açıklama, attributes
  *   /opencde/select?key=…  "Dış Uygulama İçin Belge Seç": folders, search, multi-select
  * When the user finishes (or cancels), the browser goes back to the application's callback.
  */
@@ -14,7 +14,6 @@ import {
   OPENCDE_SUITABILITY_KEY,
   suitabilityOptions,
   splitExtension,
-  validateName,
   type OpenCdeDocumentRowDto,
   type OpenCdeFolderDto,
   type OpenCdeSessionDto,
@@ -166,7 +165,6 @@ export function OpenCdeUploadPage() {
     if (!name) out.push(t("opencde.upload.errors.emptyName"));
     else if (splitExtension(name).extension.toLowerCase() !== splitExtension(f.fileName).extension.toLowerCase())
       out.push(t("opencde.upload.errors.keepExtension", { ext: splitExtension(f.fileName).extension }));
-    if (name && rules?.standard) out.push(...validateName(rules.standard, name, i18n.language).errors);
     return out;
   };
   const anyProblem = newFiles.some((f) => liveProblems(f.id).length > 0);

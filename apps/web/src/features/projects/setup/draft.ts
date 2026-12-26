@@ -167,12 +167,6 @@ export function toSetup(draft: SetupDraft, template: ProjectTemplate): ProjectSe
       ...(draft.folderAdds.length ? { add: draft.folderAdds } : {}),
       ...(draft.folderRemoves.length ? { remove: draft.folderRemoves } : {}),
     };
-  if (draft.containerStandard !== undefined) setup.containerStandard = draft.containerStandard;
-  const naming = Object.entries(draft.naming).map(([key, text]) => {
-    const [standard, field] = key.split("\u0000");
-    return { standard: standard!, field: field!, values: parseCodeLines(text) };
-  });
-  if (naming.length) setup.naming = naming;
   const steps = Object.entries(draft.steps).map(([key, choice]) => {
     const [workflow, index] = key.split("\u0000");
     return { workflow: workflow!, step: Number(index), ...choice };

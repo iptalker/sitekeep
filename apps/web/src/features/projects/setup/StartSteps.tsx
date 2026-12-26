@@ -1,7 +1,7 @@
 /** Wizard steps 1–3: project language, template (what it brings, which parts need a module), basics. */
 import { useEffect, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { TEMPLATE_PARTS, namingUsesToken, type TemplateSummaryDto } from "@sitekeep/shared";
+import { TEMPLATE_PARTS, type TemplateSummaryDto } from "@sitekeep/shared";
 import { api } from "../../../shared/api/api";
 import { useLabel } from "../../../i18n";
 import { languageMeta } from "../../../i18n/languages";
@@ -127,7 +127,6 @@ export function TemplateStep({ draft, base, parts, choose, update }: StepProps &
           <h4>{t("setup.template.brings", { name: base.name })}</h4>
           <ul className="setup-brings-list">
             <li>{t("setup.template.slots", { count: base.slots.length, names: base.slots.map((s) => s.label).join(", ") })}</li>
-            <li>{t("setup.template.naming", { count: base.namingStandards?.length ?? 0 })}</li>
             <li>{t("setup.template.workflowList", { count: base.workflows?.length ?? 0 })}</li>
             {base.cde?.enforceTransitions && <li>{t("setup.template.isoRules")}</li>}
           </ul>
@@ -194,7 +193,6 @@ export function moduleName(module: string): string {
 export function BasicsStep({ draft, update, base }: StepProps) {
   const { t } = useTranslation(["projects", "common"]);
   const [codeTouched, setCodeTouched] = useState(!!draft.code);
-  const delimiter = base?.namingStandards?.[0]?.delimiter;
   return (
     <div className="wizard-form">
       <label htmlFor="setup-name">{t("wizard.details.fields.name")}</label>
@@ -220,7 +218,7 @@ export function BasicsStep({ draft, update, base }: StepProps) {
           }}
         />
         <p className="field-hint" id="setup-code-hint">
-          {delimiter ? t("setup.basics.codeHint", { delimiter }) : t("setup.basics.codeHintPlain")}
+          {t("setup.basics.codeHintPlain")}
         </p>
       </div>
       <label htmlFor="setup-desc">
@@ -235,26 +233,6 @@ export function BasicsStep({ draft, update, base }: StepProps) {
       <input id="setup-location" value={draft.location} maxLength={200} placeholder={t("setup.basics.locationPlaceholder")} onChange={(e) => update({ location: e.target.value })} />
       <label htmlFor="setup-client">{t("setup.basics.client")}</label>
       <input id="setup-client" value={draft.client} maxLength={200} onChange={(e) => update({ client: e.target.value })} />
-      {namingUsesToken(base?.namingStandards, "EK1") && (
-        <>
-          <label htmlFor="setup-csb-code">
-            {t("setup.basics.csbProjectCode")} <span className="muted">({t("common:status.optional")})</span>
-          </label>
-          <div>
-            <input
-              id="setup-csb-code"
-              className="mono"
-              value={draft.csbProjectCode ?? ""}
-              maxLength={6}
-              aria-describedby="setup-csb-code-hint"
-              onChange={(e) => update({ csbProjectCode: e.target.value.toUpperCase() })}
-            />
-            <p className="field-hint" id="setup-csb-code-hint">
-              {t("setup.basics.csbProjectCodeHint")}
-            </p>
-          </div>
-        </>
-      )}
     </div>
   );
 }

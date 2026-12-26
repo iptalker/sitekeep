@@ -961,7 +961,7 @@
     "options": {
       "inheritStandard": "Üst Klasörden Devral",
       "gate": "Bu Klasöre Yalnızca Onaylı İnceleme ile Dosya Girer",
-      "noStandard": "İsimlendirme Standardı Yok (devralınmaz, kapsayıcı standardı da uygulanmaz)"
+      "noStandard": "Kontrol yok"
     },
     "noStandards": "Projede tanımlı standart yok. Proje Ayarları → İsimlendirme Standartları bölümünden ekleyin.",
     "gateHelp": "Açıkken doğrudan yükleme ve taşıma reddedilir; dosyalar yalnızca inceleme onayıyla kopyalanır (ISO 19650 Paylaşılan / Yayınlanan). Alt klasörlere de uygulanır.",

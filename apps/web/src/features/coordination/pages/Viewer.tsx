@@ -31,7 +31,7 @@ import { ElementMeasures } from "../components/ElementMeasures";
 import { useApproximateGeometry } from "../components/useApproximateGeometry";
 import { COMPARE_COLORS } from "@sitekeephq/bim-viewer";
 import { ModelListPanel, type ModelLoadError } from "../components/ModelListPanel";
-import { disciplineFields, isInProgress, missingVersions, readPanelMemory, readVersions, rememberPanel, writeVersions } from "../model-list";
+import { isInProgress, missingVersions, readPanelMemory, readVersions, rememberPanel, writeVersions } from "../model-list";
 import { FROM_PARAM } from "../model-motor";
 import { listenDocsChanges } from "../../../shared/lib/docs-channel";
 import { documentsApi } from "../../documents/api";
@@ -111,9 +111,8 @@ export function ViewerPage({ hidden = false, onEngine }: ViewerPageProps = {}) {
   const reloadRef = useRef(reloadVersions);
   reloadRef.current = reloadVersions;
   const reloadModels = useCallback(() => reloadRef.current(), []);
-  // The naming standards' discipline / role field (ISO 19650 "Role"): the discipline filter, when files use one.
-  const { data: standards } = useLoad(() => api.namingStandards(project.id).catch(() => []), [project.id]);
-  const disciplines = useMemo(() => disciplineFields((standards ?? []).map((s) => s.definition)), [standards]);
+  // Naming standards are disabled in this fork: the model list has no standard-derived discipline filter.
+  const disciplines = useMemo(() => [], []);
   // Models that could not be shown, by version id: a row badge and "Tekrar dene" instead of one raw message.
   const [loadErrors, setLoadErrors] = useState<Record<string, ModelLoadError>>({});
   const failedIds = useRef(new Set<string>());

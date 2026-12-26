@@ -32,10 +32,11 @@ const problems = (step: (typeof SETUP_STEPS)[number], d: SetupDraft, t: ProjectT
   stepProblems(step, d, t, "en").map((p) => ("text" in p ? p.text : p.key));
 
 describe("set-up wizard steps", () => {
-  it("has the eleven steps, language first and summary last", () => {
-    expect(SETUP_STEPS).toHaveLength(11);
+  it("has ten steps, language first and summary last, without a naming-standard step", () => {
+    expect(SETUP_STEPS).toHaveLength(10);
     expect(SETUP_STEPS[0]).toBe("language");
-    expect(SETUP_STEPS[10]).toBe("summary");
+    expect(SETUP_STEPS[9]).toBe("summary");
+    expect(SETUP_STEPS).not.toContain("naming");
   });
 
   it("language and template: a project language and a loaded template", () => {
@@ -84,13 +85,6 @@ describe("set-up wizard steps", () => {
     ]);
   });
 
-  it("naming: list codes only, no duplicates", () => {
-    const key = (field: string) => `ISO 19650 Document Naming\u0000${field}`;
-    expect(problems("naming", draft({ naming: { [key("Volume")]: "ZZ All\nB1 Block 1" } }))).toEqual([]);
-    expect(problems("naming", draft({ naming: { [key("Volume")]: "ZZ\nzz" } }))).toEqual(['Field "Volume": code "ZZ" is listed twice.']);
-    expect(problems("naming", draft({ containerStandard: "Nope" }))).toEqual(["standard"]);
-  });
-
   it("workflows: approvers from the template's parties and roles", () => {
     expect(problems("workflows", draft({ steps: { [`${APPROVAL}\u00001`]: { assignees: [{ projectRole: "idare-onay" }] } } }))).toEqual([]);
     expect(problems("workflows", draft({ steps: { [`${APPROVAL}\u00001`]: { assignees: [{ slot: "ghost" }] } } }))).toEqual([
@@ -110,7 +104,7 @@ describe("set-up wizard steps", () => {
 });
 
 describe("module steps (SDK 0.23.0)", () => {
-  it("puts the offered module steps before the summary; without modules the core's eleven steps", () => {
+  it("puts the offered module steps before the summary; without modules the core's ten steps", () => {
     expect(wizardSteps([])).toEqual([...SETUP_STEPS]);
     const steps = wizardSteps(["connect.autodesk"]);
     expect(steps.at(-2)).toBe(moduleStepKey("connect.autodesk"));

@@ -26,7 +26,7 @@ import { clearDraft, dimensionOverrides, emptyDraft, loadDraft, saveDraft, toReq
 import { SETUP_STEPS, moduleStepKey, stepProblems, wizardSteps, type StepProblem } from "./steps";
 import { BasicsStep, LanguageStep, TemplateStep } from "./StartSteps";
 import { PartiesStep, PeopleStep } from "./PartySteps";
-import { CodesStep, FoldersStep, NamingStep } from "./StructureSteps";
+import { CodesStep, FoldersStep } from "./StructureSteps";
 import { RulesStep, WorkflowsStep } from "./ProcessSteps";
 import { SetupReport, SummaryStep, type CreatedProject } from "./SummaryStep";
 
@@ -255,7 +255,6 @@ export function ProjectSetupWizard({ onCancel, onCreated }: { onCancel(): void; 
         {step === "parties" && <PartiesStep {...props} />}
         {step === "people" && <PeopleStep {...props} />}
         {step === "folders" && <FoldersStep {...props} />}
-        {step === "naming" && <NamingStep {...props} />}
         {step === "codes" && <CodesStep {...props} />}
         {step === "workflows" && <WorkflowsStep {...props} />}
         {step === "rules" && <RulesStep {...props} />}

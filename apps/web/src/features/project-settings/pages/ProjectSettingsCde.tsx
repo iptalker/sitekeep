@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { api } from "../../../shared/api/api";
 import { cdeApi } from "../../../shared/api/api-cde";
 import { useLoad, useProject } from "../../../app/context/project";
-import { CdeCodeConflicts } from "../components/CdeCodeConflicts";
 import { TaskTeamsSection } from "./TaskTeamsSection";
 import { CdeCodesSettings } from "./CdeCodesSettings";
 import { CdeTransitionsEditor } from "./CdeTransitionsEditor";
@@ -39,7 +38,6 @@ export function CdeSettings() {
 
       <SheetSettingsSection />
 
-      <CdeCodeConflicts projectId={project.id} settings={s} onSaved={setSettings} />
     </div>
   );
 }

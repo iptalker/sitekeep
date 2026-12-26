@@ -22,7 +22,6 @@ import { useAsk } from "../../../shared/ui/Ask";
 import { documentsApi } from "../api";
 import { useSecurityClasses } from "../components/SecurityClass";
 import { FolderMultiPicker } from "./FolderMultiPicker";
-import { NameFieldFilters } from "./NameFieldFilters";
 import { MultiSelect } from "./MultiSelect";
 import { DatePresets } from "./DatePresets";
 import { SavedSearchShareDialog } from "./SavedSearchShareDialog";
@@ -404,7 +403,6 @@ export function SearchPanel({
               onChange={(ext) => set({ ext })}
             />
 
-            <NameFieldFilters projectId={projectId} value={params.codes} counts={facets?.codes} onChange={(codes) => set({ codes })} />
 
             {field(
               t("searchPanel.filters.state"),

@@ -961,7 +961,7 @@
     "options": {
       "inheritStandard": "Inherit from Parent Folder",
       "gate": "Files Enter This Folder Only Through an Approved Review",
-      "noStandard": "No Naming Standard (not inherited, no container standard)"
+      "noStandard": "No checks"
     },
     "noStandards": "No standards are defined in the project. Add them under Project Settings → Naming Standards.",
     "gateHelp": "When on, direct uploads and moves are refused; files are only copied by review approval (ISO 19650 Shared / Published). Also applies to subfolders.",
