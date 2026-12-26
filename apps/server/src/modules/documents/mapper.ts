@@ -1,5 +1,5 @@
 import path from "node:path";
-import { splitExtension, type FileDto, type FileVersionDto } from "@sitekeep/shared";
+import { SECURITY_CLASSES_ENABLED, splitExtension, type FileDto, type FileVersionDto } from "@sitekeep/shared";
 import { fileVersions, files } from "../../db/schema.js";
 import { readableJobError } from "../../jobs/readable-error.js";
 import { DEFAULT_LANGUAGE, currentLanguage, isMsg, render, renderStored, type Msg } from "../../i18n/index.js";
@@ -63,6 +63,10 @@ export function toFileDto(f: FileRow, v: VersionRow, names: Map<string, string>,
     containerId: f.containerId,
     documentCode: f.documentCode ?? null,
     cdeStatus: f.cdeStatus ?? null,
-    ...(tree && tree.byId.has(f.folderId) ? tree.fileClassFields(f) : { securityClassOwn: f.securityClass ?? null }),
+    ...(SECURITY_CLASSES_ENABLED
+      ? tree && tree.byId.has(f.folderId)
+        ? tree.fileClassFields(f)
+        : { securityClassOwn: f.securityClass ?? null }
+      : {}),
   };
 }

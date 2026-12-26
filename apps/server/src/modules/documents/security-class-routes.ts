@@ -8,12 +8,12 @@
 import { and, count, eq, inArray, isNull } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { SECURITY_CLASS_CODE_RE, securityClassListErrors, shownSecurityClassName, sortSecurityClasses, type SecurityClass } from "@sitekeep/shared";
+import { SECURITY_CLASS_CODE_RE, SECURITY_CLASSES_ENABLED, securityClassListErrors, shownSecurityClassName, sortSecurityClasses, type SecurityClass } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import { projectAccess, requireProjectAdmin } from "../../core/security/access.js";
 import { loadSecurityClasses } from "../../core/security/security-classes.js";
 import { audit } from "../../core/platform/audit.js";
-import { badRequest, conflict } from "../../core/platform/http.js";
+import { badRequest, conflict, forbidden } from "../../core/platform/http.js";
 import { files, folders, projectRoles, projectSecurityClasses } from "../../db/schema.js";
 import { msg, requestLanguage } from "../../i18n/index.js";
 
@@ -34,6 +34,7 @@ const classSchema = z.object({
 export async function securityClassRoutes(api: FastifyInstance, { db }: AppDeps) {
   api.get<{ Params: { pid: string } }>("/projects/:pid/security-classes", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
+    if (!SECURITY_CLASSES_ENABLED) return [];
     const lang = requestLanguage(req);
     const list = await loadSecurityClasses(db, a.project.id);
     // Members see the names and rules; which roles pass is for administrators.
@@ -42,6 +43,7 @@ export async function securityClassRoutes(api: FastifyInstance, { db }: AppDeps)
 
   api.put<{ Params: { pid: string } }>("/projects/:pid/security-classes", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
+    if (!SECURITY_CLASSES_ENABLED) throw forbidden();
     requireProjectAdmin(a);
     const body = z.object({ classes: z.array(classSchema).min(1).max(20) }).parse(req.body);
     const list: SecurityClass[] = sortSecurityClasses(body.classes.map((c) => ({ ...c, description: c.description || null, allowedRoleIds: [...new Set(c.allowedRoleIds)] })));

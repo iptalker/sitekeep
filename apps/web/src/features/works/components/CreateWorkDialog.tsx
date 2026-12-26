@@ -19,8 +19,6 @@ import { parseDecimal } from "../../../shared/lib/decimal";
 import { FieldLabel, hintId } from "../../../shared/ui/FieldLabel";
 import { webCapability } from "../../../sdk/capabilities";
 import { FilePickerDialog } from "./WorkDialogs";
-import { SecurityClassBadge } from "../../documents/components/SecurityClass";
-import type { SecurityClassFields } from "@sitekeep/shared";
 
 /** Prefill from "+ Yeni": what the typed sentence (or a dropped file, "Bırak, kaydet") suggested. */
 export interface WorkPrefill {
@@ -36,7 +34,7 @@ export interface WorkPrefill {
   /** Dropped original, attached as "ek" when saved. */
   sourceUploadId?: string | null;
   /** Files of `links` as the form lists them, with their security class (ISO 19650-5, #279). */
-  linkedFiles?: (SecurityClassFields & { id: string; name: string })[];
+  linkedFiles?: { id: string; name: string }[];
 }
 
 /**
@@ -202,7 +200,7 @@ export function CreateWorkDialog({
               <ul className="plain">
                 {prefill?.linkedFiles?.map((x) => (
                   <li key={x.id} className="row" data-testid="transmittal-file">
-                    <span>{x.name}</span> <SecurityClassBadge item={x} />
+                    <span>{x.name}</span>
                   </li>
                 ))}
                 {attached.map((x) => (

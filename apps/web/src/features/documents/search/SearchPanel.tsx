@@ -20,7 +20,6 @@ import { useLabel } from "../../../i18n";
 import { Icon } from "../../../shared/ui/Icon";
 import { useAsk } from "../../../shared/ui/Ask";
 import { documentsApi } from "../api";
-import { useSecurityClasses } from "../components/SecurityClass";
 import { FolderMultiPicker } from "./FolderMultiPicker";
 import { MultiSelect } from "./MultiSelect";
 import { DatePresets } from "./DatePresets";
@@ -180,7 +179,6 @@ export function SearchPanel({
     else set({ folderId: undefined });
   }
 
-  const securityClasses = useSecurityClasses(projectId);
 
   function toggleIn<T extends string>(list: T[] | undefined, v: T): T[] | undefined {
     const next = list?.includes(v) ? list.filter((x) => x !== v) : [...(list ?? []), v];
@@ -421,16 +419,6 @@ export function SearchPanel({
               "filter-state",
             )}
 
-            {/* ISO 19650-5 security class (#279): own or inherited from the folder. */}
-            {securityClasses && securityClasses.length > 0 && (
-              <MultiSelect
-                label={t("securityClass.label")}
-                testId="filter-security-class"
-                options={securityClasses.map((c) => ({ value: c.code, label: c.name }))}
-                selected={params.securityClasses}
-                onChange={(securityClasses) => set({ securityClasses })}
-              />
-            )}
             <MultiSelect
               label={t("searchPanel.filters.suitability")}
               testId="filter-suitability"

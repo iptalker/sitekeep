@@ -38,12 +38,12 @@ import {
   projectMembers,
   projectRoles,
   projects,
-  users, projectSecurityClasses } from "../db/schema.js";
+  users } from "../db/schema.js";
 import type { LocalCopy, Storage } from "../core/platform/storage.js";
 import type { JobQueue } from "../jobs/queue.js";
 import { audit } from "../core/platform/audit.js";
 import { projectAccess, type AuthUser } from "../core/security/access.js";
-import { securityClassListErrors, type SecurityClass } from "@sitekeep/shared";
+import type { SecurityClass } from "@sitekeep/shared";
 import { ensureCdeSettings } from "../cde/settings.js";
 import { normalizeDocumentCode } from "../cde/document-code.js";
 import { isModelFile } from "../files/model-formats.js";
@@ -449,26 +449,7 @@ async function restore(
     roleMap.set(r.id, n!.id);
     report.counts.roles++;
   }
-  // Security classes (#279), with the allowed roles remapped (roles not in the package are dropped).
-  if (projectJson.securityClasses?.length && !securityClassListErrors(projectJson.securityClasses).length) {
-    await db.insert(projectSecurityClasses).values(
-      projectJson.securityClasses.map((c) => ({
-        projectId: pid,
-        code: c.code,
-        name: c.name,
-        description: c.description ?? null,
-        rank: c.rank,
-        hideFromOthers: !!c.hideFromOthers,
-        restrictDownload: !!c.restrictDownload,
-        restrictShare: !!c.restrictShare,
-        restrictOutbound: !!c.restrictOutbound,
-        watermark: !!c.watermark,
-        logAccess: !!c.logAccess,
-        allowedRoleIds: (c.allowedRoleIds ?? []).map((r) => roleMap.get(r)).filter((x): x is string => !!x),
-        updatedBy: importer.id,
-      })),
-    );
-  }
+  // Security classes are disabled in this fork: old exports may list them, they are not restored.
   for (const m of membersJson.members) {
     const uid = oldUserToNew.get(m.userId);
     if (!uid) continue;
@@ -512,7 +493,6 @@ async function restore(
           stateLabel: f.stateLabel,
           ...namingOf(f),
           ownerTeamId: f.ownerTeamId ? (roleMap.get(f.ownerTeamId) ?? null) : null,
-          securityClass: f.securityClass ?? null,
           createdBy: importer.id,
           createdAt: dateOr(f.createdAt),
         })
@@ -523,7 +503,7 @@ async function restore(
     } else {
       await db
         .update(folders)
-        .set({ ...namingOf(f), stateLabel: f.stateLabel, securityClass: f.securityClass ?? null })
+        .set({ ...namingOf(f), stateLabel: f.stateLabel })
         .where(eq(folders.id, id));
     }
     const grants = grantsOf(f, id);
@@ -591,7 +571,6 @@ async function restore(
         containerId,
         documentCode: f.documentCode,
         cdeStatus: f.cdeStatus as never,
-        securityClass: f.securityClass ?? null,
         createdBy: userFor(f.createdBy?.email),
         createdAt: dateOr(f.createdAt),
       })

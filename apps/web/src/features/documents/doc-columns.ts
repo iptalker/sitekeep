@@ -13,23 +13,21 @@ import {
   type FileDto,
   type FileMarkupCountsDto,
   type SearchNameFieldDto,
-  type SecurityClassDto,
   type VersionApprovalDto,
 } from "@sitekeep/shared";
 
-export type DocColumnGroup = "general" | "identity" | "coding" | "revision" | "antet" | "version" | "security" | "relations" | "attributes";
-export const DOC_COLUMN_GROUPS: readonly DocColumnGroup[] = ["general", "identity", "coding", "revision", "antet", "version", "security", "relations", "attributes"];
+export type DocColumnGroup = "general" | "identity" | "coding" | "revision" | "antet" | "version" | "relations" | "attributes";
+export const DOC_COLUMN_GROUPS: readonly DocColumnGroup[] = ["general", "identity", "coding", "revision", "antet", "version", "relations", "attributes"];
 
 export type DocFilter = { kind: "text" } | { kind: "list"; options?: { value: string; label: string }[] };
 
-/** What a cell needs besides the file: the folder, the approvals, the security classes and the label lookups. */
+/** What a cell needs besides the file: the folder, the approvals and the label lookups. */
 export interface DocCellContext {
   /** Folder state of the listed folder ("Paylaşılan"), null when the folder has none. */
   folderState: string | null;
   /** The listed folder's path ("Proje / A / B"). */
   folderPath: string;
   approval(versionId: string): VersionApprovalDto | undefined;
-  securityClass(code: string | undefined): SecurityClassDto | undefined;
   cdeStatus(status: string): string;
   derivative(status: string): string;
   approvalStatus(a: VersionApprovalDto): string;
@@ -223,30 +221,6 @@ export function buildDocColumns(
     { key: "createdBy", group: "version", label: t("columns.createdBy"), include: "creator", width: 160, sortKey: "createdBy", filter: { kind: "list" }, value: (f) => textOf(f.createdByName) },
     { key: "createdAt", group: "version", label: t("columns.createdAt"), width: 150, sortKey: "createdAt", value: (f) => Date.parse(f.createdAt) || 0, text: (f, c) => c.formatDate(f.createdAt) },
     { key: "sha256", group: "version", label: t("columns.sha256"), title: t("columns.sha256Hint"), width: 120, sortKey: "sha256", filter: { kind: "text" }, value: (f) => f.latest.sha256, text: (f) => short(f.latest.sha256) },
-
-    // ---- Security ----
-    {
-      key: "securityClass",
-      group: "security",
-      label: t("columns.securityClass"),
-      width: 150,
-      sortKey: "securityClass",
-      filter: { kind: "list" },
-      value: (f, c) => f.securityClassName ?? c.securityClass(f.securityClass)?.name ?? f.securityClass ?? "",
-      text: (f, c) => {
-        const name = f.securityClassName ?? c.securityClass(f.securityClass)?.name ?? f.securityClass ?? "";
-        return name && !f.securityClassOwn ? `${name} (${c.inherited})` : name;
-      },
-    },
-    {
-      key: "watermark",
-      group: "security",
-      label: t("columns.watermark"),
-      width: 100,
-      sortKey: "watermark",
-      filter: { kind: "list" },
-      value: (f, c) => (c.securityClass(f.securityClass)?.watermark ? c.yes : c.no),
-    },
 
     // ---- Relations ----
     {

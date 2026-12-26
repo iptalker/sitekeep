@@ -466,7 +466,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
       action: "file.downloaded",
       targetType: "file",
       targetId: file.id,
-      details: { version: version.version, via: "webdav", securityClass: tree.fileClassCode(file), ...(mark ? { watermark: true } : {}) },
+      details: { version: version.version, via: "webdav", ...(mark ? { watermark: true } : {}) },
     });
     await logClassAccess(db, tree, a, file, "download", { version: version.version, via: "webdav" });
     // A PDF of a watermarked class is stamped, as in the app (fail closed).

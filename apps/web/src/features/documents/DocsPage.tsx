@@ -84,7 +84,6 @@ import { DocsColumnChooser } from "./components/DocsColumnChooser";
 import { DocColumnCell } from "./components/DocColumnCell";
 import { NewFolderDialog } from "./NewFolderDialog";
 import { ShareDialog, type ShareFile } from "./components/ShareDialog";
-import { SecurityClassBadge, useSecurityClasses } from "./components/SecurityClass";
 import { collectFromEntries, collectFromInput, entriesOfDrop, MAX_FOLDER_FILES } from "./upload-tree";
 import { BulkTransferDialog } from "./components/BulkTransferDialog";
 import { BulkAttributesDialog } from "./components/BulkAttributesDialog";
@@ -108,7 +107,6 @@ export function DocsPage() {
   const { t } = useTranslation(["documents", "common", "cde"]);
   const label = useLabel();
   const project = useProject();
-  const securityClasses = useSecurityClasses(project.id);
   const { fid } = useParams();
   const folderId = fid ?? project.rootFolderId;
   const navigate = useNavigate();
@@ -403,13 +401,11 @@ export function DocsPage() {
   );
   const cellCtx = useMemo<DocCellContext>(() => {
     const approvalMap = new Map(approvals?.map((x) => [x.versionId, x]));
-    const classes = new Map((securityClasses ?? []).map((c) => [c.code, c]));
     const counts = new Map((markupCounts ?? []).map((c) => [c.fileId, c]));
     return {
       folderState: folder?.state ? (folder.stateLabel ?? label("folderState", folder.state)) : null,
       folderPath: (folder?.path ?? []).map((p) => p.name).concat(folder ? [folder.name] : []).join(" / "),
       approval: (id) => approvalMap.get(id),
-      securityClass: (code) => (code ? classes.get(code) : undefined),
       cdeStatus: (st) => t(`cde:statuses.${st}` as "cde:statuses.returned"),
       derivative: (st) => t(`derivative.status.${st}`, { defaultValue: st }),
       approvalStatus: (a) => a.label ?? label("approvalStatus", a.status),
@@ -420,7 +416,7 @@ export function DocsPage() {
       formatSize,
       markupCounts: (id) => counts.get(id),
     };
-  }, [approvals, securityClasses, folder, label, t, markupCounts]);
+  }, [approvals, folder, label, t, markupCounts]);
   const columnByKey = useMemo(() => new Map(allColumns.map((c) => [c.key, c])), [allColumns]);
   const shownColumns = useMemo(
     () => docColumns.keys.map((k) => columnByKey.get(k)).filter((c): c is DocColumn => !!c),
@@ -507,8 +503,6 @@ export function DocsPage() {
             {f.cdeStatus ? " " : null}
             {!f.cdeStatus && !showsDerivative(f) && folder?.state && <span className="badge info">{folder.stateLabel ?? label("folderState", folder.state)}</span>}
             <DerivativeBadge file={f} projectId={project.id} showOpen={false} />
-            {/* ISO 19650-5 security class (#279): shown when above the project's base class. */}
-            <SecurityClassBadge item={f} classes={securityClasses} />
           </td>
         );
       default:
@@ -756,8 +750,6 @@ export function DocsPage() {
     name: f.name,
     folderId: f.folderId,
     versionId: f.latest.id,
-    securityClass: f.securityClass,
-    securityClassName: f.securityClassName,
   });
   /** Link for project members: opens the folder with the file's details (they need access to it as usual). */
   async function copyLink(f: FileDto) {
@@ -1540,7 +1532,7 @@ export function DocsPage() {
             initialType={transmittal.types.length === 1 ? transmittal.types[0] : undefined}
             prefill={{
               links: checkedFiles.map((f) => ({ kind: "file_version" as const, targetId: f.latest.id })),
-              linkedFiles: checkedFiles.map((f) => ({ id: f.latest.id, name: f.name, securityClass: f.securityClass, securityClassName: f.securityClassName, securityClassOwn: f.securityClassOwn })),
+              linkedFiles: checkedFiles.map((f) => ({ id: f.latest.id, name: f.name })),
             }}
             onClose={() => setTransmittal(null)}
             onCreated={(w) => {
@@ -1625,15 +1617,7 @@ export function DocsPage() {
         <PermissionsDialog projectId={project.id} folder={folder} onClose={() => setDialog(null)} />
       )}
       {dialog === "settings" && folder && (
-        <FolderSettingsDialog
-          projectId={project.id}
-          folder={folder}
-          parent={folder.path[folder.path.length - 2]}
-          isProjectAdmin={!!project.isProjectAdmin}
-          onClose={() => setDialog(null)}
-          onChanged={refreshAll}
-          onDeleted={() => navigate(`/projects/${project.id}/files/${folder.parentId ?? ""}`)}
-        />
+        <FolderSettingsDialog projectId={project.id} folder={folder} onClose={() => setDialog(null)} onChanged={refreshAll} onDeleted={() => navigate(`/projects/${project.id}/files/${folder.parentId ?? ""}`)} />
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import {
   cleanExcerpt,
   foldTr,
   NAMING_STANDARDS_ENABLED,
+  SECURITY_CLASSES_ENABLED,
   parseSearchQuery,
   searchParamsFromQuery,
   securityClassAllows,
@@ -308,6 +309,7 @@ function rankQuery(terms: string[]): string | null {
  * chosen ones. Null when nothing is to be filtered.
  */
 export function securityClassCondition(tree: FolderTree, a: ProjectAccess, folderIds: string[], chosen?: string[]): SQL | null {
+  if (!SECURITY_CLASSES_ENABLED) return null;
   const hidden = new Set(tree.classes.filter((c) => c.hideFromOthers && !securityClassAllows(c, a.principal)).map((c) => c.code));
   if (!hidden.size && !chosen?.length) return null;
   const wanted = (code: string) => !hidden.has(tree.securityClass(code).code) && (!chosen?.length || chosen.includes(code));

@@ -7,6 +7,8 @@ import { and, asc, eq } from "drizzle-orm";
 import {
   DEFAULT_SECURITY_CLASSES,
   isSecurityDowngrade,
+  SECURITY_CLASS_DISABLED,
+  SECURITY_CLASSES_ENABLED,
   shownSecurityClassName,
   sortSecurityClasses,
   type Principal,
@@ -39,6 +41,7 @@ export function toSecurityClass(r: Row): SecurityClass {
 
 /** The project's list, least restricted first; the default list when the project has no rows. */
 export async function loadSecurityClasses(db: Db, projectId: string): Promise<SecurityClass[]> {
+  if (!SECURITY_CLASSES_ENABLED) return [SECURITY_CLASS_DISABLED];
   const rows = await db
     .select()
     .from(projectSecurityClasses)
@@ -51,6 +54,7 @@ export async function loadSecurityClasses(db: Db, projectId: string): Promise<Se
 
 /** The class code exists in the project's list (400 otherwise). */
 export function requireClassCode(tree: FolderTree, code: string): void {
+  if (!SECURITY_CLASSES_ENABLED) return;
   if (!tree.classes.some((c) => c.code === code)) throw badRequest(msg("documents:securityClass.unknownClass", { code }));
 }
 
@@ -59,6 +63,7 @@ export function requireClassCode(tree: FolderTree, code: string): void {
  * item (checked by the caller), lowering only to project administrators (#279).
  */
 export function requireClassChangeAllowed(tree: FolderTree, access: ProjectAccess, from: string, to: string): void {
+  if (!SECURITY_CLASSES_ENABLED) return;
   if (access.isProjectAdmin || from === to) return;
   if (isSecurityDowngrade(tree.classes, from, to)) throw forbidden(msg("documents:securityClass.lowerNeedsAdmin"));
   // A class that hides from others (Hassas) takes the item away from everyone outside its roles, the
@@ -81,6 +86,7 @@ export function viaOutsideConnection(access: Pick<ProjectAccess, "user">): boole
  * every request through an outside connection (API token, OAuth) when content is asked for.
  */
 export function requireClassAllows(tree: FolderTree, access: ProjectAccess, file: ClassifiedFile, rule: "restrictDownload" | "restrictShare" | "restrictOutbound"): void {
+  if (!SECURITY_CLASSES_ENABLED) return;
   const cls = tree.fileClass(file);
   const name = shownSecurityClassName(cls, currentLanguage());
   if (rule !== "restrictOutbound" && tree.fileRestricted(access.principal, file, rule))
@@ -91,6 +97,7 @@ export function requireClassAllows(tree: FolderTree, access: ProjectAccess, file
 
 /** Non-throwing form of requireClassAllows for `canDownload` flags. */
 export function classAllows(tree: FolderTree, access: ProjectAccess, file: ClassifiedFile, rule: "restrictDownload" | "restrictShare" | "restrictOutbound"): boolean {
+  if (!SECURITY_CLASSES_ENABLED) return true;
   try {
     requireClassAllows(tree, access, file, rule);
     return true;
@@ -114,6 +121,7 @@ export async function logClassAccess(
   kind: ClassAccessKind,
   details: Record<string, unknown> = {},
 ): Promise<void> {
+  if (!SECURITY_CLASSES_ENABLED) return;
   const cls = tree.fileClass(file);
   if (!cls.logAccess) return;
   try {
@@ -132,6 +140,7 @@ export async function logClassAccess(
 
 /** The watermark line of a class with `watermark` (null otherwise): class · person · time (UTC). */
 export function watermarkText(tree: FolderTree, access: Pick<ProjectAccess, "user">, file: ClassifiedFile, at = new Date()): string | null {
+  if (!SECURITY_CLASSES_ENABLED) return null;
   const cls = tree.fileClass(file);
   if (!cls.watermark) return null;
   const lang = currentLanguage();
@@ -174,6 +183,7 @@ export async function memberPrincipal(db: Db, projectId: string, userId: string)
  * AI features fall back to their rule-based result with this text instead of calling a model.
  */
 export function aiBlockedText(v: { tree: FolderTree; a: ProjectAccess; file: ClassifiedFile }, lang: string = currentLanguage()): string | null {
+  if (!SECURITY_CLASSES_ENABLED) return null;
   if (!v.tree.fileRestricted(v.a.principal, v.file, "restrictOutbound")) return null;
   return render(lang, msg("documents:securityClass.outboundDenied", { name: shownSecurityClassName(v.tree.fileClass(v.file), lang) }));
 }

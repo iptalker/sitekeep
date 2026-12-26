@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { z } from "zod";
-import { can, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
+import { can, SECURITY_CLASSES_ENABLED, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import { FolderTree, isUuid, projectAccess, requireAction, requireProjectAdmin, userNames, type ProjectAccess } from "../../core/security/access.js";
 import { audit } from "../../core/platform/audit.js";
@@ -271,7 +271,7 @@ export async function fileRoutes(api: FastifyInstance, deps: AppDeps) {
       action: "file.downloaded",
       targetType: "file",
       targetId: file.id,
-      details: { version: version.version, securityClass: tree.fileClassCode(file), ...(mark ? { watermark: true } : {}) },
+      details: { version: version.version, ...(mark ? { watermark: true } : {}) },
     });
     await logClassAccess(db, tree, a, file, "download", { version: version.version });
     // ISO 19650-5 (#279): a PDF of a watermarked class is stamped with the class, the person and the time.
@@ -478,13 +478,14 @@ export async function updateFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectA
   // Security class (#279): raised by whoever may edit the file, lowered only by project administrators.
   // A move that would lower the class of a file that only inherits it keeps the class on the file.
   const classBefore = tree.fileClassCode(file);
-  let securityClass = file.securityClass;
-  if (body.securityClass !== undefined) {
+  // Security classes are disabled in this fork: never read or store a requested class.
+  let securityClass = SECURITY_CLASSES_ENABLED ? file.securityClass : null;
+  if (SECURITY_CLASSES_ENABLED && body.securityClass !== undefined) {
     if (body.securityClass) requireClassCode(tree, body.securityClass);
     securityClass = body.securityClass;
   }
   const classAfter = securityClass || tree.folderClassCode(targetFolder);
-  if (classAfter !== classBefore) {
+  if (SECURITY_CLASSES_ENABLED && classAfter !== classBefore) {
     if (body.securityClass !== undefined) requireClassChangeAllowed(tree, a, classBefore, classAfter);
     else if (tree.securityClass(classAfter).rank < tree.securityClass(classBefore).rank && !a.isProjectAdmin) securityClass = classBefore;
   }
@@ -514,7 +515,7 @@ export async function updateFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectA
     .where(eq(files.id, file.id))
     .returning();
   const classNow = tree.fileClassCode({ folderId: targetFolder, securityClass });
-  if (classNow !== classBefore || (securityClass ?? null) !== (file.securityClass ?? null))
+  if (SECURITY_CLASSES_ENABLED && (classNow !== classBefore || (securityClass ?? null) !== (file.securityClass ?? null)))
     await audit(db, {
       projectId: a.project.id,
       userId: a.user.id,

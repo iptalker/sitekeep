@@ -610,6 +610,13 @@
       "when": 1798312615565,
       "tag": "0087_naming_off",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1798399015565,
+      "tag": "0088_security_classes_off",
+      "breakpoints": true
     }
   ]
 }

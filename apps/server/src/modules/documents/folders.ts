@@ -5,6 +5,7 @@ import {
   shownRoleName,
   FOLDER_NAMING_MODES,
   NAMING_STANDARDS_ENABLED,
+  SECURITY_CLASSES_ENABLED,
   PERMISSION_LEVELS,
   can,
   effectivePermission,
@@ -49,7 +50,7 @@ export const folderCreateSchema = z
 export async function createFolder(db: Db, a: ProjectAccess, body: z.infer<typeof folderCreateSchema>) {
   const tree = await FolderTree.load(db, a.project.id);
   requireAction(tree, a, body.parentId, "manage");
-  if (body.securityClass) {
+  if (SECURITY_CLASSES_ENABLED && body.securityClass) {
     requireClassCode(tree, body.securityClass);
     requireClassChangeAllowed(tree, a, tree.folderClassCode(body.parentId), body.securityClass);
   }
@@ -59,7 +60,7 @@ export async function createFolder(db: Db, a: ProjectAccess, body: z.infer<typeo
       projectId: a.project.id,
       parentId: body.parentId,
       name: body.name,
-      securityClass: body.securityClass || null,
+      securityClass: SECURITY_CLASSES_ENABLED ? body.securityClass || null : null,
       createdBy: a.user.id,
       namingMode: "none",
       namingStandardId: null,
@@ -117,14 +118,15 @@ export async function updateFolder(db: Db, a: ProjectAccess, folderId: string, b
   // Security class (#279): raised by whoever manages the folder, lowered only by project
   // administrators. A move that would lower a folder that only inherits its class keeps the class.
   const classBefore = tree.folderClassCode(folder.id);
-  let securityClass = folder.securityClass;
-  if (body.securityClass !== undefined) {
+  // Security classes are disabled in this fork: never read or store a requested class.
+  let securityClass = SECURITY_CLASSES_ENABLED ? folder.securityClass : null;
+  if (SECURITY_CLASSES_ENABLED && body.securityClass !== undefined) {
     if (body.securityClass) requireClassCode(tree, body.securityClass);
     securityClass = body.securityClass;
   }
   const inheritedAfter = body.parentId !== undefined ? tree.folderClassCode(body.parentId) : tree.inheritedFolderClassCode(folder.id);
   const classAfter = securityClass || inheritedAfter;
-  if (classAfter !== classBefore) {
+  if (SECURITY_CLASSES_ENABLED && classAfter !== classBefore) {
     if (body.securityClass !== undefined) requireClassChangeAllowed(tree, a, classBefore, classAfter);
     else if (tree.securityClass(classAfter).rank < tree.securityClass(classBefore).rank && !a.isProjectAdmin) securityClass = classBefore;
   }
@@ -142,7 +144,7 @@ export async function updateFolder(db: Db, a: ProjectAccess, folderId: string, b
       securityClass,
     })
     .where(eq(folders.id, folder.id));
-  if (classAfter !== classBefore || (securityClass ?? null) !== (folder.securityClass ?? null)) {
+  if (SECURITY_CLASSES_ENABLED && (classAfter !== classBefore || (securityClass ?? null) !== (folder.securityClass ?? null))) {
     const classNow = securityClass || inheritedAfter;
     await audit(db, {
       projectId: a.project.id,

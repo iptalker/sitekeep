@@ -185,16 +185,16 @@ describe("full project export", () => {
     expect((await eda.post(`${P()}/issues`, { title: "Clash at grid A-3", description: "Duct through beam" })).status).toBe(200);
   });
 
-  it("sets security classes (#279): a renamed class with an allowed role, a folder and a file class", async () => {
-    const [arc] = await A.handle.db.select().from(projectRoles).where(and(eq(projectRoles.projectId, pid), eq(projectRoles.name, "ARC")));
-    const classes = (await admin.get(`${P()}/security-classes`)).body as { code: string }[];
-    const saved = await admin.put(`${P()}/security-classes`, {
-      classes: classes.map((c) => (c.code === "internal" ? { ...c, name: "Firma İçi", allowedRoleIds: [arc!.id] } : c)),
-    });
-    expect(saved.status, JSON.stringify(saved.body)).toBe(200);
+  it("has no security classes: the endpoint is closed and class fields are ignored", async () => {
+    expect((await admin.get(`${P()}/security-classes`)).body).toEqual([]);
+    expect((await admin.put(`${P()}/security-classes`, { classes: [{ code: "internal" }] })).status).toBe(403);
     expect((await admin.patch(`${P()}/folders/${F.published}`, { securityClass: "internal" })).status).toBe(200);
     const [docP] = await A.handle.db.select().from(files).where(and(eq(files.projectId, pid), eq(files.name, "DOC-P.txt")));
     expect((await admin.patch(`${P()}/files/${docP!.id}`, { securityClass: "internal" })).status).toBe(200);
+    const [folder] = await A.handle.db.select().from(folders).where(eq(folders.id, F.published));
+    const [file] = await A.handle.db.select().from(files).where(eq(files.id, docP!.id));
+    expect(folder!.securityClass).toBeNull();
+    expect(file!.securityClass).toBeNull();
   });
 
   it("is for project administrators only", async () => {
@@ -360,14 +360,10 @@ describe("restore into another installation", () => {
     const [cde] = await db.select().from(projectCdeSettings).where(eq(projectCdeSettings.projectId, newPid));
     expect(cde).toMatchObject({ wipPolicy: "team_only", adminSeesWip: false });
 
-    // Security classes (#279): the list with its allowed role remapped, the folder's and the file's class.
-    const classes = await db.select().from(projectSecurityClasses).where(eq(projectSecurityClasses.projectId, newPid));
-    const internal = classes.find((c) => c.code === "internal")!;
-    expect(classes.map((c) => c.code).sort()).toEqual(["internal", "open", "sensitive"]);
-    expect(internal).toMatchObject({ name: "Firma İçi", restrictShare: true, allowedRoleIds: [team!.id] });
-    expect(fs.find((f) => f.state === "published")!.securityClass).toBe("internal");
-    expect(teamFolder.securityClass).toBeNull();
-    expect(fl.find((f) => f.name === "DOC-P.txt")!.securityClass).toBe("internal");
+    // Security classes are disabled in this fork: old class fields neither export nor import.
+    expect(await db.select().from(projectSecurityClasses).where(eq(projectSecurityClasses.projectId, newPid))).toEqual([]);
+    expect(fs.every((f) => f.securityClass === null)).toBe(true);
+    expect(fl.every((f) => f.securityClass === null)).toBe(true);
     expect(doc1.securityClass).toBeNull();
 
     // Members by e-mail (case-insensitive): Pelin as project administrator; Eda and the source admin are reported.

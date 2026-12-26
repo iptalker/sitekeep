@@ -56,9 +56,6 @@ function file(i: number, extra: Partial<FileDto> = {}): FileDto {
     },
     documentCode: `S02-X-00${i}`,
     cdeStatus: null,
-    securityClass: "internal",
-    securityClassName: "Kurum İçi",
-    securityClassOwn: i === 1 ? "internal" : null,
     nameFields: { Disiplin: i % 2 ? "STR" : "ARC", Sıra: `00${i}` },
     extraction: i === 1 ? { status: "done", fields: { title: "Zemin kat" }, effectiveRevision: "P01", warnings: [], pageCount: 4 } : null,
     createdByName: "Ayşe",
@@ -71,7 +68,6 @@ const ctx: DocCellContext = {
   folderState: "Paylaşılan",
   folderPath: "Proje / Paftalar",
   approval: (id) => (id === "v2" ? approval : undefined),
-  securityClass: (code) => (code === "internal" ? ({ code: "internal", name: "Kurum İçi", watermark: true } as never) : undefined),
   cdeStatus: (s) => s,
   derivative: (s) => s,
   approvalStatus: (a) => a.status,
@@ -106,8 +102,6 @@ describe("column registry", () => {
       "createdBy",
       "createdAt",
       "sha256",
-      "securityClass",
-      "watermark",
       "reviewNumber",
       "reviewResult",
       "derivative",
@@ -140,9 +134,6 @@ describe("column registry", () => {
     expect(columnText(col("antet:title"), file(2), ctx)).toBe("");
     expect(columnText(col("pageCount"), f1, ctx)).toBe("4");
     expect(columnText(col("sha256"), f1, ctx)).toBe("abcdef0123");
-    expect(columnText(col("securityClass"), f1, ctx)).toBe("Kurum İçi");
-    expect(columnText(col("securityClass"), file(2), ctx)).toBe("Kurum İçi (klasörden)");
-    expect(columnText(col("watermark"), f1, ctx)).toBe("Evet");
     expect(columnText(col("cdeState"), file(2, { cdeStatus: "superseded" }), ctx)).toBe("Paylaşılan · superseded");
     expect(columnText(col("reviewNumber"), file(2), ctx)).toBe("#7 Mimari paket");
     expect(columnText(col("folderPath"), f1, ctx)).toBe("Proje / Paftalar");

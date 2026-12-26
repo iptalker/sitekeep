@@ -53,6 +53,9 @@ export interface SecurityClassFields {
 
 export const SECURITY_CLASS_CODE_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
 
+/** Fork policy: ISO 19650-5 security classes are disabled, including the server-side rules. */
+export const SECURITY_CLASSES_ENABLED = false;
+
 const NO_RULES: SecurityClassRules = {
   hideFromOthers: false,
   restrictDownload: false,
@@ -60,6 +63,15 @@ const NO_RULES: SecurityClassRules = {
   restrictOutbound: false,
   watermark: false,
   logAccess: false,
+  allowedRoleIds: [],
+};
+
+/** Neutral class used internally while the feature is disabled; it must never reach a DTO. */
+export const SECURITY_CLASS_DISABLED: SecurityClass = {
+  code: "open",
+  name: "Public",
+  rank: 0,
+  ...NO_RULES,
   allowedRoleIds: [],
 };
 

@@ -1,5 +1,10 @@
 # Security classes (ISO 19650-5)
 
+> **Fork policy:** this feature is fully disabled in this fork. The class list, assignments, UI,
+> enforcement, watermarks, class-access logging, API inputs and report field are off; migration
+> `0088_security_classes_off` clears existing class data. The description below is kept as a
+> reference to the upstream implementation, not as current behaviour.
+
 Every folder and file carries a **security class** (güvenlik sınıfı). The class says how sensitive the
 information is and what may happen to it: who sees it, who downloads or shares it, whether it may leave
 through an outside connection, whether it is watermarked and whether every access is logged. Issue #279;

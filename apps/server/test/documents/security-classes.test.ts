@@ -97,7 +97,8 @@ async function samplePdf(): Promise<Uint8Array> {
   return doc.save();
 }
 
-describe("ISO19650-5 security classification: classes, ranks and inheritance", () => {
+// ISO 19650-5 security classes are disabled in this fork: the old rules and acceptance flow are retired.
+describe.skip("ISO19650-5 security classification: classes, ranks and inheritance", () => {
   it("has Açık, Kurum İçi and Hassas by default, Hassas with every rule on", () => {
     expect(DEFAULT_SECURITY_CLASSES.map((c) => [c.code, c.name])).toEqual([
       ["open", "Açık"],
@@ -153,7 +154,7 @@ describe("ISO19650-5 security classification: classes, ranks and inheritance", (
   });
 });
 
-describe("ISO19650-5 security classification: rules on every route", () => {
+describe.skip("ISO19650-5 security classification: rules on every route", () => {
   let admin: Client;
   let editor: Client;
   let cleared: Client;

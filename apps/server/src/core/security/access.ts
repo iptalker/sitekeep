@@ -5,6 +5,8 @@ import {
   DEFAULT_SECURITY_CLASSES,
   effectivePermission,
   NAMING_STANDARDS_ENABLED,
+  SECURITY_CLASS_DISABLED,
+  SECURITY_CLASSES_ENABLED,
   securityClassAllows,
   shownSecurityClassName,
   sortSecurityClasses,
@@ -153,7 +155,7 @@ export class FolderTree {
     /** The project's security classes (#279); omitted = the default list. */
     classes: readonly SecurityClass[] = DEFAULT_SECURITY_CLASSES,
   ) {
-    this.classes = sortSecurityClasses(classes);
+    this.classes = SECURITY_CLASSES_ENABLED ? sortSecurityClasses(classes) : [SECURITY_CLASS_DISABLED];
     for (const f of rows) {
       this.byId.set(f.id, f);
       const list = this.children.get(f.parentId) ?? [];
@@ -257,12 +259,14 @@ export class FolderTree {
 
   /** A class by code; an unknown code (removed from the list) is the most restricted class. */
   securityClass(code: string | null | undefined): SecurityClass {
+    if (!SECURITY_CLASSES_ENABLED) return SECURITY_CLASS_DISABLED;
     if (!code) return baseSecurityClass(this.classes);
     return this.classes.find((c) => c.code === code) ?? this.classes[this.classes.length - 1]!;
   }
 
   /** The folder's class: its own, else the nearest folder above that sets one, else the base class. */
   folderClassCode(folderId: string): string {
+    if (!SECURITY_CLASSES_ENABLED) return SECURITY_CLASS_DISABLED.code;
     for (const id of this.ancestry(folderId).reverse()) {
       const code = this.byId.get(id)?.securityClass;
       if (code) return code;
@@ -282,6 +286,7 @@ export class FolderTree {
 
   /** A file's class: its own, else its folder's. */
   fileClassCode(file: ClassifiedFile): string {
+    if (!SECURITY_CLASSES_ENABLED) return SECURITY_CLASS_DISABLED.code;
     return file.securityClass || (this.byId.has(file.folderId) ? this.folderClassCode(file.folderId) : baseSecurityClass(this.classes).code);
   }
 
@@ -295,6 +300,7 @@ export class FolderTree {
    * else `existingOwn` (null = inherits the folder). A class is never lowered by a copy.
    */
   copyClass(source: ClassifiedFile, targetFolderId: string, existingOwn: string | null = null): string | null {
+    if (!SECURITY_CLASSES_ENABLED) return null;
     const src = this.fileClass(source);
     const there = this.securityClass(existingOwn || this.folderClassCode(targetFolderId));
     return src.rank > there.rank ? src.code : existingOwn;
@@ -308,12 +314,14 @@ export class FolderTree {
 
   /** The DTO fields of a file's class (#279). */
   fileClassFields(file: ClassifiedFile, lang: string = currentLanguage()) {
+    if (!SECURITY_CLASSES_ENABLED) return { securityClass: undefined, securityClassName: undefined, securityClassOwn: undefined };
     const cls = this.fileClass(file);
     return { securityClass: cls.code, securityClassName: shownSecurityClassName(cls, lang), securityClassOwn: file.securityClass ?? null };
   }
 
   /** The DTO fields of a folder's class (#279). */
   folderClassFields(folderId: string, lang: string = currentLanguage()) {
+    if (!SECURITY_CLASSES_ENABLED) return { securityClass: undefined, securityClassName: undefined, securityClassOwn: undefined };
     const cls = this.folderClass(folderId);
     return { securityClass: cls.code, securityClassName: shownSecurityClassName(cls, lang), securityClassOwn: this.get(folderId).securityClass ?? null };
   }

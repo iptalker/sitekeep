@@ -9,7 +9,6 @@ import { useAsk } from "../../../shared/ui/Ask";
 import { Dialog } from "../../../shared/ui/Dialog";
 import { WhoCanSeeDialog } from "./WhoCanSeeDialog";
 import { OwnerTeamField } from "./OwnerTeamField";
-import { SecurityClassSelect, useSecurityClasses } from "./SecurityClass";
 
 export function FolderSettingsDialog({
   projectId,
@@ -17,14 +16,9 @@ export function FolderSettingsDialog({
   onClose,
   onChanged,
   onDeleted,
-  parent,
-  isProjectAdmin = false,
 }: {
   projectId: string;
   folder: FolderDto;
-  /** The folder above (its class is what "inherited" means, #279). */
-  parent?: FolderDto;
-  isProjectAdmin?: boolean;
   onClose(): void;
   onChanged(): void;
   onDeleted(): void;
@@ -44,8 +38,6 @@ export function FolderSettingsDialog({
   const { data: settings } = useLoad(() => documentsApi.folderSettings(projectId, folder.id), [projectId, folder.id]);
   const [gate, setGate] = useState(false);
   useEffect(() => setGate(!!settings?.requireApprovedReview), [settings]);
-  const classes = useSecurityClasses(projectId);
-  const [securityClass, setSecurityClass] = useState(folder.securityClassOwn ?? "");
   const [error, setError] = useState<string | null>(null);
   const [whoOpen, setWhoOpen] = useState(false);
   const isRoot = folder.parentId === null;
@@ -56,7 +48,6 @@ export function FolderSettingsDialog({
       await documentsApi.updateFolder(projectId, folder.id, {
         ...(isRoot || name === folder.name ? {} : { name }),
         state: state || null,
-        ...(securityClass === (folder.securityClassOwn ?? "") ? {} : { securityClass: securityClass || null }),
       });
       if (settings && gate !== settings.requireApprovedReview)
         await documentsApi.updateFolderSettings(projectId, folder.id, { requireApprovedReview: gate });
@@ -114,14 +105,6 @@ export function FolderSettingsDialog({
         ))}
       </select>
       <OwnerTeamField folder={folder} onChanged={onChanged} />
-      <SecurityClassSelect
-        classes={classes}
-        value={securityClass}
-        inherited={parent?.securityClassName ?? (isRoot ? (classes?.[0]?.name ?? null) : null)}
-        current={folder.securityClass ?? null}
-        isProjectAdmin={isProjectAdmin}
-        onChange={setSecurityClass}
-      />
       <label>{t("folderSettings.fields.standard")}</label>
       <input
         aria-label={t("folderSettings.fields.standard")}
