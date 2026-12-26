@@ -1,581 +1,607 @@
 {
   "aiPresets": {
     "ollama": {
-      "dataLocation": "",
-      "note": ""
+      "dataLocation": "На этом сервере или на GPU-сервере в сети; данные не покидают сеть.",
+      "note": "Самый безопасный вариант для KVKK. Открытые модели DeepSeek и Qwen работают локально с помощью Ollama."
     },
     "vllm": {
-      "dataLocation": "",
-      "note": ""
+      "dataLocation": "На сервере в сети; данные не покидают сеть.",
+      "note": "Для вызова инструментов запустите сервер с параметрами --enable-auto-tool-choice и подходящим --tool-call-parser."
     },
     "lmstudio": {
-      "dataLocation": ""
+      "dataLocation": "На этом компьютере; данные не покидают сеть."
     },
     "deepseek": {
-      "dataLocation": "",
-      "kvkk": "",
-      "note": ""
+      "dataLocation": "На серверах DeepSeek в Китайской Народной Республике (согласно политике конфиденциальности DeepSeek).",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель. Облачный API DeepSeek используйте только для демонстрационных или неконфиденциальных проектов; для соблюдения KVKK безопаснее запустить открытые модели DeepSeek / Qwen локально через Ollama.",
+      "note": "Поле reasoning_content никогда не смешивается с ответом или JSON. Старые имена deepseek-chat / deepseek-reasoner удалены 24.07.2026; идентификатор модели можно изменить. Теги «:cloud» модели deepseek-v4 в Ollama также выполняются в облаке."
     },
     "openai": {
-      "dataLocation": "",
-      "kvkk": ""
+      "dataLocation": "На серверах OpenAI в США; проекты с требованием к месту хранения данных могут выбрать регионы, например ЕС (региона Турции нет).",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель."
     },
     "gemini": {
-      "dataLocation": "",
-      "kvkk": "",
-      "note": ""
+      "dataLocation": "На глобальной инфраструктуре Google (в Gemini API нельзя выбрать регион); на бесплатном тарифе запросы могут использоваться для разработки продукта.",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель. Используйте только платный тариф.",
+      "note": "Совместимая с OpenAI конечная точка API (бета). В Gemini 3 нельзя отключить режим рассуждений."
     },
     "anthropic": {
-      "dataLocation": "",
-      "kvkk": "",
-      "note": ""
+      "dataLocation": "На серверах Anthropic (по умолчанию глобально; можно ограничить только США).",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель.",
+      "note": "Режим JSON отсутствует; JSON запрашивается в запросе, а приложение его извлекает."
     },
     "mistral": {
-      "dataLocation": "",
-      "kvkk": ""
+      "dataLocation": "В центрах обработки данных Mistral в ЕС/ЕАСТ (гарантируется адресом api.eu.mistral.ai).",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель."
     },
     "groq": {
-      "dataLocation": "",
-      "kvkk": ""
+      "dataLocation": "На серверах Groq в США (Google Cloud); по умолчанию данные хранятся 30 дней.",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель."
     },
     "openrouter": {
-      "dataLocation": "",
-      "kvkk": "",
-      "note": ""
+      "dataLocation": "Через OpenRouter (США) к поставщику выбранной модели; регион зависит от модели.",
+      "kvkk": "Содержимое проекта передаётся на серверы за пределами Турции (ст. 9 KVKK): необходимо явное согласие или иное законное основание для передачи. Для конфиденциальных проектов используйте локальную модель.",
+      "note": "Много моделей с одним ключом; идентификатор модели имеет формат поставщик/модель."
     },
     "azure-openai": {
-      "dataLocation": "",
-      "kvkk": "",
-      "note": ""
+      "dataLocation": "В выбранном вами регионе Azure; глобальные развёртывания могут обрабатывать данные в любом регионе, развёртывание Data Zone (ЕС) остаётся в ЕС.",
+      "kvkk": "Если регион находится за пределами Турции, содержимое проекта передаётся за границу (ст. 9 KVKK).",
+      "note": "Замените адрес именем вашего ресурса, а поле модели — именем развёртывания."
     }
   },
   "attributes": {
-    "required": "",
-    "notDefined": "",
-    "notAnOption": "",
-    "date": "",
-    "number": "",
-    "tooLong": "",
+    "required": "Атрибут «{{name}}» обязателен.",
+    "notDefined": "Атрибут «{{name}}» не определён для этой папки. Администратор проекта отключил произвольные атрибуты.",
+    "notAnOption": "«{{value}}» не является допустимым вариантом для атрибута «{{name}}». Допустимые значения: {{options}}.",
+    "date": "Атрибут «{{name}}» должен содержать корректную дату (ГГГГ-ММ-ДД), а не «{{value}}».",
+    "number": "Атрибут «{{name}}» должен быть числом, а не «{{value}}».",
+    "tooLong": "Значение атрибута «{{name}}» может содержать не более {{max}} символов.",
     "definition": {
-      "nameEmpty": "",
-      "noOptions": "",
-      "emptyOption": "",
-      "duplicateOption": ""
+      "nameEmpty": "Имя атрибута не может быть пустым.",
+      "noOptions": "Выпадающий список должен содержать хотя бы один вариант.",
+      "emptyOption": "Варианты не могут быть пустыми.",
+      "duplicateOption": "Один и тот же вариант указан дважды."
     }
   },
   "capacity": {
     "tiers": {
-      "trial": "",
-      "small": "",
-      "medium": "",
-      "large": "",
-      "enterprise": ""
+      "trial": "Пробный",
+      "small": "Малый",
+      "medium": "Средний",
+      "large": "Большой",
+      "enterprise": "Enterprise"
     },
     "tierDatabase": {
-      "trial": "",
-      "small": "",
-      "medium": "",
-      "large": "",
-      "enterprise": ""
+      "trial": "Тот же сервер",
+      "small": "Тот же сервер",
+      "medium": "Тот же сервер, рекомендуется отдельный диск",
+      "large": "Отдельный диск; рекомендуется отдельный сервер",
+      "enterprise": "Предварительное обследование: отдельный сервер базы данных"
     },
     "requirements": {
-      "os64": "",
-      "network": "",
-      "ssd": "",
-      "backup": "",
-      "fixedCores": ""
+      "os64": "64-разрядная операционная система",
+      "network": "Сеть: не менее 100 Мбит/с; 1 Гбит/с для больших файлов IFC",
+      "ssd": "Диск для данных SSD (не жёсткий диск)",
+      "backup": "Отдельное хранилище для резервных копий (NAS / SFTP / S3); оно не входит в объём диска для данных",
+      "fixedCores": "Выделенные ядра виртуальной машины, а не общий процессор с режимом кратковременного ускорения (burst)"
     },
     "findings": {
-      "usersBelowSmallest_one": "",
-      "usersBelowSmallest_other": "",
-      "users_one": "",
-      "users_other": "",
-      "overLimit": "",
-      "nearLimit": "",
-      "ok": "",
-      "upgrade": "",
-      "upgradeEnterprise": "",
-      "memory": "",
-      "memoryOk": "",
-      "memoryAction": "",
-      "cpu": "",
-      "cpuOk": "",
-      "cpuAction": "",
-      "disk": "",
-      "diskAction": "",
-      "testMissing": "",
-      "testMissingAction": "",
-      "testOld_one": "",
-      "testOld_other": "",
-      "testOldAction": "",
-      "testRecent": "",
-      "measured": "",
-      "measuredAction": ""
+      "usersBelowSmallest_one": "{{count}} пользователь · сервер не соответствует минимальному уровню",
+      "usersBelowSmallest_few": "{{count}} пользователя · сервер не соответствует минимальному уровню",
+      "usersBelowSmallest_many": "{{count}} пользователей · сервер не соответствует минимальному уровню",
+      "usersBelowSmallest_other": "{{count}} пользователя · сервер не соответствует минимальному уровню",
+      "users_one": "{{count}} пользователь · сервер рассчитан на {{max}} пользователей",
+      "users_few": "{{count}} пользователя · сервер рассчитан на {{max}} пользователей",
+      "users_many": "{{count}} пользователей · сервер рассчитан на {{max}} пользователей",
+      "users_other": "{{count}} пользователя · сервер рассчитан на {{max}} пользователей",
+      "overLimit": "Превышен лимит. {{upgrade}}",
+      "nearLimit": "Лимит почти исчерпан; запланируйте модернизацию оборудования. {{upgrade}}",
+      "ok": "Всё в порядке.",
+      "upgrade": "Уровень {{tier}}: не менее {{vcpu}} vCPU и {{ram}} ГБ ОЗУ.",
+      "upgradeEnterprise": "Для установки Enterprise проведите предварительное обследование совместно с 7D.",
+      "memory": "ОЗУ {{ram}} ГБ · уровню {{tier}} требуется {{need}} ГБ",
+      "memoryOk": "ОЗУ {{ram}} ГБ",
+      "memoryAction": "Увеличьте объём ОЗУ как минимум до {{need}} ГБ.",
+      "cpu": "{{cpu}} vCPU · уровню {{tier}} требуется {{need}} vCPU",
+      "cpuOk": "{{cpu}} vCPU",
+      "cpuAction": "Увеличьте количество vCPU как минимум до {{need}}.",
+      "disk": "Диск для данных заполнен на {{used}} %",
+      "diskAction": "Увеличьте диск для данных или удалите производные файлы в разделе «Обслуживание».",
+      "testMissing": "Проверка производительности не проводилась",
+      "testMissingAction": "Выполните её с помощью команды «Запустить проверку в реальном времени».",
+      "testOld_one": "Последняя проверка была {{count}} день назад",
+      "testOld_few": "Последняя проверка была {{count}} дня назад",
+      "testOld_many": "Последняя проверка была {{count}} дней назад",
+      "testOld_other": "Последняя проверка была {{count}} дня назад",
+      "testOldAction": "Повторите проверку.",
+      "testRecent": "Последняя проверка актуальна.",
+      "measured": "По результатам проверки: около {{measured}} зарегистрированных пользователей · активных: {{active}}",
+      "measuredAction": "Измеренной производительности недостаточно для активных пользователей; модернизируйте оборудование."
     }
   },
   "chains": {
     "pattern": {
-      "empty": "",
-      "braces": "",
-      "counter": "",
-      "noCounter": "",
-      "dotDot": ""
+      "empty": "Схема не может быть пустой.",
+      "braces": "Количество открывающих и закрывающих скобок { } в схеме не совпадает.",
+      "counter": "Схема номера должна содержать ровно один счётчик, например {0000}.",
+      "noCounter": "Схема папки не может содержать счётчик.",
+      "dotDot": "Схема папки не может содержать «..»."
     },
-    "partyOutcomeLabel": "",
+    "partyOutcomeLabel": "{{party}} — {{outcome}}",
     "partyPrefix": {
-      "designer": "",
-      "contractor": "",
-      "consultant": "",
-      "client": ""
+      "designer": "Проектировщик",
+      "contractor": "Подрядчик",
+      "consultant": "Консультант",
+      "client": "Заказчик"
     },
     "partyOutcome": {
-      "approved": "",
-      "approved_with_comments": "",
-      "info": "",
-      "revise": "",
-      "rejected": ""
+      "approved": "Согласовано",
+      "approved_with_comments": "Согласовано с замечаниями",
+      "info": "Для сведения",
+      "revise": "Возвращено",
+      "rejected": "Отклонено"
     }
   },
   "companyCode": {
-    "invalid": ""
+    "invalid": "Код компании должен состоять из 2–8 букв или цифр (например, PAS)."
   },
   "documents": {
     "submittalTypes": {
-      "MOS": "",
-      "NUM": "",
-      "UCZ": "",
-      "YB": "",
-      "IP": "",
-      "ISG": "",
-      "TR": "",
-      "PMR": "",
-      "KS": "",
-      "IKOF": "",
-      "BAS": "",
-      "MKF": ""
+      "MOS": "Техническое согласование материала",
+      "NUM": "Образец",
+      "UCZ": "Рабочий чертёж",
+      "YB": "Технологическая карта",
+      "IP": "График работ",
+      "ISG": "Охрана труда и безопасность",
+      "TR": "Технический отчёт / расчёт",
+      "PMR": "Периодический осмотр",
+      "KS": "Качество / испытания",
+      "IKOF": "Форма согласования проверки работ",
+      "BAS": "Техническое согласование для сведения",
+      "MKF": "Приёмка материалов на площадке"
     },
     "submittalDisciplines": {
-      "MIM": "",
-      "INS": "",
-      "GEO": "",
-      "MEK": "",
-      "ELK": "",
-      "ALT": "",
-      "PEY": "",
-      "GNL": ""
+      "MIM": "Архитектура",
+      "INS": "Строительство / конструкции",
+      "GEO": "Геотехника",
+      "MEK": "Механика",
+      "ELK": "Электрика",
+      "ALT": "Инфраструктура",
+      "PEY": "Ландшафт",
+      "GNL": "Общие"
     },
     "suitability": {
-      "S0": "",
-      "S1": "",
-      "S2": "",
-      "S3": "",
-      "S4": "",
-      "A": "",
-      "B": "",
-      "A1": "",
-      "B1": "",
-      "CR": ""
+      "S0": "S0 · В работе (WIP)",
+      "S1": "S1 · Для координации",
+      "S2": "S2 · Для сведения",
+      "S3": "S3 · Для проверки и замечаний",
+      "S4": "S4 · Для согласования",
+      "A": "A · Согласовано (опубликовано)",
+      "B": "B · Согласовано частично",
+      "A1": "A1 · Согласовано (опубликовано)",
+      "B1": "B1 · Согласовано частично",
+      "CR": "CR · Исполнительная запись"
     }
   },
   "forms": {
     "template": {
-      "noSections": "",
-      "duplicateSectionId": "",
-      "emptySectionTitle": "",
-      "duplicateItemId": "",
-      "emptyItemLabel": "",
-      "emptyOptions": "",
-      "duplicateOption": "",
-      "failOptionMissing": "",
-      "minAboveMax": "",
-      "noColumns": "",
-      "duplicateColumnId": "",
-      "emptyColumnLabel": "",
-      "columnNoOptions": "",
-      "scoreSource": ""
+      "noSections": "Нужен хотя бы один раздел.",
+      "duplicateSectionId": "Идентификатор раздела используется дважды: {{id}}.",
+      "emptySectionTitle": "Название раздела не может быть пустым.",
+      "duplicateItemId": "Идентификатор пункта используется дважды: {{id}}.",
+      "emptyItemLabel": "{{id}}: текст пункта не может быть пустым.",
+      "emptyOptions": "«{{item}}»: список вариантов пуст.",
+      "duplicateOption": "«{{item}}»: один и тот же вариант указан дважды.",
+      "failOptionMissing": "Для пункта «{{item}}» в списке нет варианта «Не соответствует».",
+      "minAboveMax": "Пункт «{{item}}»: минимум больше максимума.",
+      "noColumns": "Пункт «{{item}}»: в таблице должен быть хотя бы один столбец.",
+      "duplicateColumnId": "Пункт «{{item}}»: идентификаторы столбцов должны быть уникальными.",
+      "emptyColumnLabel": "Пункт «{{item}}»: название столбца не может быть пустым.",
+      "columnNoOptions": "Пункт «{{item}}»: у столбца «{{column}}» нет вариантов.",
+      "scoreSource": "Пункт «{{item}}»: балл рассчитывается только по пунктам «Да/Нет» ({{ref}})."
     },
     "values": {
-      "cell": "",
-      "notNumber": "",
-      "belowMin": "",
-      "aboveMax": "",
-      "required": "",
-      "yesNo": "",
-      "naNotAllowed": "",
-      "notText": "",
-      "textTooLong_one": "",
-      "textTooLong_other": "",
-      "dateFormat": "",
-      "date": "",
-      "choice": "",
-      "multiChoice": "",
-      "invalid": "",
-      "tooManyPhotos_one": "",
-      "tooManyPhotos_other": "",
-      "tableRows": "",
-      "tooManyRows_one": "",
-      "tooManyRows_other": ""
+      "cell": "{{item}} / строка {{row}} / {{column}}",
+      "notNumber": "Поле «{{label}}» должно быть числом.",
+      "belowMin": "Значение поля «{{label}}» должно быть не меньше {{min}}{{unit}} (введено {{value}}).",
+      "aboveMax": "Значение поля «{{label}}» должно быть не больше {{max}}{{unit}} (введено {{value}}).",
+      "required": "Поле «{{label}}» обязательно для заполнения.",
+      "yesNo": "Выберите «Да», «Нет» или «Не применимо» для поля «{{label}}».",
+      "naNotAllowed": "Для поля «{{label}}» нельзя выбрать «Не применимо».",
+      "notText": "Поле «{{label}}» должно содержать текст.",
+      "textTooLong_one": "Максимальная длина поля «{{label}}» — {{count}} символ.",
+      "textTooLong_few": "Максимальная длина поля «{{label}}» — {{count}} символа.",
+      "textTooLong_many": "Максимальная длина поля «{{label}}» — {{count}} символов.",
+      "textTooLong_other": "Максимальная длина поля «{{label}}» — {{count}} символа.",
+      "dateFormat": "Поле «{{label}}» должно содержать корректную дату (ГГГГ-ММ-ДД).",
+      "date": "Поле «{{label}}» должно содержать корректную дату.",
+      "choice": "Выберите допустимый вариант для поля «{{label}}».",
+      "multiChoice": "Для поля «{{label}}» можно выбрать только варианты из списка.",
+      "invalid": "Значение поля «{{label}}» недопустимо.",
+      "tooManyPhotos_one": "К полю «{{label}}» можно добавить не более {{count}} фотографии.",
+      "tooManyPhotos_few": "К полю «{{label}}» можно добавить не более {{count}} фотографий.",
+      "tooManyPhotos_many": "К полю «{{label}}» можно добавить не более {{count}} фотографий.",
+      "tooManyPhotos_other": "К полю «{{label}}» можно добавить не более {{count}} фотографии.",
+      "tableRows": "Строки таблицы в поле «{{label}}» заполнены неверно.",
+      "tooManyRows_one": "Максимальное количество строк в поле «{{label}}» — {{count}}.",
+      "tooManyRows_few": "Максимальное количество строк в поле «{{label}}» — {{count}}.",
+      "tooManyRows_many": "Максимальное количество строк в поле «{{label}}» — {{count}}.",
+      "tooManyRows_other": "Максимальное количество строк в поле «{{label}}» — {{count}}."
     },
     "numberPattern": {
-      "unknownToken": "",
-      "noSequence": "",
-      "tooLong_one": "",
-      "tooLong_other": ""
+      "unknownToken": "Неизвестное поле: {{token}}. Доступные поля: {PROJE} {KOD} {YYYY} {YY} {MM} {KONUM} {000}.",
+      "noSequence": "Формат номера должен содержать ровно одно поле порядкового номера, например {0000}.",
+      "tooLong_one": "Максимальная длина формата номера — {{count}} символ.",
+      "tooLong_few": "Максимальная длина формата номера — {{count}} символа.",
+      "tooLong_many": "Максимальная длина формата номера — {{count}} символов.",
+      "tooLong_other": "Максимальная длина формата номера — {{count}} символа."
     },
     "print": {
-      "km": "",
-      "score": ""
+      "km": "км {{value}}",
+      "score": "{{value}} %"
     },
     "flow": {
-      "opener": "",
-      "filler": "",
-      "byAttribute": "",
-      "toStep": "",
-      "closes": "",
-      "returnsTo": "",
-      "days_one": "",
-      "days_other": "",
-      "fills": "",
-      "notifyApproved": "",
-      "notifyReturned": "",
-      "statusNote": "",
+      "opener": "Тот, кто открывает форму",
+      "filler": "1. Заполняет {{who}}",
+      "byAttribute": "по полю «{{attribute}}»",
+      "toStep": "шаг {{step}}",
+      "closes": "закрывает форму",
+      "returnsTo": "возвращает на шаг {{step}}",
+      "days_one": "{{count}} день",
+      "days_few": "{{count}} дня",
+      "days_many": "{{count}} дней",
+      "days_other": "{{count}} дня",
+      "fills": "Заполняет поля: {{fields}}",
+      "notifyApproved": "Уведомляются при согласовании: {{who}}",
+      "notifyReturned": "Уведомляются при возврате: {{who}}",
+      "statusNote": "Статус: «Закрыто» при согласовании; «Черновик», если форма возвращена или отклонена и направлена заполняющему.",
       "outcome": {
-        "approved": "",
-        "approved_with_comments": "",
-        "info": "",
-        "revise": "",
-        "rejected": ""
+        "approved": "Согласовать",
+        "approved_with_comments": "Согласовать с замечаниями",
+        "info": "Принять к сведению",
+        "revise": "Вернуть",
+        "rejected": "Отклонить"
       }
     }
   },
   "intake": {
-    "noText": ""
+    "noText": "Текстовый слой отсутствует; заполните поля вручную или добавьте OCR / модель компьютерного зрения."
   },
   "letters": {
-    "translationMissing": ""
+    "translationMissing": "{{number}}: язык печати письма — {{language}}; укажите тему и содержание для этого языка в разделе «Переводы»."
   },
   "locations": {
-    "invalidKm": "",
-    "invalidKmValue": ""
+    "invalidKm": "Некорректное значение пикетажа.",
+    "invalidKmValue": "Некорректное значение пикетажа: «{{value}}». Пример: 12+345.6 или 12.3456."
   },
   "modelQuery": {
     "fields": {
-      "class": "",
-      "storey": "",
-      "type": "",
-      "name": "",
-      "material": "",
-      "globalId": "",
-      "change": ""
+      "class": "Класс",
+      "storey": "Этаж",
+      "type": "Тип",
+      "name": "Название",
+      "material": "Материал",
+      "globalId": "GlobalId",
+      "change": "Изменение"
     },
     "chips": {
-      "class": "",
-      "storey": "",
-      "filter": "",
-      "filterNoValue": "",
-      "groupBy": "",
-      "aggregate": ""
+      "class": "Класс: {{value}}",
+      "storey": "Этаж: {{value}}",
+      "filter": "{{field}} {{op}} {{value}}",
+      "filterNoValue": "{{field}} {{op}}",
+      "groupBy": "по полю {{field}}",
+      "aggregate": "{{op}} по полю {{field}}"
     }
   },
   "modules": {
-    "offMessage": "",
+    "offMessage": "Модуль «{{module}}» отключён в этом проекте; создавать новые записи нельзя. Существующие записи по-прежнему можно открыть. Администратор проекта может включить модуль в разделе «Настройки проекта» → «Модули».",
     "help": {
-      "correspondence": "",
-      "rfi": "",
-      "submittals": "",
-      "meetings": "",
-      "transmittals": "",
-      "issues": "",
-      "reviews": "",
-      "forms": "",
-      "coordination": "",
-      "schedule": "",
-      "spec": "",
-      "reports": ""
+      "correspondence": "Входящие и исходящие официальные письма, цепочки ответов, зарегистрированная эл. почта (KEP) и эл. почта.",
+      "rfi": "Запросы информации (RFI) и реестр RFI.",
+      "submittals": "Позиции технического согласования, комплекты и реестр технических согласований.",
+      "meetings": "Совещания, протоколы и поручения.",
+      "transmittals": "Сопроводительные письма и титульные листы.",
+      "issues": "Замечания, выявленные на площадке и в модели.",
+      "reviews": "Проверка документов и цепочки согласования.",
+      "forms": "Формы на площадке, контрольные списки и шаблоны форм.",
+      "coordination": "Наборы моделей, проверки коллизий и проверки требований к информации (IDS).",
+      "schedule": "График работ, диаграмма Ганта и 4D.",
+      "spec": "Черновик реестра технических согласований на основе PDF со спецификацией.",
+      "reports": "Отчёты: список по каждому разделу с экспортом в CSV; с модулем Platform также отчётные панели мониторинга и шаблоны."
     }
   },
   "naming": {
-    "partCount_one": "",
-    "partCount_other": "",
-    "fieldProblem": "",
-    "noMatch": "",
-    "tooLong": "",
+    "partCount_one": "По стандарту требуется полей: {{expected}}; в имени {{count}} поле (разделитель «{{delimiter}}»).",
+    "partCount_few": "По стандарту требуется полей: {{expected}}; в имени {{count}} поля (разделитель «{{delimiter}}»).",
+    "partCount_many": "По стандарту требуется полей: {{expected}}; в имени {{count}} полей (разделитель «{{delimiter}}»).",
+    "partCount_other": "По стандарту требуется полей: {{expected}}; в имени {{count}} поля (разделитель «{{delimiter}}»).",
+    "fieldProblem": "{{field}} — {{problem}}",
+    "noMatch": "Имя не соответствует стандарту.",
+    "tooLong": "Длина имени — {{length}} символов; допускается не более {{count}} (без учёта расширения).",
     "field": {
-      "missing": "",
-      "notAllowed": "",
-      "digits": "",
-      "minLength_one": "",
-      "minLength_other": "",
-      "maxLength_one": "",
-      "maxLength_other": "",
-      "notForParent": "",
+      "missing": "отсутствует",
+      "notAllowed": "значение «{{value}}» не входит в число допустимых",
+      "digits": "требуется число из {{digits}} цифр",
+      "minLength_one": "минимальная длина — {{count}} символ",
+      "minLength_few": "минимальная длина — {{count}} символа",
+      "minLength_many": "минимальная длина — {{count}} символов",
+      "minLength_other": "минимальная длина — {{count}} символа",
+      "maxLength_one": "максимальная длина — {{count}} символ",
+      "maxLength_few": "максимальная длина — {{count}} символа",
+      "maxLength_many": "максимальная длина — {{count}} символов",
+      "maxLength_other": "максимальная длина — {{count}} символа",
+      "notForParent": "значение «{{value}}» недопустимо для поля {{field}} со значением «{{parent}}»",
       "charset": {
-        "alphanumeric": "",
-        "alphabetic": "",
-        "numeric": ""
+        "alphanumeric": "только заглавные латинские буквы A–Z и цифры",
+        "alphabetic": "только заглавные латинские буквы A–Z",
+        "numeric": "только цифры"
       }
     },
     "standard": {
-      "nameEmpty": "",
-      "delimiter": "",
-      "noFields": "",
-      "noNameField": "",
-      "fieldNameEmpty": "",
-      "duplicateField": "",
-      "emptyList": "",
-      "codeHasDelimiter": "",
-      "codeDelimiterEdge": "",
-      "digits": "",
-      "digitRange": "",
-      "maxLength": "",
-      "dependsOn": "",
-      "parentCodes": "",
-      "charset": ""
+      "nameEmpty": "Название стандарта не заполнено.",
+      "delimiter": "Разделитель должен состоять из одного символа.",
+      "noFields": "Требуется хотя бы одно поле.",
+      "noNameField": "Имя должно содержать хотя бы одно поле.",
+      "fieldNameEmpty": "Название поля не заполнено.",
+      "duplicateField": "Поле «{{field}}» определено дважды.",
+      "emptyList": "Список значений поля «{{field}}» пуст.",
+      "codeHasDelimiter": "Код «{{code}}» в поле «{{field}}» содержит разделитель.",
+      "codeDelimiterEdge": "Код «{{code}}» в поле «{{field}}» не может начинаться или заканчиваться разделителем.",
+      "digits": "Количество цифр в поле «{{field}}» должно быть от 1 до 12.",
+      "digitRange": "Минимум и максимум цифр поля «{{field}}» должны быть в диапазоне от 1 до 12 (минимум ≤ максимум).",
+      "maxLength": "Максимальная длина имени должна быть целым числом не меньше 1.",
+      "dependsOn": "Поле «{{field}}» зависит от поля «{{parent}}»; это поле должно быть расположено раньше и иметь тип «список».",
+      "parentCodes": "Поле «{{field}}» ссылается на коды, отсутствующие в поле «{{parent}}»: {{codes}}.",
+      "charset": "Набор символов поля «{{field}}» неизвестен."
     }
   },
   "oauth": {
     "scopeHints": {
-      "bcf": "",
-      "documents": "",
-      "documentsRead": "",
-      "read": "",
-      "write": ""
+      "bcf": "С учётом ваших прав доступа может читать и записывать замечания, комментарии и точки обзора через API BCF.",
+      "documents": "Может загружать файлы и новые версии в выбранную вами папку через API OpenCDE Documents; может просматривать и скачивать выбранные вами документы.",
+      "documentsRead": "Может только просматривать и скачивать выбранные вами документы через API OpenCDE Documents; загружать файлы не может.",
+      "read": "С учётом ваших прав доступа может просматривать ваши проекты, папки, файлы и записи.",
+      "write": "С учётом ваших прав доступа может создавать и изменять записи, а также загружать файлы."
     },
     "clientTypeHints": {
-      "public": "",
-      "confidential": ""
+      "public": "Настольные и браузерные приложения. Без секрета; требуется PKCE (S256).",
+      "confidential": "Приложения, работающие на собственном сервере или способные хранить секрет. PKCE необязателен."
     }
   },
   "office": {
     "editors": {
-      "none": "",
-      "onlyoffice": "",
-      "collabora": ""
+      "none": "Отключено",
+      "onlyoffice": "ONLYOFFICE Docs",
+      "collabora": "Collabora Online"
     },
     "converters": {
-      "auto": "",
-      "none": "",
-      "onlyoffice": "",
-      "collabora": "",
-      "gotenberg": "",
-      "local": ""
+      "auto": "Автоматически",
+      "none": "Отключено",
+      "onlyoffice": "ONLYOFFICE (ConvertService)",
+      "collabora": "Collabora (convert-to)",
+      "gotenberg": "Gotenberg",
+      "local": "LibreOffice на сервере (soffice)"
     }
   },
   "paramChange": {
-    "lost_one": "",
-    "lost_other": ""
+    "lost_one": "Прежнее изменение параметра отсутствует в этой версии: {{title}} ({{count}} элемент)",
+    "lost_few": "Прежнее изменение параметра отсутствует в этой версии: {{title}} ({{count}} элемента)",
+    "lost_many": "Прежнее изменение параметра отсутствует в этой версии: {{title}} ({{count}} элементов)",
+    "lost_other": "Прежнее изменение параметра отсутствует в этой версии: {{title}} ({{count}} элемента)"
   },
   "privacy": {
-    "statement": ""
+    "statement": "Этот сервер самостоятельно не передаёт данные за пределы и не собирает данные об использовании продукта (телеметрию). Данные передаются внешнему поставщику ИИ только для проектов, которые администратор явно разрешил, и только пока это разрешение действует."
   },
   "register": {
-    "typeEmpty": "",
-    "typeUnknown": "",
-    "disciplineEmpty": "",
-    "disciplineUnknown": "",
-    "descriptionEmpty": ""
+    "typeEmpty": "Тип не указан.",
+    "typeUnknown": "Тип не распознан: «{{value}}».",
+    "disciplineEmpty": "Дисциплина не указана.",
+    "disciplineUnknown": "Дисциплина не распознана: «{{value}}».",
+    "descriptionEmpty": "Описание не заполнено."
   },
   "roles": {
     "packages": {
       "idare": {
-        "label": "",
-        "description": ""
+        "label": "Заказчик",
+        "description": "Видит всё, что находится в состояниях «Общий доступ» и «Опубликовано», и наносит пометки; управляет опубликованным содержимым через этапы согласования."
       },
       "musavir": {
-        "label": "",
-        "description": ""
+        "label": "Консультант",
+        "description": "Видит содержимое в состоянии «Общий доступ» и наносит на него пометки, согласовывает на этапах проверки; скачивает опубликованное содержимое и материалы из архива."
       },
       "tasarimci": {
-        "label": "",
-        "description": ""
+        "label": "Проектировщик",
+        "description": "Управляет собственной рабочей областью, передаёт материалы в общий доступ через проверку; скачивает опубликованное содержимое."
       },
       "yuklenici": {
-        "label": "",
-        "description": ""
+        "label": "Подрядчик",
+        "description": "Управляет собственной рабочей областью, передаёт материалы в общий доступ (создаёт RFI и технические согласования); скачивает опубликованное содержимое."
       }
     },
     "access": {
       "reason": {
-        "projectAdmin": "",
-        "systemAdmin": "",
-        "grant": ""
+        "projectAdmin": "управляет всеми папками как администратор проекта",
+        "systemAdmin": "управляет всеми папками как системный администратор",
+        "grant": "{{who}}{{where}} — {{level}}"
       },
       "via": {
-        "user": "",
-        "namedCompany": "",
-        "company": "",
-        "namedRole": "",
-        "role": ""
+        "user": "личное право доступа",
+        "namedCompany": "через компанию «{{name}}»",
+        "company": "через свою компанию",
+        "namedRole": "через роль «{{name}}»",
+        "role": "через роль"
       },
-      "inheritedFrom": "",
-      "inherited": "",
-      "noAccess": "",
+      "inheritedFrom": " (унаследовано от папки «{{folder}}»)",
+      "inherited": " (унаследовано от родительской папки)",
+      "noAccess": "{{name}} не может видеть эту папку: нет личного права доступа, права компании или права роли.",
       "head": {
-        "fileUploadOnly": "",
-        "uploadOnly": "",
-        "canSee": ""
+        "fileUploadOnly": "{{name}} не может видеть этот файл: может только загружать файлы и видит только загруженные им файлы",
+        "uploadOnly": "{{name}} может только загружать файлы и видит только загруженные им файлы",
+        "canSee": "{{name}} видит ({{level}})"
       },
-      "sentence": "",
-      "sentenceWithLower_one": "",
-      "sentenceWithLower_other": ""
+      "sentence": "{{head}} — {{reasons}}.",
+      "sentenceWithLower_one": "{{head}} — {{reasons}}; кроме того, есть ещё {{count}} право доступа более низкого уровня.",
+      "sentenceWithLower_few": "{{head}} — {{reasons}}; кроме того, есть ещё {{count}} права доступа более низкого уровня.",
+      "sentenceWithLower_many": "{{head}} — {{reasons}}; кроме того, есть ещё {{count}} прав доступа более низкого уровня.",
+      "sentenceWithLower_other": "{{head}} — {{reasons}}; кроме того, есть ещё {{count}} права доступа более низкого уровня."
     }
   },
   "sim": {
     "rule": {
-      "storeys": "",
-      "classes": "",
-      "nameContains": "",
-      "equalsCostCode": "",
-      "equalsActivityWbs": "",
-      "equalsActivityCode": "",
-      "propertyContains": "",
-      "propertyEquals": "",
-      "propertyExists": "",
-      "allElements": ""
+      "storeys": "Этаж: {{value}}",
+      "classes": "Класс: {{value}}",
+      "nameContains": "Название содержит «{{value}}»",
+      "equalsCostCode": "{{key}} = код позиции",
+      "equalsActivityWbs": "{{key}} = WBS работы",
+      "equalsActivityCode": "{{key}} = код работы",
+      "propertyContains": "{{key}} содержит «{{value}}»",
+      "propertyEquals": "{{key}} = «{{value}}»",
+      "propertyExists": "{{key}} существует",
+      "allElements": "Все элементы"
     }
   },
   "template": {
-    "unknownDimension": "",
-    "tooManyFolders": "",
-    "skeletonTooDeep": "",
-    "dimensionNotDefined": "",
-    "badOnDemand": "",
-    "duplicateSubfolder": "",
-    "duplicateTopFolder": "",
-    "nameEmpty": "",
-    "slotKeyEmpty": "",
-    "slotKeyStar": "",
-    "duplicateSlot": "",
-    "duplicateStandard": "",
-    "duplicateAttribute": "",
-    "grantSlotUnknown": "",
-    "standardUnknown": "",
-    "attributeUnknown": "",
-    "projectRoot": "",
-    "folderNameEmpty": "",
-    "folderNameSpaces": "",
-    "folderNameTooLong": "",
-    "folderNameForbidden": "",
-    "duplicateWorkflow": "",
-    "workflowNoSteps": "",
-    "stepNoAssignee": "",
-    "stepSlotUnknown": "",
-    "copyTargetInvalid": "",
-    "cdeWorkflowUnknown": "",
-    "cdeDuplicateTransition": "",
-    "partSlotUnknown": "",
-    "duplicateTaskTeam": "",
-    "duplicateMilestone": "",
-    "duplicateProjectRole": "",
-    "stepProjectRoleUnknown": "",
-    "partWorkflowUnknown": "",
-    "rfiDefaultTypeUnknown": "",
-    "duplicateMeeting": "",
-    "duplicateForm": ""
+    "unknownDimension": "В шаблоне нет параметра структуры с именем «{{name}}».",
+    "tooManyFolders": "Шаблон создаёт более {{max}} папок.",
+    "skeletonTooDeep": "{{where}}: глубина структуры папок превышает {{max}} уровней (возможно, параметры структуры подставляются друг в друга).",
+    "dimensionNotDefined": "{{where}}: параметр структуры с именем «{{name}}» не определён.",
+    "badOnDemand": "{{path}}: значение onDemand «{{onDemand}}» не является ни «leaves» / «none», ни именем параметра структуры.",
+    "duplicateSubfolder": "{{path}}: вложенная папка «{{name}}» указана дважды.",
+    "duplicateTopFolder": "Папка верхнего уровня «{{name}}» указана дважды.",
+    "nameEmpty": "Название шаблона не заполнено.",
+    "slotKeyEmpty": "Ключ стороны (слота) не заполнен.",
+    "slotKeyStar": "Символ «*» нельзя использовать как ключ стороны (слота): он означает все стороны.",
+    "duplicateSlot": "Сторона (слот) «{{key}}» указана дважды.",
+    "duplicateStandard": "Стандарт именования «{{name}}» указан дважды.",
+    "duplicateAttribute": "Атрибут «{{name}}» указан дважды.",
+    "grantSlotUnknown": "{{where}}: сторона (слот) «{{slot}}» в правах доступа не определена.",
+    "standardUnknown": "{{where}}: стандарт именования «{{name}}» не определён.",
+    "attributeUnknown": "{{where}}: атрибут «{{name}}» не определён.",
+    "projectRoot": "Корень проекта",
+    "folderNameEmpty": "{{path}}: название папки не заполнено.",
+    "folderNameSpaces": "{{path}}: название папки не может начинаться или заканчиваться пробелом.",
+    "folderNameTooLong": "{{path}}: название папки длиннее {{max}} символов.",
+    "folderNameForbidden": "{{path}}: название папки не может содержать символы \\ / : * ? \" < > |.",
+    "duplicateWorkflow": "Рабочий процесс «{{name}}» указан дважды.",
+    "workflowNoSteps": "«{{name}}»: требуется хотя бы один шаг.",
+    "stepNoAssignee": "«{{name}}», шаг {{step}}: требуется хотя бы один исполнитель.",
+    "stepSlotUnknown": "«{{name}}», шаг {{step}}: сторона (слот) «{{slot}}» не определена.",
+    "copyTargetInvalid": "«{{name}}»: недопустимый путь к целевой папке для копирования («{{folder}}»).",
+    "cdeWorkflowUnknown": "Переход СОД {{transition}}: в шаблоне нет рабочего процесса с именем «{{name}}».",
+    "cdeDuplicateTransition": "Переход СОД {{transition}} указан более одного раза.",
+    "partSlotUnknown": "{{where}}: «{{slot}}» не является ни стороной (слотом), ни ролью проекта в шаблоне.",
+    "duplicateTaskTeam": "cde.taskTeams: сторона (слот) «{{slot}}» указана более одного раза.",
+    "duplicateMilestone": "deliveryPlan.milestones: веха «{{name}}» указана более одного раза.",
+    "duplicateProjectRole": "Роль проекта «{{key}}» указана дважды.",
+    "stepProjectRoleUnknown": "«{{name}}», шаг {{step}}: роль проекта «{{role}}» не определена в списке ролей.",
+    "partWorkflowUnknown": "{{where}}: в шаблоне нет рабочего процесса с именем «{{name}}».",
+    "rfiDefaultTypeUnknown": "rfi.defaultType: «{{code}}» не является одним из типов RFI.",
+    "duplicateMeeting": "Шаблон совещания «{{name}}» указан дважды.",
+    "duplicateForm": "Шаблон формы «{{key}}» указан дважды."
   },
   "viewers": {
     "kinds": {
-      "pdf": "",
-      "ifc": "",
-      "document": "",
-      "slides": "",
-      "sheet": "",
-      "cad": "",
-      "image": "",
-      "text": "",
-      "markdown": "",
-      "video": "",
-      "audio": "",
-      "email": "",
-      "none": ""
+      "pdf": "PDF",
+      "ifc": "Модель IFC",
+      "document": "Документ",
+      "slides": "Презентация",
+      "sheet": "Электронная таблица",
+      "cad": "Чертёж",
+      "image": "Изображение",
+      "text": "Текст",
+      "markdown": "Markdown",
+      "video": "Видео",
+      "audio": "Аудио",
+      "email": "Письмо эл. почты",
+      "none": "Без предварительного просмотра"
     }
   },
   "workFields": {
-    "unknown": "",
-    "required": "",
-    "number": "",
-    "boolean": "",
-    "date": "",
-    "list": "",
-    "text": "",
-    "tooLong": "",
+    "unknown": "Неизвестное поле: {{key}}",
+    "required": "Поле «{{label}}» обязательно для заполнения.",
+    "number": "Поле «{{label}}» должно быть числом.",
+    "boolean": "Поле «{{label}}» должно иметь значение «Да» или «Нет».",
+    "date": "Поле «{{label}}» должно содержать дату в формате ГГГГ-ММ-ДД.",
+    "list": "Поле «{{label}}» должно содержать значение из списка.",
+    "text": "Поле «{{label}}» должно содержать текст.",
+    "tooLong": "Значение поля «{{label}}» слишком длинное.",
     "def": {
-      "key": "",
-      "duplicateKey": "",
-      "labelEmpty": "",
-      "noOptions": ""
+      "key": "Поле {{n}}: ключ может содержать только строчные латинские буквы, цифры, дефис (-) или подчёркивание (_).",
+      "duplicateKey": "Поле {{n}}: ключ «{{key}}» используется дважды.",
+      "labelEmpty": "Поле {{n}}: название не может быть пустым.",
+      "noOptions": "Поле {{n}}: нужны варианты списка."
     }
   },
   "workNumbering": {
-    "empty": "",
-    "counter": "",
-    "unknownToken": "",
+    "empty": "Схема нумерации не может быть пустой.",
+    "counter": "Схема должна содержать ровно одно поле порядкового номера, например {0000}.",
+    "unknownToken": "Неизвестное поле: {{token}}",
     "tokens": {
-      "project": "",
-      "type": "",
-      "sender": "",
-      "recipient": "",
-      "year": "",
-      "year2": "",
-      "month": "",
-      "sequence": "",
-      "fields": "",
-      "subject": ""
+      "project": "код проекта",
+      "type": "ключ вида работ",
+      "sender": "код компании-отправителя (код проекта, если компания отсутствует)",
+      "recipient": "код компании первого получателя",
+      "year": "год",
+      "year2": "последние две цифры года",
+      "month": "месяц",
+      "sequence": "порядковый номер (количество нулей = количество знаков)",
+      "fields": "поля типа (название или ключ); значение списка «M — Механика» → M",
+      "subject": "заголовок (не участвует в нумерации счётчика)"
     }
   },
   "cde": {
     "teams": {
       "access": {
-        "closed": "",
-        "closedNamed": "",
-        "noAccess": ""
+        "closed": "закрыто для пользователей вне группы по задаче, которой принадлежит папка (статус «В работе»)",
+        "closedNamed": "статус «В работе» группы по задаче «{{team}}»: закрыто для пользователей вне этой группы",
+        "noAccess": "{{name}} не может видеть эту папку: {{reason}}."
       }
     }
   },
   "setup": {
-    "tooManyParties": "",
-    "partyKeyInvalid": "",
-    "partyKeyTaken": "",
-    "partyLabelEmpty": "",
-    "oneLead": "",
-    "tooManyFolderEdits": "",
-    "folderNotFound": "",
-    "folderHasState": "",
-    "folderReferenced": "",
-    "folderNameInvalid": "",
-    "folderExists": "",
-    "namingFieldNotFound": "",
-    "namingFieldNotList": "",
-    "namingValuesEmpty": "",
-    "namingValueDuplicate": "",
-    "stepNotFound": "",
-    "stepNoAssignee": "",
-    "stepDays": "",
-    "transitionNotFound": "",
-    "transitionNotReview": "",
-    "dateInvalid": "",
-    "endBeforeStart": "",
-    "csbProjectCodeInvalid": "",
-    "tooLong": "",
-    "tooManyPeople": "",
-    "emailInvalid": "",
-    "emailDuplicate": "",
-    "personSlotUnknown": "",
-    "personRoleUnknown": "",
-    "codeTaken": "",
-    "noAccount": "",
-    "groupAddress": ""
+    "tooManyParties": "Можно добавить не более {{max}} сторон.",
+    "partyKeyInvalid": "Ключ стороны «{{key}}» недопустим (допустимы только строчные латинские буквы, цифры, - и _).",
+    "partyKeyTaken": "Ключ стороны «{{key}}» уже используется в шаблоне.",
+    "partyLabelEmpty": "У стороны «{{key}}» не указано название.",
+    "oneLead": "Только одна группа по задаче может быть ведущей назначенной стороной.",
+    "tooManyFolderEdits": "Можно добавить или исключить не более {{max}} папок.",
+    "folderNotFound": "Папки «{{path}}» нет в шаблоне.",
+    "folderHasState": "Папка «{{path}}» имеет статус ISO 19650 или содержит создаваемые автоматически папки, поэтому её нельзя исключить.",
+    "folderReferenced": "Папка «{{path}}» используется шаблоном (архив, целевая папка копирования при проверке или протоколы совещаний), поэтому её нельзя исключить.",
+    "folderNameInvalid": "Недопустимое название папки «{{name}}»: оно не должно быть пустым, начинаться или заканчиваться пробелом, быть длиннее 200 символов или содержать символы \\ / : * ? \" < > |.",
+    "folderExists": "Папка «{{path}}» уже существует.",
+    "namingFieldNotFound": "В стандарте именования «{{standard}}» нет поля «{{field}}».",
+    "namingFieldNotList": "Поле «{{field}}» не является списком; здесь можно изменять только коды списков.",
+    "namingValuesEmpty": "Для поля «{{field}}» нужен хотя бы один код; коды не могут быть пустыми.",
+    "namingValueDuplicate": "Поле «{{field}}»: код «{{code}}» указан дважды.",
+    "stepNotFound": "В рабочем процессе «{{workflow}}» нет шага {{step}}.",
+    "stepNoAssignee": "«{{workflow}}», шаг «{{step}}»: выберите хотя бы одного согласующего.",
+    "stepDays": "«{{workflow}}», шаг «{{step}}»: длительность должна быть от 0 до 365 дней.",
+    "transitionNotFound": "В таблице переходов шаблона нет строки {{transition}}.",
+    "transitionNotReview": "Переход {{transition}} не выполняется через проверку; рабочий процесс назначается только для переходов с проверкой.",
+    "dateInvalid": "«{{value}}» не является датой в формате ГГГГ-ММ-ДД.",
+    "endBeforeStart": "Дата окончания раньше даты начала.",
+    "csbProjectCodeInvalid": "Код проекта ÇŞB (EK-1) должен состоять из шести заглавных букв или цифр (например, 270001): «{{value}}».",
+    "tooLong": "{{field}} длиннее {{max}} символов.",
+    "tooManyPeople": "При создании проекта можно добавить не более {{max}} человек.",
+    "emailInvalid": "«{{email}}» не является адресом эл. почты.",
+    "emailDuplicate": "Адрес {{email}} указан дважды.",
+    "personSlotUnknown": "{{email}}: стороны «{{slot}}» нет в шаблоне.",
+    "personRoleUnknown": "{{email}}: роли проекта «{{role}}» нет в шаблоне.",
+    "codeTaken": "Код проекта {{code}} уже используется другим проектом.",
+    "noAccount": "Для {{email}} нет учётной записи SiteKeep, и приглашение не отправлено; пригласите пользователя на шаге добавления людей или создайте его в разделе «Администрирование» → «Пользователи».",
+    "groupAddress": "Адрес {{email}} похож на общий почтовый ящик и не добавлен; добавьте людей, которые с ним работают."
   },
   "peopleImport": {
-    "empty": "",
-    "noEmailColumn": "",
-    "noRows": "",
-    "tooManyRows": "",
-    "emailMissing": "",
-    "partyUnknown": "",
-    "teamUnknown": "",
-    "teamOtherParty": "",
-    "roleUnknown": "",
-    "roleOtherParty": ""
+    "empty": "Файл пуст.",
+    "noEmailColumn": "В первой строке должен быть столбец адресов эл. почты (E-mail, Name, Company, Role, Task team).",
+    "noRows": "В файле есть заголовок, но нет строк с людьми.",
+    "tooManyRows": "Можно импортировать не более {{max}} человек; остальная часть файла не учитывается.",
+    "emailMissing": "Не указан адрес эл. почты.",
+    "partyUnknown": "Компания или сторона «{{value}}» не является стороной проекта.",
+    "teamUnknown": "Группа по задаче «{{value}}» не относится к этому проекту.",
+    "teamOtherParty": "Группа по задаче «{{team}}» не принадлежит стороне «{{party}}».",
+    "roleUnknown": "Роли проекта «{{value}}» нет в шаблоне.",
+    "roleOtherParty": "Роль проекта «{{role}}» принадлежит другой стороне."
   }
 }

@@ -1,725 +1,725 @@
 {
   "accessVia": {
-    "user": "",
-    "company": "",
-    "role": "",
-    "project_admin": "",
-    "system_admin": "",
-    "task_team_wip": ""
+    "user": "Личное право доступа",
+    "company": "Право доступа компании",
+    "role": "Право доступа роли",
+    "project_admin": "Администратор проекта",
+    "system_admin": "Системный администратор",
+    "task_team_wip": "Рабочая область группы по задаче"
   },
   "antetField": {
-    "projectNo": "",
-    "projectName": "",
-    "drawingNo": "",
-    "docNo": "",
-    "sheetNo": "",
-    "title": "",
-    "revision": "",
-    "date": "",
-    "scale": "",
-    "drawnBy": "",
-    "checkedBy": "",
-    "approvedBy": "",
-    "discipline": "",
-    "status": "",
-    "company": ""
+    "projectNo": "Номер проекта",
+    "projectName": "Название проекта",
+    "drawingNo": "Номер чертежа",
+    "docNo": "Номер документа",
+    "sheetNo": "Номер листа",
+    "title": "Название листа",
+    "revision": "Редакция",
+    "date": "Дата",
+    "scale": "Масштаб",
+    "drawnBy": "Разработал",
+    "checkedBy": "Проверил",
+    "approvedBy": "Утвердил",
+    "discipline": "Дисциплина",
+    "status": "Статус",
+    "company": "Компания"
   },
   "approvalStatus": {
-    "approved": "",
-    "approved_with_comments": "",
-    "reviewed": "",
-    "revise_resubmit": "",
-    "rejected": "",
-    "in_review": ""
+    "approved": "Согласовано",
+    "approved_with_comments": "Согласовано с замечаниями",
+    "reviewed": "Проверено",
+    "revise_resubmit": "Доработать и представить повторно",
+    "rejected": "Отклонено",
+    "in_review": "На проверке"
   },
   "attributeType": {
-    "text": "",
-    "list": "",
-    "date": "",
-    "number": ""
+    "text": "Текст",
+    "list": "Выпадающий список",
+    "date": "Дата",
+    "number": "Число"
   },
   "bcfImportState": {
-    "new": "",
-    "update": "",
-    "unchanged": "",
-    "conflict": ""
+    "new": "Новый",
+    "update": "Будет обновлено",
+    "unchanged": "Без изменений",
+    "conflict": "Конфликт"
   },
   "clashGroupBy": {
-    "elementA": "",
-    "storey": "",
-    "classPair": "",
-    "system": ""
+    "elementA": "По элементу A",
+    "storey": "По этажу",
+    "classPair": "По паре классов",
+    "system": "По системе"
   },
   "deliveryStatus": {
-    "pending": "",
-    "sent": "",
-    "delivered": "",
-    "failed": ""
+    "pending": "Подготовка",
+    "sent": "Отправлено",
+    "delivered": "Доставлено",
+    "failed": "Не доставлено"
   },
   "diffRegion": {
-    "added": "",
-    "removed": "",
-    "changed": ""
+    "added": "Добавлено",
+    "removed": "Удалено",
+    "changed": "Изменено"
   },
   "folderState": {
-    "wip": "",
-    "shared": "",
-    "published": "",
-    "archived": ""
+    "wip": "В работе",
+    "shared": "Общий доступ",
+    "published": "Опубликовано",
+    "archived": "Архив"
   },
   "formItemType": {
-    "yes_no": "",
-    "text": "",
-    "number": "",
-    "km": "",
-    "date": "",
-    "choice": "",
-    "multi_choice": "",
-    "signature": "",
-    "photo": "",
-    "location": "",
-    "file": "",
-    "table": "",
-    "score": ""
+    "yes_no": "Да / Нет / Не применимо",
+    "text": "Текст",
+    "number": "Число (с единицей измерения)",
+    "km": "Км (пикетаж)",
+    "date": "Дата",
+    "choice": "Одиночный выбор",
+    "multi_choice": "Множественный выбор",
+    "signature": "Подпись",
+    "photo": "Фото",
+    "location": "Локация",
+    "file": "Ссылка на файл",
+    "table": "Таблица (повторяющиеся строки)",
+    "score": "Балл (рассчитывается)"
   },
   "formStatus": {
-    "draft": "",
-    "submitted": "",
-    "in_review": "",
-    "closed": ""
+    "draft": "Черновик",
+    "submitted": "Отправлено",
+    "in_review": "На проверке",
+    "closed": "Закрыто"
   },
   "formTemplateOrigin": {
-    "pdf": "",
-    "library": "",
-    "manual": ""
+    "pdf": "Форма PDF",
+    "library": "Шаблон из библиотеки",
+    "manual": "Создано вручную"
   },
   "ifcClass": {
-    "IfcWall": "",
-    "IfcWallStandardCase": "",
-    "IfcWallElementedCase": "",
-    "IfcCurtainWall": "",
-    "IfcDoor": "",
-    "IfcDoorStandardCase": "",
-    "IfcWindow": "",
-    "IfcWindowStandardCase": "",
-    "IfcSlab": "",
-    "IfcSlabStandardCase": "",
-    "IfcRoof": "",
-    "IfcColumn": "",
-    "IfcColumnStandardCase": "",
-    "IfcBeam": "",
-    "IfcBeamStandardCase": "",
-    "IfcMember": "",
-    "IfcPlate": "",
-    "IfcStair": "",
-    "IfcStairFlight": "",
-    "IfcRamp": "",
-    "IfcRampFlight": "",
-    "IfcRailing": "",
-    "IfcCovering": "",
-    "IfcFooting": "",
-    "IfcPile": "",
-    "IfcFurnishingElement": "",
-    "IfcFurniture": "",
-    "IfcBuildingElementProxy": "",
-    "IfcPipeSegment": "",
-    "IfcPipeFitting": "",
-    "IfcDuctSegment": "",
-    "IfcDuctFitting": "",
-    "IfcFlowSegment": "",
-    "IfcFlowFitting": "",
-    "IfcFlowTerminal": "",
-    "IfcAirTerminal": "",
-    "IfcSanitaryTerminal": "",
-    "IfcLightFixture": "",
-    "IfcCableCarrierSegment": "",
-    "IfcValve": "",
-    "IfcPump": "",
-    "IfcTransportElement": "",
-    "IfcSpace": "",
-    "IfcOpeningElement": ""
+    "IfcWall": "Стена",
+    "IfcWallStandardCase": "Стена",
+    "IfcWallElementedCase": "Стена",
+    "IfcCurtainWall": "Навесная стена",
+    "IfcDoor": "Дверь",
+    "IfcDoorStandardCase": "Дверь",
+    "IfcWindow": "Окно",
+    "IfcWindowStandardCase": "Окно",
+    "IfcSlab": "Плита",
+    "IfcSlabStandardCase": "Плита",
+    "IfcRoof": "Кровля",
+    "IfcColumn": "Колонна",
+    "IfcColumnStandardCase": "Колонна",
+    "IfcBeam": "Балка",
+    "IfcBeamStandardCase": "Балка",
+    "IfcMember": "Элемент каркаса",
+    "IfcPlate": "Пластина",
+    "IfcStair": "Лестница",
+    "IfcStairFlight": "Лестничный марш",
+    "IfcRamp": "Пандус",
+    "IfcRampFlight": "Марш пандуса",
+    "IfcRailing": "Ограждение",
+    "IfcCovering": "Покрытие",
+    "IfcFooting": "Фундамент",
+    "IfcPile": "Свая",
+    "IfcFurnishingElement": "Мебель",
+    "IfcFurniture": "Мебель",
+    "IfcBuildingElementProxy": "Обобщённый элемент",
+    "IfcPipeSegment": "Труба",
+    "IfcPipeFitting": "Соединительная деталь трубы",
+    "IfcDuctSegment": "Воздуховод",
+    "IfcDuctFitting": "Соединительная деталь воздуховода",
+    "IfcFlowSegment": "Труба / воздуховод",
+    "IfcFlowFitting": "Соединительная деталь",
+    "IfcFlowTerminal": "Оконечное устройство",
+    "IfcAirTerminal": "Воздухораспределитель",
+    "IfcSanitaryTerminal": "Санитарно-технический прибор",
+    "IfcLightFixture": "Светильник",
+    "IfcCableCarrierSegment": "Кабельный лоток",
+    "IfcValve": "Клапан",
+    "IfcPump": "Насос",
+    "IfcTransportElement": "Транспортный элемент",
+    "IfcSpace": "Помещение",
+    "IfcOpeningElement": "Проём"
   },
   "issuePriority": {
-    "low": "",
-    "normal": "",
-    "high": "",
-    "critical": ""
+    "low": "Низкий",
+    "normal": "Обычный",
+    "high": "Высокий",
+    "critical": "Критический"
   },
   "issueStatus": {
-    "open": "",
-    "in_progress": "",
-    "in_review": "",
-    "closed": ""
+    "open": "Открыто",
+    "in_progress": "В работе",
+    "in_review": "На проверке",
+    "closed": "Закрыто"
   },
   "letterLayout": {
-    "columns": "",
-    "stacked": ""
+    "columns": "Рядом (в две колонки)",
+    "stacked": "Друг под другом"
   },
   "level": {
-    "none": "",
-    "view": "",
-    "view_download": "",
-    "view_download_markup": "",
-    "upload_only": "",
-    "edit": "",
-    "manage": ""
+    "none": "Нет доступа",
+    "view": "Просмотр",
+    "view_download": "Просмотр и скачивание",
+    "view_download_markup": "Просмотр, скачивание и пометки",
+    "upload_only": "Только загрузка",
+    "edit": "Редактирование",
+    "manage": "Управление"
   },
   "locationLinkKind": {
-    "issue": "",
-    "form": "",
-    "file": ""
+    "issue": "Замечание",
+    "form": "Форма",
+    "file": "Файл"
   },
   "modelAgg": {
-    "count": "",
-    "sum": "",
-    "avg": "",
-    "min": "",
-    "max": ""
+    "count": "Количество",
+    "sum": "Сумма",
+    "avg": "Среднее",
+    "min": "Минимум",
+    "max": "Максимум"
   },
   "modelChange": {
-    "added": "",
-    "changed": "",
-    "removed": ""
+    "added": "Добавлено",
+    "changed": "Изменено",
+    "removed": "Удалено"
   },
   "modelOp": {
-    "=": "",
-    "!=": "",
-    "contains": "",
-    ">": "",
-    "<": "",
-    ">=": "",
-    "<=": "",
-    "exists": "",
-    "missing": ""
+    "=": "=",
+    "!=": "≠",
+    "contains": "содержит",
+    ">": ">",
+    "<": "<",
+    ">=": "≥",
+    "<=": "≤",
+    "exists": "существует",
+    "missing": "отсутствует"
   },
   "newRecordKind": {
-    "gelen-yazi": "",
-    "giden-yazi": "",
-    "rfi": "",
-    "submittal": "",
-    "meeting": "",
-    "action": "",
-    "transmittal": "",
-    "issue": "",
-    "form": "",
-    "review": "",
-    "param-change": "",
-    "upload": ""
+    "gelen-yazi": "Входящее письмо",
+    "giden-yazi": "Исходящее письмо",
+    "rfi": "RFI",
+    "submittal": "Техническое согласование",
+    "meeting": "Совещание",
+    "action": "Поручение",
+    "transmittal": "Сопроводительное письмо",
+    "issue": "Замечание",
+    "form": "Форма",
+    "review": "Начать проверку",
+    "param-change": "Изменение параметра",
+    "upload": "Загрузить документ"
   },
   "oauthClientType": {
-    "public": "",
-    "confidential": ""
+    "public": "Публичный клиент",
+    "confidential": "Конфиденциальный клиент"
   },
   "oauthScope": {
-    "bcf": "",
-    "documents": "",
-    "documents:read": "",
-    "read": "",
-    "write": ""
+    "bcf": "Замечания BCF",
+    "documents": "Документы OpenCDE",
+    "documents:read": "Документы OpenCDE (чтение)",
+    "read": "Чтение",
+    "write": "Запись"
   },
   "outcomeKind": {
-    "approved": "",
-    "approved_with_comments": "",
-    "info": "",
-    "revise": "",
-    "rejected": ""
+    "approved": "Согласование",
+    "approved_with_comments": "Условное согласование / согласование с замечаниями",
+    "info": "Информация (проверено)",
+    "revise": "Доработка (возвращено)",
+    "rejected": "Отклонение"
   },
   "outcome": {
-    "approved": "",
-    "approved_with_comments": "",
-    "reviewed": "",
-    "revise_resubmit": "",
-    "rejected": ""
+    "approved": "Согласовано",
+    "approved_with_comments": "Согласовано с замечаниями",
+    "reviewed": "Проверено",
+    "revise_resubmit": "Доработать и представить повторно",
+    "rejected": "Отклонено"
   },
   "paramChangeOwnership": {
-    "revit": "",
-    "cde_only": ""
+    "revit": "Также применяется в Revit",
+    "cde_only": "Только в СОД"
   },
   "paramChangeSource": {
-    "selection": "",
-    "query": "",
-    "ai": ""
+    "selection": "Из выделенного",
+    "query": "Из запроса",
+    "ai": "Из предложения"
   },
   "paramChangeStatus": {
-    "draft": "",
-    "pending": "",
-    "approved": "",
-    "applying": "",
-    "applied": "",
-    "rejected": "",
-    "cancelled": "",
-    "authoring": "",
-    "values_lost": ""
+    "draft": "Черновик",
+    "pending": "Ожидает согласования",
+    "approved": "Согласовано",
+    "applying": "Применяется",
+    "applied": "Применено",
+    "rejected": "Отклонено",
+    "cancelled": "Отменено",
+    "authoring": "К применению в Revit",
+    "values_lost": "Значения потеряны"
   },
   "paramItemResult": {
-    "pending": "",
-    "ok": "",
-    "failed": "",
-    "lost": "",
-    "skipped": ""
+    "pending": "Ожидает",
+    "ok": "Успешно",
+    "failed": "Ошибка",
+    "lost": "Потеряно",
+    "skipped": "Пропущено"
   },
   "paramItemSource": {
-    "instance": "",
-    "type": "",
-    "missing": ""
+    "instance": "Экземпляр",
+    "type": "Тип",
+    "missing": "Нужно добавить"
   },
   "paramTypeMode": {
-    "instance": "",
-    "type": ""
+    "instance": "Записать в экземпляр",
+    "type": "Изменить в типе"
   },
   "paramValueType": {
-    "text": "",
-    "number": "",
-    "boolean": "",
-    "enum": ""
+    "text": "Текст",
+    "number": "Число",
+    "boolean": "Да / Нет",
+    "enum": "Вариант"
   },
   "party": {
-    "client": "",
-    "consultant": "",
-    "contractor": "",
-    "designer": "",
-    "subcontractor": "",
-    "other": ""
+    "client": "Заказчик",
+    "consultant": "Консультант",
+    "contractor": "Подрядчик",
+    "designer": "Проектировщик",
+    "subcontractor": "Субподрядчик / Поставщик",
+    "other": "Другая сторона"
   },
   "pdfDetection": {
-    "acroform": "",
-    "text": "",
-    "scanned": ""
+    "acroform": "Заполняемая форма PDF (AcroForm)",
+    "text": "PDF с текстовым слоем",
+    "scanned": "Отсканированный PDF"
   },
   "projectModule": {
-    "correspondence": "",
-    "rfi": "",
-    "submittals": "",
-    "meetings": "",
-    "transmittals": "",
-    "issues": "",
-    "reviews": "",
-    "forms": "",
-    "coordination": "",
-    "schedule": "",
-    "spec": "",
-    "reports": ""
+    "correspondence": "Переписка",
+    "rfi": "RFI",
+    "submittals": "Технические согласования",
+    "meetings": "Совещания и поручения",
+    "transmittals": "Сопроводительные письма",
+    "issues": "Замечания",
+    "reviews": "Проверки",
+    "forms": "Формы",
+    "coordination": "Координация",
+    "schedule": "График работ",
+    "spec": "Анализ спецификации",
+    "reports": "Отчёты"
   },
   "reportModule": {
-    "documents": "",
-    "issues": "",
-    "works": "",
-    "correspondence": "",
-    "rfi": "",
-    "submittals": "",
-    "meetings": "",
-    "transmittals": "",
-    "reviews": "",
-    "forms": "",
-    "locations": "",
-    "schedule": "",
-    "coordination": "",
-    "doccompare": "",
-    "spec": "",
-    "models": "",
-    "project": ""
+    "documents": "Документы",
+    "issues": "Замечания",
+    "works": "Все работы",
+    "correspondence": "Переписка",
+    "rfi": "RFI",
+    "submittals": "Технические согласования",
+    "meetings": "Совещания и поручения",
+    "transmittals": "Сопроводительные письма",
+    "reviews": "Проверки",
+    "forms": "Формы",
+    "locations": "Локации",
+    "schedule": "График работ",
+    "coordination": "Коллизии",
+    "doccompare": "Сравнение документов",
+    "spec": "Анализ спецификации",
+    "models": "Модели",
+    "project": "Проект и журнал аудита"
   },
   "reportSharing": {
-    "private": "",
-    "project": "",
-    "company": "",
-    "admins": ""
+    "private": "Только я",
+    "project": "Все участники проекта",
+    "company": "Моя компания",
+    "admins": "Администраторы проекта"
   },
   "reportValue": {
     "status": {
-      "open": "",
-      "in_progress": "",
-      "in_review": "",
-      "closed": ""
+      "open": "Открыто",
+      "in_progress": "В работе",
+      "in_review": "На проверке",
+      "closed": "Закрыто"
     },
     "priority": {
-      "low": "",
-      "normal": "",
-      "high": "",
-      "critical": ""
+      "low": "Низкий",
+      "normal": "Обычный",
+      "high": "Высокий",
+      "critical": "Критический"
     },
     "derivativeStatus": {
-      "none": "",
-      "pending": "",
-      "processing": "",
-      "ready": "",
-      "failed": ""
+      "none": "Нет",
+      "pending": "Ожидает",
+      "processing": "Обрабатывается",
+      "ready": "Готово",
+      "failed": "Ошибка"
     },
     "folderState": {
-      "wip": "",
-      "shared": "",
-      "published": "",
-      "archived": ""
+      "wip": "В работе",
+      "shared": "Общий доступ",
+      "published": "Опубликовано",
+      "archived": "Архив"
     },
     "markupStatus": {
-      "draft": "",
-      "published": ""
+      "draft": "Черновик",
+      "published": "Опубликовано"
     }
   },
   "reviewParty": {
-    "designer": "",
-    "contractor": "",
-    "consultant": "",
-    "client": "",
-    "other": ""
+    "designer": "Проектировщик",
+    "contractor": "Подрядчик",
+    "consultant": "Консультант",
+    "client": "Заказчик",
+    "other": "Другая сторона"
   },
   "rolePackageAction": {
-    "create": "",
-    "upgrade": "",
-    "unchanged": "",
-    "kept_higher": "",
-    "covered_by_inherited": "",
-    "rejected_lower_than_inherited": "",
-    "no_grant": ""
+    "create": "Будет создано новое право доступа",
+    "upgrade": "Текущее право доступа будет повышено",
+    "unchanged": "Такое же право доступа уже существует",
+    "kept_higher": "Сохраняется более широкое право доступа",
+    "covered_by_inherited": "Уже наследуется от родительской папки",
+    "rejected_lower_than_inherited": "Не может быть ниже права доступа родительской папки",
+    "no_grant": "Право доступа не предоставляется"
   },
   "ruleTarget": {
-    "code": "",
-    "wbs": ""
+    "code": "Код работы",
+    "wbs": "Структура работ (WBS)"
   },
   "scheduleSource": {
-    "mspdi": "",
-    "xer": "",
-    "csv": "",
-    "xlsx": ""
+    "mspdi": "MS Project XML",
+    "xer": "Primavera P6 XER",
+    "csv": "CSV",
+    "xlsx": "Excel"
   },
   "simMode": {
-    "planned": "",
-    "actual": ""
+    "planned": "Плановый",
+    "actual": "Фактический"
   },
   "stageRevise": {
-    "stop": "",
-    "continue": ""
+    "stop": "Файл с решением «Доработать и представить повторно» или «Отклонено» останавливает цепочку и возвращается к инициатору рабочего процесса",
+    "continue": "Файл переходит к следующему этапу, даже если принято решение «Доработать и представить повторно» или «Отклонено»"
   },
   "stepRule": {
-    "any": "",
-    "all": ""
+    "any": "Достаточно одного ответа",
+    "all": "Должны ответить все"
   },
   "todayMineGroup": {
-    "tasks": "",
-    "works": "",
-    "actions": "",
-    "replies": "",
-    "receipts": "",
-    "forms": "",
-    "issues": ""
+    "tasks": "Ожидают моего согласования",
+    "works": "Назначенные мне работы",
+    "actions": "Мои поручения",
+    "replies": "Письма, ожидающие ответа",
+    "receipts": "Ожидают подтверждения получения",
+    "forms": "Формы к заполнению",
+    "issues": "Назначенные мне замечания"
   },
   "transmittalPurpose": {
-    "bilgi": "",
-    "onay": "",
-    "uygulama": ""
+    "bilgi": "Для сведения",
+    "onay": "На согласование",
+    "uygulama": "Для производства работ"
   },
   "workflowKind": {
-    "review": "",
-    "rfi": "",
-    "submittal": "",
-    "transmittal": "",
-    "form": "",
-    "progress_payment": ""
+    "review": "Проверка документа",
+    "rfi": "RFI",
+    "submittal": "Техническое согласование",
+    "transmittal": "Сопроводительное письмо",
+    "form": "Согласование формы",
+    "progress_payment": "Согласование оплаты выполненных работ"
   },
   "workflowRole": {
-    "project_admin": "",
-    "starter": ""
+    "project_admin": "Администраторы проекта",
+    "starter": "Инициатор рабочего процесса"
   },
   "workflowStatus": {
-    "running": "",
-    "completed": "",
-    "cancelled": ""
+    "running": "В работе",
+    "completed": "Завершено",
+    "cancelled": "Отменено"
   },
   "workCategory": {
-    "correspondence": "",
-    "transmittal": "",
-    "generic": "",
-    "rfi": "",
-    "submittal": "",
-    "submittal_package": "",
-    "meeting": "",
-    "action": ""
+    "correspondence": "Переписка",
+    "transmittal": "Сопроводительное письмо",
+    "generic": "Общая работа",
+    "rfi": "RFI",
+    "submittal": "Позиция технического согласования",
+    "submittal_package": "Комплект технического согласования",
+    "meeting": "Совещание",
+    "action": "Поручение"
   },
   "workFieldType": {
-    "text": "",
-    "textarea": "",
-    "date": "",
-    "number": "",
-    "list": "",
-    "boolean": ""
+    "text": "Текст",
+    "textarea": "Длинный текст",
+    "date": "Дата",
+    "number": "Число",
+    "list": "Список",
+    "boolean": "Да / Нет"
   },
   "workLinkRole": {
-    "ilgi": "",
-    "ek": "",
-    "kaynak": "",
-    "kapak": ""
+    "ilgi": "Ссылка",
+    "ek": "Вложение",
+    "kaynak": "Источник",
+    "kapak": "Титульный лист"
   },
   "yesNo": {
-    "yes": "",
-    "no": "",
-    "na": ""
+    "yes": "Да",
+    "no": "Нет",
+    "na": "Не применимо"
   },
   "workTypeText": {
     "gelen-yazi": {
-      "name": "",
+      "name": "Входящее письмо",
       "fields": {
-        "sayi": "",
-        "tarih": "",
-        "konu": "",
-        "ozet": "",
-        "proje_kodu": "",
-        "seri": "",
-        "departman": "",
-        "sube": ""
+        "sayi": "Номер письма отправителя",
+        "tarih": "Дата письма",
+        "konu": "Тема",
+        "ozet": "Краткое содержание / примечание",
+        "proje_kodu": "Код проекта",
+        "seri": "Серия письма",
+        "departman": "Отдел",
+        "sube": "Филиал"
       },
       "help": {
-        "sayi": "",
-        "proje_kodu": "",
-        "seri": ""
+        "sayi": "Номер, указанный на письме (например, E-12345678-000-1234).",
+        "proje_kodu": "Код проекта заказчика, например P.87.1019.",
+        "seri": "Например, L25."
       },
       "statuses": {
-        "taslak": "",
-        "gonderildi": "",
-        "alindi": "",
-        "cevaplandi": "",
-        "kapandi": "",
-        "arsivlendi": "",
-        "iptal": ""
+        "taslak": "Черновик",
+        "gonderildi": "Отправлено",
+        "alindi": "Получено",
+        "cevaplandi": "Есть ответ",
+        "kapandi": "Закрыто",
+        "arsivlendi": "В архиве",
+        "iptal": "Отменено"
       }
     },
     "giden-yazi": {
-      "name": "",
+      "name": "Исходящее письмо",
       "fields": {
-        "belge_no": "",
-        "tarih": "",
-        "konu": "",
-        "ozet": "",
-        "proje_kodu": "",
-        "seri": "",
-        "departman": "",
-        "sube": ""
+        "belge_no": "Номер документа",
+        "tarih": "Дата письма",
+        "konu": "Тема",
+        "ozet": "Краткое содержание / примечание",
+        "proje_kodu": "Код проекта",
+        "seri": "Серия письма",
+        "departman": "Отдел",
+        "sube": "Филиал"
       },
       "help": {
-        "belge_no": "",
-        "proje_kodu": "",
-        "seri": ""
+        "belge_no": "Номер документа письма; на официальном PDF-письме печатается как «Номер документа».",
+        "proje_kodu": "Код проекта заказчика, например P.87.1019.",
+        "seri": "Например, L25."
       },
       "statuses": {
-        "taslak": "",
-        "gonderildi": "",
-        "alindi": "",
-        "cevaplandi": "",
-        "kapandi": "",
-        "arsivlendi": "",
-        "iptal": ""
+        "taslak": "Черновик",
+        "gonderildi": "Отправлено",
+        "alindi": "Получено",
+        "cevaplandi": "Есть ответ",
+        "kapandi": "Закрыто",
+        "arsivlendi": "В архиве",
+        "iptal": "Отменено"
       }
     },
     "transmittal": {
-      "name": "",
+      "name": "Сопроводительное письмо",
       "fields": {
-        "amac": "",
-        "not": ""
+        "amac": "Назначение",
+        "not": "Примечание"
       },
       "help": {},
       "statuses": {
-        "taslak": "",
-        "gonderildi": "",
-        "alindi": "",
-        "kapandi": ""
+        "taslak": "Черновик",
+        "gonderildi": "Отправлено",
+        "alindi": "Получено",
+        "kapandi": "Закрыто"
       }
     },
     "rfi": {
-      "name": "",
+      "name": "RFI",
       "fields": {
-        "soru": "",
-        "kategori": "",
-        "disiplin": "",
-        "oncelik": "",
-        "maliyet_etkisi": "",
-        "takvim_etkisi": "",
-        "onerilen_cozum": "",
-        "model_elemanlari": "",
-        "resmi_cevap": ""
+        "soru": "Вопрос",
+        "kategori": "Категория",
+        "disiplin": "Дисциплина",
+        "oncelik": "Приоритет",
+        "maliyet_etkisi": "Влияние на стоимость",
+        "takvim_etkisi": "Влияние на график работ",
+        "onerilen_cozum": "Предлагаемое решение",
+        "model_elemanlari": "Связанные элементы модели",
+        "resmi_cevap": "Официальный ответ"
       },
       "help": {
-        "model_elemanlari": "",
-        "resmi_cevap": ""
+        "model_elemanlari": "Идентификаторы элементов / GUID; листы можно привязать как ссылки.",
+        "resmi_cevap": "Заполняется из рабочего процесса после получения ответа."
       },
       "statuses": {
-        "taslak": "",
-        "acik": "",
-        "cevaplandi": "",
-        "kapandi": "",
-        "iptal": ""
+        "taslak": "Черновик",
+        "acik": "Открыто",
+        "cevaplandi": "Есть ответ",
+        "kapandi": "Закрыто",
+        "iptal": "Отменено"
       }
     },
     "submittal-kalemi": {
-      "name": "",
+      "name": "Позиция технического согласования",
       "fields": {
-        "bolum_kodu": "",
-        "bolum_adi": "",
-        "tur": "",
-        "disiplin": "",
-        "aciklama": "",
-        "sayfa": "",
-        "alinti": "",
-        "sahada_gerekli": "",
-        "temin_suresi": "",
-        "faaliyet": ""
+        "bolum_kodu": "Код раздела спецификации",
+        "bolum_adi": "Название раздела спецификации",
+        "tur": "Тип",
+        "disiplin": "Дисциплина",
+        "aciklama": "Описание",
+        "sayfa": "Страница спецификации",
+        "alinti": "Выдержка из спецификации",
+        "sahada_gerekli": "Требуется на площадке",
+        "temin_suresi": "Срок поставки (дни)",
+        "faaliyet": "Работа в графике работ"
       },
       "help": {
-        "bolum_kodu": "",
-        "sahada_gerekli": "",
-        "temin_suresi": "",
-        "faaliyet": ""
+        "bolum_kodu": "Раздел спецификации, например 05 12 00.",
+        "sahada_gerekli": "Дата, к которой материал должен быть на площадке; если не указана — начало связанной работы.",
+        "temin_suresi": "Количество дней на изготовление и поставку после согласования.",
+        "faaliyet": "Код работы в графике работ (модуль «Планирование»)."
       },
       "statuses": {
-        "taslak": "",
-        "incelemede": "",
-        "onaylandi": "",
-        "notlu_onay": "",
-        "goruldu": "",
-        "revize": "",
-        "reddedildi": "",
-        "kapandi": "",
-        "iptal": ""
+        "taslak": "Черновик",
+        "incelemede": "На проверке",
+        "onaylandi": "Согласовано",
+        "notlu_onay": "Согласовано с замечаниями",
+        "goruldu": "Проверено",
+        "revize": "Доработать и представить повторно",
+        "reddedildi": "Отклонено",
+        "kapandi": "Закрыто",
+        "iptal": "Отменено"
       }
     },
     "submittal-paketi": {
-      "name": "",
+      "name": "Комплект технического согласования",
       "fields": {
-        "bolum": "",
-        "disiplin": "",
-        "aciklama": ""
+        "bolum": "Раздел",
+        "disiplin": "Дисциплина",
+        "aciklama": "Описание"
       },
       "help": {
-        "bolum": ""
+        "bolum": "Код типа (MOS, UCZ…) или код раздела спецификации."
       },
       "statuses": {
-        "taslak": "",
-        "incelemede": "",
-        "revize": "",
-        "kismen": "",
-        "onaylandi": "",
-        "reddedildi": "",
-        "kapandi": ""
+        "taslak": "Черновик",
+        "incelemede": "На проверке",
+        "revize": "Ожидает доработки",
+        "kismen": "Согласовано частично",
+        "onaylandi": "Согласовано",
+        "reddedildi": "Отклонено",
+        "kapandi": "Закрыто"
       }
     },
     "toplanti": {
-      "name": "",
+      "name": "Совещание",
       "fields": {
-        "tur": "",
-        "tarih": "",
-        "saat": "",
-        "yer": "",
-        "cevrimici": ""
+        "tur": "Тип совещания",
+        "tarih": "Дата",
+        "saat": "Время",
+        "yer": "Место проведения",
+        "cevrimici": "Ссылка для онлайн-участия"
       },
       "help": {
-        "saat": ""
+        "saat": "Например: 10:00."
       },
       "statuses": {
-        "planlandi": "",
-        "yapildi": "",
-        "kapandi": "",
-        "iptal": ""
+        "planlandi": "Запланировано",
+        "yapildi": "Протокол готовится",
+        "kapandi": "Протокол опубликован",
+        "iptal": "Отменено"
       }
     },
     "aksiyon": {
-      "name": "",
+      "name": "Поручение",
       "fields": {
-        "aciklama": "",
-        "karar": ""
+        "aciklama": "Описание",
+        "karar": "Решение"
       },
       "help": {},
       "statuses": {
-        "acik": "",
-        "kapandi": "",
-        "iptal": ""
+        "acik": "Открыто",
+        "kapandi": "Закрыто",
+        "iptal": "Отменено"
       }
     }
   },
   "workStatus": {
-    "taslak": "",
-    "gonderildi": "",
-    "alindi": "",
-    "cevaplandi": "",
-    "kapandi": "",
-    "arsivlendi": "",
-    "iptal": "",
-    "acik": "",
-    "incelemede": "",
-    "onaylandi": "",
-    "notlu_onay": "",
-    "goruldu": "",
-    "revize": "",
-    "reddedildi": "",
-    "kismen": "",
-    "planlandi": "",
-    "yapildi": ""
+    "taslak": "Черновик",
+    "gonderildi": "Отправлено",
+    "alindi": "Получено",
+    "cevaplandi": "Есть ответ",
+    "kapandi": "Закрыто",
+    "arsivlendi": "В архиве",
+    "iptal": "Отменено",
+    "acik": "Открыто",
+    "incelemede": "На проверке",
+    "onaylandi": "Согласовано",
+    "notlu_onay": "Согласовано с замечаниями",
+    "goruldu": "Проверено",
+    "revize": "Доработать и представить повторно",
+    "reddedildi": "Отклонено",
+    "kismen": "Согласовано частично",
+    "planlandi": "Запланировано",
+    "yapildi": "Протокол готовится"
   },
   "seededText": {
-    "Proje Dosyaları": "",
-    "Gönderim formları": "",
-    "Yazılar": "",
-    "Gelen belgeler": "",
-    "Transmittaller": "",
-    "01-WIP (Çalışmada)": "",
-    "02-SHARED (Paylaşılan)": "",
-    "03-PUBLISHED (Yayınlanan)": "",
-    "04-ARCHIVED (Arşiv)": "",
-    "Görüntüleyici": "",
-    "Dosyaları görüntüler ve indirir; yükleme yok.": "",
-    "Düzenleyici": "",
-    "Dosya yükler ve düzenler.": "",
-    "Yönetici": "",
-    "Klasör yetkilerini yönetir ve proje ayarlarına girer.": "",
-    "G - Genel": "",
-    "A - Mimari": "",
-    "S - Statik": "",
-    "M - Mekanik": "",
-    "E - Elektrik": "",
-    "I - Altyapı": "",
-    "H - Harita": "",
-    "Z - Zemin": "",
-    "P - Peyzaj": "",
-    "Tasarım Koordinasyonu": "",
-    "Saha Uygulaması": "",
-    "Malzeme": "",
-    "Diğer": "",
-    "Düşük": "",
-    "Normal": "",
-    "Yüksek": "",
-    "Acil": "",
-    "Yok": "",
-    "Var": "",
-    "Belirsiz": "",
-    "MOS - Malzeme Onay": "",
-    "NUM - Numune": "",
-    "UCZ - Uygulama / Atölye Çizimi": "",
-    "YB - Yöntem Beyanı": "",
-    "IP - İş Programı": "",
-    "ISG - İSG": "",
-    "TR - Teknik Rapor": "",
-    "PMR - Periyodik Muayene": "",
-    "KS - Kalite": "",
-    "IKOF - İmalat Kontrol Onay Formu": "",
-    "BAS - Bilgi Amaçlı": "",
-    "MKF - Saha Malzeme Kabul": "",
-    "Malzeme Onay": "",
-    "Numune": "",
-    "Uygulama / Atölye Çizimi": "",
-    "Yöntem Beyanı": "",
-    "İş Programı": "",
-    "İSG": "",
-    "Teknik Rapor": "",
-    "Periyodik Muayene": "",
-    "Kalite": "",
-    "İmalat Kontrol Onay Formu": "",
-    "Bilgi Amaçlı": "",
-    "Saha Malzeme Kabul": "",
-    "Koordinasyon": "",
-    "İlerleme": "",
-    "Tasarım": "",
-    "BIM": "",
-    "bilgi": "",
-    "onay": "",
-    "uygulama": "",
-    "Saha": "",
-    "Form": ""
+    "Proje Dosyaları": "Файлы проекта",
+    "Gönderim formları": "Титульные листы сопроводительных писем",
+    "Yazılar": "Письма",
+    "Gelen belgeler": "Входящие документы",
+    "Transmittaller": "Сопроводительные письма",
+    "01-WIP (Çalışmada)": "01-WIP",
+    "02-SHARED (Paylaşılan)": "02-SHARED",
+    "03-PUBLISHED (Yayınlanan)": "03-PUBLISHED",
+    "04-ARCHIVED (Arşiv)": "04-ARCHIVED",
+    "Görüntüleyici": "Просмотрщик",
+    "Dosyaları görüntüler ve indirir; yükleme yok.": "Просматривает и скачивает файлы; загрузка недоступна.",
+    "Düzenleyici": "Редактор",
+    "Dosya yükler ve düzenler.": "Загружает и редактирует файлы.",
+    "Yönetici": "Администратор",
+    "Klasör yetkilerini yönetir ve proje ayarlarına girer.": "Управляет правами доступа к папкам и открывает настройки проекта.",
+    "G - Genel": "G — Общие",
+    "A - Mimari": "A — Архитектура",
+    "S - Statik": "S — Конструкции",
+    "M - Mekanik": "M — Механика",
+    "E - Elektrik": "E — Электрика",
+    "I - Altyapı": "I — Инфраструктура",
+    "H - Harita": "H — Геодезия",
+    "Z - Zemin": "Z — Геотехника",
+    "P - Peyzaj": "P — Ландшафт",
+    "Tasarım Koordinasyonu": "Координация проектирования",
+    "Saha Uygulaması": "Производство работ",
+    "Malzeme": "Материал",
+    "Diğer": "Другое",
+    "Düşük": "Низкий",
+    "Normal": "Обычный",
+    "Yüksek": "Высокий",
+    "Acil": "Срочный",
+    "Yok": "Нет",
+    "Var": "Есть",
+    "Belirsiz": "Неясно",
+    "MOS - Malzeme Onay": "MOS — Согласование материала",
+    "NUM - Numune": "NUM — Образец",
+    "UCZ - Uygulama / Atölye Çizimi": "UCZ — Рабочий чертёж",
+    "YB - Yöntem Beyanı": "YB — Технологическая карта",
+    "IP - İş Programı": "IP — График работ",
+    "ISG - İSG": "ISG — Охрана труда и безопасность",
+    "TR - Teknik Rapor": "TR — Технический отчёт",
+    "PMR - Periyodik Muayene": "PMR — Периодический осмотр",
+    "KS - Kalite": "KS — Качество",
+    "IKOF - İmalat Kontrol Onay Formu": "IKOF — Форма согласования проверки работ",
+    "BAS - Bilgi Amaçlı": "BAS — Для сведения",
+    "MKF - Saha Malzeme Kabul": "MKF — Приёмка материалов на площадке",
+    "Malzeme Onay": "Согласование материала",
+    "Numune": "Образец",
+    "Uygulama / Atölye Çizimi": "Рабочий чертёж",
+    "Yöntem Beyanı": "Технологическая карта",
+    "İş Programı": "График работ",
+    "İSG": "Охрана труда и безопасность",
+    "Teknik Rapor": "Технический отчёт",
+    "Periyodik Muayene": "Периодический осмотр",
+    "Kalite": "Качество",
+    "İmalat Kontrol Onay Formu": "Форма согласования проверки работ",
+    "Bilgi Amaçlı": "Для сведения",
+    "Saha Malzeme Kabul": "Приёмка материалов на площадке",
+    "Koordinasyon": "Координация",
+    "İlerleme": "Ход работ",
+    "Tasarım": "Проектирование",
+    "BIM": "BIM",
+    "bilgi": "для сведения",
+    "onay": "на согласование",
+    "uygulama": "для производства работ",
+    "Saha": "Площадка",
+    "Form": "Форма"
   }
 }
