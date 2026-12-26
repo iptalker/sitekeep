@@ -28,6 +28,65 @@
 .delivery-targets input { width: 90px; }
 .delivery-target-name { flex: 1; min-width: 0; font-size: 13px; }
 .delivery-import-report ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* Table / timeline switch and the read-only Frappe Gantt deadline view. */
+.delivery-view-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.delivery-view-toggle button { border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--muted); padding: 4px 10px; font-size: 12px; }
+.delivery-view-toggle button:hover { color: var(--text); }
+.delivery-view-toggle button.active { border-color: var(--border); background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+.delivery-timeline-view { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.delivery-timeline-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; }
+.delivery-timeline-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.delivery-timeline-zooms { display: inline-flex; gap: 4px; }
+.delivery-timeline-toolbar button { margin: 0; }
+.delivery-timeline {
+  width: 100%;
+  min-width: 0;
+  height: clamp(380px, 62vh, 720px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  /* Frappe design-token names used by frappe-gantt/timeline, mapped to SiteKeep light/dark tokens. */
+  --bg-color: var(--surface);
+  --border-color: var(--border);
+  --ink-gray-9: var(--text);
+  --ink-gray-8: var(--text);
+  --ink-gray-7: var(--text);
+  --ink-gray-6: var(--text-2);
+  --ink-gray-5: var(--muted);
+  --ink-gray-4: var(--muted);
+  --ink-gray-3: var(--muted);
+  --surface-gray-1: var(--surface);
+  --surface-gray-2: var(--surface-2);
+  --surface-gray-3: var(--surface-2);
+  --surface-gray-4: var(--surface-3);
+  --surface-gray-5: var(--border);
+  --outline-gray-3: var(--border);
+  --outline-gray-4: var(--border-strong);
+  --gantt-label-halo: var(--surface);
+  --gantt-name-width: 320px;
+  --gantt-row-height: 36px;
+  --gantt-head-height: 48px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 550;
+}
+.delivery-timeline .gantt-bar.tone-blue { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 22%, var(--surface)); }
+.delivery-timeline .gantt-bar.tone-blue > .gantt-bar-progress { background: color-mix(in srgb, var(--primary) 55%, var(--surface)); }
+.delivery-timeline .gantt-point.tone-blue { border-color: var(--primary); background: var(--primary); }
+.delivery-timeline .gantt-bar.tone-green { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, var(--surface)); }
+.delivery-timeline .gantt-bar.tone-green > .gantt-bar-progress { background: color-mix(in srgb, var(--ok) 55%, var(--surface)); }
+.delivery-timeline .gantt-point.tone-green { border-color: var(--ok); background: var(--ok); }
+.delivery-timeline .gantt-bar.tone-amber { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 22%, var(--surface)); }
+.delivery-timeline .gantt-bar.tone-amber > .gantt-bar-progress { background: color-mix(in srgb, var(--warn) 55%, var(--surface)); }
+.delivery-timeline .gantt-point.tone-amber { border-color: var(--warn); background: var(--warn); }
+.delivery-timeline .gantt-bar.tone-red { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 22%, var(--surface)); }
+.delivery-timeline .gantt-bar.tone-red > .gantt-bar-progress { background: color-mix(in srgb, var(--danger) 55%, var(--surface)); }
+.delivery-timeline .gantt-point.tone-red { border-color: var(--danger); background: var(--danger); }
 @media (max-width: 640px) {
   .delivery-form-grid { grid-template-columns: minmax(0, 1fr); }
   .delivery-filters input[type="search"] { flex: 1 1 100%; }

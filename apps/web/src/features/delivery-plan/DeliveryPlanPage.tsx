@@ -28,6 +28,8 @@ import { Dialog } from "../../shared/ui/Dialog";
 import { Icon } from "../../shared/ui/Icon";
 import { LoadingIndicator } from "../../shared/ui/LoadingIndicator";
 import { deliveryPlanApi } from "./api";
+import { DeliveryPlanTimeline } from "./DeliveryPlanTimeline";
+import type { DeliveryPlanView } from "./delivery-plan-timeline";
 import "./delivery-plan.css";
 
 const STATUS_TONE: Record<DeliverableStatus, string> = { not_started: "", wip: "warn", shared: "info", published: "ok" };
@@ -39,6 +41,7 @@ export function DeliveryPlanPage() {
   const project = useProject();
   const [params, setParams] = useSearchParams();
   const tab = params.get("team") ?? "";
+  const view: DeliveryPlanView = params.get("view") === "timeline" ? "timeline" : "table";
   const plan = useLoad(() => deliveryPlanApi.plan(project.id), [project.id]);
   const [msg, setMsg] = useState<Msg>(null);
   const [editing, setEditing] = useState<DeliverableDto | "new" | null>(null);
@@ -50,6 +53,15 @@ export function DeliveryPlanPage() {
       (p) => {
         if (id) p.set("team", id);
         else p.delete("team");
+        return p;
+      },
+      { replace: true },
+    );
+  const setView = (next: DeliveryPlanView) =>
+    setParams(
+      (p) => {
+        if (next === "timeline") p.set("view", "timeline");
+        else p.delete("view");
         return p;
       },
       { replace: true },
@@ -106,7 +118,7 @@ export function DeliveryPlanPage() {
           </nav>
           {!team && <Milestones plan={data} reload={plan.reload} setMsg={setMsg} />}
           {team && <TeamHead team={team} canManage={data.canManage} reload={plan.reload} setMsg={setMsg} />}
-          <DeliverableTable plan={data} team={team} onEdit={setEditing} reload={plan.reload} setMsg={setMsg} />
+          <DeliverableTable plan={data} team={team} view={view} onView={setView} onEdit={setEditing} reload={plan.reload} setMsg={setMsg} />
         </>
       )}
 
@@ -295,12 +307,16 @@ function TeamHead({ team, canManage, reload, setMsg }: { team: DeliveryPlanTeamD
 function DeliverableTable({
   plan,
   team,
+  view,
+  onView,
   onEdit,
   reload,
   setMsg,
 }: {
   plan: DeliveryPlanDto;
   team: DeliveryPlanTeamDto | null;
+  view: DeliveryPlanView;
+  onView(view: DeliveryPlanView): void;
   onEdit(d: DeliverableDto): void;
   reload(): void;
   setMsg(m: Msg): void;
@@ -359,8 +375,24 @@ function DeliverableTable({
         </label>
         <span className="spacer" />
         <span className="muted small">{t("deliveryPlan.summary", { count: scoped.length, late: scoped.filter((d) => d.late).length })}</span>
+        <div className="delivery-view-toggle" role="group" aria-label={t("deliveryPlan.view.label")}>
+          {(["table", "timeline"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={`small${view === value ? " active" : ""}`}
+              aria-pressed={view === value}
+              onClick={() => onView(value)}
+              data-testid={`delivery-view-${value}`}
+            >
+              {t(`deliveryPlan.view.${value}`)}
+            </button>
+          ))}
+        </div>
       </div>
-      {!rows.length ? (
+      {view === "timeline" ? (
+        <DeliveryPlanTimeline rows={rows} milestones={plan.milestones} today={plan.today} includeTeam={!team} />
+      ) : !rows.length ? (
         <div className="card muted">{scoped.length ? t("deliveryPlan.emptyFiltered") : t("deliveryPlan.empty")}</div>
       ) : (
         <div className="delivery-scroll">

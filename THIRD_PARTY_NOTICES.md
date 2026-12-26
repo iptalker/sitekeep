@@ -11,7 +11,7 @@ SiteKeep Community is free software under the GNU Affero General Public License,
 3. Licence texts of the npm packages
 4. NOTICE files of the npm packages
 
-## 1. npm packages (351)
+## 1. npm packages (352)
 
 | Package | Version | Licence | Source |
 |---|---|---|---|
@@ -179,6 +179,7 @@ SiteKeep Community is free software under the GNU Affero General Public License,
 | flatbuffers | 25.2.10 | Apache-2.0 | https://github.com/google/flatbuffers |
 | formdata-polyfill | 4.0.10 | MIT | https://jimmywarting@github.com/jimmywarting/FormData |
 | forwarded | 0.2.0 | MIT | https://github.com/jshttp/forwarded |
+| frappe-gantt | 1.4.2 | MIT | https://github.com/frappe/gantt |
 | fresh | 2.0.0 | MIT | https://github.com/jshttp/fresh |
 | function-bind | 1.1.2 | MIT | https://github.com/Raynos/function-bind |
 | gaxios | 8.3.3 | Apache-2.0 | https://github.com/googleapis/google-cloud-node/tree/HEAD/core/packages/gaxios |
@@ -715,7 +716,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 3.2 MIT (51 packages)
+### 3.2 MIT (52 packages)
 
 - @kurkle/color@0.3.4: Copyright (c) 2018-2024 Jukka Kurkela
 - ajv@8.20.0: Copyright (c) 2015-2021 Evgeny Poberezkin
@@ -730,6 +731,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - ee-first@1.1.1: Copyright (c) 2014 Jonathan Ong me@jongleberry.com
 - end-of-stream@1.4.5: Copyright (c) 2014 Mathias Buus
 - extend@3.0.2: Copyright (c) 2014 Stefan Thomas
+- frappe-gantt@1.4.2: Copyright (c) 2024 Frappe Technologies Pvt. Ltd.
 - http-errors@2.0.1: Copyright (c) 2014 Jonathan Ong me@jongleberry.com; Copyright (c) 2016 Douglas Christopher Wilson doug@somethingdoug.com
 - i18next@26.4.2: Copyright (c) 2011-present i18next
 - jose@6.2.18: Copyright (c) 2018 Filip Skokan

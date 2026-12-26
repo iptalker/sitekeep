@@ -139,6 +139,11 @@ Project menu → **Delivery Plan** (`/projects/:pid/delivery-plan`,
   **Check**, then **Import**); **Export Excel** / **Export CSV** of the current tab.
 - Status badges (Not Started, Work in Progress, Shared, Published), a red **Late** badge and date, and
   the matched document with its revision and suitability.
+- **Table / Timeline** switch. The read-only deadline timeline (Frappe Gantt, `frappe-gantt/timeline`,
+  MIT) shows dated milestones and deliverables: a bar runs from the shared deadline to the published
+  deadline, a single deadline or milestone is a diamond. Bars take the row's status colour and turn
+  red when late. The current tab and filters apply; Day / Week / Month zoom, **Today**, and a count of
+  undated rows are included. Editing stays in the table's dialogs.
 
 ## Tests
 
@@ -152,6 +157,8 @@ ISO19650-2 5.4.4 / 5.4.5:
   Revizyon No is stored as typed, a whole file name gives its document code (#171).
 - `packages/shared/test/delivery-plan.test.ts`: status and late rules, date and target cells, header
   matching, the template check.
+- `apps/web/test/documents/delivery-plan-timeline.test.ts`: mapping deadlines and milestones to
+  timeline rows, late days, undated rows and the starting zoom.
 - e2e `e2e/specs/delivery-plan.spec.ts`: plan a deliverable, see its status follow an upload, filter,
   export; a member of another team does not see it. Core only.
 

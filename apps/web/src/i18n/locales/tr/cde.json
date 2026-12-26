@@ -257,6 +257,23 @@
   "deliveryPlan": {
     "title": "Teslim Planı",
     "description": "Her görev ekibinin neyi, ne zaman, hangi uygunluk ve revizyonla teslim edeceği (ISO 19650 TIDP ve MIDP). Durum, CDE'deki dokümanlardan gelir.",
+    "view": {
+      "label": "Plan görünümü",
+      "table": "Tablo",
+      "timeline": "Zaman çizelgesi"
+    },
+    "timeline": {
+      "columnLabel": "Teslim / kilometre taşı",
+      "legend": "Çubuk: paylaşım tarihinden yayın tarihine. Elmas: tek tarih veya kilometre taşı.",
+      "zoomLabel": "Ölçek",
+      "zoomDay": "Gün",
+      "zoomWeek": "Hafta",
+      "zoomMonth": "Ay",
+      "today": "Bugün",
+      "daysLate": "{0} gün gecikti",
+      "empty": "Gösterilecek tarihli teslim veya kilometre taşı yok.",
+      "undated": "Tarihi olmadığı için gösterilmeyen: {{count}}."
+    },
     "tabs": {
       "label": "Planlar",
       "midp": "Ana Teslim Planı (MIDP)",

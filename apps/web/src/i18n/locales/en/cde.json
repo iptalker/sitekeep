@@ -257,6 +257,23 @@
   "deliveryPlan": {
     "title": "Delivery Plan",
     "description": "What each task team will deliver, by when, at which suitability and revision (ISO 19650 TIDP and MIDP). The status comes from the documents in the CDE.",
+    "view": {
+      "label": "Plan view",
+      "table": "Table",
+      "timeline": "Timeline"
+    },
+    "timeline": {
+      "columnLabel": "Deliverable / milestone",
+      "legend": "Bar: shared deadline → published deadline. Diamond: a single deadline or a milestone.",
+      "zoomLabel": "Zoom",
+      "zoomDay": "Day",
+      "zoomWeek": "Week",
+      "zoomMonth": "Month",
+      "today": "Today",
+      "daysLate": "{0}d late",
+      "empty": "No deliverables or milestones with dates to show.",
+      "undated": "Without dates, not shown: {{count}}."
+    },
     "tabs": {
       "label": "Plans",
       "midp": "Master Plan (MIDP)",
