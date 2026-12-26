@@ -1,37 +1,37 @@
 {
-  "title": "",
+  "title": "О программе SiteKeep",
   "fields": {
-    "product": "",
-    "version": "",
-    "licence": ""
+    "product": "Продукт",
+    "version": "Версия",
+    "licence": "Лицензия"
   },
-  "developmentBuild": "",
-  "developmentCommit": "",
+  "developmentBuild": "Сборка для разработки",
+  "developmentCommit": "Сборка для разработки ({{commit}})",
   "licence": {
-    "agpl": "",
-    "enterprise": ""
+    "agpl": "GNU Affero General Public License, версия 3 (AGPL-3.0)",
+    "enterprise": "Установленные здесь модули Enterprise лицензируются на коммерческой основе компанией 7Dimensions OÜ; на них не распространяется AGPL."
   },
   "source": {
-    "heading": "",
-    "description": "",
+    "heading": "Исходный код",
+    "description": "SiteKeep — свободное программное обеспечение: вы можете использовать, изучать, изменять и распространять его на условиях GNU Affero General Public License. Исходный код используемой вами версии опубликован здесь.",
     "actions": {
-      "open": ""
+      "open": "Получить исходный код"
     }
   },
   "notices": {
-    "heading": "",
-    "description": "",
+    "heading": "Лицензии открытого исходного кода",
+    "description": "SiteKeep включает программное обеспечение с открытым исходным кодом других авторов. Здесь перечислены их лицензии и уведомления об авторских правах.",
     "actions": {
-      "show": ""
+      "show": "Показать лицензии открытого исходного кода"
     },
     "errors": {
-      "load": ""
+      "load": "Не удалось загрузить список лицензий."
     }
   },
-  "trademark": "",
+  "trademark": "SiteKeep™ — товарный знак 7Dimensions OÜ.",
   "actions": {
-    "trademarkPolicy": "",
-    "backToSignIn": "",
-    "backToAbout": ""
+    "trademarkPolicy": "Политика использования товарных знаков",
+    "backToSignIn": "Вернуться ко входу",
+    "backToAbout": "Вернуться на страницу «О программе»"
   }
 }

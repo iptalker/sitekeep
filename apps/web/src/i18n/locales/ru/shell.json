@@ -1,410 +1,412 @@
 {
   "language": {
-    "title": "",
-    "choose": "",
-    "beta": ""
+    "title": "Язык",
+    "choose": "Язык: {{language}}",
+    "beta": "бета"
   },
   "nav": {
     "items": {
-      "bugun": "",
-      "isler": "",
-      "dokumanlar": "",
-      "model": "",
-      "raporlar": "",
-      "ayarlar": ""
+      "bugun": "Сегодня",
+      "isler": "Работа",
+      "dokumanlar": "Документы",
+      "model": "Модель",
+      "raporlar": "Отчёты",
+      "ayarlar": "Настройки проекта"
     },
     "workSections": {
-      "yazismalar": "",
-      "yazismalarNew": "",
-      "bilgiTalepleri": "",
-      "bilgiTalepleriNew": "",
-      "teknikOnaylar": "",
-      "teknikOnaylarNew": "",
-      "toplantilar": "",
-      "toplantilarNew": "",
-      "gonderimler": "",
-      "gonderimlerNew": ""
+      "yazismalar": "Переписка",
+      "yazismalarNew": "Новое письмо",
+      "bilgiTalepleri": "RFI",
+      "bilgiTalepleriNew": "Новый RFI",
+      "teknikOnaylar": "Технические согласования",
+      "teknikOnaylarNew": "Новое техническое согласование",
+      "toplantilar": "Совещания",
+      "toplantilarNew": "Новое совещание",
+      "gonderimler": "Сопроводительные письма",
+      "gonderimlerNew": "Новое сопроводительное письмо"
     },
     "quickFilters": {
-      "rfi": "",
-      "submittal": "",
-      "meeting": "",
-      "action": "",
-      "rfiLog": "",
-      "register": "",
-      "awaiting": "",
-      "unmailed": "",
-      "archived": "",
-      "cancelled": ""
+      "rfi": "RFI",
+      "submittal": "Техническое согласование",
+      "meeting": "Совещание",
+      "action": "Поручение",
+      "rfiLog": "Реестр RFI",
+      "register": "Реестр технических согласований",
+      "awaiting": "Ожидает ответа",
+      "unmailed": "Не отправлено по эл. почте",
+      "archived": "Архив",
+      "cancelled": "Отменено"
     },
     "hubViews": {
-      "bana": "",
-      "tum": "",
-      "yazismalar": "",
-      "bilgiTalepleri": "",
-      "teknikOnaylar": "",
-      "toplantilar": "",
-      "gonderimler": "",
-      "sorunlar": "",
-      "incelemeler": "",
-      "formlar": "",
-      "fotograflar": ""
+      "bana": "Назначено мне",
+      "tum": "Вся работа",
+      "yazismalar": "Переписка",
+      "bilgiTalepleri": "RFI",
+      "teknikOnaylar": "Технические согласования",
+      "toplantilar": "Совещания",
+      "gonderimler": "Сопроводительные письма",
+      "sorunlar": "Замечания",
+      "incelemeler": "Проверки",
+      "formlar": "Формы",
+      "fotograflar": "Фотографии"
     },
     "modelTabs": {
-      "viewer": "",
-      "coordination": "",
-      "schedule": "",
-      "params": ""
+      "viewer": "Просмотр модели",
+      "coordination": "Координация",
+      "schedule": "График работ",
+      "params": "Изменения параметров"
     },
     "settingsTabs": {
-      "uyeler": "",
-      "roller": "",
-      "moduller": "",
-      "konumlar": "",
-      "sablon": "",
-      "yapayZeka": "",
-      "isimlendirme": "",
-      "isAkislari": "",
-      "otomatikInceleme": "",
-      "isTipleri": "",
-      "sorunAlanlari": "",
-      "oznitelikler": "",
-      "cde": "",
-      "aktivite": "",
-      "sistemDurumu": "",
-      "kapanis": "",
-      "disaAktarma": ""
+      "uyeler": "Участники",
+      "roller": "Роли",
+      "moduller": "Модули",
+      "konumlar": "Локации",
+      "sablon": "Шаблон",
+      "yapayZeka": "ИИ",
+      "isimlendirme": "Стандарты именования",
+      "isAkislari": "Рабочие процессы",
+      "otomatikInceleme": "Правила автоматической проверки",
+      "isTipleri": "Виды работ",
+      "sorunAlanlari": "Поля замечаний",
+      "oznitelikler": "Атрибуты",
+      "cde": "СОД",
+      "aktivite": "Журнал аудита",
+      "sistemDurumu": "Состояние системы",
+      "kapanis": "Закрытие проекта",
+      "disaAktarma": "Экспорт"
     },
     "hub": {
-      "views": "",
-      "savedViews": "",
-      "saveView": "",
-      "manageViews": "",
-      "newRecord": "",
-      "filters": "",
-      "clearFilters": "",
-      "shareWithProject": ""
+      "views": "Представления",
+      "savedViews": "Сохранённые представления",
+      "saveView": "Сохранить представление",
+      "manageViews": "Изменить представления",
+      "newRecord": "+ Создать",
+      "filters": "Фильтры",
+      "clearFilters": "Сбросить фильтры",
+      "shareWithProject": "Поделиться с проектом"
     },
-    "ask": "",
-    "showAdvanced": ""
+    "ask": "Спросить…",
+    "showAdvanced": "Показать дополнительные настройки"
   },
   "projectNav": {
     "groups": {
-      "work": "",
-      "model": "",
-      "planning": "",
-      "admin": ""
+      "work": "Работа",
+      "model": "Модель и координация",
+      "planning": "Планирование и анализ",
+      "admin": "Администрирование"
     },
     "items": {
-      "today": "",
-      "works": "",
-      "files": "",
-      "sheets": "",
-      "deliveryPlan": "",
-      "reviews": "",
-      "forms": "",
-      "viewer": "",
-      "coordination": "",
-      "issues": "",
-      "paramChanges": "",
-      "schedule": "",
-      "contracts": "",
-      "quantities": "",
-      "locations": "",
-      "reports": "",
-      "spec": "",
-      "deleted": "",
-      "settings": "",
-      "sistemDurumu": "",
-      "formaEsitleme": "",
-      "delegations": "",
-      "bridges": "",
-      "assets": ""
+      "today": "Сегодня",
+      "works": "Работа",
+      "files": "Документы",
+      "sheets": "Листы",
+      "deliveryPlan": "План поставки информации",
+      "reviews": "Проверки",
+      "forms": "Формы",
+      "viewer": "Просмотр модели",
+      "coordination": "Координация",
+      "issues": "Замечания",
+      "paramChanges": "Изменения параметров",
+      "schedule": "График работ",
+      "contracts": "Договоры и оплата выполненных работ",
+      "quantities": "Объёмы работ",
+      "locations": "Локации",
+      "reports": "Отчёты",
+      "spec": "Анализ спецификаций",
+      "deleted": "Корзина",
+      "settings": "Настройки проекта",
+      "sistemDurumu": "Состояние системы",
+      "formaEsitleme": "Синхронизация с Forma",
+      "delegations": "Делегирование",
+      "bridges": "Мосты",
+      "assets": "Активы"
     }
   },
   "topbar": {
-    "homeLabel": "",
-    "tour": "",
-    "myTasks": "",
-    "project": "",
-    "chooseProject": "",
-    "projects": "",
-    "noProjects": "",
-    "allProjects": "",
-    "searchPages": "",
-    "searchProjects": "",
-    "search": "",
-    "noResults": "",
-    "accountSettings": "",
-    "systemAdmin": "",
-    "signOut": "",
-    "about": "",
-    "update": "",
-    "updateTitle": "",
-    "updateDismiss": "",
-    "help": "",
-    "shortcuts": ""
+    "homeLabel": "Главная SiteKeep",
+    "tour": "Знакомство с продуктом",
+    "myTasks": "Мои задачи",
+    "project": "Проект",
+    "chooseProject": "Выберите проект",
+    "projects": "Проекты",
+    "noProjects": "У вас нет доступных проектов.",
+    "allProjects": "Просмотреть все проекты",
+    "searchPages": "Поиск по страницам и проектам",
+    "searchProjects": "Поиск по проектам",
+    "search": "Поиск",
+    "noResults": "Ничего не найдено.",
+    "accountSettings": "Настройки аккаунта",
+    "systemAdmin": "Системное администрирование",
+    "signOut": "Выйти",
+    "about": "О программе SiteKeep",
+    "update": "Доступно обновление: {{version}}",
+    "updateTitle": "Доступна версия SiteKeep {{version}}. Откройте раздел «Состояние системы».",
+    "updateDismiss": "Скрыть уведомление об обновлении",
+    "help": "Справка по этой странице",
+    "shortcuts": "Сочетания клавиш"
   },
   "projectShell": {
-    "navLabel": "",
-    "closeMenu": "",
-    "openMenu": "",
-    "ask": "",
-    "askTitle": "",
-    "askBlocked": "",
-    "dismissMenu": "",
-    "projectAdmin": "",
-    "projectMember": "",
-    "expand": "",
-    "collapse": "",
-    "expandShort": "",
-    "breadcrumbs": "",
-    "projects": "",
-    "closed": "",
-    "menuHidden": "",
-    "menuReadOnly": ""
+    "navLabel": "Навигация по проекту",
+    "closeMenu": "Закрыть меню проекта",
+    "openMenu": "Меню проекта",
+    "ask": "Спросить проект",
+    "askTitle": "Задать вопрос о проекте ({{shortcut}})",
+    "askBlocked": "Функция «Спросить проект» недоступна, пока открыта функция «Спросить модель».",
+    "dismissMenu": "Закрыть меню",
+    "projectAdmin": "Администратор проекта",
+    "projectMember": "Участник проекта",
+    "expand": "Развернуть меню",
+    "collapse": "Свернуть меню",
+    "expandShort": "Развернуть",
+    "breadcrumbs": "Расположение",
+    "projects": "Проекты",
+    "closed": "Этот проект закрыт (только для чтения) с {{date}}: файлы можно просматривать и скачивать, но нельзя загружать или изменять.",
+    "menuHidden": "Этот раздел отключён для вашей роли в этом проекте. Попросите администратора проекта предоставить доступ.",
+    "menuReadOnly": "Вы можете только просматривать этот раздел; изменения не сохраняются."
   },
   "app": {
-    "loading": ""
+    "loading": "Загрузка SiteKeep…"
   },
   "notifications": {
-    "title": "",
-    "unreadLabel": "",
+    "title": "Уведомления",
+    "unreadLabel": "Уведомления (непрочитанных: {{count}})",
     "actions": {
-      "readAll": "",
-      "seeAll": "",
-      "settings": "",
-      "readAllFiltered": "",
-      "clearFilters": "",
-      "myTasks": "",
-      "more": ""
+      "readAll": "Отметить все как прочитанные",
+      "seeAll": "Показать все",
+      "settings": "Настройки уведомлений",
+      "readAllFiltered": "Отметить эти как прочитанные",
+      "clearFilters": "Сбросить фильтры",
+      "myTasks": "Перейти к моим задачам",
+      "more": "Показать больше"
     },
-    "otherProject": "",
-    "empty": "",
-    "allTitle": "",
-    "settingsHint": "",
-    "accountLink": "",
+    "otherProject": "Другой проект",
+    "empty": "Уведомлений нет.",
+    "allTitle": "Все уведомления",
+    "settingsHint": "Настройки писем для каждого типа уведомлений; уведомления всегда отображаются и здесь.",
+    "accountLink": "Все настройки аккаунта",
     "filter": {
-      "project": "",
-      "allProjects": "",
-      "noProject": "",
-      "state": "",
-      "allStates": "",
-      "unread": "",
-      "read": "",
-      "type": "",
-      "allTypes": "",
-      "otherType": ""
+      "project": "Проект",
+      "allProjects": "Все проекты",
+      "noProject": "Без проекта",
+      "state": "Статус",
+      "allStates": "Прочитанные и непрочитанные",
+      "unread": "Непрочитанные",
+      "read": "Прочитанные",
+      "type": "Тип",
+      "allTypes": "Все типы",
+      "otherType": "Другое"
     },
-    "emptyHint": "",
-    "emptyFiltered": "",
-    "emptyFilteredHint": ""
+    "emptyHint": "Здесь появляются назначенные вам этапы, сроки и результаты проверок.",
+    "emptyFiltered": "По этим фильтрам уведомлений нет.",
+    "emptyFilteredHint": "Сбросьте фильтры, чтобы увидеть все уведомления."
   },
   "privacyBanner": {
-    "message": "",
-    "link": ""
+    "message": "Все внешние подключения отключены: сервер не выходит за пределы сети, ИИ работает полностью локально.",
+    "link": "Центр конфиденциальности"
   },
   "assignee": {
     "types": {
-      "user": "",
-      "company": "",
-      "role": ""
+      "user": "Человек",
+      "company": "Компания",
+      "role": "Роль / команда"
     },
-    "deletedRole": "",
-    "roleMembers_one": "",
-    "roleMembers_other": "",
-    "none": "",
-    "remove": "",
-    "choose": ""
+    "deletedRole": "(удалённая роль)",
+    "roleMembers_one": "{{name}} ({{count}} человек)",
+    "roleMembers_few": "{{name}} ({{count}} человека)",
+    "roleMembers_many": "{{name}} ({{count}} человек)",
+    "roleMembers_other": "{{name}} ({{count}} человека)",
+    "none": "Исполнители не назначены",
+    "remove": "Убрать",
+    "choose": "Выбрать…"
   },
   "filterBar": {
-    "placeholder": "",
-    "search": "",
-    "removeFilter": "",
-    "remove": ""
+    "placeholder": "Поиск…",
+    "search": "Поиск",
+    "removeFilter": "Убрать фильтр «{{filter}}»",
+    "remove": "Убрать"
   },
   "location": {
-    "field": "",
-    "none": ""
+    "field": "Локация",
+    "none": "— Локация не указана —"
   },
   "moreMenu": {
-    "label": ""
+    "label": "Ещё"
   },
   "attribute": {
-    "invalid": ""
+    "invalid": "{{value}} (недопустимо)"
   },
   "about": {
-    "viewer": ""
+    "viewer": "Просмотрщик работает на открытых компонентах That Open Company (MIT)."
   },
   "apiErrors": {
-    "sheet": "",
-    "file": ""
+    "sheet": "Не удалось прочитать таблицу (HTTP {{status}}).",
+    "file": "Не удалось прочитать файл (HTTP {{status}})."
   },
   "recordCard": {
-    "due": ""
+    "due": "Срок: {{date}}"
   },
   "offline": {
-    "queuedMessage": "",
+    "queuedMessage": "Нет подключения: сохранено на этом устройстве. Будет отправлено, когда подключение появится (Синхронизация).",
     "badge": {
-      "offline": "",
-      "syncing": "",
-      "attention": "",
-      "title": ""
+      "offline": "Нет сети",
+      "syncing": "Ожидает отправки",
+      "attention": "Проверьте синхронизацию",
+      "title": "Изменений на этом устройстве, ожидающих отправки: {{count}}"
     },
     "notice": {
-      "sent": "",
-      "failed": "",
-      "conflicts": ""
+      "sent": "Отправлено изменений, внесённых без подключения: {{count}}.",
+      "failed": "Не удалось отправить изменений, внесённых без подключения: {{count}}. Откройте раздел «Синхронизация».",
+      "conflicts": "Конфликтов с более новой версией среди изменений, внесённых без подключения: {{count}}. Откройте раздел «Синхронизация»."
     },
     "status": {
-      "pending": "",
-      "error": "",
-      "conflict": ""
+      "pending": "Ожидает",
+      "error": "Ошибка",
+      "conflict": "Конфликт"
     },
     "kinds": {
-      "issue_create": "",
-      "issue_update": "",
-      "issue_comment": "",
-      "issue_photo": "",
-      "form_update": "",
-      "form_submit": "",
-      "form_photo": ""
+      "issue_create": "Новое замечание",
+      "issue_update": "Изменение замечания",
+      "issue_comment": "Комментарий к замечанию",
+      "issue_photo": "Фото к замечанию",
+      "form_update": "Значения формы",
+      "form_submit": "Отправка формы",
+      "form_photo": "Фото к форме"
     },
     "conflict": {
-      "title": "",
-      "body": "",
-      "server": "",
-      "theirs": "",
-      "mine": ""
+      "title": "Изменено на сервере.",
+      "body": "Кто-то изменил эту запись после того, как вы отредактировали её без подключения. Оставьте версию сервера или отправьте свою поверх неё.",
+      "server": "Версия сервера: {{title}} · {{time}}",
+      "theirs": "Оставить версию сервера",
+      "mine": "Отправить свою"
     },
     "page": {
-      "title": "",
-      "online": "",
-      "offline": "",
-      "disabled": "",
-      "sendNow": "",
-      "stillOffline": "",
-      "retry": "",
-      "discard": "",
-      "discardTitle": "",
-      "discardMessage": "",
-      "discardAll": "",
-      "discardAllTitle": "",
-      "discardAllMessage": "",
-      "empty": "",
-      "emptyHint": "",
-      "withPhoto": "",
-      "open": ""
+      "title": "Синхронизация",
+      "online": "Есть подключение. Изменения, внесённые без подключения, отправляются автоматически.",
+      "offline": "Нет подключения. Новые замечания, изменения замечаний и записи форм хранятся на этом устройстве и отправляются, когда подключение появится.",
+      "disabled": "Режим работы без подключения отключён администратором.",
+      "sendNow": "Отправить сейчас",
+      "stillOffline": "Подключения всё ещё нет; изменения остаются на этом устройстве.",
+      "retry": "Повторить",
+      "discard": "Удалить",
+      "discardTitle": "Удалить изменение",
+      "discardMessage": "«{{what}}» будет удалено с этого устройства и не будет отправлено.",
+      "discardAll": "Удалить все",
+      "discardAllTitle": "Удалить все изменения",
+      "discardAllMessage": "Ожидающие на этом устройстве изменения будут удалены и не будут отправлены. Количество: {{count}}.",
+      "empty": "Нет изменений, ожидающих отправки.",
+      "emptyHint": "Замечания и формы, сохранённые без подключения, остаются здесь до отправки.",
+      "withPhoto": "Содержит фото или файл.",
+      "open": "Открыть"
     }
   },
   "search": {
-    "title": "",
-    "open": "",
-    "placeholder": "",
-    "results": "",
-    "searching": "",
-    "none": "",
-    "hint": "",
+    "title": "Поиск по проекту",
+    "open": "Поиск",
+    "placeholder": "Код файла, номер замечания или работы, название, элемент модели…",
+    "results": "Результаты поиска",
+    "searching": "Поиск…",
+    "none": "Ничего не найдено.",
+    "hint": "Стрелки — перемещение, Enter — открыть, Esc — закрыть. Показывается только то, что вам доступно для чтения.",
     "groups": {
-      "files": "",
-      "issues": "",
-      "works": "",
-      "elements": ""
+      "files": "Файлы",
+      "issues": "Замечания",
+      "works": "Работы",
+      "elements": "Элементы модели"
     }
   },
   "columnChooser": {
-    "button": "",
-    "hint": "",
-    "reset": ""
+    "button": "Столбцы",
+    "hint": "Выберите столбцы списка",
+    "reset": "Показать все"
   },
   "shortcuts": {
-    "title": "",
-    "list": "",
-    "new": "",
-    "topSearch": "",
-    "projectSearch": "",
-    "ask": "",
-    "escape": "",
-    "tab": "",
-    "then": "",
-    "note": "",
+    "title": "Сочетания клавиш",
+    "list": "Открыть или закрыть этот список",
+    "new": "Новая запись на странице (новое замечание, новая работа, загрузка…)",
+    "topSearch": "Поиск по страницам и проектам в верхней панели",
+    "projectSearch": "Поиск по проекту (файлы, замечания, работы…)",
+    "ask": "Спросить проект",
+    "escape": "Закрыть открытое диалоговое окно, меню или панель",
+    "tab": "Перемещение между кнопками и полями",
+    "then": "затем",
+    "note": "Сочетания клавиш не работают, пока вы вводите текст в поле.",
     "go": {
-      "today": "",
-      "works": "",
-      "files": "",
-      "issues": "",
-      "viewer": "",
-      "reports": ""
+      "today": "Перейти к разделу «Сегодня»",
+      "works": "Перейти к разделу «Работа»",
+      "files": "Перейти к разделу «Документы»",
+      "issues": "Перейти к разделу «Замечания»",
+      "viewer": "Перейти к просмотру модели",
+      "reports": "Перейти к разделу «Отчёты»"
     },
-    "feedback": ""
+    "feedback": "Открыть или закрыть панель отзывов"
   },
   "feedback": {
-    "open": "",
-    "tab": "",
-    "tabTitle": "",
-    "title": "",
-    "subtitle": "",
-    "close": "",
-    "cancel": "",
-    "send": "",
-    "sending": "",
+    "open": "Отзыв",
+    "tab": "Отзыв",
+    "tabTitle": "Отправить отзыв или сообщить о проблеме (B)",
+    "title": "Отзыв",
+    "subtitle": "Сообщите о проблеме или поделитесь идеей — наша команда использует отзывы, чтобы улучшить продукт.",
+    "close": "Закрыть",
+    "cancel": "Отмена",
+    "send": "Отправить",
+    "sending": "Отправка…",
     "kinds": {
       "problem": {
-        "title": "",
-        "titlePlaceholder": "",
-        "messagePlaceholder": ""
+        "title": "Сообщить о проблеме",
+        "titlePlaceholder": "Коротко: что не работает?",
+        "messagePlaceholder": "Что произошло и чего вы ожидали? Шаги для воспроизведения помогут нам быстрее найти причину."
       },
       "idea": {
-        "title": "",
-        "titlePlaceholder": "",
-        "messagePlaceholder": ""
+        "title": "Предложение / отзыв",
+        "titlePlaceholder": "Коротко: ваша идея или вопрос",
+        "messagePlaceholder": "Что можно улучшить? Какую часть вашей работы это упростит?"
       }
     },
     "categories": {
-      "bug": "",
-      "idea": "",
-      "question": "",
-      "ux": "",
-      "other": ""
+      "bug": "Ошибка",
+      "idea": "Предложение",
+      "question": "Вопрос",
+      "ux": "Удобство / дизайн",
+      "other": "Другое"
     },
     "form": {
-      "kind": "",
-      "category": "",
-      "title": "",
-      "optional": "",
-      "message": "",
-      "images": "",
-      "pick": "",
-      "dropOrPaste": "",
-      "imageLimits": "",
-      "screenshot": "",
-      "capturing": "",
-      "screenshotTag": "",
-      "remove": "",
-      "noScreenshot": "",
+      "kind": "Тип",
+      "category": "Категория",
+      "title": "Заголовок",
+      "optional": "(необязательно)",
+      "message": "Описание",
+      "images": "Изображение",
+      "pick": "Выберите изображение,",
+      "dropOrPaste": "перетащите или вставьте (Ctrl+V)",
+      "imageLimits": "Одно изображение: PNG, JPG или WebP, не более {{mb}} МБ. Новое изображение (или снимок экрана) заменит текущее.",
+      "screenshot": "Добавить снимок экрана этой страницы",
+      "capturing": "Создание снимка экрана…",
+      "screenshotTag": "Снимок экрана",
+      "remove": "Удалить {{name}}",
+      "noScreenshot": "Этот браузер не смог сделать снимок экрана; при желании добавьте изображение вручную.",
       "imageProblem": {
-        "type": "",
-        "size": ""
+        "type": "Можно добавить только изображения PNG, JPG и WebP.",
+        "size": "Изображение слишком большое (не более {{mb}} МБ)."
       },
-      "screenshotInstead": ""
+      "screenshotInstead": "Вместо этого использовать снимок экрана этой страницы"
     },
     "context": {
-      "title": "",
-      "page": "",
-      "project": "",
-      "version": "",
-      "devBuild": "",
-      "browser": "",
-      "language": "",
-      "screen": "",
-      "never": ""
+      "title": "Отправляется вместе с сообщением",
+      "page": "Страница",
+      "project": "Проект",
+      "version": "Версия",
+      "devBuild": "Сборка для разработки",
+      "browser": "Браузер",
+      "language": "Язык",
+      "screen": "Экран · окно",
+      "never": "Файлы cookie, данные сессии и введённый вами текст в формах никогда не отправляются. Поля паролей на снимке экрана пустые. Данные хранятся только на этом сервере; их читают системные администраторы."
     },
-    "sent": ""
+    "sent": "Спасибо, ваш отзыв получен."
   },
   "theme": {
-    "title": "",
-    "system": "",
-    "light": "",
-    "dark": ""
+    "title": "Оформление",
+    "system": "Системная",
+    "light": "Светлая",
+    "dark": "Тёмная"
   }
 }
