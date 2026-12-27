@@ -12,6 +12,10 @@ the [developer MCP guide](onboarding/DEVELOPER_MCP.md) and
 
 **Start here: [map](MAP.md)** (Community or Enterprise, where code goes, rules).
 
+## Handoff
+
+- [Нормовед × SiteKeep — состояние на 27.12.2026](HANDOFF_NORMOVED_2026-12-27.md)
+
 ## Architecture
 
 - [Repository structure](architecture/structure.md)
