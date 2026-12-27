@@ -1,5 +1,11 @@
 # SiteKeep brand files
 
+> **Upstream brand archive.** This page documents the original SiteKeep Community brand
+> (trademarks of 7Dimensions OÜ, see [TRADEMARKS.md](../../TRADEMARKS.md)). The Нормовед.Среда
+> fork uses the Normoved H-mark and the «Нормовед.Среда» wordmark instead; its runtime assets are
+> in [apps/web/public/brand](../../apps/web/public/brand) and its tokens are described in
+> `DESIGN_TZ_NORMOVED_3.md` §9.
+
 The SiteKeep name, logo and mark are trademarks of 7Dimensions OÜ. The code is AGPL-3.0; the brand is not.
 How others may use them: [trademark policy](../../TRADEMARKS.md).
 

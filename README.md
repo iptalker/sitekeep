@@ -1,6 +1,8 @@
-<p align="center"><img src="apps/web/public/brand/sitekeep-logo-horizontal.svg" alt="SiteKeep" width="320"></p>
+<p align="center"><img src="apps/web/public/brand/normoved-logo-horizontal.svg" alt="Нормовед.Среда" width="320"></p>
 
-# SiteKeep
+# Нормовед.Среда
+
+Нормовед.Среда — на базе SiteKeep Community (AGPL-3.0). Не является официальным продуктом SiteKeep.
 
 **An open-source, privacy-first common data environment (CDE) for construction projects.**
 

@@ -333,14 +333,14 @@ function nodemailerMessage(m: LetterMail) {
     text: m.text,
     textEncoding: "quoted-printable" as const,
     attachments: [{ filename: m.attachment.filename, content: m.attachment.content, contentType: "application/pdf" }],
-    headers: { "X-Mailer": "SiteKeep" },
+    headers: { "X-Mailer": "Нормовед.Среда" },
   };
 }
 
 /** RFC 5322 message (multipart/mixed, UTF-8, CRLF) for "E-posta hazırla": opened in the user's mail program. */
 export async function buildEml(m: LetterMail): Promise<Buffer> {
   const t = nodemailer.createTransport({ streamTransport: true, buffer: true, newline: "windows" });
-  const info = await t.sendMail({ ...nodemailerMessage(m), headers: { "X-Mailer": "SiteKeep", "X-Unsent": "1" } });
+  const info = await t.sendMail({ ...nodemailerMessage(m), headers: { "X-Mailer": "Нормовед.Среда", "X-Unsent": "1" } });
   return info.message as Buffer;
 }
 

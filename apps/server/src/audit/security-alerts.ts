@@ -174,7 +174,7 @@ async function mailAlert(deps: AlertDeps, settings: SecurityAlertSettings, id: s
         subject,
         text,
         textEncoding: "quoted-printable",
-        headers: { "X-Mailer": "SiteKeep" },
+        headers: { "X-Mailer": "Нормовед.Среда" },
       }),
   );
   await db.update(securityAlerts).set({ mailedAt: new Date() }).where(eq(securityAlerts.id, id));

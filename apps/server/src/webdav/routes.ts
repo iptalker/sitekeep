@@ -272,7 +272,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
   };
   // Clients without credentials get a Basic challenge (Explorer and Finder then ask for the key).
   api.addHook("onSend", async (req, reply, payload) => {
-    if (reply.statusCode === 401 && req.url.startsWith(DAV_PREFIX)) void reply.header("WWW-Authenticate", 'Basic realm="SiteKeep", charset="UTF-8"');
+    if (reply.statusCode === 401 && req.url.startsWith(DAV_PREFIX)) void reply.header("WWW-Authenticate", 'Basic realm="Нормовед.Среда", charset="UTF-8"');
     return payload;
   });
 
@@ -404,7 +404,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
     const target = await resolve(req, segments);
     const out: string[] = [];
     if (target.kind === "root") {
-      out.push(davEntry(`${DAV_PREFIX}/`, { collection: true, name: "SiteKeep", lockable: write }));
+      out.push(davEntry(`${DAV_PREFIX}/`, { collection: true, name: "Нормовед.Среда", lockable: write }));
       if (depth === "1") for (const p of await readableProjects(db, req.user!)) out.push(davEntry(hrefOf([p.code], true), { collection: true, name: p.code, created: p.createdAt, lockable: write }));
       return sendDav(reply, multistatus(out));
     }

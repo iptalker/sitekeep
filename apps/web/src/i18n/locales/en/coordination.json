@@ -386,7 +386,11 @@
     "truncated": "The list is limited to the first {{n}} elements; the counts cover all elements."
   },
   "viewer": {
-    "motor": { "label": "Viewer engine", "ifc": "IFC (OpenBIM)", "autodesk": "Autodesk" },
+    "motor": {
+      "label": "Viewer engine",
+      "ifc": "IFC (OpenBIM)",
+      "autodesk": "Autodesk"
+    },
     "errors": {
       "init": "The viewer could not start: {{error}}",
       "view": "The viewpoint could not be applied: {{error}}",
@@ -397,7 +401,11 @@
     },
     "status": {
       "loadingModel": "Loading model…",
-      "loadStage": { "downloading": "Downloading", "reading": "Reading", "drawing": "Drawing" },
+      "loadStage": {
+        "downloading": "Downloading",
+        "reading": "Reading",
+        "drawing": "Drawing"
+      },
       "loadBytes": "{{loaded}} / {{total}} MB",
       "loadBytesUnknown": "{{loaded}} MB",
       "comparing": "Calculating comparison…",

@@ -276,7 +276,7 @@ export async function deliverInvitation(
           subject,
           text,
           textEncoding: "quoted-printable",
-          headers: { "X-Mailer": "SiteKeep" },
+          headers: { "X-Mailer": "Нормовед.Среда" },
         }),
     );
   } catch {

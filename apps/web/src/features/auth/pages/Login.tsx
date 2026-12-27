@@ -166,7 +166,7 @@ export function LoginPage() {
         <div className="login-showcase-inner">
           <div className="login-logo">
             <span className="login-logo-mark">
-              <BrandMark size={48} />
+              <BrandMark size={48} onDark />
             </span>
             <BrandName edition={edition()} />
           </div>
@@ -346,9 +346,10 @@ export function LoginPage() {
             {t("login.helpQuestion")} <span>{t("login.helpContact")}</span>
           </p>
         </div>
-        <footer className="login-footer">
-          {t("login.footer")} · <Link to="/about">{t("login.actions.about")}</Link>
-        </footer>
+          <footer className="login-footer">
+            {t("login.footer")} · <Link to="/about">{t("login.actions.about")}</Link>
+            <div>{t("login.attribution")}</div>
+          </footer>
       </section>
     </main>
   );

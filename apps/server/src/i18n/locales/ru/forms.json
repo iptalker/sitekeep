@@ -46,7 +46,7 @@
       "workerExit": "Чтение PDF завершилось с кодом {{code}}."
     },
     "extraPage": "{{project}} · {{number}} · Дополнительная страница {{page}} / {{pages}}",
-    "footer": "{{footer}}  ·  SiteKeep  ·  Страница {{page}} / {{pages}}",
+    "footer": "{{footer}}  ·  Нормовед.Среда  ·  Страница {{page}} / {{pages}}",
     "formNo": "Номер формы: {{number}}",
     "issues": "Замечание: {{refs}}",
     "messages": {

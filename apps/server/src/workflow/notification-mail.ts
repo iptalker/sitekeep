@@ -256,7 +256,7 @@ async function deliver(cfg: MailConfig, type: EmailNotifyType, userIds: readonly
             subject,
             text,
             textEncoding: "quoted-printable",
-            headers: { "X-Mailer": "SiteKeep" },
+            headers: { "X-Mailer": "Нормовед.Среда" },
           }),
       );
     } catch (err) {

@@ -88,6 +88,9 @@ export function AboutPage({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <p className="muted small" style={{ margin: 0 }}>
+        {t("attribution")}
+      </p>
+      <p className="muted small" style={{ margin: 0 }}>
         {t("trademark")}{" "}
         <a href={TRADEMARK_POLICY_URL} target="_blank" rel="noreferrer">
           {t("actions.trademarkPolicy")}

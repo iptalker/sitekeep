@@ -332,7 +332,7 @@ async function build(deps: ExportJobDeps, row: ExportRow, lang: string): Promise
       const manifest: ProjectExportManifest = {
         schema: PROJECT_EXPORT_SCHEMA,
         generatedAt: generatedAt.toISOString(),
-        generator: { product: "SiteKeep", version: packageVersion() ?? "unknown" },
+      generator: { product: "Нормовед.Среда", version: packageVersion() ?? "unknown" },
         project: { id: project.id, code: project.code, name: project.name },
         exportedBy: requester ? { id: requester.id, email: requester.email, name: requester.name } : null,
         scope: viewer.scope,

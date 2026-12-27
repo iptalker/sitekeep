@@ -293,7 +293,7 @@ async function mailShare(
           subject: t("documents:share.mail.subject", params),
           text,
           textEncoding: "quoted-printable",
-          headers: { "X-Mailer": "SiteKeep" },
+          headers: { "X-Mailer": "Нормовед.Среда" },
         }),
     );
     return true;

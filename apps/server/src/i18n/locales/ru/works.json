@@ -165,7 +165,7 @@
     "receipt": "Подтверждение получения",
     "receiptName": "Имя / компания:",
     "receiptSign": "Дата / подпись:",
-    "footer": "{{number}} · Создано в SiteKeep · Страница {{page}}/{{pages}}"
+    "footer": "{{number}} · Создано в Нормовед.Среда · Страница {{page}}/{{pages}}"
   },
   "registers": {
     "submittals": "Реестр технических согласований",

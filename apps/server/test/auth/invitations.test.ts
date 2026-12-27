@@ -295,7 +295,7 @@ describe("invitation e-mails", () => {
 
     const english = await admin.post(`/projects/${pid}/invitations`, { email: "english@example.com", language: "en" });
     expect(english.body.invitation.mailed).toBe(true);
-    expect(String(sent[1]!.subject)).toBe("Admin invited you to Mail Project on SiteKeep");
+    expect(String(sent[1]!.subject)).toBe("Admin invited you to Mail Project on Нормовед.Среда");
   });
 
   it("never sends while e-mail is switched off in the Privacy Centre: the inviter gets the link", async () => {

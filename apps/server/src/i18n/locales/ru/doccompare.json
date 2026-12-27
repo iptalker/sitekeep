@@ -127,7 +127,7 @@
     "pageRegions_few": "Страница {{page}} · {{count}} изменённые области",
     "pageRegions_many": "Страница {{page}} · {{count}} изменённых областей",
     "pageRegions_other": "Страница {{page}} · {{count}} изменённой области",
-    "footer": "SiteKeep · Сравнение редакций"
+    "footer": "Нормовед.Среда · Сравнение редакций"
   },
   "modelReport": {
     "title": "Сравнение моделей: {{file}} V{{from}} → V{{to}}",

@@ -19,7 +19,7 @@
     "dwg2dxfHint": "На сервере не найден LibreDWG (dwg2dxf). Администратору: установите LibreDWG или укажите путь к нему в CDE_DWG2DXF_PATH (docs/features/VIEWERS.md).",
     "timeout": "Превышено время преобразования.",
     "libreofficeFailed": "LibreOffice не смог создать PDF (код {{code}}). {{detail}}",
-    "acadrustHint": "На сервере не найден sitekeep-dwg (acadrust), но для CDE_DWG_CONVERTER=acadrust он требуется. Администратору: используйте образ SiteKeep (в него он входит), укажите путь к нему в CDE_ACADRUST_PATH или задайте CDE_DWG_CONVERTER=libredwg (docs/features/VIEWERS.md).",
+    "acadrustHint": "На сервере не найден sitekeep-dwg (acadrust), но для CDE_DWG_CONVERTER=acadrust он требуется. Администратору: используйте образ Нормовед.Среда (в него он входит), укажите путь к нему в CDE_ACADRUST_PATH или задайте CDE_DWG_CONVERTER=libredwg (docs/features/VIEWERS.md).",
     "dwgFailed": "Не удалось преобразовать DWG (код {{code}}). {{detail}}"
   },
   "jobs": {

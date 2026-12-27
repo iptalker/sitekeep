@@ -49,9 +49,9 @@ export function moduleIds(env: string | undefined = process.env.SITEKEEP_MODULES
   return licensed === null ? loaded : loaded.filter((id) => licensed.includes(id));
 }
 
-/** The edition this installation runs: no module is SiteKeep Community, any module SiteKeep Enterprise. */
-export function editionName(ids: readonly string[] = moduleIds()): "SiteKeep Community" | "SiteKeep Enterprise" {
-  return ids.length ? "SiteKeep Enterprise" : "SiteKeep Community";
+/** The edition this installation runs: no module is Нормовед.Среда Community, any module is Нормовед.Среда Enterprise. */
+export function editionName(ids: readonly string[] = moduleIds()): "Нормовед.Среда Community" | "Нормовед.Среда Enterprise" {
+  return ids.length ? "Нормовед.Среда Enterprise" : "Нормовед.Среда Community";
 }
 
 /** The module is on in this process (installed, in SITEKEEP_MODULES and, when enforced, licensed). */

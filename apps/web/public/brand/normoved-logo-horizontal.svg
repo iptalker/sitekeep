@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="520" height="96" role="img" aria-label="Нормовед.Среда">
+  <g transform="translate(0 16)">
+    <rect width="64" height="64" rx="12" fill="#1d4ed8"/>
+    <rect x="16" y="9" width="8" height="46" fill="#fff"/>
+    <rect x="40" y="9" width="8" height="46" fill="#fff"/>
+    <rect x="24" y="28" width="16" height="8" fill="#fff"/>
+    <rect x="30" y="9" width="4" height="46" fill="#1d4ed8"/>
+  </g>
+  <text x="84" y="62" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#102a43">Нормовед.<tspan fill="#d99a2b">Среда</tspan></text>
+</svg>

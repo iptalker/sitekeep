@@ -386,7 +386,11 @@
     "truncated": "Liste ilk {{n}} elemanla sınırlandı; sayılar tüm elemanları kapsar."
   },
   "viewer": {
-    "motor": { "label": "Görüntüleme motoru", "ifc": "IFC (OpenBIM)", "autodesk": "Autodesk" },
+    "motor": {
+      "label": "Görüntüleme motoru",
+      "ifc": "IFC (OpenBIM)",
+      "autodesk": "Autodesk"
+    },
     "errors": {
       "init": "Görüntüleyici başlatılamadı: {{error}}",
       "view": "Görünüm uygulanamadı: {{error}}",
@@ -397,7 +401,11 @@
     },
     "status": {
       "loadingModel": "Model yükleniyor…",
-      "loadStage": { "downloading": "İndiriliyor", "reading": "Okunuyor", "drawing": "Çiziliyor" },
+      "loadStage": {
+        "downloading": "İndiriliyor",
+        "reading": "Okunuyor",
+        "drawing": "Çiziliyor"
+      },
       "loadBytes": "{{loaded}} / {{total}} MB",
       "loadBytesUnknown": "{{loaded}} MB",
       "comparing": "Karşılaştırma hesaplanıyor…",

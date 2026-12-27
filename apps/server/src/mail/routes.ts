@@ -114,7 +114,7 @@ export async function smtpRoutes(api: FastifyInstance, deps: ResolvedDeps, holde
               subject,
               text,
               textEncoding: "quoted-printable",
-              headers: { "X-Mailer": "SiteKeep" },
+              headers: { "X-Mailer": "Нормовед.Среда" },
             }),
             new Promise<never>((_, reject) => {
               timer = setTimeout(() => reject(Object.assign(new Error(render(DEFAULT_LANGUAGE, msg("admin:smtp.errors.timeout"))), { code: "ETIMEDOUT" })), TEST_TIMEOUT_MS);

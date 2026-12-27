@@ -63,7 +63,7 @@ export async function foundationRoutes(app: FastifyInstance, deps: ResolvedDeps)
   app.get("/foundation/1.1/current-user", async (req, reply) => {
     setOpenCdeCors(reply);
     if (!req.user) {
-      reply.header("WWW-Authenticate", 'Bearer realm="SiteKeep"');
+      reply.header("WWW-Authenticate", 'Bearer realm="Нормовед.Среда"');
       throw new HttpError(401, "unauthorized", msg("oauth:errors.bearerRequired"));
     }
     // The e-mail is the user id across OpenCDE APIs (BCF users[], assigned_to).

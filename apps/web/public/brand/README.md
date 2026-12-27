@@ -1,7 +1,10 @@
-# SiteKeep brand files
+# Нормовед.Среда brand files
 
-The SiteKeep name, logo and mark in this folder are trademarks of 7Dimensions OÜ. They are not covered by the
-AGPL-3.0 licence of the code. See [TRADEMARKS.md](../../../../TRADEMARKS.md) for how they may be used, and
-[the brand guide](../../../../docs/brand/README.md) for the files and colours.
+This fork uses the **Нормовед.Среда** name and the Normoved H-mark:
 
-A fork of SiteKeep must replace these files with its own name and logo.
+- `normoved-mark.svg` / `normoved-favicon.svg` — the H-mark;
+- `normoved-logo-horizontal.svg` — the horizontal mark + wordmark for documentation.
+
+Нормовед.Среда is based on SiteKeep Community (AGPL-3.0) and is not an official SiteKeep product.
+The original SiteKeep brand, copyright notices and [TRADEMARKS.md](../../../../TRADEMARKS.md) remain
+the property of their respective owners; the fork does not use the SiteKeep logo or name as its product brand.
