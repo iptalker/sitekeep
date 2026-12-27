@@ -36,7 +36,7 @@ export async function afterFirstFactor(
   user: { id: string; isAdmin: boolean },
   reply: FastifyReply,
   first: { provider: "password" | "google" | "oidc" | "saml"; idp?: string; invitation?: boolean; breakGlass?: boolean },
-  opts: { providerMfa?: boolean } = {},
+  opts: { providerMfa?: boolean; returnTo?: string | null } = {},
 ): Promise<{ twoFactor: "verify" | "enrol" } | null> {
   // An OpenID Connect provider the administrator trusts asserted a multi-factor sign-in (amr): no second step here.
   if (opts.providerMfa && !first.breakGlass) {
@@ -55,6 +55,11 @@ export async function afterFirstFactor(
     await createSession(deps, user.id, reply);
     return null;
   }
-  setChallenge(reply, deps.secretKey, !!deps.secureCookies, { userId: user.id, mode, ...first });
+  setChallenge(reply, deps.secretKey, !!deps.secureCookies, {
+    userId: user.id,
+    mode,
+    ...first,
+    ...(opts.returnTo ? { returnTo: opts.returnTo } : {}),
+  });
   return { twoFactor: mode };
 }

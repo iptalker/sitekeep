@@ -149,13 +149,30 @@ export interface OidcFlow {
   state: string;
   nonce: string;
   verifier: string;
+  /** Relative in-app path to return to after sign-in (already validated when stored). */
+  returnTo?: string;
   /** Expiry, ms since the epoch. */
   exp: number;
 }
 
 export const OIDC_FLOW_COOKIE = "cde_oidc";
+export const OIDC_RETURN_COOKIE = "cde_oidc_return";
 export const OIDC_FLOW_PATH = "/api/v1/auth/oidc";
 export const OIDC_FLOW_SECONDS = 10 * 60;
+
+/** Only a relative path inside this application: no scheme, host, backslashes or control chars. */
+export function sanitizeReturnTo(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const path = value.trim();
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\") || /[\u0000-\u001f\u007f]/.test(path)) return null;
+  try {
+    const u = new URL(path, "https://sitekeep.invalid");
+    if (u.origin !== "https://sitekeep.invalid") return null;
+    return `${u.pathname}${u.search}${u.hash}`;
+  } catch {
+    return null;
+  }
+}
 
 function flowKey(secretKey: Buffer): Buffer {
   return Buffer.from(hkdfSync("sha256", secretKey, Buffer.alloc(0), "sitekeep.auth.oidc-flow.v1", 32));
@@ -170,20 +187,44 @@ export function openFlow(secretKey: Buffer, sealed: string | undefined, now = Da
   try {
     const f = JSON.parse(decryptSecret(flowKey(secretKey), Buffer.from(sealed, "base64url").toString("utf8"))) as OidcFlow;
     if (typeof f.p !== "string" || typeof f.state !== "string" || typeof f.nonce !== "string" || typeof f.verifier !== "string") return null;
-    return typeof f.exp === "number" && f.exp > now ? f : null;
+    if (typeof f.exp !== "number" || f.exp <= now) return null;
+    if (f.returnTo !== undefined) {
+      const returnTo = sanitizeReturnTo(f.returnTo);
+      if (!returnTo) delete f.returnTo;
+      else f.returnTo = returnTo;
+    }
+    return f;
   } catch {
     return null;
   }
 }
 
 /** A new flow and the provider's authorization URL to send the browser to. */
-export async function startOidcFlow(p: StoredOidcProvider, redirectUri: string): Promise<{ url: string; flow: OidcFlow }> {
+export function sealReturnCookie(secretKey: Buffer, returnTo: string): string {
+  const safe = sanitizeReturnTo(returnTo);
+  if (!safe) throw new Error("invalid returnTo");
+  return Buffer.from(encryptSecret(flowKey(secretKey), JSON.stringify({ returnTo: safe, exp: Date.now() + OIDC_FLOW_SECONDS * 1000 }))).toString("base64url");
+}
+
+export function openReturnCookie(secretKey: Buffer, sealed: string | undefined, now = Date.now()): string | null {
+  if (!sealed || sealed.length > 4000) return null;
+  try {
+    const data = JSON.parse(decryptSecret(flowKey(secretKey), Buffer.from(sealed, "base64url").toString("utf8"))) as { returnTo?: unknown; exp?: unknown };
+    if (typeof data.exp !== "number" || data.exp <= now) return null;
+    return sanitizeReturnTo(data.returnTo);
+  } catch {
+    return null;
+  }
+}
+
+export async function startOidcFlow(p: StoredOidcProvider, redirectUri: string, returnTo?: string | null): Promise<{ url: string; flow: OidcFlow }> {
   const d = await oidcDiscovery(p);
   const flow: OidcFlow = {
     p: p.id,
     state: randomBytes(32).toString("base64url"),
     nonce: randomBytes(32).toString("base64url"),
     verifier: randomBytes(48).toString("base64url"),
+    ...(sanitizeReturnTo(returnTo) ? { returnTo: sanitizeReturnTo(returnTo)! } : {}),
     exp: Date.now() + OIDC_FLOW_SECONDS * 1000,
   };
   const url = new URL(d.authorization_endpoint);
@@ -201,6 +242,13 @@ export async function startOidcFlow(p: StoredOidcProvider, redirectUri: string):
 /** The claims the sign-in uses, from the validated ID token (and userinfo when it lacked the address). */
 export type OidcClaims = JWTPayload & Record<string, unknown>;
 
+export interface OidcFlowResult {
+  /** Claims used by the generic flow: ID token, completed from userinfo when the email is absent there. */
+  claims: OidcClaims;
+  /** The verified payload exactly as signed; Normoved reads all sign-in claims only from this one. */
+  rawIdClaims: OidcClaims;
+}
+
 /**
  * Exchanges the code (with the PKCE verifier) and validates the ID token. Returns its claims, completed
  * from the userinfo endpoint when the ID token has no e-mail claim (same `sub` required).
@@ -211,7 +259,8 @@ export async function finishOidcFlow(
   flow: OidcFlow,
   code: string,
   redirectUri: string,
-): Promise<OidcClaims> {
+  algorithms?: string[],
+): Promise<OidcFlowResult> {
   const d = await oidcDiscovery(p);
   const body = new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: redirectUri, code_verifier: flow.verifier });
   const headers: Record<string, string> = { "content-type": "application/x-www-form-urlencoded", accept: "application/json" };
@@ -230,18 +279,18 @@ export async function finishOidcFlow(
     .safeParse(await readJson(tokenRes, "token"));
   if (!token.success) throw new OidcError("token_no_id_token");
 
-  const claims = await verifyIdToken(p, d, token.data.id_token, flow.nonce);
-  if (claims[p.emailClaim] === undefined && d.userinfo_endpoint && token.data.access_token) {
+  const rawIdClaims = await verifyIdToken(p, d, token.data.id_token, flow.nonce, algorithms);
+  if (rawIdClaims[p.emailClaim] === undefined && d.userinfo_endpoint && token.data.access_token) {
     const info = await readJson(await oidcFetch(p, d.userinfo_endpoint, { headers: { authorization: `Bearer ${token.data.access_token}`, accept: "application/json" } }), "userinfo");
-    if (!info || typeof info !== "object" || (info as { sub?: unknown }).sub !== claims.sub) throw new OidcError("userinfo_sub_mismatch");
+    if (!info || typeof info !== "object" || (info as { sub?: unknown }).sub !== rawIdClaims.sub) throw new OidcError("userinfo_sub_mismatch");
     // The ID token's own claims win (they are signed).
-    return { ...(info as Record<string, unknown>), ...claims };
+    return { claims: { ...(info as Record<string, unknown>), ...rawIdClaims }, rawIdClaims };
   }
-  return claims;
+  return { claims: rawIdClaims, rawIdClaims };
 }
 
-export async function verifyIdToken(p: StoredOidcProvider, d: OidcDiscovery, idToken: string, nonce: string): Promise<OidcClaims> {
-  const options = { issuer: d.issuer, audience: p.clientId, algorithms: oidcAlgorithms(d), clockTolerance: CLOCK_TOLERANCE_S, requiredClaims: ["sub", "exp", "iat"] };
+export async function verifyIdToken(p: StoredOidcProvider, d: OidcDiscovery, idToken: string, nonce: string, algorithms?: string[]): Promise<OidcClaims> {
+  const options = { issuer: d.issuer, audience: p.clientId, algorithms: algorithms ?? oidcAlgorithms(d), clockTolerance: CLOCK_TOLERANCE_S, requiredClaims: ["sub", "exp", "iat"] };
   let result;
   try {
     result = await jwtVerify(idToken, createLocalJWKSet(await jwks(p, d, false)), options);

@@ -70,6 +70,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     takeSessionCheck()
       .then((u) => {
+        if (u) {
+          try {
+            sessionStorage.removeItem("sitekeep.signedOut");
+          } catch {
+            /* storage blocked */
+          }
+        }
         setUser(u);
         syncLanguage(u);
       })
@@ -86,6 +93,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const completeSignIn = useCallback((next: UserDto, password = "") => {
+    try {
+      sessionStorage.removeItem("sitekeep.signedOut");
+    } catch {
+      /* storage blocked */
+    }
     setUser(next);
     syncLanguage(next);
     setPendingCurrentPassword(next.mustChangePassword ? password : "");
@@ -112,6 +124,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await api.logout().catch(() => undefined);
     // Nothing of this user stays on the device: the app's caches and the offline queue go.
     await stopOffline({ clear: true }).catch(() => undefined);
+    try {
+      sessionStorage.removeItem("sitekeep.returnTo");
+      sessionStorage.setItem("sitekeep.signedOut", "1");
+    } catch {
+      /* storage blocked */
+    }
     markLanguagePending(null); // another user may sign in next on this browser
     queryClient.clear();
     setUser(null);

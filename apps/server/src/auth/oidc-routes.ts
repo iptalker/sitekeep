@@ -27,17 +27,21 @@ import {
   OIDC_FLOW_COOKIE,
   OIDC_FLOW_PATH,
   OIDC_FLOW_SECONDS,
+  OIDC_RETURN_COOKIE,
   OidcError,
   claimList,
   claimText,
   emailVerified,
   finishOidcFlow,
   forgetOidcCache,
+  openReturnCookie,
   oidcAlgorithms,
   oidcDiscovery,
   oidcRefusal,
   openFlow,
+  sanitizeReturnTo,
   sealFlow,
+  sealReturnCookie,
   startOidcFlow,
 } from "./oidc.js";
 import {
@@ -52,6 +56,7 @@ import {
   type StoredOidcProvider,
 } from "./oidc-settings.js";
 import { federatedSignIn } from "./federated.js";
+import { normovedSignIn } from "./normoved.js";
 import { assertRequiredRulesKept, getSsoDomains, putSsoDomains } from "./sso-domains.js";
 import { setNoticeCookie, takeNoticeCookie } from "../privacy/notice.js";
 
@@ -105,10 +110,18 @@ export async function oidcRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     if (!p) throw notFound(msg("auth:entities.oidcProvider"));
     if (!p.enabled || (await oidcRefusal(db, p))) return toLogin(reply, "oidc_disabled");
     try {
-      const { url, flow } = await startOidcFlow(p, oidcRedirectUri(redirectBase(req), p.id));
       // The privacy notice version the person ticked on the sign-in page (privacy/notice.ts).
-      const notice = z.object({ notice: z.coerce.number().int().min(1).optional() }).safeParse(req.query);
-      setNoticeCookie(reply, notice.success ? notice.data.notice : null, !!deps.secureCookies, OIDC_FLOW_PATH);
+      const query = z
+        .object({ notice: z.coerce.number().int().min(1).optional(), returnTo: z.string().max(4000).optional() })
+        .safeParse(req.query);
+      const notice = query.success ? query.data.notice : null;
+      let returnTo = query.success ? sanitizeReturnTo(query.data.returnTo) : null;
+      if (p.id === "normoved") {
+        returnTo ??= openReturnCookie(secretKey, req.cookies[OIDC_RETURN_COOKIE]);
+        if (req.cookies[OIDC_RETURN_COOKIE]) reply.clearCookie(OIDC_RETURN_COOKIE, { path: OIDC_FLOW_PATH });
+      }
+      const { url, flow } = await startOidcFlow(p, oidcRedirectUri(redirectBase(req), p.id), returnTo);
+      setNoticeCookie(reply, notice, !!deps.secureCookies, OIDC_FLOW_PATH);
       reply.setCookie(OIDC_FLOW_COOKIE, sealFlow(secretKey, flow), {
         path: OIDC_FLOW_PATH,
         httpOnly: true,
@@ -133,9 +146,11 @@ export async function oidcRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     const p = await getOidcProvider(db, (req.params as { id: string }).id);
     if (!p) throw notFound(msg("auth:entities.oidcProvider"));
     const idp = `oidc:${p.id}`;
+    const isNormoved = p.id === "normoved";
     if (!p.enabled || (await oidcRefusal(db, p))) return toLogin(reply, "oidc_disabled");
-    if (query.error) return toLogin(reply, query.error === "access_denied" ? "oidc_cancelled" : "oidc_failed");
-    if (!flow || flow.p !== p.id || !query.code || !query.state || !sameText(query.state, flow.state)) return toLogin(reply, "oidc_invalid_state");
+    if (query.error) return toLogin(reply, query.error === "access_denied" ? "oidc_cancelled" : isNormoved ? "normoved_oidc_failed" : "oidc_failed");
+    if (!flow || flow.p !== p.id || !query.code || !query.state || !sameText(query.state, flow.state))
+      return toLogin(reply, isNormoved ? "normoved_oidc_failed" : "oidc_invalid_state");
 
     /** A refused sign-in: `auth.login_failed` (the address only as its hash in the row, audit.ts). */
     const refuse = async (code: string, reason: string, email?: string | null) => {
@@ -144,36 +159,66 @@ export async function oidcRoutes(api: FastifyInstance, deps: ResolvedDeps) {
       return toLogin(reply, code);
     };
 
-    let claims;
+    let resultClaims;
+    let rawIdClaims;
     try {
-      claims = await finishOidcFlow(p, oidcClientSecret(secretKey, p), flow, query.code, oidcRedirectUri(redirectBase(req), p.id));
+      const finished = await finishOidcFlow(
+        p,
+        oidcClientSecret(secretKey, p),
+        flow,
+        query.code,
+        oidcRedirectUri(redirectBase(req), p.id),
+        isNormoved ? ["RS256"] : undefined,
+      );
+      resultClaims = finished.claims;
+      rawIdClaims = finished.rawIdClaims;
     } catch (error) {
       api.log.warn({ err: error, provider: p.id }, "OpenID Connect sign-in failed");
-      return refuse("oidc_failed", error instanceof OidcError ? error.code : "error");
+      return refuse(isNormoved ? "normoved_oidc_failed" : "oidc_failed", error instanceof OidcError ? error.code : "error");
     }
 
+    // Normoved's contract puts every sign-in claim in the signed ID token; userinfo is never used for it.
+    const claims = isNormoved ? rawIdClaims : resultClaims;
     const email = claimText(claims, p.emailClaim)?.toLowerCase() ?? null;
-    if (!email || !z.string().email().safeParse(email).success) return refuse("oidc_no_email", "no_email");
-    if (!p.trustUnverifiedEmail && !emailVerified(claims)) return refuse("oidc_email_not_verified", "email_not_verified", email);
+    if (!email || !z.string().email().safeParse(email).success) return refuse(isNormoved ? "normoved_no_email" : "oidc_no_email", "no_email");
+    if ((isNormoved || !p.trustUnverifiedEmail) && !emailVerified(claims))
+      return refuse(isNormoved ? "normoved_email_not_verified" : "oidc_email_not_verified", "email_not_verified", email);
     if (!emailAllowedForOidc(email, p.allowedDomains)) return refuse("oidc_domain_not_allowed", "domain_not_allowed", email);
 
     const name = claimText(claims, p.nameClaim) ?? "";
-    const result = await federatedSignIn(
-      deps,
-      reply,
-      {
-        kind: "oidc",
-        providerId: p.id,
-        email,
-        name,
-        adminByGroup: !!p.adminGroup && claimList(claims, p.groupsClaim).includes(p.adminGroup),
-        adminGroup: p.adminGroup,
-        createAccounts: p.createAccounts,
-        defaultCompanyId: p.defaultCompanyId,
-        providerMfa: p.trustProviderMfa && amrShowsMfa(claims.amr),
-      },
-      noticeAck,
-    );
+    const subject = claimText(claims, "sub");
+    if (isNormoved && !subject) return refuse("normoved_oidc_failed", "no_subject", email);
+    const rawShelf = claims.shelf === true;
+    const rawCde = claims.cde === true;
+    const shelf = rawCde ? true : rawShelf;
+    if (isNormoved && rawCde && !rawShelf) api.log.warn({ provider: p.id }, "Normoved returned cde=true with shelf=false; normalising shelf=true");
+    const result = isNormoved
+      ? await normovedSignIn(deps, reply, { email, sub: subject!, name, shelf, cde: rawCde, returnTo: flow.returnTo ?? null }, noticeAck)
+      : await federatedSignIn(
+          deps,
+          reply,
+          {
+            kind: "oidc",
+            providerId: p.id,
+            email,
+            name,
+            adminByGroup: !!p.adminGroup && claimList(claims, p.groupsClaim).includes(p.adminGroup),
+            adminGroup: p.adminGroup,
+            createAccounts: p.createAccounts,
+            defaultCompanyId: p.defaultCompanyId,
+            providerMfa: p.trustProviderMfa && amrShowsMfa(claims.amr),
+          },
+          noticeAck,
+        );
+    if (!("refused" in result) && isNormoved && flow.returnTo && result.redirect.includes("privacy_notice_required")) {
+      reply.setCookie(OIDC_RETURN_COOKIE, sealReturnCookie(secretKey, flow.returnTo), {
+        path: OIDC_FLOW_PATH,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: !!deps.secureCookies,
+        maxAge: OIDC_FLOW_SECONDS,
+      });
+    }
     if ("refused" in result) return refuse(result.refused.code, result.refused.reason, email);
     return reply.redirect(result.redirect);
   });

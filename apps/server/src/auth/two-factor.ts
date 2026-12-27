@@ -185,6 +185,8 @@ export interface Challenge {
   invitation?: boolean;
   /** A system administrator's password in a domain that requires single sign-on (auth.sso_break_glass). */
   breakGlass?: boolean;
+  /** A safe relative path to return to after the second step (OIDC sign-in). */
+  returnTo?: string;
   /** Expiry, ms since the epoch. */
   exp: number;
 }

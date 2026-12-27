@@ -51,6 +51,7 @@ import {
 function SignInFirst() {
   const location = useLocation();
   try {
+    if (sessionStorage.getItem("sitekeep.signedOut") === "1") return <Navigate to="/login?logout=1" replace />;
     const path = location.pathname + location.search;
     if (path !== "/" && path.startsWith("/") && !path.startsWith("//")) sessionStorage.setItem("sitekeep.returnTo", path);
   } catch {

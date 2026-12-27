@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../../../shared/api/api";
 import { useAuth } from "../../../app/context/auth";
@@ -26,6 +26,12 @@ const AUTH_ERRORS: Record<string, string> = {
   oidc_email_not_verified: "login.errors.oidcEmailNotVerified",
   oidc_domain_not_allowed: "login.errors.oidcDomainNotAllowed",
   oidc_account_not_allowed: "login.errors.oidcAccountNotAllowed",
+  normoved_no_access: "login.errors.normovedNoAccess",
+  normoved_account_disabled: "login.errors.normovedAccountDisabled",
+  normoved_identity_conflict: "login.errors.normovedIdentityConflict",
+  normoved_email_not_verified: "login.errors.normovedEmailNotVerified",
+  normoved_oidc_failed: "login.errors.normovedOidcFailed",
+  normoved_no_email: "login.errors.normovedNoEmail",
   saml_disabled: "login.errors.samlDisabled",
   saml_failed: "login.errors.samlFailed",
   saml_invalid_state: "login.errors.samlFailed",
@@ -41,6 +47,7 @@ const AUTH_ERRORS: Record<string, string> = {
 
 export function LoginPage() {
   const { t } = useTranslation(["auth", "common"]);
+  const navigate = useNavigate();
   const { login, completeSignIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -62,6 +69,22 @@ export function LoginPage() {
   const blocked = noticeBlocks(notice, noticeRead);
   const ticked = noticeVersion(notice, noticeRead);
   const noticeQuery = ticked ? `?notice=${ticked}` : "";
+  const [signedOut] = useState(() => new URLSearchParams(window.location.search).get("logout") === "1");
+  const [localMode] = useState(() => new URLSearchParams(window.location.search).get("local") === "1");
+  const normovedActive = oidcProviders.some((p) => p.id === "normoved");
+  const showLocalForm = localMode || !normovedActive;
+  const oidcHref = (id: string) => {
+    const q = new URLSearchParams();
+    if (ticked) q.set("notice", String(ticked));
+    try {
+      const returnTo = sessionStorage.getItem("sitekeep.returnTo");
+      if (returnTo?.startsWith("/") && !returnTo.startsWith("//") && !returnTo.includes("\\")) q.set("returnTo", returnTo);
+    } catch {
+      /* storage blocked: the server-side flow has no deep link to preserve */
+    }
+    const query = q.toString();
+    return `/api/v1/auth/oidc/${encodeURIComponent(id)}/start${query ? `?${query}` : ""}`;
+  };
   /** Google and OpenID Connect links wait for the privacy notice checkbox too. */
   const guardNotice = (e: MouseEvent) => {
     if (!blocked) return;
@@ -181,15 +204,25 @@ export function LoginPage() {
           {step === "password" && (
             <div className="login-heading">
               <span className="login-kicker">{t("login.kicker")}</span>
-              <h2>{t("login.title")}</h2>
-              <p>{t("login.description")}</p>
+              <h2>{signedOut ? t("login.signedOutTitle") : t("login.title")}</h2>
+              <p>{signedOut ? t("login.signedOutDescription") : t("login.description")}</p>
             </div>
           )}
 
           {step !== "password" ? (
             <TwoFactorSignInStep
               mode={step}
-              onSignedIn={(u) => completeSignIn(u, password)}
+              onSignedIn={(u, returnTo) => {
+                completeSignIn(u, password);
+                if (returnTo) {
+                  try {
+                    sessionStorage.removeItem("sitekeep.returnTo");
+                  } catch {
+                    /* storage blocked */
+                  }
+                  navigate(returnTo, { replace: true });
+                }
+              }}
               onCancel={() => {
                 setStep("password");
                 setPassword("");
@@ -212,7 +245,7 @@ export function LoginPage() {
                   <a
                     key={p.id}
                     className="login-google login-oidc"
-                    href={`/api/v1/auth/oidc/${encodeURIComponent(p.id)}/start${noticeQuery}`}
+                    href={oidcHref(p.id)}
                     aria-disabled={blocked || undefined}
                     onClick={guardNotice}
                   >
@@ -233,13 +266,13 @@ export function LoginPage() {
                   </a>
                 ))}
               </div>
-              <div className="login-divider">
+              {showLocalForm && <div className="login-divider">
                 <span>{t("login.orEmail")}</span>
-              </div>
+              </div>}
             </>
           )}
 
-          <form className="login-form" onSubmit={submit}>
+          {showLocalForm && <form className="login-form" onSubmit={submit}>
             <label htmlFor="email">{t("login.fields.email")}</label>
             <input
               id="email"
@@ -305,7 +338,7 @@ export function LoginPage() {
                 {busy ? <><span className="login-spinner" /> {t("login.signingIn")}</> : t("login.actions.signIn")}
               </button>
             )}
-          </form>
+          </form>}
           </>
           )}
 

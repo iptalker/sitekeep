@@ -22,7 +22,7 @@ export const securityApi = {
   // Second step of a sign-in (the server keeps the step in a short cookie).
   challenge: () => get<TwoFactorChallengeDto>("/auth/two-factor/challenge"),
   challengeEnrol: () => post<TwoFactorSetupDto>("/auth/two-factor/challenge/enrol"),
-  challengeVerify: (f: SecondFactor) => post<UserDto & { recoveryCodes?: string[] }>("/auth/two-factor/challenge/verify", f),
+  challengeVerify: (f: SecondFactor) => post<UserDto & { recoveryCodes?: string[]; returnTo?: string }>("/auth/two-factor/challenge/verify", f),
 
   // Own account.
   twoFactor: () => get<TwoFactorStatusDto>("/auth/two-factor"),

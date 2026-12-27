@@ -120,7 +120,7 @@ export async function signInSecurityRoutes(api: FastifyInstance, deps: ResolvedD
         twoFactor: used,
       },
     });
-    return { ...toUserDto(user), ...(recoveryCodes && { recoveryCodes }) };
+    return { ...toUserDto(user), ...(recoveryCodes && { recoveryCodes }), ...(c.returnTo ? { returnTo: c.returnTo } : {}) };
   });
 
   // ---- Own account ------------------------------------------------------------------------------

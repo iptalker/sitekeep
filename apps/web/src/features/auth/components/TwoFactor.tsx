@@ -98,7 +98,7 @@ export function TwoFactorSignInStep({
   onCancel,
 }: {
   mode: "verify" | "enrol";
-  onSignedIn(user: UserDto): void;
+  onSignedIn(user: UserDto, returnTo?: string): void;
   onCancel(): void;
 }) {
   const { t } = useTranslation("auth");
@@ -107,7 +107,7 @@ export function TwoFactorSignInStep({
   const [recovery, setRecovery] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<{ user: UserDto; codes: string[] } | null>(null);
+  const [done, setDone] = useState<{ user: UserDto; codes: string[]; returnTo?: string } | null>(null);
 
   useEffect(() => {
     if (mode !== "enrol") return;
@@ -120,9 +120,9 @@ export function TwoFactorSignInStep({
     setError(null);
     try {
       const value = code.trim();
-      const { recoveryCodes, ...user } = await securityApi.challengeVerify(recovery ? { recoveryCode: value } : { code: value.replace(/\s/g, "") });
-      if (recoveryCodes?.length) setDone({ user, codes: recoveryCodes });
-      else onSignedIn(user);
+      const { recoveryCodes, returnTo, ...user } = await securityApi.challengeVerify(recovery ? { recoveryCode: value } : { code: value.replace(/\s/g, "") });
+      if (recoveryCodes?.length) setDone({ user, codes: recoveryCodes, returnTo });
+      else onSignedIn(user, returnTo);
     } catch (err) {
       setError((err as Error).message);
       setCode("");
@@ -131,7 +131,7 @@ export function TwoFactorSignInStep({
     }
   }
 
-  if (done) return <RecoveryCodes codes={done.codes} onDone={() => onSignedIn(done.user)} doneLabel={t("twoFactor.recovery.continue")} />;
+  if (done) return <RecoveryCodes codes={done.codes} onDone={() => onSignedIn(done.user, done.returnTo)} doneLabel={t("twoFactor.recovery.continue")} />;
 
   return (
     <form className="login-form" onSubmit={submit} data-testid="two-factor-step">

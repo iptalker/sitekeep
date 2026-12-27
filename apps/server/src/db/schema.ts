@@ -74,8 +74,18 @@ export const users = pgTable("users", {
   pending: boolean("pending").notNull().default(false),
   /** Per-user settings ("Gelişmiş Ayarları Göster" …), see UserPrefs. */
   prefs: jsonb("prefs").$type<UserPrefs>().notNull().default({}),
+  /** External identity bound to this user ("normoved" + the provider's immutable subject). */
+  externalProvider: text("external_provider"),
+  externalSubject: text("external_subject"),
+  /** Last entitlement claims accepted from the signed Normoved ID token. */
+  normovedShelf: boolean("normoved_shelf").notNull().default(false),
+  normovedCde: boolean("normoved_cde").notNull().default(false),
   createdAt: createdAt(),
-});
+}, (t) => [
+  uniqueIndex("users_external_identity")
+    .on(t.externalProvider, t.externalSubject)
+    .where(sql`external_provider IS NOT NULL AND external_subject IS NOT NULL`),
+]);
 
 /**
  * Browser sessions, API tokens (MCP, AECPilot) and OAuth access tokens of OpenCDE clients. Only the

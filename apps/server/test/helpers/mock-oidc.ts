@@ -38,6 +38,8 @@ export interface Tamper {
   alg?: "none" | "HS256";
   /** Leave the e-mail claim out of the ID token (userinfo has it). */
   emailOnlyInUserinfo?: boolean;
+  /** Leave these claims out of the ID token while the userinfo response still carries them. */
+  onlyInUserinfo?: string[];
 }
 
 export class MockOidcProvider {
@@ -148,10 +150,11 @@ export class MockOidcProvider {
     if (createHash("sha256").update(verifier).digest("base64url") !== p.challenge) return json({ error: "invalid_grant", error_description: "PKCE" }, 400);
 
     const t = this.tamper;
-    const { email, ...rest } = p.claims;
-    const claims: Claims = { ...(t.emailOnlyInUserinfo ? rest : p.claims), nonce: t.nonce ?? p.nonce, ...(t.azp ? { azp: t.azp } : {}) };
+    const hidden = new Set([...(t.emailOnlyInUserinfo ? ["email"] : []), ...(t.onlyInUserinfo ?? [])]);
+    const signedClaims = Object.fromEntries(Object.entries(p.claims).filter(([key]) => !hidden.has(key)));
+    const claims: Claims = { ...signedClaims, nonce: t.nonce ?? p.nonce, ...(t.azp ? { azp: t.azp } : {}) };
     const access = randomBytes(16).toString("base64url");
-    this.accessTokens.set(access, { ...p.claims, ...(email !== undefined ? { email } : {}) });
+    this.accessTokens.set(access, { ...p.claims });
     const now = Math.floor(Date.now() / 1000);
     const jwt = new SignJWT(claims)
       .setIssuer(t.iss ?? this.issuer)
