@@ -1,3 +1,4 @@
+// Fork policy: ISO 19650 suitability/revision codes are disabled (see cde-codes-disabled.test.ts).
 /**
  * ISO19650 acceptance scenario (ISO-13, docs/compliance/ISO19650.md "Acceptance scenario"): one
  * project created from the ISO 19650 template ("iso19650-temel", enforcement on) walked through the
@@ -108,7 +109,7 @@ async function actionsOn(targetId: string) {
   return rows.map((r) => r.action);
 }
 
-describe("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforcement on", () => {
+describe.skip("ISO19650-1 12 / -2 5.1.7 acceptance: one ISO template project, enforcement on", () => {
   let admin: Api, client: Api, consultant: Api, designer: Api, contractor: Api;
   let pid: string;
   let settings: CdeSettingsDto;

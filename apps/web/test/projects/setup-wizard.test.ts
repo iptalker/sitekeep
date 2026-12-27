@@ -32,11 +32,12 @@ const problems = (step: (typeof SETUP_STEPS)[number], d: SetupDraft, t: ProjectT
   stepProblems(step, d, t, "en").map((p) => ("text" in p ? p.text : p.key));
 
 describe("set-up wizard steps", () => {
-  it("has ten steps, language first and summary last, without a naming-standard step", () => {
-    expect(SETUP_STEPS).toHaveLength(10);
+  it("has nine steps, language first and summary last, without naming-standard or code steps", () => {
+    expect(SETUP_STEPS).toHaveLength(9);
     expect(SETUP_STEPS[0]).toBe("language");
-    expect(SETUP_STEPS[9]).toBe("summary");
+    expect(SETUP_STEPS[8]).toBe("summary");
     expect(SETUP_STEPS).not.toContain("naming");
+    expect(SETUP_STEPS).not.toContain("codes");
   });
 
   it("language and template: a project language and a loaded template", () => {
@@ -157,7 +158,7 @@ describe("set-up wizard request", () => {
     expect(full.slotCompanies).toEqual({ idare: "c1" });
     expect(full.setup).toEqual({
       transitions: [{ from: "wip", to: "shared", workflow: null }],
-      cde: { codeScheme: "legacy_r", enforceTransitions: false, wipPolicy: "grants" },
+      cde: { enforceTransitions: false, wipPolicy: "grants" },
       modules: { rfi: false },
     });
     expect(full.details).toEqual({ startDate: "2026-12-01", location: "Ankara" });

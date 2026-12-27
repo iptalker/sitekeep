@@ -175,8 +175,6 @@ export function buildDocColumns(
     ),
 
     // ---- Revision and state (ISO 19650) ----
-    { key: "revisionCode", group: "revision", label: t("columns.revisionCode"), width: 100, sortKey: "revisionCode", filter: { kind: "list" }, value: (f) => textOf(f.latest.revisionCode) },
-    { key: "suitabilityCode", group: "revision", label: t("columns.suitabilityCode"), width: 100, sortKey: "suitabilityCode", filter: { kind: "list" }, value: (f) => textOf(f.latest.suitabilityCode) },
     {
       key: "cdeState",
       group: "revision",

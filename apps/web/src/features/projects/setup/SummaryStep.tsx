@@ -34,7 +34,6 @@ export function SummaryStep({ draft, template, companies, preview, refreshPrevie
     [t("setup.summary.template"), template.name],
     ...(draft.startDate || draft.endDate ? [[t("setup.summary.dates"), `${draft.startDate || "…"} – ${draft.endDate || "…"}`] as [string, string]] : []),
     ...(draft.location ? [[t("setup.basics.location"), draft.location] as [string, string]] : []),
-    [t("cde:settings.codes.scheme"), t(`cde:schemes.${cde.codeScheme ?? "iso_uk_na"}`)],
     [t("cde:transitionEditor.enforce"), cde.enforceTransitions ? t("common:actions.yes") : t("common:actions.no")],
     [t("cde:settings.teams.wipPolicy"), t(`cde:wipPolicies.${cde.wipPolicy ?? "grants"}`)],
     [t("cde:settings.teams.adminSeesWip"), cde.adminSeesWip === false ? t("common:actions.no") : t("common:actions.yes")],

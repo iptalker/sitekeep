@@ -524,9 +524,6 @@ async function restore(
         // The transition table and its workflows are not part of the package: enforcing it on an
         // empty table would block uploads. The report says to set it up again.
         enforceTransitions: false,
-        codeScheme: cs.codeScheme as never,
-        suitabilityCodes: cs.suitabilityCodes as never,
-        revisionRules: cs.revisionRules as never,
         archiveFolderId: cs.archiveFolderId ? (folderMap.get(cs.archiveFolderId) ?? null) : null,
         containerStandardId: null,
         wipPolicy: cs.wipPolicy as never,
@@ -591,10 +588,6 @@ async function restore(
           uploadedAt: dateOr(v.uploadedAt),
           comment: v.comment,
           derivativeStatus: isModelFile(f.name) ? "pending" : "none",
-          suitabilityCode: v.suitability,
-          revisionCode: v.revision,
-          codesSetBy: userFor(v.codesSetByEmail),
-          codesSetAt: v.codesSetAt ? dateOr(v.codesSetAt) : null,
         })
         .returning({ id: fileVersions.id });
       versionMap.set(v.versionId, nv!.id);

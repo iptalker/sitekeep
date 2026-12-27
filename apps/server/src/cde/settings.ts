@@ -5,6 +5,7 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import {
   CDE_CODE_SCHEMES,
+  CDE_CODES_ENABLED,
   CDE_STATES,
   CDE_TRANSITION_MODES,
   CDE_WIP_POLICIES,
@@ -173,6 +174,11 @@ export async function saveCdeSettings(db: Db, projectId: string, input: CdeSetti
   const before = input.containerStandardId !== undefined ? await loadCdeSettings(db, projectId) : null;
   const { transitions, ...fields } = input;
   if (!NAMING_STANDARDS_ENABLED) fields.containerStandardId = null;
+  if (!CDE_CODES_ENABLED) {
+    delete fields.codeScheme;
+    delete fields.suitabilityCodes;
+    delete fields.revisionRules;
+  }
   await db.transaction(async (tx) => {
     const values = { ...fields, updatedAt: new Date() };
     await tx
@@ -225,7 +231,7 @@ export async function applyTemplateCde(
     return;
   }
   const input: CdeSettingsInput = {};
-  if (cde.codeScheme) input.codeScheme = cde.codeScheme;
+  if (CDE_CODES_ENABLED && cde.codeScheme) input.codeScheme = cde.codeScheme;
   if (cde.enforceTransitions !== undefined) input.enforceTransitions = cde.enforceTransitions;
   if (cde.wipPolicy) input.wipPolicy = cde.wipPolicy;
   if (cde.adminSeesWip !== undefined) input.adminSeesWip = cde.adminSeesWip;

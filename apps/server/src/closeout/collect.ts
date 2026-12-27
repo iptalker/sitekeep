@@ -6,6 +6,7 @@
  */
 import { and, eq, inArray, isNull, or } from "drizzle-orm";
 import {
+  CDE_CODES_ENABLED,
   splitExtension,
   validateName,
   type CdeState,
@@ -258,8 +259,8 @@ export async function describeEntries(db: Db, projectId: string, tree: FolderTre
       folderPath: e.folderPath,
       documentCode: e.file.documentCode ?? null,
       containerId: e.file.containerId,
-      revision: v.revisionCode ?? null,
-      suitability: v.suitabilityCode ?? null,
+      revision: CDE_CODES_ENABLED ? (v.revisionCode ?? null) : null,
+      suitability: CDE_CODES_ENABLED ? (v.suitabilityCode ?? null) : null,
       cdeState: e.state ?? "",
       cdeStatus: e.file.cdeStatus ?? null,
       size: v.size,

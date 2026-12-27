@@ -1,4 +1,4 @@
-import { applyCounter, can, checkPattern, pathSegments, renderPattern } from "@sitekeep/shared";
+import { applyCounter, can, CDE_CODES_ENABLED, checkPattern, pathSegments, renderPattern } from "@sitekeep/shared";
 import { and, eq, inArray, isNull, max } from "drizzle-orm";
 import { audit } from "../core/platform/audit.js";
 import { badRequest, forbidden, notFound } from "../core/platform/http.js";
@@ -249,7 +249,7 @@ export async function startReview(ctx: ReviewCtx, a: ProjectAccess, input: Start
         targetPattern: p.targetPattern,
         code,
         // ISO-1: the suitability the approved copies get (read by copyApprovedFiles).
-        ...(p.cde?.enforce && p.cde.suitabilityCode ? { targetSuitability: p.cde.suitabilityCode } : {}),
+        ...(CDE_CODES_ENABLED && p.cde?.enforce && p.cde.suitabilityCode ? { targetSuitability: p.cde.suitabilityCode } : {}),
       },
     });
     await enterStepDelegates(tx, instance!);

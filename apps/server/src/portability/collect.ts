@@ -98,9 +98,10 @@ export async function projectPart(db: Db, a: ProjectAccess) {
     cdeSettings: cde
       ? {
           enforceTransitions: cde.enforceTransitions,
-          codeScheme: cde.codeScheme,
-          suitabilityCodes: cde.suitabilityCodes,
-          revisionRules: cde.revisionRules,
+          // Suitability/revision codes are disabled in this fork; old exports may still carry them.
+          codeScheme: "iso_uk_na",
+          suitabilityCodes: null,
+          revisionRules: null,
           archiveFolderId: cde.archiveFolderId,
           containerStandardId: cde.containerStandardId,
           wipPolicy: cde.wipPolicy,

@@ -15,6 +15,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 import {
+  CDE_CODES_ENABLED,
   can,
   codeProfile,
   foldTr,
@@ -300,10 +301,13 @@ export async function opencdePageRoutes(api: FastifyInstance, deps: ResolvedDeps
     for (const [k, v] of Object.entries(body.attributes ?? {})) if (k.trim() && v.trim()) attributes[k.trim()] = v.trim();
     // ISO 19650 codes (cde/codes.ts): normalised ("A" → "A1") and checked against the state of
     // the folder each document goes to; addVersion stores them as the version's codes.
-    const codeInput = { suitabilityCode: body.suitability?.trim() || null, revisionCode: body.revision?.trim() || null };
+    const codeInput = {
+      suitabilityCode: CDE_CODES_ENABLED ? body.suitability?.trim() || null : null,
+      revisionCode: CDE_CODES_ENABLED ? body.revision?.trim() || null : null,
+    };
     // A code that does not fit is refused only when the project enforces the ISO 19650 rules (D-8);
     // otherwise it is stored and returned as a warning (AEC Pilot deliveries keep working).
-    const codeSettings = codeInput.suitabilityCode || codeInput.revisionCode ? await loadCodeSettings(db, a.project.id) : null;
+    const codeSettings = CDE_CODES_ENABLED && (codeInput.suitabilityCode || codeInput.revisionCode) ? await loadCodeSettings(db, a.project.id) : null;
     const profile = codeSettings ? codeProfile(codeSettings) : null;
     const codeWarnings: CdeCodeWarningDto[] = [];
     const checkCodesIn = (folderId: string, ids: string[]) => {
@@ -458,4 +462,3 @@ export async function opencdePageRoutes(api: FastifyInstance, deps: ResolvedDeps
     return { redirectTo: withParams(s.callbackUrl, { [param]: "true" }) };
   });
 }
-

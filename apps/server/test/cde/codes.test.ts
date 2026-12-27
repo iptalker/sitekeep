@@ -1,3 +1,4 @@
+// Fork policy: ISO 19650 suitability/revision codes are disabled (see cde-codes-disabled.test.ts).
 /**
  * ISO 19650 suitability and revision codes per version over the API (docs/features/CDE_STATES.md
  * "Codes"): the checkCodes guard per state, the legacy profile, legacy attribute lifting,
@@ -114,7 +115,7 @@ async function enforce(project: string, on: boolean) {
 }
 let F: Awaited<ReturnType<typeof stateFolders>>;
 
-describe("ISO19650-2 5.1.7(b) / UK NA suitability: codes on upload, per state", () => {
+describe.skip("ISO19650-2 5.1.7(b) / UK NA suitability: codes on upload, per state", () => {
   it("stores normalised codes that fit the folder's state", async () => {
     admin = api(await login("admin@7d.test"));
     pid = (await admin.post("/projects", { code: "COD", name: "Codes", template: "iso19650" })).body.id;
@@ -248,7 +249,7 @@ describe("ISO19650-2 5.1.7(b) / UK NA suitability: codes on upload, per state", 
   });
 });
 
-describe("ISO19650-2 5.1.7(b) / UK NA suitability: legacy profile and project overrides", () => {
+describe.skip("ISO19650-2 5.1.7(b) / UK NA suitability: legacy profile and project overrides", () => {
   it("legacy_r: R revisions in any state, no S/A split", async () => {
     const p = (await admin.post("/projects", { code: "LEG", name: "Legacy", template: "iso19650" })).body.id;
     const f = await stateFolders(p);
@@ -281,7 +282,7 @@ describe("ISO19650-2 5.1.7(b) / UK NA suitability: legacy profile and project ov
   });
 });
 
-describe("ISO19650-2 5.1.7(b) / UK NA suitability: changing the codes of a version", () => {
+describe.skip("ISO19650-2 5.1.7(b) / UK NA suitability: changing the codes of a version", () => {
   let eda: Api;
   let vural: Api;
   let wipVersion: string;
@@ -379,7 +380,7 @@ describe("ISO19650-2 5.1.7(b) / UK NA suitability: changing the codes of a versi
   });
 });
 
-describe("ISO19650-2 5.1.7(b) / UK NA suitability: live-data migration", () => {
+describe.skip("ISO19650-2 5.1.7(b) / UK NA suitability: live-data migration", () => {
   /** A file with old attributes and no codes (as before codes were stored per version). */
   async function oldFile(project: string, folder: string, name: string, attributes: Record<string, string>) {
     const r = await admin.upload(`/projects/${project}/folders/${folder}/files`, name, { attributes: JSON.stringify(attributes) });
@@ -452,7 +453,7 @@ describe("ISO19650-2 5.1.7(b) / UK NA suitability: live-data migration", () => {
   });
 });
 
-describe("ISO19650-2 5.1.7(b) / letter revisions: Forma / ACC projects", () => {
+describe.skip("ISO19650-2 5.1.7(b) / letter revisions: Forma / ACC projects", () => {
   /** A file imported from Forma: free attributes, no codes yet. */
   async function formaFile(project: string, folder: string, name: string, attributes: Record<string, string>) {
     const r = await admin.upload(`/projects/${project}/folders/${folder}/files`, name, { attributes: JSON.stringify(attributes) });

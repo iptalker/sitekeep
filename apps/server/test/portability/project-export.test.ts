@@ -256,7 +256,7 @@ describe("full project export", () => {
     const doc1 = list.find((f) => f.name === "DOC-1.pdf")!;
     expect(doc1).toMatchObject({ documentCode: "DOC-1", cdeState: "wip", currentVersion: 2 });
     expect(doc1.versions.map((v) => v.version)).toEqual([1, 2]);
-    expect(doc1.versions[1]).toMatchObject({ suitability: "S2", revision: "P01.02", integrity: "ok", uploadedByEmail: "admin@7d.test" });
+    expect(doc1.versions[1]).toMatchObject({ suitability: null, revision: null, integrity: "ok", uploadedByEmail: "admin@7d.test" });
     expect(doc1.versions[1]!.sha256).toBe(createHash("sha256").update("%PDF-1.4 one, second version").digest("hex"));
 
     // Folders with states and permissions; members, roles and task teams.
@@ -346,7 +346,7 @@ describe("restore into another installation", () => {
     const vs = await db.select().from(fileVersions).where(eq(fileVersions.fileId, doc1.id));
     expect(vs.map((v) => v.version).sort()).toEqual([1, 2]);
     const v2 = vs.find((v) => v.version === 2)!;
-    expect(v2).toMatchObject({ suitabilityCode: "S2", revisionCode: "P01.02", sha256: createHash("sha256").update("%PDF-1.4 one, second version").digest("hex") });
+    expect(v2).toMatchObject({ suitabilityCode: null, revisionCode: null, sha256: createHash("sha256").update("%PDF-1.4 one, second version").digest("hex") });
     // Nobody named admin@7d.test here: the uploader stays empty (listed in the report).
     expect(v2.uploadedBy).toBeNull();
     expect(await db.select().from(documentCodes).where(eq(documentCodes.projectId, newPid))).toEqual([expect.objectContaining({ codeNorm: "DOC-1", containerId: doc1.containerId })]);

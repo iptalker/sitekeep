@@ -252,7 +252,7 @@ describe("project set-up wizard: dry run and creation", () => {
 
     // ISO 19650 settings.
     const cde = (await admin.get(`/projects/${pid}/cde/settings`)).body;
-    expect(cde).toMatchObject({ codeScheme: "legacy_r", enforceTransitions: true, wipPolicy: "team_only", adminSeesWip: false });
+    expect(cde).toMatchObject({ codeScheme: "iso_uk_na", enforceTransitions: true, wipPolicy: "team_only", adminSeesWip: false });
     const flows = await handle.db.select().from(workflowTemplates).where(eq(workflowTemplates.projectId, pid));
     const designerCheck = flows.find((w) => w.name === DESIGNER_CHECK)!;
     expect(cde.transitions.find((t: { fromState: string; toState: string }) => t.fromState === "wip" && t.toState === "shared").workflowTemplateId).toBe(designerCheck.id);

@@ -3,7 +3,6 @@ import { api } from "../../../shared/api/api";
 import { cdeApi } from "../../../shared/api/api-cde";
 import { useLoad, useProject } from "../../../app/context/project";
 import { TaskTeamsSection } from "./TaskTeamsSection";
-import { CdeCodesSettings } from "./CdeCodesSettings";
 import { CdeTransitionsEditor } from "./CdeTransitionsEditor";
 import { SheetSettingsSection } from "./SheetSettingsSection";
 
@@ -26,8 +25,6 @@ export function CdeSettings() {
       <p className="muted" style={{ margin: 0 }}>
         {t("settings.description")}
       </p>
-
-      <CdeCodesSettings settings={s} onSaved={setSettings} />
 
       <CdeTransitionsEditor key={s.updatedAt ?? "new"} settings={s} workflows={workflows} onSaved={setSettings} />
 

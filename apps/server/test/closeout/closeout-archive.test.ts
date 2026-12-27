@@ -245,8 +245,8 @@ describe("ISO19650-2 5.8.1 close-out archive: package contents", () => {
       versionId: pubV.version.id,
       containerId: pubFile.containerId,
       documentCode: pubFile.documentCode,
-      revision: "C02",
-      suitability: "A2",
+      revision: null,
+      suitability: null,
       cdeState: "published",
       size: pubV.version.size,
       sha256: pubV.version.sha256,
@@ -259,9 +259,9 @@ describe("ISO19650-2 5.8.1 close-out archive: package contents", () => {
       expect.objectContaining({ role: "result", workflow: "Publication", outcome: "approved", steps: [expect.objectContaining({ step: 1, by: "Admin", outcome: "approved" })] }),
     ]);
     // ISO-12 both ways, with the path of the other side inside the ZIP.
-    expect(pub.supersedes).toEqual([expect.objectContaining({ path: arc.path, revision: "C01" })]);
-    expect(arc).toMatchObject({ cdeState: "archived", cdeStatus: "superseded", revision: "C01", suitability: "A1" });
-    expect(arc.supersededBy).toEqual([expect.objectContaining({ path: pub.path, versionId: pub.versionId, revision: "C02" })]);
+    expect(pub.supersedes).toEqual([expect.objectContaining({ path: arc.path, revision: null })]);
+    expect(arc).toMatchObject({ cdeState: "archived", cdeStatus: "superseded", revision: null, suitability: null });
+    expect(arc.supersededBy).toEqual([expect.objectContaining({ path: pub.path, versionId: pub.versionId, revision: null })]);
     expect(pub.naming).toBeNull();
     expect(arc.naming).toBeNull();
 

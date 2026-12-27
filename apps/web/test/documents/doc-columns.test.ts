@@ -90,8 +90,6 @@ describe("column registry", () => {
       "folderPath",
       "nf:Disiplin",
       "nf:Sıra",
-      "revisionCode",
-      "suitabilityCode",
       "cdeState",
       "antetRevision",
       "revisionWarnings",
@@ -110,7 +108,6 @@ describe("column registry", () => {
       expect(keys).toContain(k);
     expect(new Set(keys).size).toBe(keys.length);
     expect(col("nf:Disiplin").group).toBe("coding");
-    expect(col("revisionCode").label).toBe("Revizyon");
   });
 
   it("asks the listing for heavy data only when such a column is shown", () => {
@@ -170,7 +167,6 @@ describe("filter, sort and export", () => {
   });
   it("sorts by a registry column's value", () => {
     const by = (key: string, dir: "asc" | "desc") => sortFiles(files, { key, dir }, (f, k) => columns.find((c) => c.sortKey === k)?.value(f, ctx) ?? "").map((f) => f.id);
-    expect(by("revisionCode", "desc")).toEqual(["f3", "f2", "f1"]);
     expect(by("nf:Disiplin", "asc")).toEqual(["f2", "f1", "f3"]);
     // Empty values stay at the bottom.
     expect(by("antet:title", "desc")).toEqual(["f1", "f2", "f3"]);

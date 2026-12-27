@@ -211,11 +211,11 @@ describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: review start, app
   let wipVersion: string;
   let sharedFile: string;
 
-  it("reports review start problems: wrong workflow, a forbidden pair, a suitability that does not fit", async () => {
+  it("keeps review transition rules but ignores suitability/revision entirely", async () => {
     const w = await eda.upload(`${P()}/folders/${F.wip}/files`, "DOC-1.pdf");
     wipFile = w.body.results[0].fileId;
     wipVersion = (await latest(wipFile)).version.id;
-    expect((await latest(wipFile)).version).toMatchObject({ suitabilityCode: "S0", revisionCode: "P01.01" });
+    expect((await latest(wipFile)).version).toMatchObject({ suitabilityCode: null, revisionCode: null });
 
     const wrong = await admin.post(`${P()}/reviews/preview`, { templateId: publication, versionIds: [wipVersion], targetFolderId: F.shared, name: "x" });
     expect(wrong.body.ok).toBe(false);
@@ -223,7 +223,7 @@ describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: review start, app
     const skip = await admin.post(`${P()}/reviews/preview`, { templateId: teamCheck, versionIds: [wipVersion], targetFolderId: F.published, name: "x" });
     expect(skip.body.problems).toContain("The project's ISO 19650 rules do not allow a review from Work in Progress to Published.");
     const code = await admin.post(`${P()}/reviews/preview`, { templateId: teamCheck, versionIds: [wipVersion], targetFolderId: F.shared, name: "x", targetSuitability: "A1" });
-    expect(code.body.problems[0]).toMatch(/A1 cannot be used in Shared/);
+    expect(code.body.ok).toBe(true);
     expect((await admin.post(`${P()}/reviews`, { templateId: publication, versionIds: [wipVersion], targetFolderId: F.shared, name: "x" })).status).toBe(400);
 
     const ok = await admin.post(`${P()}/reviews/preview`, { templateId: teamCheck, versionIds: [wipVersion], targetFolderId: F.shared, name: "x", targetSuitability: "s3" });
@@ -232,13 +232,13 @@ describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: review start, app
       enforce: true,
       toState: "shared",
       requiredWorkflowTemplateId: teamCheck,
-      suitabilityCode: "S3",
-      allowedSuitability: ["S1", "S2", "S3", "S4"],
-      files: [{ versionId: wipVersion, fromState: "wip", mode: "review", currentRevision: "P01.01", proposedRevision: "P01" }],
+      suitabilityCode: null,
+      allowedSuitability: [],
+      files: [{ versionId: wipVersion, fromState: "wip", mode: "review", currentRevision: null, proposedRevision: null }],
     });
   });
 
-  it("copies an approved WIP file to Shared with the chosen suitability and the next revision", async () => {
+  it("copies an approved WIP file to Shared without materialising codes", async () => {
     const done = await review(teamCheck, [wipVersion], F.shared, "approved", { targetSuitability: "S3" });
     expect(done.files[0].copyError).toBeNull();
     const copy = await fileIn(F.shared, "DOC-1.pdf");
@@ -246,7 +246,7 @@ describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: review start, app
     const { file, version } = await latest(sharedFile);
     const [source] = await handle.db.select().from(files).where(eq(files.id, wipFile));
     expect(file.containerId).toBe(source!.containerId);
-    expect(version).toMatchObject({ suitabilityCode: "S3", revisionCode: "P01" });
+    expect(version).toMatchObject({ suitabilityCode: null, revisionCode: null });
     const [t] = await handle.db
       .select()
       .from(auditLog)
@@ -254,29 +254,29 @@ describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: review start, app
     expect(t!.details).toMatchObject({ fromState: "wip", toState: "shared", mode: "review" });
   });
 
-  it("publishes C01; a second publication archives the first as superseded (D-10)", async () => {
+  it("publishes without codes; a second publication archives the first as superseded (D-10)", async () => {
     const sharedVersion = (await latest(sharedFile)).version.id;
     await review(publication, [sharedVersion], F.published, "approved", { targetSuitability: "A1" });
     const pub = (await fileIn(F.published, "DOC-1.pdf"))!;
     const first = await latest(pub.id);
-    expect(first.version).toMatchObject({ suitabilityCode: "A1", revisionCode: "C01" });
+    expect(first.version).toMatchObject({ suitabilityCode: null, revisionCode: null });
 
     // A new WIP version goes through Shared (P02) and is published again (C02).
     await eda.upload(`${P()}/folders/${F.wip}/files`, "DOC-1.pdf");
     const v2 = await latest(wipFile);
-    expect(v2.version.revisionCode).toBe("P01.02");
+    expect(v2.version.revisionCode).toBeNull();
     await review(teamCheck, [v2.version.id], F.shared, "approved", { targetSuitability: "S2" });
     const shared2 = await latest(sharedFile);
-    expect(shared2.version).toMatchObject({ suitabilityCode: "S2", revisionCode: "P02" });
+    expect(shared2.version).toMatchObject({ suitabilityCode: null, revisionCode: null });
     await review(publication, [shared2.version.id], F.published, "approved", { targetSuitability: "A2" });
     const second = await latest(pub.id);
-    expect(second.version).toMatchObject({ version: 2, suitabilityCode: "A2", revisionCode: "C02" });
+    expect(second.version).toMatchObject({ version: 2, suitabilityCode: null, revisionCode: null });
     expect(second.file.cdeStatus).toBeNull();
 
     const archived = (await fileIn(F.archived, "DOC-1.pdf"))!;
     expect(archived).toMatchObject({ cdeStatus: "superseded", containerId: pub.containerId });
     const old = await latest(archived.id);
-    expect(old.version).toMatchObject({ storageKey: first.version.storageKey, suitabilityCode: "A1", revisionCode: "C01" });
+    expect(old.version).toMatchObject({ storageKey: first.version.storageKey, suitabilityCode: null, revisionCode: null });
     const audits = await handle.db.select().from(auditLog).where(eq(auditLog.targetId, archived.id));
     expect(audits.map((a) => a.action)).toEqual(expect.arrayContaining(["cde.superseded", "cde.transition"]));
     expect(audits.find((a) => a.action === "cde.transition")!.details).toMatchObject({ fromState: "published", toState: "archived", mode: "auto" });
@@ -309,18 +309,18 @@ describe("ISO19650-1 12.5 supersession: superseded by and supersedes links (ISO-
 
     const a = (await admin.get(`${P()}/files/${archived.id}`)).body;
     expect(a.latest.supersededBy).toEqual([
-      expect.objectContaining({ fileId: pub.id, folderId: F.published, versionId: pubV2.version.id, name: "DOC-1.pdf", version: 2, revisionCode: "C02", suitabilityCode: "A2" }),
+      expect.objectContaining({ fileId: pub.id, folderId: F.published, versionId: pubV2.version.id, name: "DOC-1.pdf", version: 2, revisionCode: null, suitabilityCode: null }),
     ]);
     expect(a.latest.supersedes).toBeUndefined();
     const p = (await admin.get(`${P()}/files/${pub.id}`)).body;
-    expect(p.latest.supersedes).toEqual([expect.objectContaining({ fileId: archived.id, folderId: F.archived, versionId: arcV1.version.id, version: 1, revisionCode: "C01" })]);
+    expect(p.latest.supersedes).toEqual([expect.objectContaining({ fileId: archived.id, folderId: F.archived, versionId: arcV1.version.id, version: 1, revisionCode: null })]);
     expect(p.versions.find((v: { version: number }) => v.version === 1).supersedes).toBeUndefined();
 
     const superseded = await handle.db.select().from(auditLog).where(and(eq(auditLog.action, "cde.superseded"), eq(auditLog.targetId, archived.id)));
-    expect(superseded[0]!.details).toMatchObject({ supersededBy: { fileId: pub.id, versionId: pubV2.version.id, version: 2, revisionCode: "C02" } });
+    expect(superseded[0]!.details).toMatchObject({ supersededBy: { fileId: pub.id, versionId: pubV2.version.id, version: 2, revisionCode: null } });
     const copied = await handle.db.select().from(auditLog).where(and(eq(auditLog.action, "review.file_copied"), eq(auditLog.targetId, pub.id)));
     expect(copied.find((c) => (c.details as { version: number }).version === 2)!.details).toMatchObject({
-      supersedes: [{ fileId: archived.id, versionId: arcV1.version.id, version: 1, revisionCode: "C01" }],
+      supersedes: [{ fileId: archived.id, versionId: arcV1.version.id, version: 1, revisionCode: null }],
     });
     const history = (await admin.get(`${P()}/files/${archived.id}/history`)).body.entries as { action: string; details: Record<string, unknown> }[];
     expect(history.find((e) => e.action === "cde.superseded")!.details.supersededBy).toMatchObject({ fileId: pub.id, versionId: pubV2.version.id });
@@ -336,10 +336,10 @@ describe("ISO19650-1 12.5 supersession: superseded by and supersedes links (ISO-
     const archived = (await fileIn(F.archived, "DOC-1.pdf"))!;
     const a = (await admin.get(`${P()}/files/${archived.id}`)).body;
     const by = (n: number) => (a.versions.find((v: { version: number }) => v.version === n).supersededBy as Link[]).map((l) => [l.fileId, l.version, l.revisionCode]);
-    expect(by(1)).toEqual([[pub.id, 2, "C02"]]);
-    expect(by(2)).toEqual([[pub.id, 3, "C03"]]);
+    expect(by(1)).toEqual([[pub.id, 2, null]]);
+    expect(by(2)).toEqual([[pub.id, 3, null]]);
     const p = (await admin.get(`${P()}/files/${pub.id}`)).body;
-    expect((p.latest.supersedes as Link[]).map((l) => [l.fileId, l.version, l.revisionCode])).toEqual([[archived.id, 2, "C02"]]);
+    expect((p.latest.supersedes as Link[]).map((l) => [l.fileId, l.version, l.revisionCode])).toEqual([[archived.id, 2, null]]);
   });
 
   it("names a file the caller cannot see without linking it", async () => {
@@ -348,7 +348,7 @@ describe("ISO19650-1 12.5 supersession: superseded by and supersedes links (ISO-
     // Eda edits WIP, Shared and Published but has no access to the archive.
     expect((await eda.get(`${P()}/files/${archived.id}`)).status).toBe(404);
     const p = (await eda.get(`${P()}/files/${pub.id}`)).body;
-    expect(p.latest.supersedes).toEqual([{ fileId: null, folderId: null, versionId: null, name: "DOC-1.pdf", version: 2, revisionCode: "C02", suitabilityCode: "A2", at: expect.any(String) }]);
+    expect(p.latest.supersedes).toEqual([{ fileId: null, folderId: null, versionId: null, name: "DOC-1.pdf", version: 2, revisionCode: null, suitabilityCode: null, at: expect.any(String) }]);
     // The administrator sees the link.
     expect((await admin.get(`${P()}/files/${pub.id}`)).body.latest.supersedes[0].fileId).toBe(archived.id);
   });
@@ -370,15 +370,15 @@ describe("ISO19650-1 12.5 supersession: superseded by and supersedes links (ISO-
 });
 
 describe("ISO19650-2 5.1.7(c) / -1 12.2-12.5 state transition: rejection (D-2) and the administrator override", () => {
-  it("returns a rejected WIP document (returned, S0, its uploader notified); a new version clears it", async () => {
+  it("returns a rejected WIP document (returned, its uploader notified); rejection does not rewrite codes; a new version clears it", async () => {
     const w = await eda.upload(`${P()}/folders/${F.wip}/files`, "REJ-1.pdf");
     const id = w.body.results[0].fileId;
-    // An earlier code that is not S0 (data from before the rules were enforced).
+    // Existing code data must stay untouched on rejection (the migration clears old values separately).
     await handle.db.update(fileVersions).set({ suitabilityCode: "S2" }).where(eq(fileVersions.fileId, id));
     await review(teamCheck, [(await latest(id)).version.id], F.shared, "rejected");
     const after = await latest(id);
     expect(after.file.cdeStatus).toBe("returned");
-    expect(after.version.suitabilityCode).toBe("S0");
+    expect(after.version.suitabilityCode).toBe("S2");
     const [e] = await handle.db.select().from(users).where(eq(users.email, "eda@7d.test"));
     const notes = await handle.db.select().from(notifications).where(and(eq(notifications.userId, e!.id), eq(notifications.kind, "cde.returned")));
     expect(notes).toHaveLength(1);

@@ -17,7 +17,7 @@
 import type { FastifyInstance } from "fastify";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { can, codeProfile, validateCodes, type CdeApplyCodesReportDto, type CdeCodeWarningDto, type CdeFolderCodesDto, type CdeUnmappedCodeDto, type FileVersionDto } from "@sitekeep/shared";
+import { can, CDE_CODES_ENABLED, codeProfile, validateCodes, type CdeApplyCodesReportDto, type CdeCodeWarningDto, type CdeFolderCodesDto, type CdeUnmappedCodeDto, type FileVersionDto } from "@sitekeep/shared";
 import type { AppDeps } from "../app/deps.js";
 import { FolderTree, projectAccess, requireProjectAdmin, userNames } from "../core/security/access.js";
 import { audit } from "../core/platform/audit.js";
@@ -53,6 +53,7 @@ export async function cdeCodesRoutes(api: FastifyInstance, deps: AppDeps) {
   api.patch<{ Params: { pid: string; vid: string } }>("/projects/:pid/versions/:vid/codes", async (req): Promise<FileVersionDto & { warnings?: CdeCodeWarningDto[] }> => {
     const { a, file, tree, version } = await loadVersion(db, req.params.pid, req.params.vid, req.user!);
     requireView(tree, a, file);
+    if (!CDE_CODES_ENABLED) throw forbidden();
     const body = patchBody.parse(req.body);
     const state = cdeStateOf(tree, file.folderId);
     const locked = state !== null && state !== "wip";
@@ -114,12 +115,14 @@ export async function cdeCodesRoutes(api: FastifyInstance, deps: AppDeps) {
   api.get<{ Params: { pid: string } }>("/projects/:pid/cde/codes/unmapped", async (req): Promise<{ items: CdeUnmappedCodeDto[]; truncated: boolean }> => {
     const a = await projectAccess(db, req.params.pid, req.user!);
     requireProjectAdmin(a);
+    if (!CDE_CODES_ENABLED) return { items: [], truncated: false };
     return unmappedLegacyCodes(db, a.project.id);
   });
 
   api.post<{ Params: { pid: string } }>("/projects/:pid/cde/codes/apply", async (req): Promise<CdeApplyCodesReportDto> => {
     const a = await projectAccess(db, req.params.pid, req.user!);
     requireProjectAdmin(a);
+    if (!CDE_CODES_ENABLED) throw forbidden();
     return applyLegacyCodes(db, a.project.id, { actorId: a.user.id });
   });
 }

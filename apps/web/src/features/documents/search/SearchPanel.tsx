@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  CDE_CODES_ENABLED,
   OUTCOME_CODES,
   SEARCH_EMPTY_VALUE,
   SEARCH_STATES,
@@ -419,29 +420,35 @@ export function SearchPanel({
               "filter-state",
             )}
 
-            <MultiSelect
-              label={t("searchPanel.filters.suitability")}
-              testId="filter-suitability"
-              options={(facets?.suitability ?? []).map((o) => ({ value: o.value, label: o.value, count: o.count }))}
-              selected={params.suitability}
-              onChange={(suitability) => set({ suitability })}
-            />
+            {CDE_CODES_ENABLED && (
+              <>
+                <MultiSelect
+                  label={t("searchPanel.filters.suitability")}
+                  testId="filter-suitability"
+                  options={(facets?.suitability ?? []).map((o) => ({ value: o.value, label: o.value, count: o.count }))}
+                  selected={params.suitability}
+                  onChange={(suitability) => set({ suitability })}
+                />
+                <div className="row wrap" style={{ gap: 8 }}>
+                  {field(
+                    t("searchPanel.filters.revision"),
+                    <>
+                      <input placeholder="P01*" list={`search-revisions-${projectId}`} value={params.revision ?? ""} onChange={(e) => set({ revision: e.target.value || undefined })} />
+                      <datalist id={`search-revisions-${projectId}`}>
+                        {(facets?.revisions ?? []).map((r) => (
+                          <option key={r.value} value={r.value}>
+                            {`${r.value} (${r.count})`}
+                          </option>
+                        ))}
+                      </datalist>
+                    </>,
+                    "filter-revision",
+                  )}
+                </div>
+              </>
+            )}
 
             <div className="row wrap" style={{ gap: 8 }}>
-              {field(
-                t("searchPanel.filters.revision"),
-                <>
-                  <input placeholder="P01*" list={`search-revisions-${projectId}`} value={params.revision ?? ""} onChange={(e) => set({ revision: e.target.value || undefined })} />
-                  <datalist id={`search-revisions-${projectId}`}>
-                    {(facets?.revisions ?? []).map((r) => (
-                      <option key={r.value} value={r.value}>
-                        {`${r.value} (${r.count})`}
-                      </option>
-                    ))}
-                  </datalist>
-                </>,
-                "filter-revision",
-              )}
               <label className="row search-panel-locked" style={{ gap: 6, margin: "22px 0 0", fontWeight: 400 }} title={t("searchPanel.filters.latestHint")}>
                 <input type="checkbox" style={{ width: "auto" }} checked={!!params.latestRevision} onChange={(e) => set({ latestRevision: e.target.checked || undefined })} data-testid="filter-latest" />
                 {t("searchPanel.filters.latest")}

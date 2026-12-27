@@ -121,7 +121,8 @@ describe("ISO19650-2 5.1.7(c) CDE settings: API", () => {
     });
     expect(r.status, JSON.stringify(r.body)).toBe(200);
     const s = r.body as CdeSettingsDto;
-    expect(s.codeScheme).toBe("legacy_r");
+    // Code profiles are disabled: the old client's codeScheme is ignored.
+    expect(s.codeScheme).toBe("iso_uk_na");
     expect(s.wipPolicy).toBe("team_only");
     expect(s.enforceTransitions).toBe(false);
     expect(s.archiveFolderId).toBe(archive!.id);
@@ -137,12 +138,12 @@ describe("ISO19650-2 5.1.7(c) CDE settings: API", () => {
       .from(auditLog)
       .where(and(eq(auditLog.projectId, pid), eq(auditLog.action, "cde.settings_updated")))
       .orderBy(desc(auditLog.id));
-    expect(((entry!.details as { changed: string[] }).changed).sort()).toEqual(["archiveFolderId", "codeScheme", "transitions", "wipPolicy"]);
+    expect(((entry!.details as { changed: string[] }).changed).sort()).toEqual(["archiveFolderId", "transitions", "wipPolicy"]);
 
     // A field left out keeps its value; an empty table clears it.
     const cleared = await admin.put(`/projects/${pid}/cde/settings`, { transitions: [] });
     expect(cleared.body.transitions).toEqual([]);
-    expect(cleared.body.codeScheme).toBe("legacy_r");
+    expect(cleared.body.codeScheme).toBe("iso_uk_na");
   });
 
   it("validates the body", async () => {
@@ -197,7 +198,6 @@ describe("ISO19650-2 5.1.7(c) CDE settings: project template cde block", () => {
   it("exports the block and creates the same settings from the export", async () => {
     const t = (await admin.get(`/projects/${pid}/export-template`)).body;
     expect(t.cde).toEqual({
-      codeScheme: "iso_uk_na",
       enforceTransitions: true,
       wipPolicy: "team_only",
       adminSeesWip: true,

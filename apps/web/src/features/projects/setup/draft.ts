@@ -178,7 +178,6 @@ export function toSetup(draft: SetupDraft, template: ProjectTemplate): ProjectSe
   });
   if (transitions.length) setup.transitions = transitions;
   const cde = {
-    ...(draft.codeScheme ? { codeScheme: draft.codeScheme } : {}),
     ...(draft.enforceTransitions !== undefined ? { enforceTransitions: draft.enforceTransitions } : {}),
     ...(draft.wipPolicy ? { wipPolicy: draft.wipPolicy } : {}),
     ...(draft.adminSeesWip !== undefined ? { adminSeesWip: draft.adminSeesWip } : {}),

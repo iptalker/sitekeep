@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { SEARCH_EMPTY_VALUE, type DocSearchParams, type FolderState, type SearchReviewFilter } from "@sitekeep/shared";
+import { CDE_CODES_ENABLED, SEARCH_EMPTY_VALUE, type DocSearchParams, type FolderState, type SearchReviewFilter } from "@sitekeep/shared";
 import { useLabel } from "../../../i18n";
 
 interface Chip {
@@ -40,8 +40,10 @@ export function FilterChips({
   const add = (key: string, text: string, next: DocSearchParams) => chips.push({ key, text, next });
   for (const e of p.ext ?? []) add(`ext:${e}`, `.${e}`, { ...p, ext: without(p.ext, e) });
   for (const s of p.states ?? []) add(`state:${s}`, label("folderState", s), { ...p, states: without<FolderState>(p.states, s) });
-  for (const s of p.suitability ?? []) add(`suit:${s}`, s, { ...p, suitability: without(p.suitability, s) });
-  if (p.revision) add("rev", `${t("searchPanel.filters.revision")}: ${p.revision}`, { ...p, revision: undefined });
+  if (CDE_CODES_ENABLED) {
+    for (const s of p.suitability ?? []) add(`suit:${s}`, s, { ...p, suitability: without(p.suitability, s) });
+    if (p.revision) add("rev", `${t("searchPanel.filters.revision")}: ${p.revision}`, { ...p, revision: undefined });
+  }
   if (p.latestRevision) add("latest", t("searchPanel.filters.latest"), { ...p, latestRevision: undefined });
   for (const u of p.uploadedBy ?? []) add(`up:${u}`, `${t("searchPanel.filters.uploadedBy")}: ${names.get(u) ?? "…"}`, { ...p, uploadedBy: without(p.uploadedBy, u) });
   for (const c of p.companies ?? []) add(`co:${c}`, `${t("searchPanel.filters.company")}: ${names.get(c) ?? "…"}`, { ...p, companies: without(p.companies, c) });

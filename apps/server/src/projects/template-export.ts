@@ -380,14 +380,12 @@ async function exportCde(
   const changed =
     settings.transitions.length > 0 ||
     settings.enforceTransitions !== defaults.enforceTransitions ||
-    settings.codeScheme !== defaults.codeScheme ||
     settings.wipPolicy !== defaults.wipPolicy ||
     settings.adminSeesWip !== defaults.adminSeesWip ||
     settings.archiveFolderId !== null ||
     settings.containerStandardId !== null;
   if (!changed) return undefined;
   const out: TemplateCdeSettings = {
-    codeScheme: settings.codeScheme,
     enforceTransitions: settings.enforceTransitions,
     wipPolicy: settings.wipPolicy,
     adminSeesWip: settings.adminSeesWip,

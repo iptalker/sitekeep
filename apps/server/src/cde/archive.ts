@@ -11,7 +11,7 @@
  * `supersededBy`, the transition).
  */
 import { and, eq, isNull } from "drizzle-orm";
-import { splitExtension } from "@sitekeep/shared";
+import { CDE_CODES_ENABLED, splitExtension } from "@sitekeep/shared";
 import type { Db } from "../db/index.js";
 import { cdeSupersessions, fileVersions, files } from "../db/schema.js";
 import type { FolderTree } from "../core/security/access.js";
@@ -102,10 +102,10 @@ export async function archiveCurrentPublications(db: Db, input: ArchiveInput): P
         ifcSummary: current.ifcSummary,
         ifcKey: current.ifcKey,
         converter: current.converter,
-        suitabilityCode: current.suitabilityCode,
-        revisionCode: current.revisionCode,
-        codesSetBy: current.codesSetBy,
-        codesSetAt: current.codesSetAt,
+        suitabilityCode: CDE_CODES_ENABLED ? current.suitabilityCode : null,
+        revisionCode: CDE_CODES_ENABLED ? current.revisionCode : null,
+        codesSetBy: CDE_CODES_ENABLED ? current.codesSetBy : null,
+        codesSetAt: CDE_CODES_ENABLED ? current.codesSetAt : null,
       };
       // The archive copy of the same document collects every superseded publication as a version.
       if (same && same.containerId === input.containerId) {
@@ -122,7 +122,7 @@ export async function archiveCurrentPublications(db: Db, input: ArchiveInput): P
       }
       // Another document holds the name: the archive copy gets the revision in its name.
       const { base, extension } = splitExtension(pub.name);
-      const name = same ? `${base} (${current.revisionCode ?? `V${current.version}`})${extension ? `.${extension}` : ""}` : pub.name;
+      const name = same ? `${base} (${CDE_CODES_ENABLED && current.revisionCode ? current.revisionCode : `V${current.version}`})${extension ? `.${extension}` : ""}` : pub.name;
       const [f] = await tx
         .insert(files)
         .values({
@@ -147,7 +147,7 @@ export async function archiveCurrentPublications(db: Db, input: ArchiveInput): P
       versionId: copy.version.id,
       name: copy.file.name,
       version: copy.version.version,
-      revisionCode: current.revisionCode,
+      revisionCode: CDE_CODES_ENABLED ? current.revisionCode : null,
       folderId,
       sourceFileId: pub.id,
       sourceVersionId: current.id,

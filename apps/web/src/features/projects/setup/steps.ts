@@ -20,7 +20,6 @@ export const SETUP_STEPS = [
   "parties",
   "people",
   "folders",
-  "codes",
   "workflows",
   "rules",
   "summary",
@@ -131,7 +130,6 @@ export function stepProblems(step: SetupStep, draft: SetupDraft, template: Proje
       if (!r.errors.length) out.push(...texts(checkProjectTemplate(r.template, {}, lang)));
       return out;
     }
-    case "codes":
     case "rules":
       return out;
     case "summary": {

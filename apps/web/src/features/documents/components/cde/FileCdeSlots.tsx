@@ -10,7 +10,6 @@
  */
 import type { FileDto, FileVersionDto, PermissionLevel } from "@sitekeep/shared";
 import { CodeChips } from "./CodeChips";
-import { FileCodesPanel } from "./FileCodesPanel";
 import { FileHistoryPanel } from "./FileHistoryPanel";
 import { CdeStatusBadge, FileTransitionPanel } from "./CdeTransitions";
 import { SupersessionLinks } from "./SupersessionLinks";
@@ -44,7 +43,6 @@ export function FileCdePanel(props: FileCdeSlotProps) {
   return (
     <>
       <FileTransitionPanel {...props} />
-      <FileCodesPanel {...props} />
       <FileHistoryPanel projectId={props.projectId} file={props.file} />
     </>
   );

@@ -469,14 +469,12 @@ function DeliverableTable({
 function DocumentCell({ d, pid }: { d: DeliverableDto; pid: string }) {
   const { t } = useTranslation("cde");
   if (!d.document) return <span className="muted small">{t("deliveryPlan.notRegistered")}</span>;
-  const codes = [d.document.revisionCode, d.document.suitabilityCode].filter(Boolean).join(" · ");
-  if (!d.document.fileId) return <span className="muted small">{[t("deliveryPlan.notVisible"), codes].filter(Boolean).join(" · ")}</span>;
+  if (!d.document.fileId) return <span className="muted small">{t("deliveryPlan.notVisible")}</span>;
   return (
     <span className="small">
       <Link to={`/projects/${pid}/files/${d.document.folderId}?file=${d.document.fileId}`} data-testid="delivery-document">
         {d.document.name}
       </Link>
-      {codes && <span className="muted"> · {codes}</span>}
     </span>
   );
 }
@@ -507,12 +505,6 @@ function DeliverableDialog({
     duePublished: row?.duePublished ?? "",
     notes: row?.notes ?? "",
   });
-  const [targets, setTargets] = useState<Record<string, { suitabilityCode: string; revisionCode: string }>>(() =>
-    Object.fromEntries(plan.milestones.map((m) => {
-      const x = row?.targets.find((y) => y.milestoneId === m.id);
-      return [m.id, { suitabilityCode: x?.suitabilityCode ?? "", revisionCode: x?.revisionCode ?? "" }];
-    })),
-  );
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const field = (k: keyof typeof form) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value })) });
@@ -528,11 +520,7 @@ function DeliverableDialog({
       dueShared: form.dueShared || null,
       duePublished: form.duePublished || null,
       notes: form.notes.trim() || null,
-      targets: plan.milestones.map((m) => ({
-        milestoneId: m.id,
-        suitabilityCode: targets[m.id]?.suitabilityCode.trim() || null,
-        revisionCode: targets[m.id]?.revisionCode.trim() || null,
-      })),
+      targets: [],
     };
     try {
       if (row) await deliveryPlanApi.updateDeliverable(project.id, row.id, body);
@@ -590,30 +578,6 @@ function DeliverableDialog({
             <input id="dl-published" type="date" {...field("duePublished")} />
           </div>
         </div>
-        {plan.milestones.length > 0 && (
-          <fieldset className="delivery-targets">
-            <legend>{t("deliveryPlan.deliverable.targets")}</legend>
-            {plan.milestones.map((m) => (
-              <div key={m.id} className="row">
-                <span className="delivery-target-name">{milestoneHeader(m)}</span>
-                <input
-                  aria-label={`${milestoneHeader(m)} ${t("deliveryPlan.deliverable.suitability")}`}
-                  placeholder={t("deliveryPlan.deliverable.suitability")}
-                  maxLength={20}
-                  value={targets[m.id]?.suitabilityCode ?? ""}
-                  onChange={(e) => setTargets((x) => ({ ...x, [m.id]: { ...x[m.id]!, suitabilityCode: e.target.value } }))}
-                />
-                <input
-                  aria-label={`${milestoneHeader(m)} ${t("deliveryPlan.deliverable.revision")}`}
-                  placeholder={t("deliveryPlan.deliverable.revision")}
-                  maxLength={20}
-                  value={targets[m.id]?.revisionCode ?? ""}
-                  onChange={(e) => setTargets((x) => ({ ...x, [m.id]: { ...x[m.id]!, revisionCode: e.target.value } }))}
-                />
-              </div>
-            ))}
-          </fieldset>
-        )}
         <label htmlFor="dl-notes">{t("deliveryPlan.deliverable.notes")}</label>
         <textarea id="dl-notes" rows={2} maxLength={2000} {...field("notes")} />
         {error && (

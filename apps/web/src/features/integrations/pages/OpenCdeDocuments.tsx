@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import {
+  CDE_CODES_ENABLED,
   OPENCDE_REVISION_KEY,
   OPENCDE_SUITABILITY_KEY,
   suitabilityOptions,
@@ -297,7 +298,7 @@ export function OpenCdeUploadPage() {
               </tbody>
             </table>
 
-            <div className="row wrap" style={{ gap: 12 }}>
+            {CDE_CODES_ENABLED && <div className="row wrap" style={{ gap: 12 }}>
               {!defNames.has(OPENCDE_REVISION_KEY) && (
                 <label className="field" style={{ flex: "1 1 140px" }}>
                   <span>{t("opencde.upload.fields.revision")}</span>
@@ -317,7 +318,7 @@ export function OpenCdeUploadPage() {
                   </select>
                 </label>
               )}
-            </div>
+            </div>}
             {rules?.attributes.map((d) => (
               <label key={d.id} className="field">
                 <span>

@@ -13,6 +13,7 @@
 import { eq } from "drizzle-orm";
 import {
   DEFAULT_CDE_SETTINGS,
+  CDE_CODES_ENABLED,
   codeProfile,
   defaultSuitability,
   nextRevision,
@@ -119,6 +120,8 @@ const same = (a: string | null | undefined, b: string | null | undefined) => (a 
  * the transition gives it (ISO-1, cde/review-transition.ts) or, not enforced, the source's.
  */
 export async function checkVersionCodes(db: Db, input: CodesCheck): Promise<CheckedCodes> {
+  // Fork policy: no suitability/revision codes are assigned, validated or warned about.
+  if (!CDE_CODES_ENABLED) return { suitabilityCode: null, revisionCode: null, warnings: [] };
   const requested = {
     suitabilityCode: normaliseSuitability(input.requested.suitabilityCode),
     revisionCode: input.requested.revisionCode ?? null,
@@ -181,6 +184,7 @@ export async function acceptedLegacyCodes(
   input: Pick<CodesCheck, "projectId" | "folderId" | "tree" | "state">,
   attributes: Record<string, string> | null | undefined,
 ): Promise<Partial<CdeCodes>> {
+  if (!CDE_CODES_ENABLED) return {};
   const raw = legacyCodeInputs(attributes);
   if (!raw.suitabilityCode && !raw.revisionCode) return {};
   const settings = await loadCodeSettings(db, input.projectId);

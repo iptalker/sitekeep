@@ -5,6 +5,7 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import {
   CDE_STATES,
+  CDE_CODES_ENABLED,
   DEFAULT_OCR_REGION,
   DEFAULT_SHEET_STATES,
   SHEET_MAX_PAGES,
@@ -258,9 +259,9 @@ export function toSheetDto(tree: FolderTree, r: SheetJoined): DrawingSheetDto {
     numberSource: r.s.numberSource,
     title: r.s.title,
     discipline: r.s.discipline,
-    // The version's ISO 19650 revision code wins over the one read on the page.
-    revision: r.v.revisionCode ?? r.s.revision,
-    suitability: r.v.suitabilityCode,
+    // The sheet's own title-block revision remains metadata; ISO CDE code overrides are disabled.
+    revision: (CDE_CODES_ENABLED ? r.v.revisionCode : null) ?? r.s.revision,
+    suitability: CDE_CODES_ENABLED ? r.v.suitabilityCode : null,
     date: sheetDate(r),
     edited: r.s.edited,
     readBy: r.s.readBy ?? null,

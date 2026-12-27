@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import {
   REVISION_FORM_EXAMPLES,
+  CDE_CODES_ENABLED,
   allowedRevisionForms,
   allowedSuitability,
   codeProfile,
@@ -20,6 +21,7 @@ import { useLoad } from "../../../../app/context/project";
 /** Suitability and revision chips; nothing when the version has no codes. */
 export function CodeChips({ suitability, revision }: { suitability?: string | null; revision?: string | null }) {
   const { t } = useTranslation("cde");
+  if (!CDE_CODES_ENABLED) return null;
   if (!suitability && !revision) return null;
   return (
     <span className="code-chips">
@@ -46,10 +48,10 @@ export interface FolderCodes {
 /** Profile and state of a folder (null while loading or when the folder is unknown). */
 export function useFolderCodes(projectId: string, folderId: string | null | undefined): FolderCodes | null {
   const { data } = useLoad(
-    () => (folderId ? cdeApi.folderCodes(projectId, folderId).catch(() => null) : Promise.resolve(null)),
+    () => (!CDE_CODES_ENABLED || !folderId ? Promise.resolve(null) : cdeApi.folderCodes(projectId, folderId).catch(() => null)),
     [projectId, folderId],
   );
-  if (!data) return null;
+  if (!CDE_CODES_ENABLED || !data) return null;
   return { dto: data, profile: codeProfile(data), state: data.state };
 }
 

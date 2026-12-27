@@ -9,6 +9,7 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import {
   allowedSuitability,
+  CDE_CODES_ENABLED,
   codeProfile,
   nextRevision,
   normaliseSuitability,
@@ -47,6 +48,7 @@ export function copySuitability(
   chosen: string | null | undefined,
   source: string | null | undefined,
 ): string | null {
+  if (!CDE_CODES_ENABLED) return null;
   for (const c of [chosen, source]) {
     const code = normaliseSuitability(c);
     if (code && validateCodes(profile, toState, { suitabilityCode: code }).ok) return code;
@@ -106,14 +108,17 @@ export async function planReviewTransition(
       versionId: r.file_versions.id,
       fromState,
       mode: fromState === toState ? null : (t?.mode ?? null),
-      currentRevision: r.file_versions.revisionCode ?? null,
-      proposedRevision: rules.enforce
-        ? nextRevision(profile, r.file_versions.revisionCode, fromState, toState, history.get(r.files.containerId) ?? [])
-        : (r.file_versions.revisionCode ?? null),
+      currentRevision: CDE_CODES_ENABLED ? (r.file_versions.revisionCode ?? null) : null,
+      proposedRevision:
+        CDE_CODES_ENABLED && rules.enforce
+          ? nextRevision(profile, r.file_versions.revisionCode, fromState, toState, history.get(r.files.containerId) ?? [])
+          : CDE_CODES_ENABLED
+            ? (r.file_versions.revisionCode ?? null)
+            : null,
     });
   }
   const chosen = input.targetSuitability?.trim() || null;
-  if (chosen && rules.enforce) {
+  if (CDE_CODES_ENABLED && chosen && rules.enforce) {
     const check = validateCodes(profile, toState, { suitabilityCode: chosen });
     if (!check.ok) problems.push(render(input.lang, codeErrorMsg(profile, toState, check.errors[0]!)));
   }
@@ -123,8 +128,8 @@ export async function planReviewTransition(
       enforce: rules.enforce,
       toState,
       requiredWorkflowTemplateId: required,
-      allowedSuitability: allowedSuitability(profile, toState),
-      suitabilityCode: rules.enforce ? copySuitability(profile, toState, chosen, first) : (normaliseSuitability(chosen) ?? first),
+      allowedSuitability: CDE_CODES_ENABLED ? allowedSuitability(profile, toState) : [],
+      suitabilityCode: CDE_CODES_ENABLED ? (rules.enforce ? copySuitability(profile, toState, chosen, first) : (normaliseSuitability(chosen) ?? first)) : null,
       files: filesOut,
     },
     problems,
@@ -133,6 +138,7 @@ export async function planReviewTransition(
 
 /** The suitability chosen when the review started (start action details), or null. */
 export async function reviewSuitability(db: Db, reviewId: string): Promise<string | null> {
+  if (!CDE_CODES_ENABLED) return null;
   const [row] = await db
     .select({ details: workflowActions.details })
     .from(workflowActions)
@@ -151,6 +157,7 @@ export function copyCodesFor(
   src: { suitabilityCode: string | null; revisionCode: string | null },
   history: readonly string[],
 ): { suitabilityCode: string | null; revisionCode: string | null } {
+  if (!CDE_CODES_ENABLED) return { suitabilityCode: null, revisionCode: null };
   return {
     suitabilityCode: copySuitability(profile, toState, chosen, src.suitabilityCode),
     revisionCode: nextRevision(profile, src.revisionCode, fromState, toState, history),

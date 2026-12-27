@@ -2,6 +2,7 @@ import { and, asc, desc, eq, inArray, isNotNull, isNull, not, or, sql, type SQL 
 import type { FastifyInstance } from "fastify";
 import {
   can,
+  CDE_CODES_ENABLED,
   checkSearchQuery,
   cleanExcerpt,
   foldTr,
@@ -379,13 +380,13 @@ async function prepareSearch(
     }
   }
 
-  if (p.suitability?.length) filter("suitability", sql`upper(${fileVersions.suitabilityCode}) = ${anyOf(p.suitability.map((s) => s.toUpperCase()))}`);
+  if (CDE_CODES_ENABLED && p.suitability?.length) filter("suitability", sql`upper(${fileVersions.suitabilityCode}) = ${anyOf(p.suitability.map((s) => s.toUpperCase()))}`);
   // Security class (#279): files of a class hidden from the caller are always left out; the filter keeps the chosen classes.
   const classFolders = [...scope.view, ...scope.own];
   const hiddenClasses = securityClassCondition(tree, a, classFolders);
   if (hiddenClasses) where.push(hiddenClasses);
   if (p.securityClasses?.length) filter("securityClass", securityClassCondition(tree, a, classFolders, p.securityClasses) ?? undefined);
-  if (p.revision?.trim()) {
+  if (CDE_CODES_ENABLED && p.revision?.trim()) {
     const rev = likeEscape(foldTr(p.revision.trim())).replace(/\*+/g, "%");
     filter("revision", sql`${fold(sql`${fileVersions.revisionCode}`)} like ${rev}`);
   }
@@ -568,8 +569,10 @@ export async function runSearchFacets(db: Db, a: ProjectAccess, p: DocSearchPara
   const extOf = (name: string) => (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1).toLowerCase() : null);
   out.ext = tally(keyOf("ext"), (r) => [extOf(r.name)]).slice(0, FACET_VALUES_MAX);
   out.states = tally("states", (r) => [rowState(r.folderId)]);
-  out.suitability = tally(keyOf("suitability"), (r) => [r.suitability?.toUpperCase()]).slice(0, FACET_VALUES_MAX);
-  out.revisions = tally(keyOf("revision"), (r) => [r.revision]).slice(0, FACET_TEXT_VALUES_MAX);
+  if (CDE_CODES_ENABLED) {
+    out.suitability = tally(keyOf("suitability"), (r) => [r.suitability?.toUpperCase()]).slice(0, FACET_VALUES_MAX);
+    out.revisions = tally(keyOf("revision"), (r) => [r.revision]).slice(0, FACET_TEXT_VALUES_MAX);
+  }
   out.uploadedBy = tally(keyOf("uploadedBy"), (r) => [r.uploadedBy]).slice(0, FACET_VALUES_MAX);
   out.companies = tally(keyOf("companies"), (r) => [r.company]).slice(0, FACET_VALUES_MAX);
   const names = await userNames(db, out.uploadedBy.map((u) => u.value));

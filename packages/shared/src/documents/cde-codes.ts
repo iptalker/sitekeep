@@ -15,6 +15,9 @@
  * without states is allowed everywhere. A folder without a state accepts any code of the profile.
  */
 import type { CdeCodeScheme, CdeState, CdeSuitabilityCode } from "./cde.js";
+
+/** Fork policy: ISO 19650 suitability/revision codes are disabled; states and workflows stay. */
+export const CDE_CODES_ENABLED = false;
 import { foldTr } from "../kernel/attributes.js";
 
 /** A suitability code or a family of them ("A" → A1, A2 …). */

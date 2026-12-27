@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { type FileDto, type WorkflowTemplateDto } from "@sitekeep/shared";
+import { CDE_CODES_ENABLED, type FileDto, type WorkflowTemplateDto } from "@sitekeep/shared";
 import { i18n, label } from "../../../i18n";
 import { api, type ReviewPreview } from "../../../shared/api/api";
 import { documentsApi } from "../api";
@@ -83,7 +83,7 @@ export function StartReviewDialog({
         targetFolderId: copy ? targetId : null,
         targetPattern: copy ? pattern.trim() || null : null,
         targetFallback: fallback,
-        targetSuitability: suitability || null,
+        targetSuitability: CDE_CODES_ENABLED ? suitability || null : null,
       }
     : null;
   const inputKey = JSON.stringify(input);
@@ -232,7 +232,7 @@ export function StartReviewDialog({
               .map((s) => `${s ? t(`cde:states.${s}`) : "—"} → ${t(`cde:states.${cde.toState}`)}`)
               .join(", ")}
           </div>
-          {cde.enforce ? (
+          {CDE_CODES_ENABLED && cde.enforce ? (
             <>
               <div className="row wrap">
                 <label htmlFor="review-suitability" style={{ margin: 0 }}>
@@ -263,9 +263,9 @@ export function StartReviewDialog({
                 })}
               </div>
             </>
-          ) : (
+          ) : CDE_CODES_ENABLED ? (
             <div className="muted">{t("cde:transitions.dialog.notEnforced")}</div>
-          )}
+          ) : null}
         </div>
       )}
       {preview && !preview.ok && (

@@ -15,6 +15,7 @@
  */
 import { and, asc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import {
+  CDE_CODES_ENABLED,
   codeProfile,
   deliverableLate,
   deliverableRank,
@@ -183,6 +184,7 @@ export function normaliseTargets(
   profile: CdeCodeProfile,
   lang: string,
 ): { targets: DeliverableTargetDto[] } | { error: string } {
+  if (!CDE_CODES_ENABLED) return { targets: [] };
   const t = tFor(lang);
   const out = new Map<string, DeliverableTargetDto>();
   for (const target of targets) {
@@ -328,7 +330,11 @@ export async function loadDeliveryPlan(db: Db, a: ProjectAccess, opts: { teamId?
     const best = bestFile(match);
     let document: DeliverableDocumentDto | null = null;
     if (best) {
-      document = { state: best.state, suitabilityCode: best.suitabilityCode, revisionCode: best.revisionCode };
+      document = {
+        state: best.state,
+        suitabilityCode: CDE_CODES_ENABLED ? best.suitabilityCode : null,
+        revisionCode: CDE_CODES_ENABLED ? best.revisionCode : null,
+      };
       if (tree.permission(a.principal, best.folderId).level !== "none" && !tree.fileRestricted(a.principal, best, "hideFromOthers")) Object.assign(document, { fileId: best.id, folderId: best.folderId, name: best.name });
     }
     return {
@@ -339,7 +345,7 @@ export async function loadDeliveryPlan(db: Db, a: ProjectAccess, opts: { teamId?
       title: r.title,
       discipline: r.discipline,
       docType: r.docType,
-      targets: r.targets ?? [],
+      targets: CDE_CODES_ENABLED ? (r.targets ?? []) : [],
       dueShared: r.dueShared,
       duePublished: r.duePublished,
       notes: r.notes,

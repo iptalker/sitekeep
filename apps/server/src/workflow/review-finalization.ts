@@ -13,7 +13,7 @@ import type { Db } from "../db/index.js";
 import { checkCodes, checkDocumentCode, checkUpload } from "../cde/guards.js";
 import { recordTransition } from "../cde/events.js";
 import { cdeStateOf } from "../cde/state.js";
-import { codeProfile } from "@sitekeep/shared";
+import { CDE_CODES_ENABLED, codeProfile } from "@sitekeep/shared";
 import { isModelFile } from "../files/model-formats.js";
 import { loadCodeSettings } from "../cde/codes.js";
 import { loadTransitionRules } from "../cde/transitions.js";
@@ -45,8 +45,8 @@ export async function copyApprovedFiles(ctx: ReviewCtx, review: ReviewRow, actor
   const standards = new StandardCache(db, tree);
   const created: string[] = [];
   const rules = await loadTransitionRules(db, review.projectId);
-  const profile = rules.enforce ? codeProfile(await loadCodeSettings(db, review.projectId)) : null;
-  const chosenSuitability = rules.enforce ? await reviewSuitability(db, review.id) : null;
+  const profile = CDE_CODES_ENABLED && rules.enforce ? codeProfile(await loadCodeSettings(db, review.projectId)) : null;
+  const chosenSuitability = CDE_CODES_ENABLED && rules.enforce ? await reviewSuitability(db, review.id) : null;
 
   for (const rf of approved) {
     const [row] = await db
@@ -142,8 +142,9 @@ export async function copyApprovedFiles(ctx: ReviewCtx, review: ReviewRow, actor
       const guard = { projectId: review.projectId, access: null, tree, source: "review_copy", lang: DEFAULT_LANGUAGE } as const;
       await checkUpload(db, { ...guard, folderId: targetId, name, existingFileId: null });
       // ISO-1: the codes the copy gets in the target state (enforced projects); else the source's.
-      const requested =
-        profile && toState && fromState !== toState
+      const requested = !CDE_CODES_ENABLED
+        ? { suitabilityCode: null, revisionCode: null }
+        : profile && toState && fromState !== toState
           ? copyCodesFor(profile, toState, fromState, chosenSuitability, src, (await containerRevisions(db, [row.files.containerId])).get(row.files.containerId) ?? [])
           : { suitabilityCode: src.suitabilityCode, revisionCode: src.revisionCode };
       const isModel = isModelFile(name);

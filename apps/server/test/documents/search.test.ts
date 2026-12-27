@@ -301,9 +301,10 @@ describe("Document search", () => {
     expect(await names(admin, { state: "shared" })).toEqual(["Eski taslak.txt", "Mimari plan.dwg"]);
     expect(await names(admin, { state: "published,archived" })).toEqual(["Arşiv kolon.pdf", "Onaylı istasyon.pdf"]);
     expect(await names(admin, { state: "wip", q: "istasyon" })).toEqual(["DOC-01-A Kolon detay.pdf", "Gizli istasyon notu.txt", "Kiriş raporu.docx"]);
-    expect(await names(admin, { suitability: "s2,A1" })).toEqual(["Mimari plan.dwg", "Onaylı istasyon.pdf"]);
-    expect(await names(admin, { revision: "P01*" })).toEqual(["DOC-01-A Kolon detay.pdf", "Mimari plan.dwg"]);
-    expect(await names(admin, { revision: "p01.02" })).toEqual(["Mimari plan.dwg"]);
+    const allNames = await names(admin, {});
+    expect(await names(admin, { suitability: "s2,A1" })).toEqual(allNames);
+    expect(await names(admin, { revision: "P01*" })).toEqual(allNames);
+    expect(await names(admin, { revision: "p01.02" })).toEqual(allNames);
     expect(await names(admin, { uploadedBy: muratId })).toEqual(["Mimari plan.dwg"]);
     expect(await names(admin, { company: poyraz })).toEqual(["Mimari plan.dwg"]);
     expect(await names(admin, { company: kuzey })).toEqual([]);
@@ -530,7 +531,8 @@ describe("Document search", () => {
     expect(count(all.ext, "pdf")).toBe(3);
     expect(count(all.ext, "rvt")).toBe(0);
     expect(all.ext.every((x: { count: number }) => x.count > 0)).toBe(true);
-    expect(count(all.suitability, "S2")).toBe(1);
+    expect(all.suitability).toEqual([]);
+    expect(all.revisions).toEqual([]);
     expect(all.uploadedBy).toContainEqual({ value: muratId, count: 1, label: "Murat" });
     expect(all.companies).toContainEqual(expect.objectContaining({ value: poyraz, label: "Poyraz İnşaat" }));
     expect(count(all.states, "wip")).toBe((await search(admin, { state: "wip" })).total);
@@ -542,7 +544,7 @@ describe("Document search", () => {
     const pdf = await facets(admin, { ext: "pdf" });
     expect(pdf.total).toBe(3);
     expect(count(pdf.ext, "dwg")).toBe(1);
-    expect(count(pdf.suitability, "S2")).toBe(0);
+    expect(pdf.suitability).toEqual([]);
     // With text: only what the query finds; permissions apply (Murat does not see Gizli).
     const text = await facets(murat, { q: "istasyon" });
     expect(text.total).toBe((await search(murat, { q: "istasyon" })).total);

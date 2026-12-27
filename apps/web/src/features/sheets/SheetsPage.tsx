@@ -362,7 +362,6 @@ export function SheetsPage() {
                         <th>{t("columns.title")}</th>
                         <th>{t("columns.discipline")}</th>
                         <th>{t("columns.revision")}</th>
-                        <th>{t("columns.suitability")}</th>
                         <th>{t("columns.date")}</th>
                         <th>{t("columns.state")}</th>
                         <th>{t("columns.file")}</th>
@@ -380,7 +379,6 @@ export function SheetsPage() {
                           <td>{s.title}</td>
                           <td>{s.discipline}</td>
                           <td>{s.revision}</td>
-                          <td title={s.suitability ? undefined : t("suitabilityEmpty")}>{s.suitability ?? <span className="muted">—</span>}</td>
                           <td>{s.date ? formatDate(s.date) : ""}</td>
                           <td>{s.state ? t(`cde:states.${s.state}`) : ""}</td>
                           <td className="muted">
@@ -453,7 +451,6 @@ function SheetChips({ sheet }: { sheet: DrawingSheetDto }) {
     <div className="sheet-chips">
       <OcrBadge sheet={sheet} />
       {sheet.revision && <span className="badge info">{sheet.revision}</span>}
-      {sheet.suitability && <span className="badge">{sheet.suitability /* raw-key-ok: the ISO 19650 code (S2) */}</span>}
       {sheet.state && <span className="badge">{t(`cde:states.${sheet.state}`)}</span>}
       {sheet.cdeStatus && <span className="badge warn">{t(`cde:statuses.${sheet.cdeStatus as "returned"}`)}</span>}
       {sheet.discipline && <span className="muted">{sheet.discipline}</span>}
@@ -689,8 +686,6 @@ function SheetDrawer({
                 <dd>{sheet.discipline ?? "—"}</dd>
                 <dt>{t("columns.revision")}</dt>
                 <dd>{sheet.revision ?? "—"}</dd>
-                <dt>{t("columns.suitability")}</dt>
-                <dd>{sheet.suitability ?? "—"}</dd>
                 <dt>{t("columns.date")}</dt>
                 <dd>{sheet.date ? formatDate(sheet.date) : "—"}</dd>
                 <dt>{t("columns.state")}</dt>
