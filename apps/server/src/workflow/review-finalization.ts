@@ -1,4 +1,4 @@
-import { isApprovedOutcome, pathSegments, renderPattern, validateName } from "@sitekeep/shared";
+import { isApprovedOutcome, validateName } from "@sitekeep/shared";
 import { queueSheetsFor } from "../sheets/service.js";
 import { and, eq, isNull } from "drizzle-orm";
 import { audit } from "../core/platform/audit.js";
@@ -6,8 +6,7 @@ import { FolderTree } from "../core/security/access.js";
 import { fileVersions, files, reviewFiles } from "../db/schema.js";
 import { DEFAULT_LANGUAGE, isMsg, msg, render, tFor } from "../i18n/index.js";
 import { versionComment } from "../modules/documents/mapper.js";
-import { fileFieldValues } from "./chain.js";
-import { ensureFolderPath, folderPath, StandardCache } from "./chain-service.js";
+import { folderPath, StandardCache } from "./chain-service.js";
 import type { CopyReport, ReviewCtx, ReviewRow } from "./review-types.js";
 import type { Db } from "../db/index.js";
 import { checkCodes, checkDocumentCode, checkUpload } from "../cde/guards.js";
@@ -21,9 +20,8 @@ import { containerRevisions, copyCodesFor, reviewSuitability } from "../cde/revi
 import { archiveCurrentPublications, recordArchive, type ArchivedCopy } from "../cde/archive.js";
 
 /**
- * Copies approved versions into the review's target folder as new files / versions. With a
- * target pattern each file goes to its own sub-folder ("{Bölge}/{Disiplin}"), created when
- * missing. The copy reuses the stored object (same storage key) and runs with system rights;
+ * Copies approved versions into the review's target folder as new files / versions. The copy
+ * reuses the stored object (same storage key) and runs with system rights;
  * the folder's naming standard still applies. Failures are reported per file, never thrown.
  *
  * ISO-1 (projects that enforce the transitions): the copy stays in its document's container and
@@ -73,38 +71,7 @@ export async function copyApprovedFiles(ctx: ReviewCtx, review: ReviewRow, actor
     }
 
     let targetId = baseId;
-    let unresolved: string[] = [];
-    if (review.targetPattern) {
-      const standard = await standards.forFile(row.files.folderId, baseId);
-      const rendered = renderPattern(review.targetPattern, fileFieldValues(name, row.files.attributes, standard));
-      unresolved = rendered.unresolved;
-      if (unresolved.length && !review.targetFallback) {
-        await fail(t("workflow:errors.subFolderUnresolved", { fields: unresolved.map((u) => `{${u}}`).join(", ") }), unresolved);
-        continue;
-      }
-      if (!unresolved.length) {
-        try {
-          const ensured = await ensureFolderPath(
-            db,
-            tree,
-            review.projectId,
-            baseId,
-            pathSegments(rendered.text),
-            review.createdBy,
-            review.id,
-          );
-          if (ensured.created.length) {
-            created.push(...ensured.created);
-            tree = ensured.tree;
-            standards.setTree(tree);
-          }
-          targetId = ensured.folderId;
-        } catch (err) {
-          await fail(err instanceof Error ? err.message : t("workflow:errors.targetFolderNotCreated"));
-          continue;
-        }
-      }
-    }
+    const unresolved: string[] = [];
     const targetPath = folderPath(tree, targetId);
     const standard = await standards.get(targetId);
     if (standard) {

@@ -114,7 +114,6 @@ const workflowSchema = z.object({
       copyTarget: z
         .object({
           folder: z.string().trim().max(2000).nullable().default(null),
-          pattern: z.string().trim().max(300).default(""),
           onUnresolved: z.enum(["fail", "base"]).optional(),
         })
         .nullable()

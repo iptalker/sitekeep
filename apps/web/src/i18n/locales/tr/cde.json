@@ -22,7 +22,7 @@
     }
   },
   "settings": {
-    "description": "Bu projede dokümanların Çalışma, Paylaşılan, Yayınlanan ve Arşivlenen durumları arasında nasıl geçtiği (ISO 19650).",
+    "description": "Bu projede dokümanların Çalışma, Paylaşılan, Yayınlanan ve Arşivlenen durumları arasında nasıl geçtiği.",
     "general": {
       "enforceOff": "Kapalı: geçiş tablosu saklanır ama uygulanmaz."
     },
@@ -239,10 +239,10 @@
     "archiveFolder": "Arşiv Klasörü",
     "archiveHelp": "Yeni bir yayında önceki yayın buraya, Yayınlanan altındaki yoluyla aynı yola kopyalanır.",
     "noFolder": "Seçilmedi",
-    "defaultsNote": "Tablo boş: kurallar uygulanırken ISO 19650 varsayılanı geçerlidir (yükleme Çalışma durumuna; Çalışma → Paylaşılan → Yayınlanan onaylanmış herhangi bir inceleme ile).",
+    "defaultsNote": "Tablo boş: kurallar uygulanırken standart varsayılan geçerlidir (yükleme Çalışma durumuna; Çalışma → Paylaşılan → Yayınlanan onaylanmış herhangi bir inceleme ile).",
     "add": "Geçiş Ekle",
     "remove": "Kaldır",
-    "defaults": "ISO 19650 Varsayılanını Kullan",
+    "defaults": "Standart Geçiş Şemasını Doldur",
     "save": "Geçişleri Kaydet",
     "saved": "Kaydedildi.",
     "anyWorkflow": "Herhangi bir inceleme"

@@ -258,7 +258,6 @@ async function prepare(db: Db, template: ProjectTemplate, req: PreviewRequest, p
       copyTarget: copyTarget
         ? {
             folderId: null,
-            pattern: copyTarget.pattern,
             ...(copyTarget.onUnresolved ? { onUnresolved: copyTarget.onUnresolved } : {}),
           }
         : null,
@@ -277,7 +276,7 @@ async function prepare(db: Db, template: ProjectTemplate, req: PreviewRequest, p
         copyFolder = names.join("/");
         normalized.chain.copyTarget = {
           folderId: null,
-          pattern: copyTarget.pattern,
+          pattern: "",
           ...(copyTarget.onUnresolved ? { onUnresolved: copyTarget.onUnresolved } : {}),
         };
       }

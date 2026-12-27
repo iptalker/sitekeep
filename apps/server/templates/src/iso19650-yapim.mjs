@@ -339,8 +339,7 @@ function workflows() {
     ],
     chain: {
       originParty: SLOTS.find((s) => s.key === slot).party,
-      namePattern: L === "tr" ? "{Proje}-IK-{0000}" : "{Project}-IC-{0000}",
-      copyTarget: { folder: `${t(N.shared)}/${t(N.forApproval)}`, pattern: `{${t(N.roleField)}}`, onUnresolved: "base" },
+      copyTarget: { folder: `${t(N.shared)}/${t(N.forApproval)}` },
     },
   });
   return [
@@ -350,7 +349,7 @@ function workflows() {
       name: t({ tr: "Koordinasyon için paylaş (S1–S3)", en: "Share for coordination (S1–S3)" }),
       kind: "review",
       steps: [{ name: t({ tr: "Ekip lideri yetkilendirir", en: "Task team lead authorizes" }), assignees: [{ role: "project_admin" }, { slot: "yuklenici" }], rule: "any", days: 2, outcomes: ["approved", "revise_resubmit", "rejected"], requiredAttributes: req }],
-      chain: { copyTarget: { folder: `${t(N.shared)}/${t(N.forReview)}`, pattern: `{${t(N.roleField)}}`, onUnresolved: "base" } },
+      chain: { copyTarget: { folder: `${t(N.shared)}/${t(N.forReview)}` } },
     },
     {
       name: t(WF.approval),
@@ -365,8 +364,7 @@ function workflows() {
           { name: t({ tr: "İdare", en: "Client" }), party: "client", days: 3, onRevise: "stop" },
         ],
         originParty: "contractor",
-        namePattern: L === "tr" ? "{Proje}-ONY-{0000}" : "{Project}-APR-{0000}",
-        copyTarget: { folder: t(N.published), pattern: `{${t(N.roleField)}}`, onUnresolved: "base" },
+        copyTarget: { folder: t(N.published) },
       },
     },
     {

@@ -22,7 +22,7 @@
     }
   },
   "settings": {
-    "description": "How documents move between Work in Progress, Shared, Published and Archived in this project (ISO 19650).",
+    "description": "How documents move between Work in Progress, Shared, Published and Archived in this project.",
     "general": {
       "enforceOff": "Off: the transition table is stored but not enforced."
     },
@@ -239,10 +239,10 @@
     "archiveFolder": "Archive Folder",
     "archiveHelp": "On a new publication the previous one is copied here, at the same path it had under Published.",
     "noFolder": "Not set",
-    "defaultsNote": "The table is empty: while enforcement is on, the ISO 19650 default applies (upload into Work in Progress; Work in Progress → Shared → Published through any approved review).",
+    "defaultsNote": "The table is empty: while enforcement is on, the standard default applies (upload into Work in Progress; Work in Progress → Shared → Published through any approved review).",
     "add": "Add Transition",
     "remove": "Remove",
-    "defaults": "Use ISO 19650 Defaults",
+    "defaults": "Fill Standard Transition Scheme",
     "save": "Save Transitions",
     "saved": "Saved.",
     "anyWorkflow": "Any review"

@@ -363,6 +363,13 @@ describe("project templates", () => {
       chain,
     });
     expect(wf.status, JSON.stringify(wf.body)).toBe(200);
+    // The old review number and copy-subfolder patterns are accepted from an old client but not
+    // stored or exported any more.
+    expect(wf.body.chain).toEqual({
+      stages: chain.stages,
+      originParty: "designer",
+      copyTarget: { folderId: published, pattern: "", onUnresolved: "base" },
+    });
 
     const t1 = (await admin.get(`/projects/${pid}/export-template`)).body;
     expect(checkProjectTemplate(t1)).toEqual([]);
@@ -370,8 +377,7 @@ describe("project templates", () => {
     expect(w1.chain).toEqual({
       stages: chain.stages,
       originParty: "designer",
-      namePattern: "{Proje}-RV-{0000}",
-      copyTarget: { folder: "03-PUBLISHED (Yayınlanan)", pattern: "{Disiplin}", onUnresolved: "base" },
+      copyTarget: { folder: "03-PUBLISHED (Yayınlanan)", pattern: "", onUnresolved: "base" },
     });
     expect(w1.steps[0]).toMatchObject({ assignees: [{ slot: "yuklenici" }], outcomeOptions: options, stage: 0, requiredAttributes: ["Durum"] });
     expect(w1.steps[1]).toMatchObject({
@@ -392,7 +398,11 @@ describe("project templates", () => {
     expect(c.body.warnings).toEqual([]);
     const copyPublished = await child(admin, c.body.id, c.body.rootFolderId, "03-PUBLISHED (Yayınlanan)");
     const imported = (await admin.get(`/projects/${c.body.id}/workflow-templates`)).body.find((w: { name: string }) => w.name === "Kademeli onay");
-    expect(imported.chain).toEqual({ ...chain, copyTarget: { ...chain.copyTarget, folderId: copyPublished } });
+    expect(imported.chain).toEqual({
+      stages: chain.stages,
+      originParty: "designer",
+      copyTarget: { folderId: copyPublished, pattern: "", onUnresolved: "base" },
+    });
     expect(imported.steps[0]).toMatchObject({ assignees: [{ type: "company", id: co.Kaya }], outcomeOptions: options, stage: 0, requiredAttributes: ["Durum"] });
     expect(imported.steps[1].assignees).toEqual([]);
     expect(imported.steps[1].assigneeRule).toEqual({

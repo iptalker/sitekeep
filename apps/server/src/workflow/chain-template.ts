@@ -1,10 +1,9 @@
-/** Template validation for review chains (stages, custom outcomes, attribute rules, patterns). */
+/** Template validation for review chains (stages, custom outcomes, attribute rules). */
 import { z } from "zod";
 import {
   OUTCOME_KINDS,
   REVIEW_PARTIES,
   baseCodesOf,
-  checkPattern,
   type ReviewChainConfig,
   type ReviewStage,
   type WorkflowAssignee,
@@ -67,7 +66,6 @@ export const chainBaseShape = {
     .max(20)
     .optional(),
   originParty: z.enum(REVIEW_PARTIES).nullable().optional(),
-  namePattern: z.string().trim().max(200).nullable().optional(),
 };
 
 const plainAssignee = z.object({ type: z.enum(["user", "company", "role"]), id: z.string().min(1).max(64) });
@@ -79,7 +77,6 @@ export const chainSchema = z
     copyTarget: z
       .object({
         folderId: z.string().uuid().nullable(),
-        pattern: z.string().trim().max(300).default(""),
         onUnresolved: z.enum(["fail", "base"]).optional(),
       })
       .nullable()
@@ -158,18 +155,11 @@ export async function normaliseChainTemplate(
     if (Object.keys(f).length) chain.form = f;
   }
   if (rawChain.originParty) chain.originParty = rawChain.originParty;
-  if (rawChain.namePattern) {
-    problems.push(...checkPattern(rawChain.namePattern, "name", lang).map((p) => t("workflow:errors.numberPattern", { problem: p })));
-    chain.namePattern = rawChain.namePattern;
-  }
   const ct = rawChain.copyTarget;
-  if (ct && (ct.folderId || ct.pattern)) {
-    if (ct.pattern) problems.push(...checkPattern(ct.pattern, "path", lang).map((p) => t("workflow:errors.targetFolderPattern", { problem: p })));
-    if (ct.folderId) {
-      const tree = await FolderTree.load(db, projectId);
-      if (!tree.byId.has(ct.folderId)) problems.push(t("workflow:errors.copyTargetMissing"));
-    }
-    chain.copyTarget = { folderId: ct.folderId, pattern: ct.pattern, ...(ct.onUnresolved ? { onUnresolved: ct.onUnresolved } : {}) };
+  if (ct?.folderId) {
+    const tree = await FolderTree.load(db, projectId);
+    if (!tree.byId.has(ct.folderId)) problems.push(t("workflow:errors.copyTargetMissing"));
+    chain.copyTarget = { folderId: ct.folderId, pattern: "", ...(ct.onUnresolved ? { onUnresolved: ct.onUnresolved } : {}) };
   }
   return { steps, chain, problems: [...new Set(problems)] };
 }

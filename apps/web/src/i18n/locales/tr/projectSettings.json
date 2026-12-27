@@ -937,7 +937,7 @@
         "choose": "Seç"
       },
       "stepsHeading": "Adımlar",
-      "numberHeading": "Numara ve Kopya Hedefi",
+      "numberHeading": "Hedef Klasör",
       "namePatternHint": "{Proje}, {Yıl}, {Ay} ve dosya alanları (öznitelik veya isimlendirme alanı) kullanılabilir; {0000} sayaçtır. Sayaç proje ve önek başına benzersizdir.",
       "namePatternPlaceholder": "{Proje}-{Tip}-{0000}",
       "subfolderPatternPlaceholder": "{Bölge}/{Disiplin}/{Tip}",

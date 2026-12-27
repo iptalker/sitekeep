@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { CDE_CODES_ENABLED, type FileDto, type WorkflowTemplateDto } from "@sitekeep/shared";
 import { i18n, label } from "../../../i18n";
@@ -51,8 +51,6 @@ export function StartReviewDialog({
   const [note, setNote] = useState("");
   const [copy, setCopy] = useState(false);
   const [targetId, setTargetId] = useState<string | null>(null);
-  const [pattern, setPattern] = useState("");
-  const [fallback, setFallback] = useState(false);
   const [preview, setPreview] = useState<ReviewPreview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -61,8 +59,6 @@ export function StartReviewDialog({
     [projectId, targetId],
   );
   const template = templates?.find((tpl) => tpl.id === (templateId || templates[0]?.id));
-  const numbered = !!template?.chain?.namePattern;
-
   // The template's copy rule is the default; the starter can change it.
   useEffect(() => {
     const rule = template?.chain?.copyTarget;
@@ -70,8 +66,6 @@ export function StartReviewDialog({
     const target = transition?.targetFolderId && !rule?.folderId ? transition.targetFolderId : (rule?.folderId ?? null);
     setCopy(!!target);
     setTargetId(target);
-    setPattern(rule?.pattern ?? "");
-    setFallback(rule?.onUnresolved === "base");
   }, [template?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const input = template
@@ -81,8 +75,6 @@ export function StartReviewDialog({
         templateId: template.id,
         versionIds: files.map((f) => f.latest.id),
         targetFolderId: copy ? targetId : null,
-        targetPattern: copy ? pattern.trim() || null : null,
-        targetFallback: fallback,
         targetSuitability: CDE_CODES_ENABLED ? suitability || null : null,
       }
     : null;
@@ -151,20 +143,10 @@ export function StartReviewDialog({
       )}
       <FieldLabel
         htmlFor="review-name"
-        text={numbered ? t("startReview.fields.subject") : t("startReview.fields.name")}
-        hint={numbered ? t("startReview.hints.subject") : t("startReview.hints.name")}
+        text={t("startReview.fields.name")}
+        hint={t("startReview.hints.name")}
       />
       <input id="review-name" aria-describedby={hintId("review-name")} autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={t("startReview.namePlaceholder")} />
-      {numbered && (
-        <div className="small" style={{ marginTop: 4 }}>
-          <Trans
-            t={t}
-            i18nKey="startReview.number"
-            values={{ code: preview?.code ?? template!.chain.namePattern }}
-            components={{ b: <strong className="mono" />, m: <span className="muted" /> }}
-          />
-        </div>
-      )}
       {resolvedSteps.length > 0 && (
         <div className="small muted" style={{ marginTop: 4 }}>
           {resolvedSteps.map((s) => `${s.name}: ${s.resolvedBy!.attribute} = ${s.resolvedBy!.values.join(", ")}`).join(" · ")}
@@ -192,36 +174,8 @@ export function StartReviewDialog({
               <div className="muted">{t("startReview.fields.target")}</div>
               <strong>{target ? target.path.map((p) => p.name).join(" / ") : t("startReview.notSelected")}</strong>
               {target && !target.canUpload && <p className="error">{t("startReview.errors.noUpload")}</p>}
-              <label>{t("startReview.fields.pattern")}</label>
-              <input className="mono" value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder={t("startReview.patternPlaceholder")} />
-              <label className="row" style={{ color: "var(--text)", fontSize: 12 }}>
-                <input type="checkbox" style={{ width: "auto" }} checked={fallback} onChange={(e) => setFallback(e.target.checked)} />
-                {t("startReview.options.fallback")}
-              </label>
-              <p className="muted">
-                {t("startReview.patternHelp")}
-              </p>
             </div>
           </div>
-          {pattern.trim() && preview && (
-            <div className="card" style={{ padding: 0, marginTop: 8, maxHeight: 180, overflow: "auto" }}>
-              <table className="phone-cards">
-                <tbody>
-                  {preview.files.map((f) => (
-                    <tr key={f.versionId}>
-                      <td className="small pc-title">{f.name}</td>
-                      <td className="small" data-label={t("startReview.columns.target")}>
-                        {f.targetPath ?? <span className="error">{t("startReview.notCopied")}</span>}
-                        {f.unresolved.length > 0 && (
-                          <span className="error"> · {t("startReview.missing", { fields: f.unresolved.map((u) => `{${u}}`).join(", ") })}</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
         </>
       )}
       {cde && (
@@ -280,7 +234,7 @@ export function StartReviewDialog({
         <button onClick={onClose}>{t("common:actions.cancel")}</button>
         <button
           className="primary"
-          disabled={busy || !template || (!numbered && !name.trim()) || (copy && (!targetId || !target?.canUpload))}
+          disabled={busy || !template || !name.trim() || (copy && (!targetId || !target?.canUpload))}
           onClick={() => void start()}
         >
           {t("startReview.actions.start")}

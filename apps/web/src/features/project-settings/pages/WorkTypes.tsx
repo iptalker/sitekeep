@@ -63,7 +63,6 @@ export function WorkTypesSettings() {
                 <td>
                   {t.name} {t.builtIn && <span className="badge">{tr("workTypes.badges.builtIn")}</span>}
                   {t.archived && <span className="badge">{tr("workTypes.badges.archived")}</span>}
-                  <div className="muted small mono">{t.key}</div>
                 </td>
                 <td className="muted">{label("workCategory", t.category)}</td>
                 <td className="muted">{t.fields.length}</td>

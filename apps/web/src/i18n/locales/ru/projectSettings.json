@@ -949,7 +949,7 @@
         "choose": "Выбрать"
       },
       "stepsHeading": "Шаги",
-      "numberHeading": "Номер и папка назначения",
+      "numberHeading": "Папка назначения",
       "namePatternHint": "Можно использовать {Project}, {Year}, {Month}, {Day} и поля файла (атрибут или поле именования); {0000} — счётчик. Счётчик уникален для каждого проекта и префикса.",
       "namePatternPlaceholder": "{Project}-{Type}-{0000}",
       "subfolderPatternPlaceholder": "{Zone}/{Discipline}/{Type}",

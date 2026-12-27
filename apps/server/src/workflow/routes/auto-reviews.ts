@@ -295,7 +295,7 @@ export async function autoReviewRoutes(api: FastifyInstance, deps: AppDeps) {
           date: new Date(),
           rule: body.name ?? "",
           fields: sample ? fileFieldValues(sample.name, sample.attributes, await standards.get(sample.folderId)) : {},
-        }) || (template?.chainConfig?.namePattern ? null : body.name || null);
+        }) || body.name || null;
     }
     return {
       folders,

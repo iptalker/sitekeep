@@ -937,7 +937,7 @@
         "choose": "Choose"
       },
       "stepsHeading": "Steps",
-      "numberHeading": "Number and Copy Target",
+      "numberHeading": "Destination Folder",
       "namePatternHint": "{Project}, {Year}, {Month}, {Day} and file fields (attribute or naming field) can be used; {0000} is the counter. The counter is unique per project and prefix.",
       "namePatternPlaceholder": "{Project}-{Type}-{0000}",
       "subfolderPatternPlaceholder": "{Zone}/{Discipline}/{Type}",

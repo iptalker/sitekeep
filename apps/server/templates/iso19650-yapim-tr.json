@@ -2210,11 +2210,8 @@
       ],
       "chain": {
         "originParty": "contractor",
-        "namePattern": "{Proje}-IK-{0000}",
         "copyTarget": {
-          "folder": "20-PAYLAŞILAN (Shared)/02-Onay için",
-          "pattern": "{Rol}",
-          "onUnresolved": "base"
+          "folder": "20-PAYLAŞILAN (Shared)/02-Onay için"
         }
       }
     },
@@ -2276,11 +2273,8 @@
       ],
       "chain": {
         "originParty": "designer",
-        "namePattern": "{Proje}-IK-{0000}",
         "copyTarget": {
-          "folder": "20-PAYLAŞILAN (Shared)/02-Onay için",
-          "pattern": "{Rol}",
-          "onUnresolved": "base"
+          "folder": "20-PAYLAŞILAN (Shared)/02-Onay için"
         }
       }
     },
@@ -2312,9 +2306,7 @@
       ],
       "chain": {
         "copyTarget": {
-          "folder": "20-PAYLAŞILAN (Shared)/01-İnceleme için",
-          "pattern": "{Rol}",
-          "onUnresolved": "base"
+          "folder": "20-PAYLAŞILAN (Shared)/01-İnceleme için"
         }
       }
     },
@@ -2413,11 +2405,8 @@
           }
         ],
         "originParty": "contractor",
-        "namePattern": "{Proje}-ONY-{0000}",
         "copyTarget": {
-          "folder": "30-YAYINLANAN (Published)",
-          "pattern": "{Rol}",
-          "onUnresolved": "base"
+          "folder": "30-YAYINLANAN (Published)"
         }
       }
     },

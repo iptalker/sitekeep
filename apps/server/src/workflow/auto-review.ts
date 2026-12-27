@@ -287,7 +287,7 @@ async function startGroup(deps: AutoReviewJobDeps, rule: AutoReviewRuleRow, init
     rule: rule.name,
     fields: fileFieldValues(first.f.name, first.f.attributes, await standards.get(first.f.folderId)),
   });
-  const name = title || (template?.chainConfig?.namePattern ? null : rule.name);
+  const name = title || rule.name;
   const ids = allowed.map((i) => i.id);
   try {
     const { review } = await startReview(

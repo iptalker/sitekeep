@@ -1,4 +1,4 @@
-import { applyCounter, can, CDE_CODES_ENABLED, checkPattern, pathSegments, renderPattern } from "@sitekeep/shared";
+import { can, CDE_CODES_ENABLED } from "@sitekeep/shared";
 import { and, eq, inArray, isNull, max } from "drizzle-orm";
 import { audit } from "../core/platform/audit.js";
 import { badRequest, forbidden, notFound } from "../core/platform/http.js";
@@ -15,14 +15,12 @@ import {
   type TemplateSnapshot,
 } from "../db/schema.js";
 import {
-  builtinFields,
   enterStep,
   fileFieldValues,
   resolveAssigneeRules,
-  resolveNamePrefix,
   type FileFields,
 } from "./chain.js";
-import { StandardCache, folderPath, nextReviewCounter, peekReviewCounter } from "./chain-service.js";
+import { StandardCache, folderPath } from "./chain-service.js";
 import { notifyStepAssignees } from "./review-engine.js";
 import { enterStepDelegates } from "./delegation.js";
 import { planReviewTransition } from "../cde/review-transition.js";
@@ -31,7 +29,7 @@ import { SUBJECT_REVIEW, type ReviewCtx } from "./review-types.js";
 import type { Db } from "../db/index.js";
 
 export interface StartReviewInput {
-  /** Optional when the template has a number pattern (the number becomes the name). */
+  /** Required manual review name; the former template number pattern is ignored. */
   name?: string | null;
   note?: string | null;
   templateId: string;
@@ -62,7 +60,7 @@ export interface PreparedReview {
   targetFolderId: string | null;
   targetPattern: string | null;
   targetFallback: boolean;
-  /** Review number prefix with the counter token, when the template numbers reviews. */
+  /** Kept for wire compatibility; reviews no longer use generated number prefixes. */
   codePrefix: string | null;
   fields: (FileFields & { versionId: string })[];
   problems: string[];
@@ -116,11 +114,11 @@ export async function prepareReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
     if (!tree.permission(a.principal, targetFolderId).canUpload)
       throw forbidden(msg("workflow:errors.noTargetUploadPermission"));
   }
-  const rawPattern = input.targetPattern === undefined ? (copyRule?.pattern ?? null) : input.targetPattern;
-  const targetPattern = targetFolderId && rawPattern?.trim() ? rawPattern.trim() : null;
-  const targetFallback = input.targetFallback ?? copyRule?.onUnresolved === "base";
+  // The old name/number and subfolder patterns are no longer used. Apply approved copies directly
+  // in the chosen target folder and require an explicit review name.
+  const targetPattern: string | null = null;
+  const targetFallback = false;
   const problems: string[] = [];
-  if (targetPattern) problems.push(...checkPattern(targetPattern, "path", lang));
 
   const standards = new StandardCache(db, tree);
   const fields: PreparedReview["fields"] = [];
@@ -135,13 +133,8 @@ export async function prepareReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
 
   const resolved = resolveAssigneeRules(template.steps, fields, lang);
   problems.push(...resolved.problems);
-  let codePrefix: string | null = null;
-  if (chain.namePattern) {
-    const p = resolveNamePrefix(chain.namePattern, fields, builtinFields(a.project.code, new Date()), lang);
-    problems.push(...p.problems);
-    codePrefix = p.prefix;
-  }
-  if (!input.name?.trim() && !chain.namePattern) problems.push(tFor(lang)("workflow:errors.reviewNameRequired"));
+  const codePrefix: string | null = null;
+  if (!input.name?.trim()) problems.push(tFor(lang)("workflow:errors.reviewNameRequired"));
   // ISO 19650 transition (enforced projects): the table must allow this review, with its workflow.
   const transition = await planReviewTransition(db, {
     projectId: a.project.id,
@@ -154,12 +147,16 @@ export async function prepareReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
   });
   problems.push(...transition.problems);
 
+  const { namePattern: _legacyNamePattern, ...chainWithoutNamePattern } = chain;
   const snapshot: TemplateSnapshot = {
     templateId: template.id,
     name: template.name,
     steps: resolved.steps,
     finalOutcomes: template.finalOutcomes,
-    chain,
+    chain: {
+      ...chainWithoutNamePattern,
+      ...(chainWithoutNamePattern.copyTarget ? { copyTarget: { ...chainWithoutNamePattern.copyTarget, pattern: "" } } : {}),
+    },
   };
   return { template, rows, snapshot, targetFolderId, targetPattern, targetFallback, codePrefix, fields, problems, tree, cde: transition.plan };
 }
@@ -167,7 +164,7 @@ export async function prepareReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
 /** What a start would do: resolved assignees, review number and copy path per file. Writes nothing. */
 export async function previewReview(ctx: ReviewCtx, a: ProjectAccess, input: StartReviewInput) {
   const p = await prepareReview(ctx, a, input);
-  const code = p.codePrefix ? applyCounter(p.codePrefix, await peekReviewCounter(ctx.db, a.project.id, p.codePrefix)) : null;
+  const code: string | null = null;
   const base = p.targetFolderId ? folderPath(p.tree, p.targetFolderId, ctx.lang) : null;
   return {
     ok: p.problems.length === 0,
@@ -178,11 +175,7 @@ export async function previewReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
     targetPattern: p.targetPattern,
     cde: p.cde,
     files: p.fields.map((f) => {
-      if (!p.targetPattern || !base)
-        return { versionId: f.versionId, name: f.name, values: f.values, targetPath: base, unresolved: [] as string[] };
-      const r = renderPattern(p.targetPattern, f.values);
-      const path = r.unresolved.length ? (p.targetFallback ? base : null) : [base, ...pathSegments(r.text)].join(" / ");
-      return { versionId: f.versionId, name: f.name, values: f.values, targetPath: path, unresolved: r.unresolved };
+      return { versionId: f.versionId, name: f.name, values: f.values, targetPath: base, unresolved: [] as string[] };
     }),
   };
 }
@@ -196,13 +189,13 @@ export async function startReview(ctx: ReviewCtx, a: ProjectAccess, input: Start
   const due = enterStep(snapshot, null, 0, now, null);
   const { review, instance } = await db.transaction(async (tx) => {
     const [m] = await tx.select({ n: max(reviews.number) }).from(reviews).where(eq(reviews.projectId, a.project.id));
-    const code = p.codePrefix ? applyCounter(p.codePrefix, await nextReviewCounter(tx, a.project.id, p.codePrefix)) : null;
+    const code: string | null = null;
     const [review] = await tx
       .insert(reviews)
       .values({
         projectId: a.project.id,
         number: (m?.n ?? 0) + 1,
-        name: input.name?.trim() || code!,
+        name: input.name!.trim(),
         note: input.note ?? null,
         targetFolderId,
         targetPattern: p.targetPattern,

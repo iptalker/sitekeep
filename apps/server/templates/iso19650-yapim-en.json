@@ -979,11 +979,8 @@
       ],
       "chain": {
         "originParty": "contractor",
-        "namePattern": "{Project}-IC-{0000}",
         "copyTarget": {
-          "folder": "20-SHARED/02-For Approval",
-          "pattern": "{Role}",
-          "onUnresolved": "base"
+          "folder": "20-SHARED/02-For Approval"
         }
       }
     },
@@ -1045,11 +1042,8 @@
       ],
       "chain": {
         "originParty": "designer",
-        "namePattern": "{Project}-IC-{0000}",
         "copyTarget": {
-          "folder": "20-SHARED/02-For Approval",
-          "pattern": "{Role}",
-          "onUnresolved": "base"
+          "folder": "20-SHARED/02-For Approval"
         }
       }
     },
@@ -1081,9 +1075,7 @@
       ],
       "chain": {
         "copyTarget": {
-          "folder": "20-SHARED/01-For Review",
-          "pattern": "{Role}",
-          "onUnresolved": "base"
+          "folder": "20-SHARED/01-For Review"
         }
       }
     },
@@ -1182,11 +1174,8 @@
           }
         ],
         "originParty": "contractor",
-        "namePattern": "{Project}-APR-{0000}",
         "copyTarget": {
-          "folder": "30-PUBLISHED",
-          "pattern": "{Role}",
-          "onUnresolved": "base"
+          "folder": "30-PUBLISHED"
         }
       }
     },

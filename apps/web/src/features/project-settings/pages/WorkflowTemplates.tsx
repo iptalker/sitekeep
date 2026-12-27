@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import {
   OUTCOME_CODES,
   OUTCOME_CODE_KIND,
@@ -8,7 +8,6 @@ import {
   REVIEW_PARTIES,
   partyOutcomeOptions,
   type AttributeAssigneeRule,
-  type CopyTargetRule,
   type FinalOutcomeMap,
   type OutcomeCode,
   type OutcomeKind,
@@ -81,7 +80,6 @@ export function WorkflowTemplates() {
           <div className="row">
             <h3 style={{ margin: 0 }}>{t.name}</h3>
             <span className="badge">{label("workflowKind", t.kind)}</span>
-            {t.chain?.namePattern && <span className="badge mono">{t.chain.namePattern}</span>}
             <div className="spacer" />
             <button className="small" onClick={() => setEditing(t)}>
               {tr("common:actions.edit")}
@@ -126,16 +124,6 @@ export function WorkflowTemplates() {
                   </span>
                 </span>
               ))}
-            </div>
-          )}
-          {t.chain?.copyTarget?.pattern && (
-            <div className="small muted" style={{ marginTop: 4 }}>
-              <Trans
-                t={tr}
-                i18nKey="workflows.copySubfolder"
-                values={{ pattern: t.chain.copyTarget.pattern }}
-                components={{ code: <span className="mono" /> }}
-              />
             </div>
           )}
         </div>
@@ -190,8 +178,9 @@ function TemplateEditor({
   const [finalOutcomes, setFinalOutcomes] = useState<FinalOutcomeMap>(initial?.finalOutcomes ?? {});
   const [stages, setStages] = useState<ReviewStage[]>(initial?.chain?.stages ?? []);
   const [originParty, setOriginParty] = useState<ReviewParty | "">(initial?.chain?.originParty ?? "");
-  const [namePattern, setNamePattern] = useState(initial?.chain?.namePattern ?? "");
-  const [copyTarget, setCopyTarget] = useState<CopyTargetRule>(initial?.chain?.copyTarget ?? { folderId: null, pattern: "" });
+  const [copyTarget, setCopyTarget] = useState<{ folderId: string | null }>({
+    folderId: initial?.chain?.copyTarget?.folderId ?? null,
+  });
   const [pickFolder, setPickFolder] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { data: targetFolder } = useLoad(
@@ -222,8 +211,7 @@ function TemplateEditor({
       chain: {
         stages: stages.length ? stages : undefined,
         originParty: originParty || null,
-        namePattern: namePattern.trim() || null,
-        copyTarget: copyTarget.folderId || copyTarget.pattern.trim() ? { ...copyTarget, pattern: copyTarget.pattern.trim() } : null,
+        copyTarget: copyTarget.folderId ? { folderId: copyTarget.folderId, pattern: "" } : null,
         // Form flows (Formlar → Onay Akışı): fillers and info recipients are kept as they are.
         form: initial?.chain?.form,
       },
@@ -346,13 +334,6 @@ function TemplateEditor({
       <h3 style={{ marginTop: 16 }}>{t("workflows.editor.numberHeading")}</h3>
       <div className="row" style={{ alignItems: "flex-start", gap: 12 }}>
         <div style={{ flex: 1 }}>
-          <label>{t("workflows.editor.fields.namePattern")}</label>
-          <input className="mono" value={namePattern} onChange={(e) => setNamePattern(e.target.value)} placeholder={t("workflows.editor.namePatternPlaceholder")} />
-          <p className="muted small">
-            {t("workflows.editor.namePatternHint")}
-          </p>
-        </div>
-        <div style={{ flex: 1 }}>
           <label>{t("workflows.editor.fields.copyFolder")}</label>
           <div className="row">
             <span className="small" style={{ flex: 1 }}>
@@ -378,22 +359,6 @@ function TemplateEditor({
               />
             </div>
           )}
-          <label>{t("workflows.editor.fields.subfolderPattern")}</label>
-          <input
-            className="mono"
-            value={copyTarget.pattern}
-            onChange={(e) => setCopyTarget((c) => ({ ...c, pattern: e.target.value }))}
-            placeholder={t("workflows.editor.subfolderPatternPlaceholder")}
-          />
-          <label className="row" style={{ color: "var(--text)", fontSize: 12 }}>
-            <input
-              type="checkbox"
-              style={{ width: "auto" }}
-              checked={copyTarget.onUnresolved === "base"}
-              onChange={(e) => setCopyTarget((c) => ({ ...c, onUnresolved: e.target.checked ? "base" : "fail" }))}
-            />
-            {t("workflows.editor.options.copyToBase")}
-          </label>
         </div>
       </div>
 

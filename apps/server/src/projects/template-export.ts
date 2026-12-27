@@ -294,14 +294,13 @@ export async function exportProjectTemplate(db: Db, projectId: string, lang: str
     const chain: TemplateChainConfig = {};
     if (sourceChain.stages?.length) chain.stages = sourceChain.stages;
     if (sourceChain.originParty) chain.originParty = sourceChain.originParty;
-    if (sourceChain.namePattern) chain.namePattern = sourceChain.namePattern;
-    if (sourceChain.copyTarget && (sourceChain.copyTarget.folderId || sourceChain.copyTarget.pattern)) {
+    if (sourceChain.copyTarget?.folderId) {
       const folder = sourceChain.copyTarget.folderId ? folderPath(sourceChain.copyTarget.folderId) : null;
       if (sourceChain.copyTarget.folderId && !folder) lostCopyFolders++;
-      if (folder || sourceChain.copyTarget.pattern) {
+      if (folder) {
         chain.copyTarget = {
           folder,
-          pattern: sourceChain.copyTarget.pattern,
+          pattern: "",
           ...(sourceChain.copyTarget.onUnresolved ? { onUnresolved: sourceChain.copyTarget.onUnresolved } : {}),
         };
       }
