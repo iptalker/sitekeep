@@ -28,7 +28,7 @@
       },
       "filesUpload": {
         "title": "Yükle",
-        "body": "Dosya ya da bütün bir klasörü buradan yükleyin veya listeye sürükleyin. Adlandırma kuralı yüklemeden önce denetlenir; IFC yüklenince görüntüleyici için kendiliğinden hazırlanır."
+        "body": "Dosya ya da bütün bir klasörü buradan yükleyin veya listeye sürükleyin. IFC yüklenince görüntüleyici için kendiliğinden hazırlanır."
       },
       "folder": {
         "title": "Klasör: {{name}}",

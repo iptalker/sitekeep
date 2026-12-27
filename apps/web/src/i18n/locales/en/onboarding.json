@@ -28,7 +28,7 @@
       },
       "filesUpload": {
         "title": "Upload",
-        "body": "Upload files or a whole folder here, or drag them onto the list. The naming standard is checked before upload; an uploaded IFC is prepared for the viewer automatically."
+        "body": "Upload files or a whole folder here, or drag them onto the list. An uploaded IFC is prepared for the viewer automatically."
       },
       "folder": {
         "title": "Folder: {{name}}",
