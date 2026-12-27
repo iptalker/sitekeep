@@ -40,6 +40,10 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
       # The first administrator changes the password at first sign-in; 0 turns it off.
       ADMIN_MUST_CHANGE_PASSWORD: ${ADMIN_MUST_CHANGE_PASSWORD:-1}
+      # Normoved OIDC block 1: public origin and the one-time owner bootstrap (provider "normoved" only).
+      CDE_PUBLIC_URL: ${CDE_PUBLIC_URL:-}
+      SITEKEEP_ADMIN_SUB: ${SITEKEEP_ADMIN_SUB:-}
+      SITEKEEP_ADMIN_EMAIL: ${SITEKEEP_ADMIN_EMAIL:-}
       SECURE_COOKIES: ${SECURE_COOKIES:-0}
       # Proxies whose X-Forwarded-For is believed (client IP in logs, sign-in lockouts). Empty = the
       # host and the Docker bridge (docs/onprem/reverse-proxy.md).
