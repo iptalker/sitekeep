@@ -437,7 +437,7 @@ describe("project roles and teams", () => {
 
   it("seeds Görüntüleyici / Düzenleyici / Yönetici on the project and assigns them on add-member", async () => {
     const roles = (await admin.get(`${P()}/roles`)).body as { id: string; name: string; memberIds: string[] }[];
-    expect(roles.slice(0, 3).map((r) => r.name)).toEqual(["Görüntüleyici", "Düzenleyici", "Yönetici"]);
+    expect(roles.slice(0, 4).map((r) => r.name)).toEqual(["Gözlemci", "Görüntüleyici", "Düzenleyici", "Yönetici"]);
     const byName = Object.fromEntries(roles.map((r) => [r.name, r]));
     expect(byName.Yönetici.memberIds.length).toBeGreaterThan(0);
 

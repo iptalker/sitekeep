@@ -28,6 +28,7 @@ import { toProjectDto } from "./dto.js";
 import { projectArchivedError } from "../closeout/closed.js";
 import { assertProjectCodeFree } from "./project-templates.js";
 import { ensureDefaultProjectRoles, ensureProjectAdminsHoldAdminRole } from "../core/security/default-roles.js";
+import { assertRoleAssignmentAllowed } from "../core/security/cde-roles.js";
 import { gettingStartedRoutes } from "./getting-started.js";
 
 /** ISO 19650 container states as top-level folders (folder names are data, written once in the creator's language). */
@@ -385,6 +386,7 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
     }
     const isProjectAdmin =
       body.isProjectAdmin || chosenName === DEFAULT_PROJECT_ROLES.find((r) => r.projectAdmin)?.name;
+    await assertRoleAssignmentAllowed(db, a.project.id, user.id, { roleIds: roleId ? [roleId] : [], isProjectAdmin });
     await db
       .insert(projectMembers)
       .values({
@@ -421,6 +423,7 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
     const body = z
       .object({ companyId: z.string().uuid().nullable().optional(), isProjectAdmin: z.boolean().optional() })
       .parse(req.body);
+    if (body.isProjectAdmin === true) await assertRoleAssignmentAllowed(db, a.project.id, req.params.uid, { isProjectAdmin: true });
     if (body.companyId) await requireProjectCompanies(db, a, [body.companyId]);
     const rows = await db
       .update(projectMembers)

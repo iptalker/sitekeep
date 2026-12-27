@@ -44,6 +44,7 @@ import { badRequest, conflict, notFound } from "../core/platform/http.js";
 import { requireProjectCompanies } from "../projects/companies.js";
 import { currentLanguage, DEFAULT_LANGUAGE, msg, requestLanguage } from "../i18n/index.js";
 import { ensureDefaultProjectRoles, ensureProjectAdminsHoldAdminRole } from "../core/security/default-roles.js";
+import { assertRoleAssignmentAllowed } from "../core/security/cde-roles.js";
 import { explainFolderAccess, folderPath, planRolePackage } from "../core/security/roles.js";
 
 const roleBody = z.object({
@@ -182,6 +183,7 @@ export async function roleRoutes(api: FastifyInstance, { db }: AppDeps) {
     requireProjectAdmin(a);
     const role = await loadRole(db, a, req.params.rid);
     await requireMember(db, a, req.params.uid);
+    await assertRoleAssignmentAllowed(db, a.project.id, req.params.uid, { roleIds: [role.id] });
     await db
       .insert(memberRoles)
       .values({ projectId: a.project.id, userId: req.params.uid, roleId: role.id })
@@ -221,6 +223,7 @@ export async function roleRoutes(api: FastifyInstance, { db }: AppDeps) {
     const body = z.object({ roleIds: z.array(z.string().uuid()).max(200) }).parse(req.body);
     await requireMember(db, a, req.params.uid);
     const roleIds = [...new Set(body.roleIds)];
+    await assertRoleAssignmentAllowed(db, a.project.id, req.params.uid, { roleIds });
     if (roleIds.length) {
       const rows = await db
         .select({ id: projectRoles.id })

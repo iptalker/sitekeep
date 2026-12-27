@@ -720,6 +720,8 @@
     "onay": "For approval",
     "uygulama": "For construction",
     "Saha": "Site",
-    "Form": "Form"
+    "Form": "Form",
+    "Gözlemci": "Observer",
+    "Yalnızca bu projede verilen klasörleri görüntüler; indirme, yükleme ve düzenleme yok.": "Views only the folders granted in this project; no download, upload or editing."
   }
 }

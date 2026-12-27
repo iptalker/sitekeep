@@ -536,7 +536,6 @@ function Members() {
       <MemberInvitations
         projectId={project.id}
         companies={companies ?? []}
-        roles={roles ?? []}
         onChanged={() => {
           reload();
           reloadRoles();
@@ -548,13 +547,12 @@ function Members() {
           title={t("members.csv.title")}
           hint={t("members.csv.hint")}
           actionLabel={(n) => t("members.csv.action", { count: n })}
-          options={{ companies: companies ?? [], roles: (roles ?? []).filter((r) => r.kind !== "task_team") }}
+          options={{ companies: companies ?? [], roles: [] }}
           onRun={async (row) => {
             await invitationsApi.invite(project.id, {
               email: row.email,
               ...(row.name ? { name: row.name } : {}),
               ...(row.companyId ? { companyId: row.companyId } : {}),
-              roleIds: row.roleIds,
             });
             reload();
             reloadRoles();

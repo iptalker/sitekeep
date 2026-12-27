@@ -57,6 +57,7 @@ the [developer MCP guide](onboarding/DEVELOPER_MCP.md) and
 - [In-app feedback (Geri bildirim)](features/FEEDBACK.md)
 - [Google sign-in](features/GOOGLE_SIGN_IN.md)
 - [Normoved CDE: серверный гейт платных действий](features/NORMOVED_CDE_GATE.md)
+- [Normoved Observer: бесплатные приглашения и роль «Наблюдатель»](features/NORMOVED_OBSERVER.md)
 - [Invitations](features/INVITATIONS.md)
 - [Workflow e-mail](features/WORKFLOW_EMAIL.md)
 - [Approval delegation (vekâlet)](features/DELEGATION.md)

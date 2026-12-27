@@ -1,7 +1,7 @@
 {
   "notFound": "{{what}} bulunamadı.",
   "forbidden": "Bu işlem için yetkiniz yok.",
-  "normovedCdeRequired": "Proje verilerini değiştirmek için etkin bir Normoved (CDE) aboneliği gerekir.",
+  "normovedCdeRequired": "Proje verilerini değiştirmek veya ücretli bir rol atamak için etkin bir Normoved «Ortam» aboneliği gerekir.",
   "validation": "Geçersiz istek.",
   "generic": "Hata",
   "duplicate": "Aynı adla bir kayıt zaten var.",

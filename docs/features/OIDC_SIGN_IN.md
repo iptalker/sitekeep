@@ -137,14 +137,14 @@ switches off. Its production callback is
 
 | Situation | Result |
 |---|---|
-| Bound active user, any `cde` | Signs in. `cde=false` is saved; in block 1 existing project roles/permissions are **not** changed |
-| Bound `disabled=true` | `normoved_account_disabled`, no session |
-| Bound `pending=true` with an open invitation | Invitation is accepted, then sign-in |
+| Bound active user, any `cde` | Signs in. `cde=false` is saved; block 3 normalizes that user's project memberships to the Observer role (system-admin access is left alone) |
+| Bound `disabled=true` and not pending | `normoved_account_disabled`, no session |
+| Bound `pending=true` with an open invitation | Invitation is accepted as **Observer**, then sign-in; the verified email must match the invited address |
 | Bound or unbound pending without an open invitation | `normoved_no_access` |
 | Not bound, email belongs to an active local admin and owner bootstrap matches | That local admin is linked once to `(normoved, sub)`; audit `user.updated` with `externalIdentityLinked` |
 | Not bound, email belongs to another account | `normoved_identity_conflict`; no automatic email linking |
 | Not bound, no email owner, `cde=true` | JIT shadow user: random password, no company/project roles, `isAdmin=false` unless bootstrap |
-| Not bound, pending user with matching verified email and open invitation | Existing invitation is accepted and `provider/sub` are linked; no `cde` filter and no role change in block 1 |
+| Not bound, pending user with matching verified email and open invitation | Existing invitation is accepted as **Observer**, `provider/sub` are linked; a new invitee is explicitly `cde=false` |
 | Not bound, no invitation, `cde=false` | `normoved_no_access`, no user and no session (a matching owner bootstrap is the narrow exception) |
 | Missing/unverified email | `normoved_no_email` / `normoved_email_not_verified` |
 | Invalid state, token exchange, signature, issuer, audience or RS256 | `normoved_oidc_failed` |
@@ -185,11 +185,11 @@ another provider.
 
 ### Scope boundary and tests
 
-Block 1 **only stores and returns** `shelf`/`cde`. Block 2 now enforces `normoved_cde` for paid
-project actions on the SiteKeep side: see
-[Normoved CDE: серверный гейт](NORMOVED_CDE_GATE.md). Existing project roles and pending
-invitations are not changed by block 2; the shelf gate and new invitation/Viewer scenarios
-belong to the surrounding Normoved blocks.
+Block 1 stores and returns `shelf`/`cde`. Block 2 enforces `normoved_cde` for paid project
+actions on the SiteKeep side: see [Normoved CDE: серверный гейт](NORMOVED_CDE_GATE.md). Block 3
+adds the free Observer invitation flow and demotes a non-paying member to Observer:
+[Normoved Observer](NORMOVED_OBSERVER.md). The shelf gate itself and the new invitation/Viewer
+scenarios on the Normoved side belong to the surrounding Normoved blocks.
 
 Code: `apps/server/src/auth/normoved.ts` (account path), `auth/oidc-routes.ts` and `auth/oidc.ts`
 (raw-ID-token claims, returnTo, RS256), `auth/session.ts` + `auth/security-routes.ts` (2FA return),

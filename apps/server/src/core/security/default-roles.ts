@@ -3,7 +3,11 @@ import { DEFAULT_PROJECT_ROLES } from "@sitekeep/shared";
 import type { Db } from "../../db/index.js";
 import { folderGrants, memberRoles, projectMembers, projectRoles } from "../../db/schema.js";
 
-/** Creates Görüntüleyici / Düzenleyici / Yönetici with root-folder grants when missing. */
+/**
+ * Creates the built-in project roles when missing. The free Observer has no root grant: an
+ * administrator grants view access to selected folders explicitly. Other built-in roles keep
+ * their seed grant on the root folder.
+ */
 export async function ensureDefaultProjectRoles(db: Db, projectId: string, rootFolderId: string | null) {
   const ids: Record<string, string> = {};
   for (const def of DEFAULT_PROJECT_ROLES) {
@@ -17,7 +21,7 @@ export async function ensureDefaultProjectRoles(db: Db, projectId: string, rootF
       .where(and(eq(projectRoles.projectId, projectId), eq(projectRoles.name, def.name)));
     const id = row!.id;
     ids[def.name] = id;
-    if (!rootFolderId) continue;
+    if (!rootFolderId || !def.rootGrant) continue;
     await db
       .insert(folderGrants)
       .values({ folderId: rootFolderId, subjectType: "role", subjectId: id, level: def.level })

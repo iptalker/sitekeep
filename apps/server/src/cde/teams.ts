@@ -101,6 +101,7 @@ export async function ensureCompanyTeams(
         and(
           eq(projectMembers.projectId, projectId),
           sql`coalesce(${projectMembers.companyId}, ${users.companyId}) = ${company.id}`,
+          eq(users.normovedCde, true),
         ),
       );
     if (members.length)
@@ -123,6 +124,8 @@ function freeName(taken: ReadonlySet<string>, base: string, code: string | null)
 /** Puts a member in their company's task team, when the project has one (new member, company change). */
 export async function joinCompanyTeam(db: Db, projectId: string, userId: string, companyId: string | null | undefined) {
   if (!companyId) return;
+  const [user] = await db.select({ normovedCde: users.normovedCde }).from(users).where(eq(users.id, userId));
+  if (!user?.normovedCde) return;
   const teamId = (await teamsByCompany(db, projectId)).get(companyId);
   if (!teamId) return;
   await db.insert(memberRoles).values({ projectId, userId, roleId: teamId }).onConflictDoNothing();

@@ -720,6 +720,8 @@
     "onay": "на согласование",
     "uygulama": "для производства работ",
     "Saha": "Площадка",
-    "Form": "Форма"
+    "Form": "Форма",
+    "Gözlemci": "Наблюдатель",
+    "Yalnızca bu projede verilen klasörleri görüntüler; indirme, yükleme ve düzenleme yok.": "Видит только выданные в этом проекте папки; без скачивания, загрузки и редактирования."
   }
 }

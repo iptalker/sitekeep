@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { localizeTemplate, parseCsvTable, parsePeopleTable, type PeopleImportOptions, type ProjectTemplate, type UserDto } from "@sitekeep/shared";
 import { emptyDraft, loadDraft, saveDraft, toRequest, withTemplate, type SetupDraft } from "../../src/features/projects/setup/draft";
 import { importRowOutcome, mergeImportedPeople } from "../../src/features/projects/setup/people-import";
-import { invitationToken } from "../../src/features/auth/invitation-token";
+import { clearInvitationToken, invitationToken, markInviteOidc, readInvitationToken, takeInviteOidcReturn } from "../../src/features/auth/invitation-token";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const template = localizeTemplate(
@@ -172,5 +172,28 @@ describe("accept page", () => {
     expect(invitationToken("#token=7dcde_invite_abc")).toBe("7dcde_invite_abc");
     expect(invitationToken("")).toBe("");
     expect(invitationToken("#%E0%A4%A")).toBe("");
+  });
+
+  it("keeps the invitation token in sessionStorage during the OIDC round trip", () => {
+    const store = new Map<string, string>();
+    const g = globalThis as { sessionStorage?: unknown };
+    const previous = g.sessionStorage;
+    g.sessionStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    };
+    try {
+      expect(readInvitationToken("#token=sitekeep_invite_abc")).toBe("sitekeep_invite_abc");
+      expect(readInvitationToken("")).toBe("sitekeep_invite_abc");
+      markInviteOidc();
+      expect(takeInviteOidcReturn()).toBe(true);
+      expect(takeInviteOidcReturn()).toBe(false);
+      clearInvitationToken();
+      expect(readInvitationToken("")).toBe("");
+    } finally {
+      if (previous === undefined) delete g.sessionStorage;
+      else g.sessionStorage = previous;
+    }
   });
 });

@@ -543,7 +543,7 @@
     "csv": {
       "open": "CSV ile davet et",
       "title": "CSV'den kişi davet et",
-      "hint": "Sütunlar: e-posta, ad, firma, rol. Hesabı olanlar hemen eklenir, diğerlerine davet gider. Düğmeye basana kadar hiçbir şey gönderilmez.",
+      "hint": "Sütunlar: e-posta, ad, firma. Hesabı olanlar hemen eklenir; diğerlerine Gözlemci olarak davet gider. Roller girişten sonra ayrıca atanır. Düğmeye basana kadar hiçbir şey gönderilmez.",
       "action_one": "{{count}} kişiyi davet et",
       "action_other": "{{count}} kişiyi davet et"
     },

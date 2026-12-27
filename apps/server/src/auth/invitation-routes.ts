@@ -11,11 +11,12 @@ import { z } from "zod";
 import { requireProjectCompanies } from "../projects/companies.js";
 import { INVITATION_LANGUAGES, MEMBER_PICKER_SCOPES, PROVISION_PASSWORD, isGroupAddress, type InvitationInfoDto, type InvitationListDto, type InviteResultDto } from "@sitekeep/shared";
 import type { ResolvedDeps } from "../app/deps.js";
-import { invitations, projectRoles, users } from "../db/schema.js";
+import { invitations, users } from "../db/schema.js";
 import { audit } from "../core/platform/audit.js";
 import { HttpError, badRequest, forbidden, notFound } from "../core/platform/http.js";
 import { passwordProblem } from "../core/security/auth.js";
 import { projectAccess, requireProjectAdmin } from "../core/security/access.js";
+import { ensureObserverRoleId } from "../core/security/cde-roles.js";
 import { FailureLimiter } from "../oauth/rate-limit.js";
 import { publicBaseUrl } from "../oauth/config.js";
 import { clientLanguage, msg } from "../i18n/index.js";
@@ -126,23 +127,18 @@ export async function invitationRoutes(api: FastifyInstance, deps: ResolvedDeps)
         email: z.string().trim().toLowerCase().max(320).pipe(z.email()),
         name: z.string().trim().max(200).optional(),
         companyId: z.string().uuid().nullable().optional(),
-        roleIds: z.array(z.string().uuid()).max(50).optional(),
-        isProjectAdmin: z.boolean().optional(),
         language: z.enum(INVITATION_LANGUAGES).optional(),
       })
       .parse(req.body);
     if (isGroupAddress(body.email)) throw badRequest(msg("auth:errors.invitationGroupAddress", { email: body.email }));
-    const roleIds = [...new Set(body.roleIds ?? [])];
-    if (roleIds.length) {
-      const found = await db
-        .select({ id: projectRoles.id })
-        .from(projectRoles)
-        .where(and(eq(projectRoles.projectId, a.project.id), inArray(projectRoles.id, roleIds)));
-      if (found.length !== roleIds.length) throw badRequest(msg("auth:errors.roleNotInProject"));
-    }
+    // An invitation is always the free Observer tier; paid roles are assigned separately after
+    // the person has signed in with normoved_cde=true. Legacy roleIds/isProjectAdmin body fields
+    // are ignored (zod strips them).
+    const observerId = await ensureObserverRoleId(db, a.project.id);
+    const roleIds = [observerId];
     // Only a company on the project, or one the project administrator puts on it (docs/features/COMPANIES.md).
     await requireProjectCompanies(db, a, [body.companyId]);
-    const isProjectAdmin = !!body.isProjectAdmin;
+    const isProjectAdmin = false;
     const account = await accountFor(db, body.email);
     if (account.kind === "disabled") throw badRequest(msg("auth:errors.accountDisabled", { email: body.email }));
     if (account.kind === "active") {

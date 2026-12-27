@@ -35,13 +35,24 @@ export interface ProjectRoleDto {
  * Seeded on every project (root-folder grants). New members pick one of these in Üye Ekle.
  * Highest matching grant still wins if a company grant also exists.
  */
+export const OBSERVER_ROLE_NAME = "Gözlemci"; // i18n-ok: default role seeded into projects as data
+
 export const DEFAULT_PROJECT_ROLES = [
+  {
+    name: OBSERVER_ROLE_NAME,
+    description: "Yalnızca bu projede verilen klasörleri görüntüler; indirme, yükleme ve düzenleme yok.", // i18n-ok: default role seeded into projects as data
+    color: "#64748b",
+    level: "view" as const,
+    projectAdmin: false,
+    rootGrant: false,
+  },
   {
     name: "Görüntüleyici", // i18n-ok: default role seeded into projects as data
     description: "Dosyaları görüntüler ve indirir; yükleme yok.", // i18n-ok: default role seeded into projects as data
     color: "#5f6b7a",
     level: "view_download" as const,
     projectAdmin: false,
+    rootGrant: true,
   },
   {
     name: "Düzenleyici", // i18n-ok: default role seeded into projects as data
@@ -49,6 +60,7 @@ export const DEFAULT_PROJECT_ROLES = [
     color: "#157a3d",
     level: "edit" as const,
     projectAdmin: false,
+    rootGrant: true,
   },
   {
     name: "Yönetici", // i18n-ok: default role seeded into projects as data
@@ -56,6 +68,7 @@ export const DEFAULT_PROJECT_ROLES = [
     color: "#0b6bcb",
     level: "manage" as const,
     projectAdmin: true,
+    rootGrant: true,
   },
 ] as const;
 

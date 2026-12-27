@@ -67,9 +67,7 @@ export interface InviteRequest {
   name?: string;
   /** Company in the project; also the company of the new account. */
   companyId?: string | null;
-  /** Project roles, task teams included. */
-  roleIds?: string[];
-  isProjectAdmin?: boolean;
+  /** The invitation is always the free Observer tier; paid roles are assigned after sign-in. */
   /** Language of the e-mail and the account; default the installation's language. */
   language?: InvitationLanguage;
 }

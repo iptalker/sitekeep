@@ -252,9 +252,9 @@ describe("#139 seeded roles, folders and options in the reader's language", () =
     pid = p.body.id;
     rootId = p.body.rootFolderId;
     const enRoles = (await en.get(`/projects/${pid}/roles`)).body as { name: string; description: string }[];
-    expect(enRoles.map((r) => r.name).sort()).toEqual(["Administrator", "Editor", "Viewer"]);
+    expect(enRoles.map((r) => r.name).sort()).toEqual(["Administrator", "Editor", "Observer", "Viewer"]);
     const trRoles = (await tr.get(`/projects/${pid}/roles`)).body as { name: string }[];
-    expect(trRoles.map((r) => r.name).sort()).toEqual(["Düzenleyici", "Görüntüleyici", "Yönetici"]);
+    expect(trRoles.map((r) => r.name).sort()).toEqual(["Düzenleyici", "Görüntüleyici", "Gözlemci", "Yönetici"]);
   });
 
   it("shows the root and ISO folders of a Turkish project translated, stored names unchanged", async () => {

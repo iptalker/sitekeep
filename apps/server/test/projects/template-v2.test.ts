@@ -162,7 +162,7 @@ describe("ISO19650-2 5.1.2-5.1.6 / 5.3 / 5.4 information requirements, BEP and s
     expect(teams.find((x) => x.isLead)!.companyId).toBe(co["Build Co"]);
     expect(teams.find((x) => x.companyId === co["Build Co"])!.code).toBe("CTR");
     // Template roles (kind "role") besides the default ones.
-    const templateRoles = roles.filter((x) => x.kind === "role" && !["Görüntüleyici", "Düzenleyici", "Yönetici"].includes(x.name));
+    const templateRoles = roles.filter((x) => x.kind === "role" && !["Gözlemci", "Görüntüleyici", "Düzenleyici", "Yönetici"].includes(x.name));
     expect(templateRoles.map((x) => x.name)).toContain("Contractor - Checker");
     expect(templateRoles.map((x) => x.name)).toContain("Information Manager");
     expect(templateRoles).toHaveLength(11);

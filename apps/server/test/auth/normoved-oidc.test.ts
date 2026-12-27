@@ -10,7 +10,7 @@ import { buildApp } from "../../src/app/build-app.js";
 import { hashPassword } from "../../src/core/security/auth.js";
 import { encryptSecret } from "../../src/core/platform/secrets.js";
 import { openDb, type DbHandle } from "../../src/db/index.js";
-import { auditLog, invitations, users, userTwoFactor } from "../../src/db/schema.js";
+import { auditLog, invitations, memberRoles, projectMembers, projectRoles, users, userTwoFactor } from "../../src/db/schema.js";
 import { JobQueue } from "../../src/jobs/queue.js";
 import { LocalStorage } from "../../src/core/platform/storage.js";
 import { forgetOidcCache } from "../../src/auth/oidc.js";
@@ -32,7 +32,7 @@ let admin: string;
 
 const cookieOf = (res: { cookies: { name: string; value: string }[] }, name: string) => res.cookies.find((c) => c.name === name)?.value;
 
-async function call(method: "GET" | "POST" | "PUT" | "DELETE", url: string, opts: { cookie?: string; payload?: unknown } = {}) {
+async function call(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", url: string, opts: { cookie?: string; payload?: unknown } = {}) {
   const res = await app.inject({ method, url: `/api/v1${url}`, payload: opts.payload as never, headers: { ...(opts.cookie ? { cookie: opts.cookie } : {}), host: "localhost:5173" } });
   let body: any = null;
   try {
@@ -348,5 +348,91 @@ describe("Normoved bootstrap and returnTo", () => {
     expect(second.headers.location).toBe("/projects/p3/files");
     expect(cookieOf(second, "cde_session")).toBeTruthy();
     expect(await bySubject("nv-new")).toMatchObject({ normovedShelf: true, normovedCde: true });
+  });
+});
+
+describe("Normoved Observer block 3", () => {
+  it("starts an invited cde=false user as Observer only, gates promotion until cde=true and downgrades when it is false", async () => {
+    await addProvider();
+    const created = await call("POST", "/projects", { cookie: admin, payload: { code: "OBS3", name: "Observer project", template: "empty" } });
+    expect(created.status, created.raw).toBe(200);
+    const pid = created.body.id as string;
+    const plain = (await call("GET", `/projects/${pid}/roles`, { cookie: admin })).body.filter((r: { kind?: string }) => r.kind !== "task_team");
+    const observer = plain[0] as { id: string; name: string };
+    const editor = plain[2] as { id: string; name: string };
+    expect(["Gözlemci", "Observer", "Наблюдатель"]).toContain(observer.name);
+
+    // The invitation asks for an editor + project admin, but both are ignored: it is always the
+    // free Observer tier, and a new invitee is explicitly cde=false.
+    const invited = await call("POST", `/projects/${pid}/invitations`, {
+      cookie: admin,
+      payload: { email: "observer@normoved.test", roleIds: [editor.id], isProjectAdmin: true },
+    });
+    expect(invited.status, invited.raw).toBe(200);
+    expect(invited.body.status).toBe("invited");
+    const pending = await byEmail("observer@normoved.test");
+    expect(pending).toMatchObject({ pending: true, normovedCde: false });
+    const heldBefore = async (userId: string) =>
+      (await handle.db.select().from(memberRoles).where(and(eq(memberRoles.projectId, pid), eq(memberRoles.userId, userId)))).map((r) => r.roleId);
+    expect(await heldBefore(pending!.id)).toEqual([observer.id]);
+    expect((await handle.db.select().from(projectMembers).where(and(eq(projectMembers.projectId, pid), eq(projectMembers.userId, pending!.id))))[0]?.isProjectAdmin).toBe(false);
+
+    idp.user = { sub: "nv-observer", email: "observer@normoved.test", email_verified: true, name: "Free Observer", shelf: false, cde: false };
+    const first = await signIn();
+    expect(first.session, first.location).toBeTruthy();
+    const active = await bySubject("nv-observer");
+    expect(active).toMatchObject({ id: pending!.id, pending: false, externalProvider: "normoved", externalSubject: "nv-observer", normovedCde: false });
+    expect(await heldBefore(active!.id)).toEqual([observer.id]);
+    const [invitation] = await handle.db.select().from(invitations).where(eq(invitations.userId, pending!.id));
+    expect(invitation!.acceptedAt).toBeTruthy();
+
+    const refused = await call("PUT", `/projects/${pid}/members/${active!.id}/roles`, { cookie: admin, payload: { roleIds: [editor.id] } });
+    expect(refused.status, refused.raw).toBe(403);
+    expect(refused.body.error).toBe("normoved_cde_required");
+    expect((await call("POST", `/projects/${pid}/roles/${editor.id}/members/${active!.id}`, { cookie: admin })).status).toBe(403);
+    expect((await call("POST", `/projects/${pid}/members`, { cookie: admin, payload: { email: "observer@normoved.test", roleId: editor.id } })).status).toBe(403);
+    expect((await call("PATCH", `/projects/${pid}/members/${active!.id}`, { cookie: admin, payload: { isProjectAdmin: true } })).status).toBe(403);
+    expect(await heldBefore(active!.id)).toEqual([observer.id]);
+
+    // A paid sign-in enables the same account for promotion, but does not promote it by itself.
+    idp.user = { ...idp.user, cde: true, shelf: true };
+    expect((await signIn()).session).toBeTruthy();
+    expect(await heldBefore(active!.id)).toEqual([observer.id]);
+    const promoted = await call("PUT", `/projects/${pid}/members/${active!.id}/roles`, { cookie: admin, payload: { roleIds: [editor.id] } });
+    expect(promoted.status, promoted.raw).toBe(200);
+    expect(await heldBefore(active!.id)).toEqual([editor.id]);
+    const same = await bySubject("nv-observer");
+    expect(same).toMatchObject({ id: active!.id, normovedCde: true, normovedShelf: true });
+    expect(await handle.db.select().from(users).where(eq(users.email, "observer@normoved.test"))).toHaveLength(1);
+
+    // A later claim cde=false keeps the Shelf (independent flag) but removes the paid project role.
+    idp.user = { ...idp.user, cde: false, shelf: true };
+    expect((await signIn()).session).toBeTruthy();
+    const lapsed = await bySubject("nv-observer");
+    expect(lapsed).toMatchObject({ id: active!.id, normovedCde: false, normovedShelf: true });
+    expect(await heldBefore(active!.id)).toEqual([observer.id]);
+    expect((await handle.db.select().from(projectMembers).where(and(eq(projectMembers.projectId, pid), eq(projectMembers.userId, active!.id))))[0]?.isProjectAdmin).toBe(false);
+  });
+
+  it("refuses to activate a bound pending invitation when the verified email does not match", async () => {
+    await addProvider();
+    const [pending] = await handle.db
+      .insert(users)
+      .values({
+        email: "invited@normoved.test",
+        name: "Invited",
+        passwordHash: await hashPassword(PW),
+        pending: true,
+        disabled: true,
+        externalProvider: "normoved",
+        externalSubject: "nv-bound-other-email",
+      })
+      .returning();
+    idp.user = { sub: "nv-bound-other-email", email: "other@normoved.test", email_verified: true, name: "Other", shelf: false, cde: false };
+    const r = await signIn();
+    expect(r.location).toBe("/login?authError=invitation_email_mismatch");
+    expect(r.session).toBeUndefined();
+    const [after] = await handle.db.select().from(users).where(eq(users.id, pending!.id));
+    expect(after).toMatchObject({ pending: true, email: "invited@normoved.test" });
   });
 });

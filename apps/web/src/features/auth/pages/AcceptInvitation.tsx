@@ -6,7 +6,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import type { InvitationInfoDto } from "@sitekeep/shared";
+import type { InvitationInfoDto, OidcButtonDto } from "@sitekeep/shared";
+import { api } from "../../../shared/api/api";
 import { invitationsApi } from "../../../shared/api/api-invitations";
 import { useAuth } from "../../../app/context/auth";
 import { editionName } from "../../../app/brand";
@@ -15,14 +16,15 @@ import { BrandMark } from "../../../shared/ui/BrandMark";
 import { LoadingIndicator } from "../../../shared/ui/LoadingIndicator";
 import { LanguageSwitcher } from "../../../app/layout/LanguageSwitcher";
 import { GoogleIcon } from "./Login";
-import { invitationToken } from "../invitation-token";
+import { clearInvitationToken, markInviteOidc, readInvitationToken, takeInviteOidcReturn } from "../invitation-token";
 import { PrivacyNoticePanel, noticeBlocks, noticeVersion, usePrivacyNotice } from "../components/PrivacyNotice";
 
 export function AcceptInvitationPage() {
   const { t } = useTranslation(["auth", "common"]);
   const { user, reloadUser } = useAuth();
   const navigate = useNavigate();
-  const [token] = useState(() => invitationToken(window.location.hash));
+  const [token] = useState(() => readInvitationToken());
+  const [normoved, setNormoved] = useState<OidcButtonDto | null>(null);
   const [info, setInfo] = useState<InvitationInfoDto | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
@@ -32,6 +34,20 @@ export function AcceptInvitationPage() {
   const notice = usePrivacyNotice();
   const [noticeRead, setNoticeRead] = useState(false);
   const blocked = noticeBlocks(notice, noticeRead);
+
+  useEffect(() => {
+    api.authMethods().then(
+      (methods) => setNormoved((methods.oidc ?? []).find((p) => p.id === "normoved") ?? null),
+      () => undefined,
+    );
+  }, []);
+
+  useEffect(() => {
+    if (user && takeInviteOidcReturn()) {
+      clearInvitationToken();
+      navigate("/home", { replace: true });
+    }
+  }, [user, navigate]);
 
   useEffect(() => {
     if (!token) {
@@ -58,6 +74,7 @@ export function AcceptInvitationPage() {
     try {
       const result = await invitationsApi.accept(token, name.trim(), password, noticeVersion(notice, noticeRead));
       window.history.replaceState({}, "", "/invite");
+      clearInvitationToken();
       // Two-factor required for everyone: set it up on the sign-in page before the session starts.
       if ("twoFactor" in result) {
         navigate("/login?twoFactor=1", { replace: true });
@@ -81,6 +98,14 @@ export function AcceptInvitationPage() {
       setError((err as Error).message);
       setBusy(false);
     }
+  }
+
+  function normovedHref(): string {
+    const q = new URLSearchParams();
+    const ticked = noticeVersion(notice, noticeRead);
+    if (ticked) q.set("notice", String(ticked));
+    q.set("returnTo", "/invite");
+    return `/api/v1/auth/oidc/normoved/start?${q.toString()}`;
   }
 
   const expires = info ? new Intl.DateTimeFormat(currentIntlLocale(), { dateStyle: "long" }).format(new Date(info.expiresAt)) : "";
@@ -119,7 +144,32 @@ export function AcceptInvitationPage() {
             </p>
             <p className="muted small">{t("invite.expires", { date: expires })}</p>
             <PrivacyNoticePanel notice={notice} accepted={noticeRead} onAccepted={setNoticeRead} disabled={busy} />
-            {info.sso?.url && (
+            {normoved && !(info.sso?.required && info.sso.provider !== "oidc:normoved") && (
+              <>
+                <a
+                  className="login-google login-oidc"
+                  data-testid="invite-normoved"
+                  href={normovedHref()}
+                  aria-disabled={busy || blocked || undefined}
+                  onClick={(e) => {
+                    if (blocked) {
+                      e.preventDefault();
+                      setError(t("privacyNotice.required"));
+                      return;
+                    }
+                    if (busy) {
+                      e.preventDefault();
+                      return;
+                    }
+                    markInviteOidc();
+                  }}
+                >
+                  <span style={{ color: normoved.color }}>●</span> {normoved.label}
+                </a>
+                <p className="muted small">{t("invite.normovedHint", { email: info.email })}</p>
+              </>
+            )}
+            {info.sso?.url && info.sso.provider !== "oidc:normoved" && (
               <>
                 <a
                   className="login-google invite-google"

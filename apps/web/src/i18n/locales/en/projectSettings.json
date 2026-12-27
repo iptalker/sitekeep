@@ -543,7 +543,7 @@
     "csv": {
       "open": "Invite from CSV",
       "title": "Invite people from CSV",
-      "hint": "Columns: e-mail, name, firm, role. People with an account are added at once; the others get an invitation. Nothing is sent until you press the button.",
+      "hint": "Columns: e-mail, name, firm. People with an account are added at once; the others get an invitation as Observer. Roles are assigned separately after sign-in. Nothing is sent until you press the button.",
       "action_one": "Invite {{count}} person",
       "action_other": "Invite {{count}} people"
     },

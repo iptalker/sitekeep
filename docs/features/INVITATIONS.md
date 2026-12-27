@@ -9,8 +9,9 @@ Community ([map](../MAP.md#2-community-or-enterprise)).
 ## How it works
 
 1. **Invite.** An invitation creates a **pending user** (`users.pending`, kept disabled: no sign-in,
-   no seat) and makes them a member of the project at once, with the chosen company, project roles,
-   task team and administrator flag. The membership is shown as **Invited** in the member list.
+   no seat) and makes them a member of the project at once, with the chosen company and the
+   **Observer** role (`view`) only. New pending users are explicitly `normoved_cde=false`; they
+   are never project administrators. The membership is shown as **Invited** in the member list.
    A single-use token is created; only its SHA-256 is stored. It expires after **14 days**.
 2. **Deliver.** When an e-mail server is configured (Administration → E-mail (SMTP), or `CDE_SMTP_URL` / `CDE_SMTP_FROM`) and e-mail is
    switched on in the Privacy Centre, the invitation e-mail is sent (English or Turkish: the
@@ -22,7 +23,10 @@ Community ([map](../MAP.md#2-community-or-enterprise)).
    projects; the person sets a name and password ([password rules](SIGN_IN_SECURITY.md#password-rules-g-5)), or, when
    [Google sign-in](GOOGLE_SIGN_IN.md) is configured, continues with Google **with the same
    address**. The account becomes active, signed in, with the interface language the person accepted
-   in. The memberships are already there, so the project is visible at once.
+   in. With Normoved enabled the page also offers the Normoved button; the token is kept in
+   `sessionStorage` for that full-page round trip, `returnTo` is `/invite`, and OIDC/2FA/privacy
+   notice return there. The memberships are already there, and activation always leaves the user
+   as **Observer**, including for old invitations that previously stored paid roles.
 
 A token works once: accepting spends it in the same statement that checks it. Accepting also closes
 the person's other open invitations (to other projects), since those memberships exist already.
@@ -37,12 +41,13 @@ the person's other open invitations (to other projects), since those memberships
 
 ### Members screen
 
-Project Settings → Members → **Invite by E-mail**: address, name (optional), company, project role,
-task team (default: the team of the company), project administrator, language. The list below shows
+Project Settings → Members → **Invite by E-mail**: address, name (optional), company, language.
+The invitation always joins the person as **Observer**; paid roles are assigned later in the
+members screen once `normoved_cde=true`. The list below shows
 the project's invitations of the last 90 days (open, expired, accepted, revoked) with:
 
 - **Send Again**: a new token and 14 days; the earlier link stops working; e-mailed or a new link.
-- **Revoke**: the link stops working; while the person is still pending, their membership and roles
+- **Revoke**: the link stops working; while the person is still pending, their membership and Observer role
   in this project are removed. The pending account itself stays (disabled, no seat, invisible to
   other users); a later invitation reuses it.
 - **Remove** in the member list (an invited member): the membership goes and the open invitation to
@@ -90,7 +95,7 @@ The project audit log has the group **All Invitation Actions** (`invitation.*`).
 | Method | Path | Who | Notes |
 |---|---|---|---|
 | GET | `/api/v1/projects/:pid/invitations` | project administrators | `{ canInvite, mail: { configured, enabled }, invitations }` |
-| POST | `/api/v1/projects/:pid/invitations` | project administrators; invitations as above | `{ email, name?, companyId?, roleIds?, isProjectAdmin?, language? }` → `{ status: "added" \| "invited", userId, invitation?: { id, expiresAt, mailed, url?, mailSkipped? } }`. `url` only when no e-mail was sent (`mailSkipped`: `smtp_not_configured`, `smtp_disabled`, `send_failed`) |
+| POST | `/api/v1/projects/:pid/invitations` | project administrators; invitations as above | `{ email, name?, companyId?, language? }` → `{ status: "added" \| "invited", userId, invitation?: { id, expiresAt, mailed, url?, mailSkipped? } }`. Always Observer; legacy `roleIds`/`isProjectAdmin` body fields are ignored. `url` only when no e-mail was sent (`mailSkipped`: `smtp_not_configured`, `smtp_disabled`, `send_failed`) |
 | POST | `/api/v1/projects/:pid/invitations/:id/resend` | as inviting | `{ language? }` → the delivery |
 | DELETE | `/api/v1/projects/:pid/invitations/:id` | project administrators | revoke |
 | POST | `/api/v1/invitations/lookup` | public | `{ token }` → email, name, projects, inviter, expiry, language, `google` |

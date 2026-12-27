@@ -28,6 +28,7 @@ import { audit, type AuditEvent } from "../core/platform/audit.js";
 import { HttpError } from "../core/platform/http.js";
 import { hashPassword, hashToken, hasTokenPrefix, newToken } from "../core/security/auth.js";
 import { ensureDefaultProjectRoles } from "../core/security/default-roles.js";
+import { setObserverMembership } from "../core/security/cde-roles.js";
 import { joinCompanyTeam } from "../cde/teams.js";
 import { refreshSeats } from "../license/state.js";
 import { outboundCall, outboundRefusalMsg } from "../privacy/outbound.js";
@@ -116,6 +117,7 @@ export async function ensurePendingUser(
       companyId: input.companyId ?? null,
       disabled: true,
       pending: true,
+      normovedCde: false,
     })
     .returning();
   await record(db, deferred, { userId: input.invitedBy, action: "user.created", targetType: "user", targetId: created!.id, details: { pending: true } });
@@ -132,7 +134,8 @@ export async function addProjectMember(
   await db
     .insert(projectMembers)
     .values({ projectId: project.id, userId: input.userId, ...values })
-    .onConflictDoUpdate({ target: [projectMembers.projectId, projectMembers.userId], set: values });
+    // An existing member keeps their administrator flag; only the company may be updated here.
+    .onConflictDoUpdate({ target: [projectMembers.projectId, projectMembers.userId], set: { companyId: values.companyId } });
   if (input.roleIds.length)
     await db
       .insert(memberRoles)
@@ -379,7 +382,10 @@ async function activate(db: Db, found: { invitation: InvitationRow; user: UserRo
       .where(and(eq(invitations.userId, invitation.userId), isNull(invitations.acceptedAt), isNull(invitations.revokedAt)))
       .returning({ id: invitations.id, projectId: invitations.projectId });
     const txDb = tx as unknown as Db;
-    for (const p of [{ id: invitation.id, projectId: invitation.projectId }, ...others])
+    for (const p of [{ id: invitation.id, projectId: invitation.projectId }, ...others]) {
+      // Every invitation activates the free Observer tier, including legacy rows or template
+      // people lists that still carry paid role ids. Paid roles are assigned separately later.
+      if (p.projectId) await setObserverMembership(txDb, p.projectId, activated.id);
       await audit(txDb, {
         projectId: p.projectId,
         userId: activated.id,
@@ -388,6 +394,7 @@ async function activate(db: Db, found: { invitation: InvitationRow; user: UserRo
         targetId: activated.id,
         details: { email: activated.email, provider: input.provider },
       });
+    }
     return activated;
   });
   await refreshSeats(db);

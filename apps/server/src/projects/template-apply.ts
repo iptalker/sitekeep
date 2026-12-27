@@ -13,6 +13,7 @@ import {
   expandProjectTemplate,
   isGroupAddress,
   NAMING_STANDARDS_ENABLED,
+  OBSERVER_ROLE_NAME,
   previewTree,
   rank,
   resolveModules,
@@ -41,6 +42,7 @@ import {
 } from "@sitekeep/shared";
 import { audit, type AuditEvent } from "../core/platform/audit.js";
 import { ensureDefaultProjectRoles, ensureProjectAdminsHoldAdminRole } from "../core/security/default-roles.js";
+import { assertRoleAssignmentAllowed } from "../core/security/cde-roles.js";
 import { badRequest, conflict } from "../core/platform/http.js";
 import { DEFAULT_LANGUAGE, msg, tFor } from "../i18n/index.js";
 import type { AuthUser } from "../core/security/access.js";
@@ -605,6 +607,8 @@ export async function createProjectFromTemplate(
       dimensions: Object.keys(req.dimensions).length ? prepared.dimensions : null,
     });
     const txDb = tx as unknown as Db;
+    const defaultRoleIds = await ensureDefaultProjectRoles(txDb, projectId, rootId);
+    const observerRoleId = defaultRoleIds[OBSERVER_ROLE_NAME]!;
     // People of the set-up wizard: members in the company of their party, with their project roles.
     // People without an account become pending members with an invitation (docs/features/INVITATIONS.md).
     const pendingIds = new Set<string>();
@@ -618,14 +622,18 @@ export async function createProjectFromTemplate(
     const added = [...people.add, ...invitees].filter((p) => p.userId !== user.id || p.person.slot || p.person.roles?.length || p.person.projectAdmin);
     for (const { person, userId, companyId } of added) {
       const slotCompany = person.slot ? prepared.slots.get(person.slot)?.companyId : null;
-      const values = { companyId: slotCompany ?? companyId, isProjectAdmin: userId === user.id || !!person.projectAdmin };
+      const pending = pendingIds.has(userId);
+      const requestedRoles = (person.roles ?? []).map((key) => prepared.roleIds.get(key)).filter((id): id is string => !!id);
+      const roles = pending ? [observerRoleId] : requestedRoles;
+      const isProjectAdmin = pending ? false : userId === user.id || !!person.projectAdmin;
+      if (!pending) await assertRoleAssignmentAllowed(txDb, projectId, userId, { roleIds: roles, isProjectAdmin });
+      const values = { companyId: slotCompany ?? companyId, isProjectAdmin };
       await tx
         .insert(projectMembers)
         .values({ projectId, userId, ...values })
         .onConflictDoUpdate({ target: [projectMembers.projectId, projectMembers.userId], set: values });
-      const roles = (person.roles ?? []).map((key) => prepared.roleIds.get(key)).filter((id): id is string => !!id);
       if (roles.length) await tx.insert(memberRoles).values(roles.map((roleId) => ({ projectId, userId, roleId }))).onConflictDoNothing();
-      if (pendingIds.has(userId)) {
+      if (pending) {
         const issued = await issueInvitation(txDb, {
           userId,
           email: person.email,
@@ -640,8 +648,7 @@ export async function createProjectFromTemplate(
         issuedInvitations.push({ ...issued, email: person.email, name: invitedName(person.email, person.name) });
       }
     }
-    const roleIds = await ensureDefaultProjectRoles(txDb, projectId, rootId);
-    const adminRoleId = roleIds["Yönetici"];  // i18n-ok: data (default role name)
+    const adminRoleId = defaultRoleIds["Yönetici"];  // i18n-ok: data (default role name)
     if (adminRoleId) await ensureProjectAdminsHoldAdminRole(txDb, projectId, adminRoleId);
     // ISO 19650 task teams (ISO-5): one per slot company (code from the slot), or per slot listed in
     // the template's cde.taskTeams (with the lead flag); WIP folders granted to one slot company

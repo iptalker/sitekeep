@@ -12,6 +12,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import type { ResolvedDeps } from "../app/deps.js";
 import { audit } from "../core/platform/audit.js";
 import { hashPassword, newToken } from "../core/security/auth.js";
+import { normalizeCdeFalseRoles } from "../core/security/cde-roles.js";
 import { getSetting, putSetting } from "../ai/settings.js";
 import type { Db } from "../db/index.js";
 import { users } from "../db/schema.js";
@@ -142,7 +143,7 @@ export async function normovedSignIn(
 
   const bootstrap = await bootstrapMode(db, id);
   let user = await bySubject(db, id.sub);
-  if (user?.disabled) return refused("normoved_account_disabled", "account_disabled");
+  if (user?.disabled && !user.pending) return refused("normoved_account_disabled", "account_disabled");
   let created = false;
   let invitation = false;
   let linkedAudited = false;
@@ -151,6 +152,7 @@ export async function normovedSignIn(
 
   if (user) {
     if (user.pending) {
+      if (user.email.toLowerCase() !== id.email.trim().toLowerCase()) return refused("invitation_email_mismatch", "email_mismatch");
       user = await acceptInvitationOfUser(db, user.id, { name: id.name || null, provider: IDP });
       if (!user) return refused("normoved_no_access", "no_open_invitation");
       invitation = true;
@@ -159,7 +161,7 @@ export async function normovedSignIn(
   } else {
     const emailOwner = await byEmail(db, id.email);
     if (emailOwner) {
-      if (emailOwner.disabled) return refused("normoved_account_disabled", "account_disabled");
+      if (emailOwner.disabled && !emailOwner.pending) return refused("normoved_account_disabled", "account_disabled");
       notice = await checkPrivacyNotice(db, emailOwner.id, noticeAck);
       if (!notice.ok) return privacyRequired();
       const otherIdentity =
@@ -243,6 +245,7 @@ export async function normovedSignIn(
   notice ??= await checkPrivacyNotice(db, user.id, noticeAck);
   if (!notice.ok) return privacyRequired();
   await recordPrivacyNotice(db, user.id, notice.accept, invitation ? "invitation_oidc" : "oidc");
+  if (!id.cde && !user.isAdmin) await normalizeCdeFalseRoles(db, user.id);
 
   const challenge = await afterFirstFactor(
     deps,

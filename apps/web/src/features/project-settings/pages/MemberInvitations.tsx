@@ -11,7 +11,6 @@ import {
   type InvitationDeliveryDto,
   type InvitationLanguage,
   type InvitationStatus,
-  type ProjectRoleDto,
 } from "@sitekeep/shared";
 import { invitationsApi } from "../../../shared/api/api-invitations";
 import { useLoad } from "../../../app/context/project";
@@ -24,12 +23,10 @@ const STATUS_BADGE: Record<InvitationStatus, string> = { open: "info", expired: 
 export function MemberInvitations({
   projectId,
   companies,
-  roles,
   onChanged,
 }: {
   projectId: string;
   companies: CompanyDto[];
-  roles: ProjectRoleDto[];
   onChanged(): void;
 }) {
   const { t } = useTranslation(["projectSettings", "common"]);
@@ -38,17 +35,12 @@ export function MemberInvitations({
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [companyId, setCompanyId] = useState("");
-  const [roleId, setRoleId] = useState("");
-  const [teamId, setTeamId] = useState("");
-  const [projectAdmin, setProjectAdmin] = useState(false);
   const [language, setLanguage] = useState<"" | InvitationLanguage>("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [result, setResult] = useState<{ email: string; text: string; delivery?: InvitationDeliveryDto } | null>(null);
   if (error || !data) return null;
 
-  const plainRoles = roles.filter((r) => r.kind !== "task_team");
-  const teams = roles.filter((r) => r.kind === "task_team");
   const date = (iso: string) => new Intl.DateTimeFormat(currentIntlLocale(), { dateStyle: "medium" }).format(new Date(iso));
 
   async function act(fn: () => Promise<void>) {
@@ -73,8 +65,6 @@ export function MemberInvitations({
         email: address,
         ...(name.trim() ? { name: name.trim() } : {}),
         ...(companyId ? { companyId } : {}),
-        roleIds: [roleId, teamId].filter(Boolean),
-        isProjectAdmin: projectAdmin,
         ...(language ? { language } : {}),
       });
       setResult(
@@ -84,7 +74,6 @@ export function MemberInvitations({
       );
       setEmail("");
       setName("");
-      setProjectAdmin(false);
     });
   }
 
@@ -122,24 +111,6 @@ export function MemberInvitations({
                 </option>
               ))}
             </select>
-            <select value={roleId} onChange={(e) => setRoleId(e.target.value)} aria-label={t("members.invite.role")} style={{ flex: "1 1 160px" }}>
-              <option value="">{t("members.invite.noRole")}</option>
-              {plainRoles.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-            {teams.length > 0 && (
-              <select value={teamId} onChange={(e) => setTeamId(e.target.value)} aria-label={t("members.invite.team")} style={{ flex: "1 1 160px" }}>
-                <option value="">{t("members.invite.teamFromCompany")}</option>
-                {teams.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
-                  </option>
-                ))}
-              </select>
-            )}
             <select value={language} onChange={(e) => setLanguage(e.target.value as "" | InvitationLanguage)} aria-label={t("members.invite.language")}>
               <option value="">{t("members.invite.languageDefault")}</option>
               {INVITATION_LANGUAGES.map((l) => (
@@ -148,10 +119,6 @@ export function MemberInvitations({
                 </option>
               ))}
             </select>
-            <label className="check">
-              <input type="checkbox" checked={projectAdmin} onChange={(e) => setProjectAdmin(e.target.checked)} />
-              {t("members.columns.projectAdmin")}
-            </label>
             <button className="primary" disabled={busy || !email.trim()}>
               {t("members.invite.submit")}
             </button>

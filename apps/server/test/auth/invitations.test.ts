@@ -110,12 +110,14 @@ describe("invitations from the project members screen (no SMTP)", () => {
 
   it("invites an address without an account: pending user, membership, link for the inviter, audit", async () => {
     const roles = (await admin.get(`/projects/${pid}/roles`)).body as { id: string; name: string; kind: string }[];
-    const role = roles.find((r) => r.kind !== "task_team")!;
+    const plain = roles.filter((r) => r.kind !== "task_team");
+    const observer = plain.find((r) => ["Gözlemci", "Observer", "Наблюдатель"].includes(r.name))!;
+    const paidRole = plain.find((r) => r.id !== observer.id)!;
     const res = await admin.post(`/projects/${pid}/invitations`, {
       email: "New.Person@Example.com",
       name: "New Person",
       companyId,
-      roleIds: [role.id],
+      roleIds: [paidRole.id],
       language: "tr",
     });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
@@ -132,7 +134,7 @@ describe("invitations from the project members screen (no SMTP)", () => {
       .where(and(eq(projectMembers.projectId, pid), eq(projectMembers.userId, user!.id)));
     expect(membership?.companyId).toBe(companyId);
     const held = await c.handle.db.select().from(memberRoles).where(and(eq(memberRoles.projectId, pid), eq(memberRoles.userId, user!.id)));
-    expect(held.map((r) => r.roleId)).toContain(role.id);
+    expect(held.map((r) => r.roleId)).toEqual([observer.id]);
 
     // Only the hash is stored.
     const [row] = await c.handle.db.select().from(invitations).where(eq(invitations.userId, user!.id));
@@ -399,7 +401,7 @@ describe("set-up wizard invitations and people files", () => {
     expect(await c.handle.db.select().from(invitations)).toHaveLength(0);
   });
 
-  it("create: the invited person is a pending member of the party's company and team with the roles; accepting opens the project", async () => {
+  it("create: the invited person is a pending member of the party's company as Observer; accepting opens the project", async () => {
     const res = await admin.post("/projects/from-template", request("WZB", true));
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     const person = res.body.people.find((p: { email: string }) => p.email === "wizard-new@example.com");
@@ -411,9 +413,8 @@ describe("set-up wizard invitations and people files", () => {
     const pending = members.find((m) => m.email === "wizard-new@example.com")!;
     expect(pending).toMatchObject({ companyId: slotCompanies.tasarimci, pending: true });
     const roles = (await admin.get(`/projects/${pid}/roles`)).body as { id: string; kind: string; companyId: string | null; name: string }[];
-    const team = roles.find((r) => r.kind === "task_team" && r.companyId === slotCompanies.tasarimci)!;
-    expect(pending.roleIds).toContain(team.id);
-    expect(pending.roleIds.length).toBeGreaterThanOrEqual(2);
+    expect(pending.roleIds).toHaveLength(1);
+    expect(["Gözlemci", "Observer", "Наблюдатель"]).toContain(roles.find((r) => r.id === pending.roleIds[0])?.name);
     const created = (await c.handle.db.select().from(auditLog)).find((r) => r.action === "project.created_from_template" && r.projectId === pid);
     expect((created!.details as { people: { status: string }[] }).people.map((p) => p.status)).toEqual(["added", "invited", "group_address"]);
     expect((await c.handle.db.select().from(auditLog)).filter((r) => r.action === "invitation.created" && r.projectId === pid)).toHaveLength(1);
