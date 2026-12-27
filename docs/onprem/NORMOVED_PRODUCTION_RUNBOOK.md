@@ -5,9 +5,10 @@ Scope: production origin `https://app.normoved.ru`, SiteKeep fork `main` at or a
 (`3763733` plus the compose pass-through in `582f57c`).
 
 This runbook covers **block 1**: the Normoved OIDC provider, external identity, the last
-`shelf`/`cde` claims and the owner bootstrap. It does **not** enforce the Shelf/Environment gates
-(block 2), add the Viewer role/invitation UI (block 3), remove other sign-in methods or add
-back-channel logout. Those are separate changes.
+`shelf`/`cde` claims and the owner bootstrap. The SiteKeep-side block 2 `normoved_cde` write gate
+is implemented — see [Normoved CDE: серверный гейт](../features/NORMOVED_CDE_GATE.md). This
+runbook does not cover the Normoved `/shelf`/word-export gates, the Viewer role/invitation UI
+(block 3), removing other sign-in methods or back-channel logout. Those are separate changes.
 
 Normoved is the OIDC provider and the source of truth for accounts and subscriptions. SiteKeep
 remains the owner of projects, roles, folders and permissions.
@@ -240,8 +241,10 @@ docker compose exec -T db psql -U cde -d cde -c \
 - Run this runbook once on production and record the real checkout path, compose file, proxy rule
   and backup directory here.
 - Resolve the Normoved magic-link `next` behaviour with the provider team.
-- Block 2: `/shelf` gate and server-side `cde` checks before paid actions. Until then an existing
-  bound user with `cde=false` keeps their current project roles and permissions.
+- Block 2: Normoved-side `/shelf` gate, word-export gate and return `next` handling remain on
+the provider side. The SiteKeep-side `normoved_cde` checks for paid project actions are now in
+this release: after deployment, users with `normoved_cde=false` (including a local break-glass
+admin) keep their roles and read access but cannot make paid project writes.
 - Block 3: new invitation/Viewer flows and manual linking of ordinary accounts.
 - Rotation of the client secret, unified logout and removal of the other sign-in methods are out of
   block 1.

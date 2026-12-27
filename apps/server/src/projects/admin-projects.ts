@@ -19,6 +19,7 @@ import type { ResolvedDeps } from "../app/deps.js";
 import { audit } from "../core/platform/audit.js";
 import { conflict, forbidden, notFound } from "../core/platform/http.js";
 import { FolderTree, projectAccess, requireProjectAdmin } from "../core/security/access.js";
+import { hasCde } from "../core/security/cde.js";
 import type { Db } from "../db/index.js";
 import {
   companies,
@@ -179,7 +180,7 @@ export async function adminProjectRoutes(api: FastifyInstance, deps: ResolvedDep
    * source (a system administrator always is), and the same checks as any template project apply.
    */
   api.post("/projects/from-project", async (req) => {
-    requireAdmin(req);
+    if (!req.user!.isAdmin && !hasCde(req.user!)) throw forbidden(msg("projects:errors.adminOnly"));
     const body = z
       .object({ ...createFields, sourceProjectId: z.string().uuid(), includeMembers: z.boolean().default(false) })
       .parse(req.body);

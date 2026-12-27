@@ -77,7 +77,7 @@ try {
     steps++;
   }
 
-  const auth: AuthUser = { id: user.id, email: user.email, name: user.name, isAdmin: user.isAdmin, companyId: user.companyId };
+  const auth: AuthUser = { id: user.id, email: user.email, name: user.name, isAdmin: user.isAdmin, companyId: user.companyId, normovedCde: user.normovedCde };
   const access = await projectAccess(db, PROJECT_ID, auth);
   const today = await projectToday(db, access);
   console.log(

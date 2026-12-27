@@ -244,7 +244,7 @@ async function build(deps: CloseoutJobDeps, row: ArchiveRow, lang: string): Prom
 
 /** The requester's view of the audit log: rows about another task team's WIP keep no names (ISO-5). */
 async function viewerOf(db: Db, projectId: string, u: typeof users.$inferSelect) {
-  const user: AuthUser = { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId };
+  const user: AuthUser = { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId, normovedCde: u.normovedCde };
   try {
     const a = await projectAccess(db, projectId, user);
     return { tree: await FolderTree.load(db, projectId), principal: a.principal };

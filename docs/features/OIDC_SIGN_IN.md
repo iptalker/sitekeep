@@ -185,9 +185,11 @@ another provider.
 
 ### Scope boundary and tests
 
-Block 1 **only stores and returns** `shelf`/`cde`. It does not yet limit `/shelf`, paid actions or
-the existing project roles of a user whose `cde` became false; those are blocks 2–3. Existing
-pending invitations continue to work, but new invitation/Viewer scenarios are out of scope.
+Block 1 **only stores and returns** `shelf`/`cde`. Block 2 now enforces `normoved_cde` for paid
+project actions on the SiteKeep side: see
+[Normoved CDE: серверный гейт](NORMOVED_CDE_GATE.md). Existing project roles and pending
+invitations are not changed by block 2; the shelf gate and new invitation/Viewer scenarios
+belong to the surrounding Normoved blocks.
 
 Code: `apps/server/src/auth/normoved.ts` (account path), `auth/oidc-routes.ts` and `auth/oidc.ts`
 (raw-ID-token claims, returnTo, RS256), `auth/session.ts` + `auth/security-routes.ts` (2FA return),

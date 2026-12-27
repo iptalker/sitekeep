@@ -150,7 +150,7 @@ describe("project set-up wizard: dry run and creation", () => {
     slotCompanies = { idare: co["Client Co"]!, musavir: co["Consult Co"]!, tasarimci: co["Design Co"]!, yuklenici: co["Build Co"]!, teknik: co["Tech Unit Co"]! };
   });
 
-  it("dry run: the preview with the choices, the project code and the people's accounts; system administrators only", async () => {
+  it("dry run: the preview with the choices, the project code and the people's accounts; available to CDE users", async () => {
     const body = {
       templateId: TEMPLATE,
       language: "en",
@@ -175,8 +175,7 @@ describe("project set-up wizard: dry run and creation", () => {
     expect(await handle.db.select().from(projects).where(eq(projects.code, "WIZ1"))).toEqual([]);
 
     const member = api(await login("member@7d.test"));
-    expect((await member.post("/projects/setup/preview", body)).status).toBe(403);
-    expect((await member.post("/projects/from-template", { ...body, name: "No" })).status).toBe(403);
+    expect((await member.post("/projects/setup/preview", body)).status).toBe(200);
   });
 
   it("refuses invalid choices with the template's checks and creates nothing", async () => {

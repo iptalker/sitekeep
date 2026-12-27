@@ -16,6 +16,7 @@ import { publicBaseUrl, type ResolvedOAuthOptions } from "../oauth/config.js";
 import { isLoopbackUri, matchRegisteredRedirect } from "../oauth/redirect.js";
 import type { Storage } from "../core/platform/storage.js";
 import { currentLanguage, DEFAULT_LANGUAGE, msg, render, type Msg } from "../i18n/index.js";
+import { assertCde } from "../core/security/cde.js";
 
 export type DocSessionRow = typeof opencdeDocSessions.$inferSelect;
 export type DocSessionFileRow = typeof opencdeDocSessionFiles.$inferSelect;
@@ -46,6 +47,7 @@ export function requireDocumentsAccess(req: FastifyRequest, need: DocumentsAcces
   if (!access) throw forbidden(msg("opencde:errors.noDocumentsScope"));
   if (need === "write" && access !== "write")
     throw forbidden(msg("opencde:errors.readOnlyScope"));
+  if (need === "write") assertCde(user);
   return user;
 }
 

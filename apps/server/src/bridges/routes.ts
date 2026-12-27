@@ -155,7 +155,7 @@ export interface OpenBridge {
 async function makerUser(db: Db, userId: string): Promise<AuthUser | null> {
   const [u] = await db.select().from(users).where(eq(users.id, userId));
   if (!u || u.disabled || u.pending) return null;
-  return { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId, language: u.prefs?.language ?? null };
+  return { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId, normovedCde: u.normovedCde, language: u.prefs?.language ?? null };
 }
 
 /**

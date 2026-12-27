@@ -58,6 +58,7 @@ import { AskBridge } from "../core/platform/ask-bridge.js";
 import { coordinationRoutes } from "../coordination/routes/coordination.js";
 import { idsRoutes } from "../coordination/routes/ids.js";
 import { enforceTokenScope } from "../core/security/token-scope.js";
+import { enforceCde } from "../core/security/cde.js";
 import { enforcePasswordChange } from "../core/security/password-change.js";
 import { enforceProjectOpen } from "../closeout/closed.js";
 import { enforceMenuAccess, menuAccessRoutes } from "../projects/menu-access.js";
@@ -208,6 +209,7 @@ export async function buildApp(input: AppDeps): Promise<FastifyInstance> {
         // A temporary password must be changed first: until then only the change and sign-out routes answer.
         if (!open) enforcePasswordChange(req);
         enforceTokenScope(req);
+        await enforceCde(req);
         // A closed project (close-out archive, ISO 19650-2 §5.8.1) refuses uploads and edits.
         await enforceProjectOpen(deps.db, req);
         // Proje Ayarları → Modüller: entries hidden or read-only for the caller's project roles (#207).
@@ -383,6 +385,7 @@ async function authenticate(db: Db, security: SignInSecurity, req: FastifyReques
       isAdmin: users.isAdmin,
       isAuditor: users.isAuditor,
       companyId: users.companyId,
+      normovedCde: users.normovedCde,
       prefs: users.prefs,
       disabled: users.disabled,
       lastUsedAt: tokens.lastUsedAt,
@@ -421,6 +424,7 @@ async function authenticate(db: Db, security: SignInSecurity, req: FastifyReques
     isAdmin: row.isAdmin,
     isAuditor: row.isAuditor,
     companyId: row.companyId,
+    normovedCde: row.normovedCde,
     mustChangePassword: !!row.prefs?.mustChangePassword,
     language: row.prefs?.language ?? null,
     token: {

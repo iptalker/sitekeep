@@ -56,7 +56,6 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
   });
 
   api.post("/projects", async (req) => {
-    if (!req.user!.isAdmin) throw forbidden(msg("projects:errors.createAdminOnly"));
     const body = z
       .object({
         code: z.string().trim().min(1).max(40),

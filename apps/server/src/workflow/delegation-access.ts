@@ -27,7 +27,7 @@ export interface DelegateAccessGaps {
 async function accessOf(db: Db, projectId: string, userId: string): Promise<ProjectAccess | null> {
   const [u] = await db.select().from(users).where(eq(users.id, userId));
   if (!u) return null;
-  const user: AuthUser = { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId };
+  const user: AuthUser = { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId, normovedCde: u.normovedCde };
   try {
     return await projectAccess(db, projectId, user);
   } catch {

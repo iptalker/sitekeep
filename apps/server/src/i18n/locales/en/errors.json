@@ -1,6 +1,7 @@
 {
   "notFound": "{{what}} not found.",
   "forbidden": "You do not have permission to do this.",
+  "normovedCdeRequired": "Changing project data requires an active Normoved (CDE) subscription.",
   "validation": "Invalid request.",
   "generic": "Error",
   "duplicate": "A record with the same name already exists.",

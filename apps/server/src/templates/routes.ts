@@ -61,7 +61,9 @@ export async function templateRoutes(api: FastifyInstance, deps: ResolvedDeps) {
    * creating a project.
    */
   api.post("/projects/setup/preview", async (req) => {
-    if (!req.user!.isAdmin) throw forbidden(msg("templates:errors.adminRequired"));
+    if (!req.user!.isAdmin && !req.user!.normovedCde) throw forbidden(msg("templates:errors.adminRequired"));
+    const templateId = (req.body as { templateId?: unknown } | null)?.templateId;
+    if (!req.user!.isAdmin && typeof templateId === "string" && templateId.startsWith("lib:")) throw forbidden(msg("templates:errors.adminRequired"));
     return dryRunProjectSetup(db, await resolveLibraryTemplate(db, req.body), requestLanguage(req), req.user!);
   });
 
@@ -70,7 +72,7 @@ export async function templateRoutes(api: FastifyInstance, deps: ResolvedDeps) {
    * encoding) as a table of strings. The wizard matches the columns (people-import.ts in shared).
    */
   api.post("/projects/setup/people-file", async (req) => {
-    if (!req.user!.isAdmin) throw forbidden(msg("templates:errors.adminRequired"));
+    if (!req.user!.isAdmin && !req.user!.normovedCde) throw forbidden(msg("templates:errors.adminRequired"));
     const body = z
       .object({ fileName: z.string().trim().min(1).max(255), content: z.string().min(1).max(4_000_000) })
       .parse(req.body);
@@ -93,7 +95,9 @@ export async function templateRoutes(api: FastifyInstance, deps: ResolvedDeps) {
    * wizard's people in one transaction; the v2 parts are applied after it and reported.
    */
   api.post("/projects/from-template", async (req) => {
-    if (!req.user!.isAdmin) throw forbidden(msg("templates:errors.adminRequired"));
+    if (!req.user!.isAdmin && !req.user!.normovedCde) throw forbidden(msg("templates:errors.adminRequired"));
+    const templateId = (req.body as { templateId?: unknown } | null)?.templateId;
+    if (!req.user!.isAdmin && typeof templateId === "string" && templateId.startsWith("lib:")) throw forbidden(msg("templates:errors.adminRequired"));
     const r = await createProjectFromTemplate(db, req.user!, await resolveLibraryTemplate(db, req.body), requestLanguage(req), {
       mailer: deps.mailer,
       baseUrl: publicBaseUrl(deps.oauth, req),

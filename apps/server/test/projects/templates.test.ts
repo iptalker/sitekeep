@@ -155,9 +155,10 @@ describe("project templates", () => {
     expect((await admin.post("/templates/preview", { templateId: "yok" })).status).toBe(404);
   });
 
-  it("forbids non-admins to create projects from templates", async () => {
+  it("allows a cde-enabled non-admin to create a project from a template", async () => {
     const r = await contractor.post("/projects/from-template", { code: "NOPE", name: "x", templateId: "iso19650-temel" });
-    expect(r.status).toBe(403);
+    expect(r.status, JSON.stringify(r.body)).toBe(200);
+    expect(r.body.name).toBe("x");
   });
 
   let dvm: { id: string; rootFolderId: string };

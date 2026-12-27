@@ -48,6 +48,8 @@ export interface AuthUser {
   mustChangePassword?: boolean;
   /** Interface language from the profile (prefs.language); null = not chosen. */
   language?: string | null;
+  /** Latest Normoved CDE entitlement from the users row; checked for paid project actions. */
+  normovedCde?: boolean;
   /** The token the request was authenticated with (absent for internal calls). */
   token?: TokenInfo;
 }

@@ -443,6 +443,6 @@ describe("set-up wizard invitations and people files", () => {
     expect((await admin.post("/projects/setup/people-file", { fileName: "people.pdf", content: "AAAA" })).status).toBe(400);
     expect((await admin.post("/projects/setup/people-file", { fileName: "broken.xlsx", content: "AAAA" })).status).toBe(400);
     const member = await login(c.app, "member@7d.test");
-    expect((await member.post("/projects/setup/people-file", { fileName: "people.csv", content: csv.toString("base64") })).status).toBe(403);
+    expect((await member.post("/projects/setup/people-file", { fileName: "people.csv", content: csv.toString("base64") })).status).toBe(200);
   });
 });

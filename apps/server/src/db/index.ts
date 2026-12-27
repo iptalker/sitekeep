@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import * as schema from "./schema.js";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -13,6 +14,17 @@ export interface DbHandle {
 }
 
 const migrationsFolder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../drizzle");
+
+/**
+ * Legacy tests create administrator fixtures without a Normoved entitlement. In Vitest only, make
+ * users default to cde=true so those fixtures keep representing paid users; the dedicated cde
+ * tests (and production) use the real migration default false and set explicit false users.
+ */
+async function testOnlyCdeDefault(db: Db): Promise<void> {
+  if (process.env.VITEST === "true") {
+    await db.execute(sql`ALTER TABLE "users" ALTER COLUMN "normoved_cde" SET DEFAULT true`);
+  }
+}
 
 /**
  * Installed modules' migrations (docs/modules/README.md), each with its own journal table. Loaded
@@ -39,6 +51,7 @@ export async function openDb(url: string): Promise<DbHandle> {
     const db = drizzle(pool, { schema });
     await migrate(db, { migrationsFolder });
     for (const m of await moduleMigrations()) await migrate(db, m);
+    await testOnlyCdeDefault(db as unknown as Db);
     return { db: db as unknown as Db, kind: "postgres", close: () => pool.end() };
   }
   const { PGlite } = await import("@electric-sql/pglite");
@@ -54,6 +67,7 @@ export async function openDb(url: string): Promise<DbHandle> {
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder });
   for (const m of await moduleMigrations()) await migrate(db, m);
+  await testOnlyCdeDefault(db as unknown as Db);
   return { db: db as unknown as Db, kind: "pglite", close: () => client.close() };
 }
 

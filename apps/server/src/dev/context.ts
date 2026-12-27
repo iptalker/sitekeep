@@ -38,7 +38,10 @@ export function createDevContext(app: FastifyInstance, deps: ResolvedDeps, admin
   const open = (u: Omit<AuthUser, "token">) => {
     const k = keys.get(u.id);
     if (k) return k;
-    const h = deps.askBridge.openAs({ id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId }, u.email);
+    const h = deps.askBridge.openAs(
+      { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, companyId: u.companyId, normovedCde: u.normovedCde },
+      u.email,
+    );
     opened.push(h);
     keys.set(u.id, h.key);
     return h.key;

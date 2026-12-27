@@ -154,6 +154,7 @@ async function authUser(db: Db, userId: string): Promise<AuthUser | null> {
     name: u.name,
     isAdmin: u.isAdmin,
     companyId: u.companyId,
+    normovedCde: u.normovedCde,
     language: (u.prefs as { language?: string | null }).language ?? null,
   };
 }
