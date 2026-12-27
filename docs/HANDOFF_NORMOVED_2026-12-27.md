@@ -3,7 +3,7 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код включён в **`69a633d`** (`fix(test): complete block 3 suite compatibility`);
+Актуальный код включён в **`8d5908f`** (`fix(brand): keep H-mark corners transparent on dark header`);
 последующие коммиты после него — только документация хэндоффа.
 
 ## Сделано и запушено
@@ -17,6 +17,7 @@
 | `4e5ebf1` | Брендинг по `DESIGN_TZ v1.1` §9: H-марка Нормоведа, «Нормовед.Среда», favicon/PWA-иконки, manifest/title, пользовательские строки; старые `sitekeep-*.svg` удалены из `apps/web/public/brand/`; обязательная атрибуция в About и футере входа |
 | `7bc49a1` | Этот handoff и ссылка на него в `docs/README.md` |
 | `69a633d` | Закрыты хвосты полного suite: `OBSERVER_ROLE_NAME` добавлен в сгенерированный SDK shared-shim; HTTP realm переведён на ASCII (`Normoved.Sreda`) в OAuth/WebDAV; фикстура блока 2 приведена к новому правилу ролей; тест menu-access использует отдельную роль вместо занятого имени `Gözlemci` |
+| `8d5908f` | H-марка в хедере/на входе — без белой квадратной подложки: углы синего скруглённого тайла прозрачные; `onDark`-вариант удалён |
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
