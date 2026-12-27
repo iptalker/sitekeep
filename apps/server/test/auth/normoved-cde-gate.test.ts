@@ -68,7 +68,6 @@ describe("Normoved CDE entitlement gate", () => {
   const dummy = "00000000-0000-4000-8000-000000000001";
   let admin: ReturnType<typeof api>;
   let adminNoCde: ReturnType<typeof api>;
-  let memberNoCde: ReturnType<typeof api>;
   let owner: ReturnType<typeof api>;
   let adminNoCdeId: string;
   let ownerId: string;
@@ -86,21 +85,18 @@ describe("Normoved CDE entitlement gate", () => {
     adminNoCdeId = adminNoCdeUser.id;
     const ownerUser = await addUser("owner@cde.test", { normovedCde: true });
     ownerId = ownerUser.id;
-    await addUser("member-no-cde@cde.test", { normovedCde: false });
     await addUser(inviteeEmail, { normovedCde: true });
     admin = api(await login("admin@cde.test"));
     expect((await admin.put("/admin/settings/mcp", { allowWriteTokens: true })).status).toBe(200);
     adminNoCde = api(await login("admin-no-cde@cde.test"));
-    memberNoCde = api(await login("member-no-cde@cde.test"));
     owner = api(await login("owner@cde.test"));
 
     const created = await admin.post("/projects", { code: "CDE", name: "CDE gate", template: "empty" });
     expect(created.status, JSON.stringify(created.body)).toBe(200);
     pid = created.body.id;
     rootId = created.body.rootFolderId;
-    const member = await admin.post(`/projects/${pid}/members`, { email: "admin-no-cde@cde.test", isProjectAdmin: true });
+    const member = await admin.post(`/projects/${pid}/members`, { email: "admin-no-cde@cde.test" });
     expect(member.status, JSON.stringify(member.body)).toBe(200);
-    expect((await admin.post(`/projects/${pid}/members`, { email: "member-no-cde@cde.test", isProjectAdmin: true })).status).toBe(200);
   });
 
   it("keeps system administration open for a cde-less system admin", async () => {
@@ -152,7 +148,7 @@ describe("Normoved CDE entitlement gate", () => {
     const preview = await adminNoCde.post(`/projects/${pid}/auto-review-rules/test`, { folderIds: [rootId] });
     expect(preview.status, JSON.stringify(preview.body)).toBe(200);
 
-    const token = await memberNoCde.post("/auth/tokens", { name: "cde-gate-test", scope: "write" });
+    const token = await adminNoCde.post("/auth/tokens", { name: "cde-gate-test", scope: "write" });
     expect(token.status, JSON.stringify(token.body)).toBe(200);
     const bearer = { authorization: `Bearer ${token.body.token}` };
     const readViaToken = await app.inject({ method: "GET", url: `/api/v1/projects/${pid}`, headers: bearer });

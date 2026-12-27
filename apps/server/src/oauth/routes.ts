@@ -178,7 +178,7 @@ export async function oauthServerRoutes(app: FastifyInstance, deps: ResolvedDeps
           action: `oauth.${endpoint}_failed`,
           details: { error: err.error, reason: err.description, grantType: grant?.slice(0, 50), ip: req.ip },
         });
-        if (err.basic && err.status === 401) reply.header("WWW-Authenticate", 'Basic realm="Нормовед.Среда"');
+        if (err.basic && err.status === 401) reply.header("WWW-Authenticate", 'Basic realm="Normoved.Sreda"');
         return reply.status(err.status).send({ error: err.error, error_description: err.description, message: err.description });
       }
     }

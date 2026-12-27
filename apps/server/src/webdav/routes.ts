@@ -272,7 +272,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
   };
   // Clients without credentials get a Basic challenge (Explorer and Finder then ask for the key).
   api.addHook("onSend", async (req, reply, payload) => {
-    if (reply.statusCode === 401 && req.url.startsWith(DAV_PREFIX)) void reply.header("WWW-Authenticate", 'Basic realm="Нормовед.Среда", charset="UTF-8"');
+    if (reply.statusCode === 401 && req.url.startsWith(DAV_PREFIX)) void reply.header("WWW-Authenticate", 'Basic realm="Normoved.Sreda", charset="UTF-8"');
     return payload;
   });
 
