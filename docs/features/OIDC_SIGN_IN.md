@@ -19,10 +19,10 @@ Related: [sign-in security](SIGN_IN_SECURITY.md) (two-factor, locks, sessions),
 | Where | **Administration → Sign-in Security → OpenID Connect Sign-in**: one or more providers |
 | Flow | Authorization code with **PKCE (S256)**, `state` and `nonce`; confidential (client secret) or public clients |
 | ID token | Signature against the provider's JWKS (cached one hour, downloaded again once when a token names an unknown key), `iss`, `aud` (and `azp` with several audiences), `exp`/`iat` (60 s tolerance), `nonce`. Algorithms: RS256/384/512, PS256/384/512, ES256/384/512, EdDSA, narrowed by the provider's `id_token_signing_alg_values_supported`; never `none` or HS* |
-| Userinfo | Read only when the ID token has no e-mail claim; its `sub` must be the ID token's |
-| Who gets in | An active account with the same e-mail address; an invited person (their open invitation is accepted); a new person only when **Create Accounts at First Sign-in** is on (off by default) |
+| Userinfo | Read only when the ID token has no e-mail claim; its `sub` must be the ID token's. **For provider id `normoved`, userinfo is never a source of sign-in claims** |
+| Who gets in | An active account with the same e-mail address; an invited person (their open invitation is accepted); a new person only when **Create Accounts at First Sign-in** is on (off by default). **Provider id `normoved` follows the stricter block-1 rules below** |
 | E-mail | Must be verified by the provider (`email_verified: true`) unless **Trust Unverified E-mail Addresses** is on; must be in the provider's allowed domains when it has a list |
-| Two-factor | Applies after the provider as after a password; skipped only when **Trust the Provider's Multi-factor Sign-in** is on and the ID token's `amr` reports it |
+| Two-factor | Applies after the provider as after a password; skipped only when **Trust the Provider's Multi-factor Sign-in** is on and the ID token's `amr` reports it. **Not skipped for `normoved`** |
 | Privacy | Each provider is its own connection `oidc:<id>` in Privacy Centre → External Connections (purpose `giris:oidc`); switched off, its button disappears and every step is refused |
 | Audit | `auth.oidc_login` (success), `auth.login_failed` (with `reason`, the address only as its hash), `auth.oidc_provider_created/updated/deleted` |
 | Library | [`jose`](https://github.com/panva/jose) (MIT) for JWKS and JWT checks; the protocol steps are in `apps/server/src/auth/oidc.ts` |
@@ -77,6 +77,12 @@ Every refusal after the provider answered writes `auth.login_failed` with `provi
 `token_http_400`). The address goes to the personal part of the log; the row keeps its hash
 ([audit log](AUDIT_LOG.md)).
 
+> **Fork-specific provider id `normoved`.** It implements block 1 of the Normoved contract (TZ
+> v1.2) and differs from the generic flow in this document: identity is keyed by the provider's
+> immutable `sub`, not by email; the signed ID token is the only source of `shelf`/`cde` and the
+> other sign-in claims; and only RS256 is accepted. See [Normoved provider (block 1)](#normoved-provider-block-1)
+> below. The generic rules above apply to every other provider id.
+
 ---
 
 ## Flow
@@ -100,6 +106,95 @@ Code: `apps/server/src/auth/oidc.ts` (protocol), `auth/oidc-routes.ts` (routes, 
 `features/auth/pages/Login.tsx`. Tests: `apps/server/test/auth/oidc.test.ts` with the local mock
 provider `apps/server/test/helpers/mock-oidc.ts`; e2e `e2e/specs/oidc-sign-in.spec.ts` serves the same
 mock on `127.0.0.1` (`e2e/support/oidc-provider.ts`).
+
+---
+
+## Normoved provider (block 1)
+
+Provider id **exactly `normoved`** enters `apps/server/src/auth/normoved.ts`; the generic account
+rules in this document do not apply to it. The other OIDC providers and SAML/Google are unchanged.
+The Normoved provider is configured as usual with issuer
+`https://app.normoved.ru/oauth/normoved`, client id `sitekeeper`, scopes `openid email profile`,
+`createAccounts=true`, empty allowed domains / admin group / default company and both trust
+switches off. Its production callback is
+`https://app.normoved.ru/api/v1/auth/oidc/normoved/callback`.
+
+### Identity, claims and migration
+
+- Only the **signed ID-token payload** is read for `email`, `email_verified`, `name`, `shelf` and
+  `cde`. `userinfo` is not their source. A missing or non-boolean `shelf`/`cde` is `false`;
+  `cde=true` with `shelf=false` is stored as `shelf=true` and logged as a warning.
+- `sub`, `email`, `email_verified`, `name`, `shelf`, `cde` and `nonce` must be present in the
+  token. Only **RS256** is accepted for this provider. SiteKeep's own two-factor step is never
+  skipped for `normoved`, whatever the provider settings say.
+- A user has `users.external_provider = "normoved"`, `users.external_subject = sub`,
+  `normoved_shelf` and `normoved_cde`. Migration `0091_normoved_identity.sql` adds these columns
+  and a partial unique index on `(external_provider, external_subject)`. The internal user id
+  remains unchanged.
+- The lookup key is `(external_provider, external_subject)`, not email. A changed verified email
+  updates the contact email only when no other account owns it; otherwise the old email remains
+  and sign-in still works.
+
+| Situation | Result |
+|---|---|
+| Bound active user, any `cde` | Signs in. `cde=false` is saved; in block 1 existing project roles/permissions are **not** changed |
+| Bound `disabled=true` | `normoved_account_disabled`, no session |
+| Bound `pending=true` with an open invitation | Invitation is accepted, then sign-in |
+| Bound or unbound pending without an open invitation | `normoved_no_access` |
+| Not bound, email belongs to an active local admin and owner bootstrap matches | That local admin is linked once to `(normoved, sub)`; audit `user.updated` with `externalIdentityLinked` |
+| Not bound, email belongs to another account | `normoved_identity_conflict`; no automatic email linking |
+| Not bound, no email owner, `cde=true` | JIT shadow user: random password, no company/project roles, `isAdmin=false` unless bootstrap |
+| Not bound, pending user with matching verified email and open invitation | Existing invitation is accepted and `provider/sub` are linked; no `cde` filter and no role change in block 1 |
+| Not bound, no invitation, `cde=false` | `normoved_no_access`, no user and no session (a matching owner bootstrap is the narrow exception) |
+| Missing/unverified email | `normoved_no_email` / `normoved_email_not_verified` |
+| Invalid state, token exchange, signature, issuer, audience or RS256 | `normoved_oidc_failed` |
+
+The generic `sso_required` domain rule still applies. `adminGroup` and `defaultCompanyId` do not
+apply to this provider path. Email is never used to take over an account with another `sub` or
+another provider.
+
+### Bootstrap
+
+- `SITEKEEP_ADMIN_SUB=<Normoved sub>` is the preferred bootstrap and is scoped to provider id
+  `normoved` only. A matching new user is created as administrator; a matching existing user can
+  be promoted and the link is audited.
+- `SITEKEEP_ADMIN_EMAIL=<verified email>` is a **one-time fallback**. When a matching bootstrap
+  creates or links the administrator account, SiteKeep saves
+  `auth.normoved_admin_bootstrap_used=true`; the email variable is ignored afterwards, even if the
+  later privacy-notice or 2FA step has not been completed yet. If the email already belongs to a
+  local administrator, that account can be linked once; if it belongs to a non-admin, it is an
+  `normoved_identity_conflict` and is not linked. A missing sub or a rejected attempt does not
+  consume the fallback.
+- `SITEKEEP_ADMIN_SUB` and `SITEKEEP_ADMIN_EMAIL` are read only by the `normoved` path; another
+  OIDC provider's identical `sub` gets no administrator right. `ADMIN_EMAIL`/`ADMIN_PASSWORD` of
+  an existing installation remain for the local `/login?local=1` break-glass until OIDC is
+  verified.
+
+### Return path, privacy notice and the sign-in page
+
+- `returnTo` is accepted only as a relative in-app path (no scheme, `//host`, backslashes or
+  control characters). It is kept in the encrypted `cde_oidc` flow cookie and, when 2FA is needed,
+  in the signed `cde_2fa` challenge cookie. The successful `verify`/`enrol` response carries it
+  back; the web page navigates there instead of `/`.
+- If the privacy notice is required, SiteKeep keeps `returnTo` in a short-lived encrypted cookie
+  and redirects to the notice. After acceptance it starts OIDC again (the old code is already
+  spent) and then returns to the original path. The notice is never bypassed.
+- In block 1 there is no auto-start of OIDC. `/login` shows an explicit Normoved button;
+  `/login?local=1` shows the local break-glass password + 2FA form while the Normoved provider is
+  active. A successful sign-out shows the signed-out page and does not start the provider again.
+
+### Scope boundary and tests
+
+Block 1 **only stores and returns** `shelf`/`cde`. It does not yet limit `/shelf`, paid actions or
+the existing project roles of a user whose `cde` became false; those are blocks 2–3. Existing
+pending invitations continue to work, but new invitation/Viewer scenarios are out of scope.
+
+Code: `apps/server/src/auth/normoved.ts` (account path), `auth/oidc-routes.ts` and `auth/oidc.ts`
+(raw-ID-token claims, returnTo, RS256), `auth/session.ts` + `auth/security-routes.ts` (2FA return),
+`apps/web/src/features/auth/pages/Login.tsx`. Tests:
+`apps/server/test/auth/normoved-oidc.test.ts`; the generic provider suite remains in
+`apps/server/test/auth/oidc.test.ts`. Production procedure:
+[Normoved production runbook](../onprem/NORMOVED_PRODUCTION_RUNBOOK.md).
 
 ---
 
