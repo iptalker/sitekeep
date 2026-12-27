@@ -6,6 +6,9 @@ import { SHARED_DEFAULT_LANGUAGE, sharedText } from "../platform/i18n.js";
 
 // ---- Numbering ------------------------------------------------------------------------------
 
+/** Fork policy: simple Russian office number: year and a four-digit sequence, reset yearly. */
+export const WORK_NUMBER_PATTERN = "{YYYY}-{0000}";
+
 export interface NumberingContext {
   projectCode: string;
   typeKey: string;
@@ -62,9 +65,9 @@ export function numberingTokens(lang: string = SHARED_DEFAULT_LANGUAGE): [string
   return NUMBERING_TOKENS.map(([tr, en, key]) => [isTurkish(lang) ? tr : en, sharedText(lang, `workNumbering.tokens.${key}`)]);
 }
 
-/** A starting pattern for a new work type, in the tokens of `lang`. */
-export function defaultNumberingPattern(lang: string = SHARED_DEFAULT_LANGUAGE): string {
-  return isTurkish(lang) ? "{Proje}-{Tip}-{YYYY}-{0000}" : "{Project}-{Type}-{YYYY}-{0000}";
+/** A starting pattern for a new work type. The fork uses one simple pattern for every type. */
+export function defaultNumberingPattern(_lang: string = SHARED_DEFAULT_LANGUAGE): string {
+  return WORK_NUMBER_PATTERN;
 }
 
 /** Tokens that never take part in the counter scope (a subject would give every work its own counter). */

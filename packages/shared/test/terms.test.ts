@@ -38,17 +38,12 @@ describe("Turkish UI terms", () => {
       expect(def, key).toBeTruthy();
       expect(old).not.toContain(def!.name);
     }
-    // New projects number actions with EYL; projects seeded earlier keep their stored AKS pattern.
-    expect(ALL_BUILT_IN_WORK_TYPES.find((t) => t.key === "aksiyon")!.numberingPattern).toBe("{Proje}-EYL-{0000}");
+    // Fork policy: every built-in type uses the single simple yearly pattern.
+    expect(ALL_BUILT_IN_WORK_TYPES.every((t) => t.numberingPattern === "{YYYY}-{0000}")).toBe(true);
   });
 
-  it("numbers new bilgi talepleri with BT and new gönderim formları with GF", () => {
-    const pattern = (key: string) => ALL_BUILT_IN_WORK_TYPES.find((t) => t.key === key)!.numberingPattern;
-    expect(pattern("rfi")).toBe("{Gönderen}_{Alıcı}_{Disiplin}_BT_{000}");
-    expect(pattern("transmittal")).toBe("{Proje}-GF-{Gönderen}-{YYYY}-{0000}");
-    expect(BUILD_NUMBERING_PRESETS.standart.patterns.rfi).toBe("{Gönderen}_{Alıcı}_{Disiplin}_BT_{000}");
-    // The ZAVM preset reproduces the client's existing Forma numbers and keeps RFI.
-    expect(BUILD_NUMBERING_PRESETS.zavm.patterns.rfi).toContain("_RFI_");
+  it("has no shared counters between the built-in work types", () => {
+    expect(ALL_BUILT_IN_WORK_TYPES.every((t) => t.counterGroup === null)).toBe(true);
   });
 
   it("upgrades a stored default label only while it is still the seeder's", () => {

@@ -82,7 +82,7 @@ export interface LetterTranslationSuggestion {
   body2: string;
   signerTitle: string;
 }
-export type WorkTypeInput = Omit<WorkTypeDto, "id" | "projectId" | "statuses" | "builtIn" | "archived">;
+export type WorkTypeInput = Omit<WorkTypeDto, "id" | "projectId" | "statuses" | "builtIn" | "archived" | "key" | "numberingPattern" | "counterGroup">;
 
 function filterQuery(f: WorkFilter): string {
   const q = new URLSearchParams();

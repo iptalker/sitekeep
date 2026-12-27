@@ -36,7 +36,7 @@ describe("work numbering", () => {
     expect(checkNumberingPattern("{Project}-{Type}-{Sender}-{Recipient}-{Subject}-{0000}")).toEqual([]);
     expect(numberingTokens("en")[0]![0]).toBe("{Project}");
     expect(numberingTokens("tr")[0]![0]).toBe("{Proje}");
-    expect(defaultNumberingPattern("en")).toBe("{Project}-{Type}-{YYYY}-{0000}");
+    expect(defaultNumberingPattern("en")).toBe("{YYYY}-{0000}");
   });
 
   it("prefers company codes and falls back to names, then the project code", () => {

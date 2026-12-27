@@ -92,7 +92,7 @@ describe("company short codes", () => {
     expect(list.find((c) => c.name === "Poyraz İnşaat")?.code).toBe("PSF");
   });
 
-  it.skipIf(!hasManage)("numbers works with company codes, name-derived codes and the project code", async () => {
+  it.skipIf(!hasManage)("numbers works with one simple yearly sequence per work type", async () => {
     const p = await admin.post("/projects", { code: "CC1", name: "Kod testi" });
     expect(p.status).toBe(200);
     const P = `/projects/${p.body.id}`;
@@ -100,28 +100,28 @@ describe("company short codes", () => {
     // Recipients without members here go on the project first (docs/features/COMPANIES.md).
     for (const id of [co.HILL, co.IBB]) expect((await admin.post(`${P}/companies`, { companyId: id })).status).toBe(200);
 
-    // Sender with a code, receiver without one → its code comes from the name (ASCII, no "İ").
+    // Numbers no longer encode the sender, receiver or project code.
     const a = await pelin.post(`${P}/works`, { typeKey: "giden-yazi", title: "Hilal'e", toCompanyIds: [co.HILL] });
     expect(a.status, JSON.stringify(a.body)).toBe(200);
-    expect(a.body.number).toBe(`CC1-PSF-HILALMUSAVIR-${YEAR}-0001`);
+    expect(a.body.number).toBe(`${YEAR}-0001`);
     // Receiver with a code.
     const b = await pelin.post(`${P}/works`, { typeKey: "giden-yazi", title: "İBB'ye", toCompanyIds: [co.IBB] });
-    expect(b.body.number).toBe(`CC1-PSF-IBB1-${YEAR}-0001`);
-    // Once the receiver gets a code, new numbers use it (and start their own counter).
+    expect(b.body.number).toBe(`${YEAR}-0002`);
+    // Company codes do not change the number.
     await admin.patch(`/companies/${co.HILL}`, { code: "HLL" });
     const c = await pelin.post(`${P}/works`, { typeKey: "giden-yazi", title: "Yine Hilal'e", toCompanyIds: [co.HILL] });
-    expect(c.body.number).toBe(`CC1-PSF-HLL-${YEAR}-0001`);
+    expect(c.body.number).toBe(`${YEAR}-0003`);
     // A sender without a company: the project code instead of "X".
     const d = await admin.post(`${P}/works`, { typeKey: "giden-yazi", title: "Yöneticiden", toCompanyIds: [co.HILL] });
     expect(d.status, JSON.stringify(d.body)).toBe(200);
-    expect(d.body.number).toBe(`CC1-CC1-HLL-${YEAR}-0001`);
-    // {Tip} is upper case ASCII: "giden-yazi" → "GIDEN-YAZI", not "GİDEN-YAZİ".
+    expect(d.body.number).toBe(`${YEAR}-0004`);
+    // A pattern sent by an old client is ignored.
     const types = (await admin.get(`${P}/work-types`)).body as { id: string; key: string; numberingPattern: string }[];
     const giden = types.find((t) => t.key === "giden-yazi")!;
     const upd = await admin.put(`${P}/work-types/${giden.id}`, { numberingPattern: "{Tip}-{Gönderen}-{000}" });
     expect(upd.status, JSON.stringify(upd.body)).toBe(200);
     const e = await pelin.post(`${P}/works`, { typeKey: "giden-yazi", title: "Tipli", toCompanyIds: [co.HILL] });
-    expect(e.body.number).toBe("GIDEN-YAZI-PSF-001");
+    expect(e.body.number).toBe(`${YEAR}-0005`);
   });
 
   it("defaults template slot codes to the company code", async () => {

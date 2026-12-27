@@ -317,7 +317,7 @@ describe("works (İşler)", () => {
     });
     expect(t.status, JSON.stringify(t.body)).toBe(200);
     transmittalId = t.body.id;
-    expect(t.body.number).toBe(`WK-GF-PAS-${YEAR}-0002`);
+    expect(t.body.number).toBe(`${YEAR}-0002`);
     expect(t.body.links.map((l: { role: string; target: { revision: string } }) => [l.role, l.target.revision])).toEqual([
       ["ek", "R01"],
       ["ek", "R01"],
@@ -335,7 +335,7 @@ describe("works (İşler)", () => {
       [versionB1, 1],
     ]);
     const cover = sent.body.links.find((l: { role: string }) => l.role === "kapak");
-    expect(cover.target.label).toBe(`WK-GF-PAS-${YEAR}-0002.pdf`);
+    expect(cover.target.label).toBe(`${YEAR}-0002.pdf`);
     expect(sent.body.events.map((e: { kind: string }) => e.kind)).toContain("cover_pdf");
 
     // The cover lives in the "Gönderim formları" folder as a normal file version.
@@ -343,7 +343,7 @@ describe("works (İşler)", () => {
     const folder = root.body.folders.find((f: { name: string }) => f.name === "Gönderim formları");
     expect(folder).toBeTruthy();
     const coverFiles = (await admin.get(`${P()}/folders/${folder.id}/contents`)).body.files;
-    expect(coverFiles.map((f: { name: string }) => f.name)).toEqual([`WK-GF-PAS-${YEAR}-0002.pdf`]);
+    expect(coverFiles.map((f: { name: string }) => f.name)).toEqual([`${YEAR}-0002.pdf`]);
 
     // Recipients download the pinned files and the cover through the work, without folder rights.
     const dl = await semih.get(`${P()}/works/${transmittalId}/links/${ek[0].id}/download`);
@@ -355,7 +355,7 @@ describe("works (İşler)", () => {
     const bytes = pdfRes.raw.rawPayload;
     expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
     const pdf = await PDFDocument.load(bytes);
-    expect(pdf.getTitle()).toBe(`WK-GF-PAS-${YEAR}-0002`);
+    expect(pdf.getTitle()).toBe(`${YEAR}-0002`);
     expect(pdf.getPageCount()).toBe(1);
 
     // Attachments are frozen after sending; ilgi links are still allowed.
@@ -511,7 +511,7 @@ describe("works (İşler)", () => {
     const seq = results.map((r) => Number(String(r.body.number).split("-").pop())).sort((a, b) => a - b);
     expect(new Set(seq).size).toBe(10);
     expect(seq[9]! - seq[0]!).toBe(9);
-    expect(results[0]!.body.number).toMatch(new RegExp(`^WK-GF-PAS-${YEAR}-\\d{4}$`));
+    expect(results[0]!.body.number).toMatch(new RegExp(`^${YEAR}-\\d{4}$`));
 
     // List filters: type, search, status.
     const transmittals = (await admin.get(`${P()}/works?type=transmittal`)).body;
@@ -522,10 +522,9 @@ describe("works (İşler)", () => {
     expect(drafts).not.toContain(id);
   });
 
-  it("lets project admins define work types (fields, numbering)", async () => {
+  it("lets project admins define work types (fields, auto key, simple numbering)", async () => {
     const body = {
-      key: "ozel-rfi",
-      name: "RFI",
+      name: "Особый RFI",
       category: "generic",
       numberingPattern: "{Proje}_{Gönderen}_RFI_{000}",
       fields: [
@@ -534,34 +533,38 @@ describe("works (İşler)", () => {
       ],
     };
     expect((await murat.post(`${P()}/work-types`, body)).status).toBe(403);
-    const bad = await admin.post(`${P()}/work-types`, { ...body, numberingPattern: "{Proje}-{Firma}" });
-    expect(bad.status).toBe(400);
-    expect(bad.body.message).toContain("sıra no");
     const t = await admin.post(`${P()}/work-types`, body);
     expect(t.status, JSON.stringify(t.body)).toBe(200);
+    const key: string = t.body.key;
+    expect(key).toBe("osobyy-rfi");
+    expect(t.body.numberingPattern).toBe("{YYYY}-{0000}");
+    expect(t.body.counterGroup).toBeNull();
     expect(t.body.statuses.map((s: { key: string }) => s.key)).toEqual(["taslak", "acik", "kapandi"]);
-    expect((await admin.post(`${P()}/work-types`, body)).status).toBe(409);
+    const again = await admin.post(`${P()}/work-types`, body);
+    expect(again.status, JSON.stringify(again.body)).toBe(200);
+    expect(again.body.key).toBe("osobyy-rfi-2");
 
-    const missing = await murat.post(`${P()}/works`, { typeKey: "ozel-rfi", title: "Soru", fields: { disiplin: "Mimari" } });
+    const missing = await murat.post(`${P()}/works`, { typeKey: key, title: "Soru", fields: { disiplin: "Mimari" } });
     expect(missing.status).toBe(400);
     expect(missing.body.message).toContain("Soru");
     const ok = await murat.post(`${P()}/works`, {
-      typeKey: "ozel-rfi",
+      typeKey: key,
       title: "Kolon aksı",
       fields: { disiplin: "Statik", soru: "A aksı kolon ölçüsü?" },
       status: "acik",
     });
     expect(ok.status, JSON.stringify(ok.body)).toBe(200);
-    expect(ok.body.number).toBe("WK_PAS_RFI_001");
+    expect(ok.body.number).toBe(`${YEAR}-0001`);
 
     const upd = await admin.put(`${P()}/work-types/${t.body.id}`, { numberingPattern: "{Proje}-RFI-{YY}-{0000}" });
     expect(upd.status).toBe(200);
-    const next = await murat.post(`${P()}/works`, { typeKey: "ozel-rfi", title: "İkinci", fields: { disiplin: "Mimari", soru: "?" } });
-    expect(next.body.number, JSON.stringify(next.body)).toBe(`WK-RFI-${String(YEAR).slice(-2)}-0001`);
+    expect(upd.body.numberingPattern).toBe("{YYYY}-{0000}");
+    const next = await murat.post(`${P()}/works`, { typeKey: key, title: "İkinci", fields: { disiplin: "Mimari", soru: "?" } });
+    expect(next.body.number, JSON.stringify(next.body)).toBe(`${YEAR}-0002`);
 
     expect((await admin.del(`${P()}/work-types/${t.body.id}`)).status).toBe(200);
-    expect((await murat.get(`${P()}/work-types`)).body.some((x: { key: string }) => x.key === "ozel-rfi")).toBe(false);
-    expect((await murat.post(`${P()}/works`, { typeKey: "ozel-rfi", title: "x", fields: { disiplin: "Mimari", soru: "?" } })).status).toBe(400);
+    expect((await murat.get(`${P()}/work-types`)).body.some((x: { key: string }) => x.key === key)).toBe(false);
+    expect((await murat.post(`${P()}/works`, { typeKey: key, title: "x", fields: { disiplin: "Mimari", soru: "?" } })).status).toBe(400);
   });
 });
 

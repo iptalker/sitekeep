@@ -182,12 +182,12 @@ describe("ISO19650-2 5.1.2-5.1.6 / 5.3 / 5.4 information requirements, BEP and s
       "Testing and commissioning",
     ]);
     const [transmittal] = await handle.db.select().from(workTypes).where(and(eq(workTypes.projectId, pid), eq(workTypes.key, "transmittal")));
-    expect(transmittal!.numberingPattern).toBe("{Proje}-{Gönderen}-{Alıcı}-TRN-{0000}");
+    expect(transmittal!.numberingPattern).toBe("{YYYY}-{0000}");
     // Report: core parts applied, module parts skipped without the modules (no failure).
     const parts = partsOf(en);
     expect(parts.roles).toMatchObject({ module: null, status: "applied", count: 11 });
     expect(parts.issues).toMatchObject({ status: "partial", count: 13 });
-    expect(parts.transmittal).toMatchObject({ status: "partial", count: 1 });
+    expect(parts.transmittal).toMatchObject({ status: "partial", count: 0 });
     for (const part of MODULE_PARTS) {
       if (handled(part)) {
         expect(["applied", "partial"], part).toContain(parts[part]!.status);
@@ -297,7 +297,7 @@ describe("template format v2: per-language values, project roles, module switche
 });
 
 describe("patchWorkType (SDK): work type settings from a template", () => {
-  it("sets list options, settings, the number pattern and the default workflow; reports what it cannot apply", async () => {
+  it("sets list options and settings, keeps the fixed number pattern, and reports what it cannot apply", async () => {
     const r = await admin.post("/projects", { code: "PWT", name: "Patch", template: "empty" });
     const pid = r.body.id as string;
     const ok = await patchWorkType(handle.db, pid, "rfi", {
@@ -309,10 +309,9 @@ describe("patchWorkType (SDK): work type settings from a template", () => {
     const [rfi] = await handle.db.select().from(workTypes).where(and(eq(workTypes.projectId, pid), eq(workTypes.key, "rfi")));
     expect(rfi!.fields.find((f) => f.key === "disiplin")!.options).toEqual(["A - Architect", "S - Structural"]);
     expect(rfi!.settings.dueDays).toBe(5);
-    expect(rfi!.numberingPattern).toBe("{Proje}-RFI-{Disiplin}-{0000}");
+    expect(rfi!.numberingPattern).toBe("{YYYY}-{0000}");
     const bad = await patchWorkType(handle.db, pid, "rfi", { numberingPattern: "{Proje}-{Nope}" }, "en");
-    expect(bad.changed).toBe(false);
-    expect(bad.problems).toHaveLength(1);
+    expect(bad).toEqual({ found: true, changed: false, problems: [] });
     expect(await patchWorkType(handle.db, pid, "no-such-type", { name: "x" })).toEqual({ found: false, changed: false, problems: [] });
   });
 });

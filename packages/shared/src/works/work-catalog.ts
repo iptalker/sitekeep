@@ -1,5 +1,6 @@
 // i18n-ok-file: built-in work types, statuses and fields are seeded into projects as data (i18n.md §8.2)
 import { approvalWorkStatusTr } from "../workflow/approval-vocabulary.js";
+import { WORK_NUMBER_PATTERN } from "./work-numbering.js";
 /** Work type vocabulary and built-in catalog. */
 /** Behaviour family of a type. Built-in logic (reply chains, transmittal cover PDF) keys on this. */
 export const WORK_CATEGORIES = [
@@ -252,7 +253,7 @@ export const BUILT_IN_WORK_TYPES: BuiltInWorkType[] = [
     key: "gelen-yazi",
     name: "Gelen Yazı",
     category: "correspondence",
-    numberingPattern: "{Proje}-GLN-{YYYY}-{0000}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: [
       { key: "sayi", label: "Gönderenin Sayısı", type: "text", help: "Yazının üzerindeki sayı (ör. E-12345678-000-1234)" },
@@ -266,8 +267,8 @@ export const BUILT_IN_WORK_TYPES: BuiltInWorkType[] = [
     key: "giden-yazi",
     name: "Giden Yazı",
     category: "correspondence",
-    numberingPattern: "{Proje}-{Gönderen}-{Alıcı}-{YYYY}-{0000}",
-    counterGroup: "yazi",
+    numberingPattern: WORK_NUMBER_PATTERN,
+    counterGroup: null,
     fields: [
       { key: "belge_no", label: "Belge No", type: "text", help: "Yazının belge numarası; resmi yazı PDF'inde Belge No olarak basılır" },
       ...LETTER_FIELDS,
@@ -280,7 +281,7 @@ export const BUILT_IN_WORK_TYPES: BuiltInWorkType[] = [
     key: "transmittal",
     name: "Gönderim Formu",
     category: "transmittal",
-    numberingPattern: "{Proje}-GF-{Gönderen}-{YYYY}-{0000}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: [
       { key: "amac", label: "Amaç", type: "list", options: [...TRANSMITTAL_PURPOSES], required: true },

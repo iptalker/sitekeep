@@ -31,7 +31,7 @@ describe("project templates with Manage", () => {
     expect(options(rfi, "disiplin")![0]).toBe("Z - General");
     expect(options(rfi, "kategori")).toEqual(["Design Coordination", "Site Execution", "Material", "Other"]);
     expect(rfi.settings.dueDays).toBe(7);
-    expect(rfi.numberingPattern).toBe("{Proje}-{Gönderen}-{Alıcı}-RFI-{Disiplin}-{0000}");
+    expect(rfi.numberingPattern).toBe("{YYYY}-{0000}");
     const [rfiFlow] = await s.handle.db.select().from(workflowTemplates).where(and(eq(workflowTemplates.projectId, pid), eq(workflowTemplates.kind, "rfi")));
     expect(rfi.defaultWorkflowTemplateId).toBe(rfiFlow!.id);
     const item = await type("submittal-kalemi");

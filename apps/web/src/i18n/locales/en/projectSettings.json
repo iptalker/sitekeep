@@ -754,7 +754,7 @@
       "builtIn": "built-in",
       "archived": "archived"
     },
-    "tokensHint": "Pattern fields: {{tokens}}. The sequence number increases among records whose pattern is otherwise identical (e.g. separately for each sender/recipient/year).",
+    "tokensHint": "Numbers are generated automatically: YYYY-0001. Each work type has its own sequence, and a new year starts again from 0001.",
     "editor": {
       "editTitle": "Edit Type {{name}}",
       "newTitle": "New Work Type",

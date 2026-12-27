@@ -10,7 +10,6 @@ import {
   WORK_STATUS,
   canEditWork,
   canSeeWork,
-  checkNumberingPattern,
   checkWorkFieldDefs,
   isWorkAddressee,
   type WorkDetailDto,
@@ -110,14 +109,13 @@ export function createWorksRouteContext(api: FastifyInstance, deps: ResolvedDeps
   async function checkType(
     projectId: string,
     body: {
-      numberingPattern: string;
       fields: z.infer<typeof fieldDefSchema>[];
       defaultWorkflowTemplateId?: string | null;
       settings?: { coverFolderId?: string | null };
     },
     lang: string = DEFAULT_LANGUAGE,
   ) {
-    const problems = [...checkNumberingPattern(body.numberingPattern, body.fields, lang), ...checkWorkFieldDefs(body.fields, lang)];
+    const problems = checkWorkFieldDefs(body.fields, lang);
     if (problems.length) throw badRequest(problems.join(" "));
     if (body.defaultWorkflowTemplateId) {
       const [t] = await db

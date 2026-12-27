@@ -754,7 +754,7 @@
       "builtIn": "hazır",
       "archived": "arşiv"
     },
-    "tokensHint": "Desen alanları: {{tokens}}. Sıra no, deseninin geri kalanı aynı olan kayıtlar arasında artar (ör. her gönderen/alıcı/yıl için ayrı).",
+    "tokensHint": "Numara otomatik oluşturulur: YYYY-0001. Her iş türünün kendi sırası vardır; yeni yılda yeniden 0001'den başlar.",
     "editor": {
       "editTitle": "{{name}} Tipini Düzenle",
       "newTitle": "Yeni İş Tipi",

@@ -4,7 +4,7 @@
  * through the SDK, Manage sets its RFI, submittal and meeting types.
  */
 import { and, eq } from "drizzle-orm";
-import { checkNumberingPattern, localizedWorkType, type WorkTypeSettings } from "@sitekeep/shared";
+import { type WorkTypeSettings } from "@sitekeep/shared";
 import type { Db } from "../db/index.js";
 import { workTypes } from "../db/schema.js";
 import { DEFAULT_LANGUAGE } from "../i18n/index.js";
@@ -12,7 +12,7 @@ import { ensureBuiltInTypes } from "./work-core.js";
 
 export interface WorkTypePatch {
   name?: string;
-  /** Checked against the type's fields; refused (reported) when invalid. */
+  /** Kept for SDK compatibility. Ignored: work numbers use the fork's fixed YYYY-0001 format. */
   numberingPattern?: string;
   /** New choices of list fields, by field key ("disiplin": ["A - Architect", …]); unknown keys are reported. */
   fieldOptions?: Record<string, string[]>;
@@ -55,12 +55,6 @@ export async function patchWorkType(
     fields = fields.map((f) => (f === field ? { ...f, options: [...new Set(options.map((o) => o.trim()).filter(Boolean))] } : f));
   }
   if (fields !== type.fields) set.fields = fields;
-  if (patch.numberingPattern) {
-    // Field tokens may use the English labels of a built-in type too (lifecycle.ts).
-    const errors = checkNumberingPattern(patch.numberingPattern, [...fields, ...localizedWorkType({ ...type, fields }, "en").fields], lang);
-    if (errors.length) problems.push(`${patch.numberingPattern}: ${errors.join(" ")}`);
-    else set.numberingPattern = patch.numberingPattern;
-  }
   if (patch.settings) set.settings = { ...type.settings, ...patch.settings };
   if (patch.defaultWorkflowTemplateId !== undefined) set.defaultWorkflowTemplateId = patch.defaultWorkflowTemplateId;
   if (!Object.keys(set).length) return { found: true, changed: false, problems };

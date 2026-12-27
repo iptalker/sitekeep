@@ -11,7 +11,7 @@ import { approvalWorkStatusTr } from "../workflow/approval-vocabulary.js";
 import type { OutcomeKind, OutcomeOption } from "../workflow/review-chains.js";
 import type { OutcomeCode, WorkflowStatus } from "../workflow/workflow.js";
 import { BUILT_IN_WORK_TYPES, type BuiltInWorkType, type WorkCategory, type WorkFieldDef, type WorkTypeSettings } from "./work-catalog.js";
-import { listCode } from "./work-numbering.js";
+import { listCode, WORK_NUMBER_PATTERN } from "./work-numbering.js";
 import type { WorkFieldValues } from "./work-fields.js";
 import type { WorkSummaryDto } from "./work-summary.js";
 
@@ -134,8 +134,8 @@ export const BUILD_WORK_TYPES: BuiltInWorkType[] = [
     key: BUILD_TYPE_KEYS.rfi,
     name: "Bilgi Talebi",
     category: "rfi",
-    numberingPattern: "{Gönderen}_{Alıcı}_{Disiplin}_BT_{000}",
-    counterGroup: "rfi",
+    numberingPattern: WORK_NUMBER_PATTERN,
+    counterGroup: null,
     fields: RFI_FIELDS,
     settings: { dueDays: 7, submittedStatus: "acik", outcomeStatus: RFI_OUTCOME_STATUS },
     icon: "❓",
@@ -145,7 +145,7 @@ export const BUILD_WORK_TYPES: BuiltInWorkType[] = [
     key: BUILD_TYPE_KEYS.submittal,
     name: "Teknik Onay Kalemi",
     category: "submittal",
-    numberingPattern: "{Gönderen}_{Tür}_{Disiplin}_{0000}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: SUBMITTAL_FIELDS,
     settings: { dueDays: 14, submittedStatus: "incelemede", outcomeStatus: SUBMITTAL_OUTCOME_STATUS },
@@ -156,7 +156,7 @@ export const BUILD_WORK_TYPES: BuiltInWorkType[] = [
     key: BUILD_TYPE_KEYS.package,
     name: "Teknik Onay Paketi",
     category: "submittal_package",
-    numberingPattern: "{Bölüm}-{00} {Disiplin}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: PACKAGE_FIELDS,
     settings: {},
@@ -167,7 +167,7 @@ export const BUILD_WORK_TYPES: BuiltInWorkType[] = [
     key: BUILD_TYPE_KEYS.meeting,
     name: "Toplantı",
     category: "meeting",
-    numberingPattern: "{Proje}-TPL-{YYYY}-{000}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: MEETING_FIELDS,
     settings: {},
@@ -178,7 +178,7 @@ export const BUILD_WORK_TYPES: BuiltInWorkType[] = [
     key: BUILD_TYPE_KEYS.action,
     name: "Eylem",
     category: "action",
-    numberingPattern: "{Proje}-EYL-{0000}",
+    numberingPattern: WORK_NUMBER_PATTERN,
     counterGroup: null,
     fields: ACTION_FIELDS,
     settings: {},

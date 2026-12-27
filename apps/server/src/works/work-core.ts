@@ -5,6 +5,7 @@ import {
   SEEDED_COVER_FOLDER_OLD_NAMES,
   SEEDED_FOLDER_NAMES,
   WORK_STATUS,
+  WORK_NUMBER_PATTERN,
   canEditWork,
   canSeeWork,
   defaultStatuses,
@@ -235,7 +236,8 @@ export async function allocateNumber(
   },
 ): Promise<{ number: string; seq: number }> {
   const nctx = { ...ctx, typeKey: type.key };
-  const scope = `${type.counterGroup ? `g:${type.counterGroup}` : `t:${type.key}`}|${numberingScope(type.numberingPattern, nctx)}`;
+  // Fork policy: every type has one simple yearly counter; old patterns and shared groups are ignored.
+  const scope = `t:${type.key}|${numberingScope(WORK_NUMBER_PATTERN, nctx)}`;
   for (let attempt = 0; attempt < 100; attempt++) {
     const [row] = await tx
       .insert(workCounters)
@@ -246,7 +248,7 @@ export async function allocateNumber(
       })
       .returning({ value: workCounters.value });
     const seq = row!.value;
-    const number = renderWorkNumber(type.numberingPattern, nctx, seq);
+    const number = renderWorkNumber(WORK_NUMBER_PATTERN, nctx, seq);
     const [taken] = await tx
       .select({ id: works.id })
       .from(works)

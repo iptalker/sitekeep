@@ -4,6 +4,7 @@ import { requireProjectCompanies } from "../../projects/companies.js";
 import {
   TRANSMITTAL_PURPOSES,
   WORK_CATEGORIES,
+  WORK_NUMBER_PATTERN,
   defaultStatuses,
   type WorkAutomationDto,
 } from "@sitekeep/shared";
@@ -20,16 +21,16 @@ import { projectModules, workModuleOn as moduleOn } from "../../projects/modules
 import { DELIVERY_CHANNELS, toChannelDto } from "../delivery.js";
 import { projectTypes, toTypeDto } from "../service.js";
 import { defined, fieldDefSchema, uuid, type WorksRouteContext } from "./route-helpers.js";
+import { nextWorkTypeKey } from "../work-key.js";
 
 const typeSchema = z.object({
   key: z
     .string()
     .trim()
-    .regex(/^[a-z0-9][a-z0-9-]{0,39}$/, render(DEFAULT_LANGUAGE, msg("works:errors.typeKeyFormat"))),
+    .regex(/^[a-z0-9][a-z0-9-]{0,39}$/, render(DEFAULT_LANGUAGE, msg("works:errors.typeKeyFormat")))
+    .optional(),
   name: z.string().trim().min(1).max(120),
   category: z.enum(WORK_CATEGORIES).optional(),
-  numberingPattern: z.string().trim().min(1).max(200),
-  counterGroup: z.string().trim().max(40).nullable().optional(),
   fields: z.array(fieldDefSchema).max(60).optional(),
   settings: z
     .object({
@@ -70,15 +71,17 @@ export function registerWorkTypeRoutes(r: WorksRouteContext) {
     const parsed = typeSchema.parse(req.body);
     const body = { ...parsed, category: parsed.category ?? "generic", fields: parsed.fields ?? [], settings: parsed.settings ?? {} };
     await r.checkType(a.project.id, body, requestLanguage(req));
+    const used = new Set((await db.select({ key: workTypes.key }).from(workTypes).where(eq(workTypes.projectId, a.project.id))).map((x) => x.key));
+    const key = body.key ?? nextWorkTypeKey(body.name, used);
     const [row] = await db
       .insert(workTypes)
       .values({
         projectId: a.project.id,
-        key: body.key,
+        key,
         name: body.name,
         category: body.category,
-        numberingPattern: body.numberingPattern,
-        counterGroup: body.counterGroup || null,
+        numberingPattern: WORK_NUMBER_PATTERN,
+        counterGroup: null,
         fields: body.fields,
         statuses: defaultStatuses(body.category),
         settings: body.settings,
@@ -93,7 +96,7 @@ export function registerWorkTypeRoutes(r: WorksRouteContext) {
       action: "work_type.created",
       targetType: "work_type",
       targetId: row!.id,
-      details: { key: body.key, name: body.name },
+      details: { key, name: body.name },
     });
     return toTypeDto(row!);
   });
@@ -103,14 +106,12 @@ export function registerWorkTypeRoutes(r: WorksRouteContext) {
     requireProjectAdmin(a);
     const type = await r.loadType(a.project.id, req.params.tid);
     const body = typeSchema.omit({ key: true, category: true }).partial().parse(req.body);
-    await r.checkType(a.project.id, { ...body, numberingPattern: body.numberingPattern ?? type.numberingPattern, fields: body.fields ?? type.fields }, requestLanguage(req));
+    await r.checkType(a.project.id, { ...body, fields: body.fields ?? type.fields }, requestLanguage(req));
     const [row] = await db
       .update(workTypes)
       .set({
         ...defined({
           name: body.name,
-          numberingPattern: body.numberingPattern,
-          counterGroup: body.counterGroup === undefined ? undefined : body.counterGroup || null,
           fields: body.fields,
           defaultWorkflowTemplateId: body.defaultWorkflowTemplateId,
           icon: body.icon,

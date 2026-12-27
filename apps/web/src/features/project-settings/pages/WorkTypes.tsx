@@ -1,14 +1,9 @@
 import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import {
   TRANSMITTAL_PURPOSES,
   WORK_CATEGORIES,
   WORK_FIELD_TYPES,
-  checkNumberingPattern,
-  numberingTokens,
-  defaultNumberingPattern,
-  BUILD_NUMBERING_PRESETS,
-  type BuildNumberingPreset,
   type TransmittalPurpose,
   type WorkAutomationDto,
   type WorkCategory,
@@ -17,14 +12,14 @@ import {
   type WorkTypeDto,
 } from "@sitekeep/shared";
 import { api } from "../../../shared/api/api";
-import { buildApi, worksApi, type WorkTypeInput } from "../../../shared/api/api-works";
+import { worksApi, type WorkTypeInput } from "../../../shared/api/api-works";
 import { Dialog } from "../../../shared/ui/Dialog";
 import { useLoad, useProject } from "../../../app/context/project";
 import { useLabel } from "../../../i18n";
 
 /** Project settings → "İş tipleri": types (fields, numbering) and review → transmittal automation. */
 export function WorkTypesSettings() {
-  const { t: tr, i18n } = useTranslation(["projectSettings", "common"]);
+  const { t: tr } = useTranslation(["projectSettings", "common"]);
   const label = useLabel();
   const project = useProject();
   const { data: types, error, reload } = useLoad(() => worksApi.types(project.id, true), [project.id]);
@@ -58,7 +53,6 @@ export function WorkTypesSettings() {
             <tr>
               <th>{tr("workTypes.columns.name")}</th>
               <th style={{ width: 120 }}>{tr("workTypes.columns.category")}</th>
-              <th>{tr("workTypes.columns.pattern")}</th>
               <th style={{ width: 70 }}>{tr("workTypes.columns.fields")}</th>
               <th style={{ width: 180 }} />
             </tr>
@@ -72,7 +66,6 @@ export function WorkTypesSettings() {
                   <div className="muted small mono">{t.key}</div>
                 </td>
                 <td className="muted">{label("workCategory", t.category)}</td>
-                <td className="mono">{t.numberingPattern}</td>
                 <td className="muted">{t.fields.length}</td>
                 <td>
                   <div className="row">
@@ -94,15 +87,8 @@ export function WorkTypesSettings() {
             ))}
           </tbody>
         </table>
-        <p className="muted small">
-          {tr("workTypes.tokensHint", {
-            tokens: numberingTokens(i18n.language)
-              .map(([tok, d]) => `${tok} ${d}`)
-              .join(" · "),
-          })}
-        </p>
+        <p className="muted small">{tr("workTypes.tokensHint")}</p>
       </div>
-      <NumberingPresets onDone={reload} />
       <AutomationSettings />
       {editing && (
         <TypeEditor
@@ -119,15 +105,12 @@ export function WorkTypesSettings() {
 }
 
 function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onClose(): void; onSaved(): void }) {
-  const { t: tr, i18n } = useTranslation(["projectSettings", "common"]);
+  const { t: tr } = useTranslation(["projectSettings", "common"]);
   const label = useLabel();
   const project = useProject();
   const { data: templates } = useLoad(() => api.workflowTemplates(project.id), [project.id]);
-  const [key, setKey] = useState(type?.key ?? "");
   const [name, setName] = useState(type?.name ?? "");
   const [category, setCategory] = useState<WorkCategory>(type?.category ?? "generic");
-  const [pattern, setPattern] = useState(type?.numberingPattern ?? defaultNumberingPattern(i18n.language));
-  const [counterGroup, setCounterGroup] = useState(type?.counterGroup ?? "");
   const [icon, setIcon] = useState(type?.icon ?? "");
   const [color, setColor] = useState(type?.color ?? "#1f4e79");
   const [workflowId, setWorkflowId] = useState(type?.defaultWorkflowTemplateId ?? "");
@@ -136,7 +119,6 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
   const [msg, setMsg] = useState<string | null>(null);
   const [dueDays, setDueDays] = useState(type?.settings.dueDays ? String(type.settings.dueDays) : "");
   const [autoResubmit, setAutoResubmit] = useState(!!type?.settings.autoResubmit);
-  const problems = checkNumberingPattern(pattern, fields, i18n.language);
 
   function setField(i: number, patch: Partial<WorkFieldDef>) {
     setFields(fields.map((f, j) => (j === i ? { ...f, ...patch } : f)));
@@ -145,11 +127,8 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
   async function save() {
     setMsg(null);
     const body: WorkTypeInput = {
-      key,
       name,
       category,
-      numberingPattern: pattern,
-      counterGroup: counterGroup.trim() || null,
       fields: fields.map((f) => ({ ...f, options: f.type === "list" ? (f.options ?? []).filter((o) => o.trim()) : undefined })),
       settings: { ...(type?.settings ?? {}), incoming, dueDays: dueDays ? Number(dueDays) : null, ...(category === "submittal" ? { autoResubmit } : {}) },
       defaultWorkflowTemplateId: workflowId || null,
@@ -158,7 +137,7 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
     };
     try {
       if (type) {
-        const { key: _k, category: _c, ...rest } = body;
+        const { category: _c, ...rest } = body;
         await worksApi.updateType(project.id, type.id, rest);
       } else await worksApi.createType(project.id, body);
       onSaved();
@@ -173,10 +152,6 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
         <div style={{ flex: 2 }}>
           <label>{tr("common:fields.name")}</label>
           <input value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div style={{ flex: 1 }}>
-          <label>{tr("workTypes.editor.fields.key")}</label>
-          <input disabled={!!type} value={key} onChange={(e) => setKey(e.target.value)} placeholder="rfi" />{/* i18n-ok: example key */}
         </div>
         <div style={{ flex: 1 }}>
           <label>{tr("workTypes.editor.fields.category")}</label>
@@ -198,14 +173,6 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
         </div>
       </div>
       <div className="row">
-        <div style={{ flex: 2 }}>
-          <label>{tr("workTypes.editor.fields.pattern")}</label>
-          <input className="mono" value={pattern} onChange={(e) => setPattern(e.target.value)} />
-        </div>
-        <div style={{ flex: 1 }}>
-          <label>{tr("workTypes.editor.fields.counterGroup")}</label>
-          <input value={counterGroup} onChange={(e) => setCounterGroup(e.target.value)} placeholder={tr("workTypes.editor.counterGroupPlaceholder")} />
-        </div>
         <div style={{ flex: 1 }}>
           <label>{tr("workTypes.editor.fields.workflow")}</label>
           <select value={workflowId} onChange={(e) => setWorkflowId(e.target.value)}>
@@ -218,7 +185,6 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
           </select>
         </div>
       </div>
-      {problems.length > 0 && <p className="error small">{problems.join(" ")}</p>}
       {(category === "rfi" || category === "submittal" || !!workflowId) && (
         <div className="row">
           <label style={{ margin: 0 }}>{tr("workTypes.editor.fields.dueDays")}</label>
@@ -301,7 +267,7 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
       {msg && <p className="error">{msg}</p>}
       <div className="dialog-actions">
         <button onClick={onClose}>{tr("common:actions.cancel")}</button>
-        <button className="primary" disabled={!name.trim() || !key.trim() || problems.length > 0} onClick={() => void save()}>
+        <button className="primary" disabled={!name.trim()} onClick={() => void save()}>
           {tr("common:actions.save")}
         </button>
       </div>
@@ -408,50 +374,6 @@ function AutomationSettings() {
           )}
         </tbody>
       </table>
-    </div>
-  );
-}
-
-/** RFI / submittal numbering presets (standard or the ZAVM pattern from the Forma setup). */
-function NumberingPresets({ onDone }: { onDone(): void }) {
-  const { t } = useTranslation("projectSettings");
-  const presetLabel = (k: BuildNumberingPreset) =>
-    k === "zavm" ? BUILD_NUMBERING_PRESETS[k].label : t(`numbering.presets.${k}`);
-  const project = useProject();
-  const [msg, setMsg] = useState<string | null>(null);
-  async function apply(preset: BuildNumberingPreset) {
-    setMsg(null);
-    try {
-      await buildApi.numberingPreset(project.id, preset);
-      setMsg(t("numbering.applied", { preset: presetLabel(preset) }));
-      onDone();
-    } catch (e) {
-      setMsg((e as Error).message);
-    }
-  }
-  return (
-    <div className="card">
-      <h2 style={{ marginTop: 0 }}>{t("numbering.heading")}</h2>
-      <div className="row wrap">
-        {(Object.keys(BUILD_NUMBERING_PRESETS) as BuildNumberingPreset[]).map((k) => (
-          <button key={k} onClick={() => void apply(k)}>
-            {presetLabel(k)}
-          </button>
-        ))}
-      </div>
-      <p className="muted small">
-        <Trans
-          t={t}
-          i18nKey="numbering.hint"
-          values={{
-            standard: BUILD_NUMBERING_PRESETS.standart.patterns.rfi,
-            project: BUILD_NUMBERING_PRESETS.proje.patterns.rfi,
-            zavm: BUILD_NUMBERING_PRESETS.zavm.patterns.rfi,
-          }}
-          components={{ code: <span className="mono" /> }}
-        />
-      </p>
-      {msg && <p className="small">{msg}</p>}
     </div>
   );
 }
