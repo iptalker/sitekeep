@@ -166,7 +166,7 @@ export function LoginPage() {
         <div className="login-showcase-inner">
           <div className="login-logo">
             <span className="login-logo-mark">
-              <BrandMark size={48} onDark />
+              <BrandMark size={48} />
             </span>
             <BrandName edition={edition()} />
           </div>

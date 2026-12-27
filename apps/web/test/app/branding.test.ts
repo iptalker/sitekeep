@@ -20,6 +20,9 @@ describe("Нормовед.Среда branding", () => {
     expect(read("src/app/brand.ts")).toContain('PRODUCT_NAME = "Нормовед.Среда"');
     expect(read("src/shared/ui/BrandMark.tsx")).toContain("Нормовед.");
     expect(read("src/shared/ui/BrandMark.tsx")).toContain("Среда");
+    // The blue H-tile has transparent corners; no white square backing on the dark header.
+    expect(read("src/shared/ui/BrandMark.tsx")).not.toContain('<rect width="64" height="64" fill="#ffffff"');
+    expect(read("src/shared/ui/BrandMark.tsx")).not.toContain("onDark");
     expect(existsSync(path.join(web, "public/brand/normoved-mark.svg"))).toBe(true);
     expect(existsSync(path.join(web, "public/brand/normoved-favicon.svg"))).toBe(true);
     expect(existsSync(path.join(web, "public/brand/sitekeep-favicon.svg"))).toBe(false);

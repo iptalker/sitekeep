@@ -1,12 +1,11 @@
 /**
  * Нормовед.Среда brand: the Normoved H-mark (docs/brand of the product) and the wordmark
- * «Нормовед.Среда». On dark surfaces (the top bar and the sign-in showcase) the mark uses the
- * light/white tile variant; on light surfaces it uses the blue tile with the white H.
+ * «Нормовед.Среда». The blue rounded tile has transparent corners on every surface; the white H
+ * stays visible on the dark top bar and on the light sign-in card alike.
  */
-export function BrandMark({ size = 28, onDark = false }: { size?: number; onDark?: boolean }) {
+export function BrandMark({ size = 28 }: { size?: number }) {
   return (
     <svg className="brand-mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      {onDark && <rect width="64" height="64" fill="#ffffff" />}
       <rect width="64" height="64" rx="12" fill="#1d4ed8" />
       <rect x="16" y="9" width="8" height="46" fill="#ffffff" />
       <rect x="40" y="9" width="8" height="46" fill="#ffffff" />
