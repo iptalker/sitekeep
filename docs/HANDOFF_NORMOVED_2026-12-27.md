@@ -3,7 +3,8 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Текущий HEAD: **`4e5ebf1`** — `style(brand): rebrand fork as Нормовед.Среда`.
+Актуальный код включён в **`69a633d`** (`fix(test): complete block 3 suite compatibility`);
+последующие коммиты после него — только документация хэндоффа.
 
 ## Сделано и запушено
 
@@ -14,6 +15,8 @@
 | `43643d2` | Согласованные CSS-токены `DESIGN_TZ` §3.1 в `apps/web/src/theme.css` (light theme) |
 | `c15e7e3` | Блок 3: роль «Наблюдатель» (`Gözlemci`, `view`, без root-гранта); приглашение всегда только в Наблюдатели, без выбора ролей; платные роли только при `cde=true`, серверные guards; нормализация ролей при OIDC `cde=false`; токен приглашения в fragment + `sessionStorage`, кнопка Нормоведа, возврат через OIDC/2FA; тесты и документация |
 | `4e5ebf1` | Брендинг по `DESIGN_TZ v1.1` §9: H-марка Нормоведа, «Нормовед.Среда», favicon/PWA-иконки, manifest/title, пользовательские строки; старые `sitekeep-*.svg` удалены из `apps/web/public/brand/`; обязательная атрибуция в About и футере входа |
+| `7bc49a1` | Этот handoff и ссылка на него в `docs/README.md` |
+| `69a633d` | Закрыты хвосты полного suite: `OBSERVER_ROLE_NAME` добавлен в сгенерированный SDK shared-shim; HTTP realm переведён на ASCII (`Normoved.Sreda`) в OAuth/WebDAV; фикстура блока 2 приведена к новому правилу ролей; тест menu-access использует отдельную роль вместо занятого имени `Gözlemci` |
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
@@ -32,11 +35,17 @@
   `normoved-oidc.test.ts` — 15 старых + 2 новых теста блока 3; объединённые прогоны
   roles/invitations/OIDC/observer/setup-wizard/templates/i18n-139 — **69 passed**.
 - Блок 2: `test/auth/normoved-cde-gate.test.ts` — **5/5**.
-- Полный серверный прогон после блока 2: 153 файла passed, 4 failed; после исправлений
-  повторно проверены затронутые файлы. **Полный серверный прогон после блока 3
-  был остановлен по просьбе пользователя для срочного push** — не считать его завершённым.
-  Известные песочные сбои `EPERM`: `template-v2` (spawnSync generator `--check`) и
-  dev-tools health (`spawn EPERM`); не связаны с бизнес-логикой.
+- **Полный серверный прогон после блока 3 и брендинга завершён успешно:**
+  `Test Files 158 passed | 10 skipped (168)`, `Tests 1342 passed | 249 skipped (1591)`,
+  `0 failed`, duration `972.63s`.
+  Запуск: `vitest run --pool=forks --maxWorkers=2 --fileParallelism=true` вне sandbox
+  (`danger-full-access`). Причина: `--pool=threads` на этой Windows-машине транзиентно падает
+  с V8 fatal `jit_page_->allocations_.erase(addr)` до завершения набора, а два теста
+  (`template-v2` generator check и `dev-tools` health) используют дочерние процессы и в
+  обычной песочнице получают `EPERM`. Отдельно оба теста и все пять когда-либо упавших
+  файлов перепроверены — зелёные. Повторить полный прогон:
+  `cd apps/server && node ..\..\node_modules\vitest\vitest.mjs run --pool=forks --maxWorkers=2 --fileParallelism=true`
+  (на Windows вне sandbox). Для CI Linux-окружение без этих ограничений.
 
 ## Прод и сборка
 
@@ -95,8 +104,6 @@ curl -fsS http://127.0.0.1:8081/api/v1/health
 4. **Тёмная тема** сохраняет собственные токены; отдельного согласования по ней не было.
 5. В `docs/brand/` остался архивный `SiteKeep` brand guide (помечен как upstream);
    runtime использует `apps/web/public/brand/normoved-*`.
-6. После этой сессии стоит прогнать полный серверный suite на машине без `EPERM`-ограничений
-   и при необходимости CI.
 
 ## Проверенные рабочие данные
 
