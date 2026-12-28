@@ -96,3 +96,5 @@ export * from "./documents/closeout.js";
 export * from "./documents/project-export.js";
 export * from "./workflow/auto-review.js";
 export * from "./platform/smtp.js";
+
+export * from "./works/document-classification.js";

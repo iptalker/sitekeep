@@ -279,5 +279,13 @@
       "dependencyCycle": "The dependency links contain a loop."
     },
     "fileName": "Works schedule"
+  },
+  "documentDictionaries": {
+    "errors": {
+      "duplicate": "This dictionary value already exists.",
+      "invalidKind": "Unknown dictionary kind.",
+      "typeCategoryRequired": "A document type needs a category: project, executive or support.",
+      "notFound": "Dictionary value not found."
+    }
   }
 }

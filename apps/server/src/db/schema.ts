@@ -38,6 +38,7 @@ import type {
 import { oauthClients } from "./schema-oauth.js";
 import type { Msg } from "../i18n/index.js";
 import { projectRoles } from "./schema-roles.js";
+import { documentDictionaries } from "./schema-document-dictionaries.js";
 
 const id = () => uuid("id").primaryKey().default(sql`gen_random_uuid()`);
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -246,6 +247,15 @@ export const files = pgTable(
     description: text("description"),
     currentVersion: integer("current_version").notNull().default(1),
     attributes: jsonb("attributes").$type<Record<string, string>>().notNull().default({}),
+    /** Russian document classification; dictionaries are project-scoped. */
+    docCategory: text("doc_category").$type<"project" | "executive" | "support">(),
+    shifrId: uuid("shifr_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    disciplineId: uuid("discipline_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    docTypeId: uuid("doc_type_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    stageId: uuid("stage_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    sheetNo: text("sheet_no"),
+    /** Chosen delivery-plan position for this document. */
+    planDeliverableId: uuid("plan_deliverable_id"),
     /**
      * The document (ISO 19650 information container) this file belongs to: review copies of one
      * document share it; any other new file starts its own. Filled by the database when not given
@@ -617,3 +627,4 @@ export * from "./schema-closeout.js";
 export * from "./schema-portability.js";
 export * from "./schema-offline.js";
 export * from "./schema-schedule-works.js";
+export { documentDictionaries };

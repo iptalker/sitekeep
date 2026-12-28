@@ -138,6 +138,12 @@ export const deliveryDeliverables = pgTable(
     title: text("title").notNull(),
     discipline: text("discipline"),
     docType: text("doc_type"),
+    /** Russian classification dictionary ids (legacy free-text fields remain above). */
+    category: text("category").$type<"project" | "executive" | "support">(),
+    shifrId: uuid("shifr_id"),
+    disciplineId: uuid("discipline_id"),
+    docTypeId: uuid("doc_type_id"),
+    stageId: uuid("stage_id"),
     /** Planned suitability and revision per milestone. */
     targets: jsonb("targets").$type<DeliverableTargetDto[]>().notNull().default([]),
     dueShared: date("due_shared", { mode: "string" }),
