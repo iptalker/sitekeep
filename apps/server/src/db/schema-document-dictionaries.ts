@@ -16,6 +16,8 @@ export const documentDictionaries = pgTable(
     code: text("code").notNull(),
     name: text("name").notNull(),
     position: integer("position").notNull().default(0),
+    /** type rows: review workflow preselected for documents of this type (FK added by migration 0097). */
+    defaultWorkflowTemplateId: uuid("default_workflow_template_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

@@ -673,6 +673,13 @@
       "when": 1798427815565,
       "tag": "0096_document_classification_fks",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1798431415565,
+      "tag": "0097_dictionary_default_workflow",
+      "breakpoints": true
     }
   ]
 }

@@ -311,7 +311,9 @@
       "subject": "The subject of the review; lists and notifications show it next to the number.",
       "note": "A note for the reviewers: what to look at, what changed.",
       "copy": "When the review is approved, copies of the files are put in the folder you choose."
-    }
+    },
+    "defaultByType": "Approval route preselected for document type: {{types}}. You can change it.",
+    "defaultConflict": "Selected documents have different default approval routes ({{types}}). Choose the route manually."
   },
   "deleted": {
     "ago": {

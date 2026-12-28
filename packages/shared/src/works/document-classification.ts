@@ -13,6 +13,8 @@ export interface DocumentDictionaryItemDto {
   code: string;
   name: string;
   position: number;
+  /** Only for kind = "type": review workflow preselected for this document type. */
+  defaultWorkflowTemplateId: string | null;
 }
 
 export interface DocumentDictionariesDto {
@@ -28,6 +30,10 @@ export interface DocumentDictionaryInput {
   code?: string;
   name: string;
   position?: number;
+}
+
+export interface DocumentDictionaryPatch {
+  defaultWorkflowTemplateId?: string | null;
 }
 
 export interface DocumentClassificationDto {

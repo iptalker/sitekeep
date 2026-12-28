@@ -311,7 +311,9 @@
       "subject": "İncelemenin konusu; numaranın yanında listede ve bildirimlerde görünür.",
       "note": "İnceleyenlere iletilecek açıklama: neye bakılmalı, ne değişti.",
       "copy": "İnceleme onaylanınca dosyaların kopyası seçtiğiniz klasöre konur."
-    }
+    },
+    "defaultByType": "Onay akışı belge türüne göre önceden seçildi: {{types}}. Değiştirebilirsiniz.",
+    "defaultConflict": "Seçilen belgelerin varsayılan onay akışları farklı ({{types}}). Akışı elle seçin."
   },
   "deleted": {
     "ago": {

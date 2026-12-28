@@ -5,6 +5,8 @@ import { CDE_CODES_ENABLED, type FileDto, type WorkflowTemplateDto } from "@site
 import { i18n, label } from "../../../i18n";
 import { api, type ReviewPreview } from "../../../shared/api/api";
 import { documentsApi } from "../api";
+import { documentDictionariesApi } from "../../schedule-works/document-dictionaries-api";
+import { recommendReviewTemplate } from "../review-default-template";
 import { useLoad } from "../../../app/context/project";
 import { Dialog } from "../../../shared/ui/Dialog";
 import { FieldLabel, hintId } from "../../../shared/ui/FieldLabel";
@@ -45,7 +47,9 @@ export function StartReviewDialog({
   const { t } = useTranslation(["documents", "common", "cde"]);
   const navigate = useNavigate();
   const { data: templates, error: tplError } = useLoad(() => api.workflowTemplates(projectId, "review"), [projectId]);
+  const { data: classificationDicts } = useLoad(() => documentDictionariesApi.get(projectId), [projectId]);
   const [templateId, setTemplateId] = useState(transition?.workflowTemplateId ?? "");
+  const [userChoseTemplate, setUserChoseTemplate] = useState(false);
   const [suitability, setSuitability] = useState("");
   const [name, setName] = useState(files.length === 1 ? files[0]!.name : "");
   const [note, setNote] = useState("");
@@ -59,6 +63,16 @@ export function StartReviewDialog({
     [projectId, targetId],
   );
   const template = templates?.find((tpl) => tpl.id === (templateId || templates[0]?.id));
+  const recommendation = recommendReviewTemplate(files, classificationDicts?.types ?? []);
+  // A manual choice always wins; a transition's fixed workflow also has priority over the type default.
+  useEffect(() => {
+    if (transition?.workflowTemplateId || userChoseTemplate) return;
+    if (recommendation.templateId && templates?.some((tpl) => tpl.id === recommendation.templateId)) {
+      setTemplateId(recommendation.templateId);
+    } else if (recommendation.conflict) {
+      setTemplateId("");
+    }
+  }, [transition?.workflowTemplateId, userChoseTemplate, recommendation.templateId, recommendation.conflict, templates]);
   // The template's copy rule is the default; the starter can change it.
   useEffect(() => {
     const rule = template?.chain?.copyTarget;
@@ -128,7 +142,15 @@ export function StartReviewDialog({
       {templates?.length === 0 ? (
         <p className="notice">{t("startReview.noTemplates")}</p>
       ) : (
-        <select id="review-template" aria-describedby={hintId("review-template")} value={template?.id ?? ""} onChange={(e) => setTemplateId(e.target.value)}>
+        <select
+          id="review-template"
+          aria-describedby={hintId("review-template")}
+          value={template?.id ?? ""}
+          onChange={(e) => {
+            setTemplateId(e.target.value);
+            setUserChoseTemplate(true);
+          }}
+        >
           {templates?.map((tpl) => (
             <option key={tpl.id} value={tpl.id}>
               {tpl.name}
@@ -139,6 +161,16 @@ export function StartReviewDialog({
       {template && (
         <div className="small muted" style={{ marginTop: 4 }}>
           {stageText(template)}
+        </div>
+      )}
+      {!transition?.workflowTemplateId && recommendation.templateId && template?.id === recommendation.templateId && (
+        <div className="small muted" style={{ marginTop: 4 }} data-testid="review-default-route">
+          {t("startReview.defaultByType", { types: recommendation.typeNames.join(", ") })}
+        </div>
+      )}
+      {!transition?.workflowTemplateId && recommendation.conflict && !userChoseTemplate && (
+        <div className="notice small" style={{ marginTop: 4 }} data-testid="review-default-route-conflict">
+          {t("startReview.defaultConflict", { types: recommendation.typeNames.join(", ") })}
         </div>
       )}
       <FieldLabel

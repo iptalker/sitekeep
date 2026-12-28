@@ -3,7 +3,7 @@
  * (шифры, дисциплины, типы, стадии). Base values are seeded once per project; the project
  * administrator can add/remove values. The same dictionaries feed upload validation and plan.
  */
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import {
@@ -20,7 +20,7 @@ import type { AppDeps } from "../app/deps.js";
 import { projectAccess, requireProjectAdmin } from "../core/security/access.js";
 import { audit } from "../core/platform/audit.js";
 import { badRequest, conflict, notFound } from "../core/platform/http.js";
-import { documentDictionaries } from "../db/schema.js";
+import { documentDictionaries, workflowTemplates } from "../db/schema.js";
 import type { Db } from "../db/index.js";
 import { msg } from "../i18n/index.js";
 
@@ -33,6 +33,7 @@ const toDto = (r: Row): DocumentDictionaryItemDto => ({
   code: r.code,
   name: r.name,
   position: r.position,
+  defaultWorkflowTemplateId: r.defaultWorkflowTemplateId ?? null,
 });
 
 /**
@@ -76,6 +77,8 @@ const dictionaryBody = z.object({
   position: z.number().int().min(0).max(100_000).optional(),
 });
 
+const dictionaryPatch = z.object({ defaultWorkflowTemplateId: z.string().uuid().nullable() }).strict();
+
 export async function documentDictionariesRoutes(api: FastifyInstance, deps: AppDeps): Promise<void> {
   const { db } = deps;
 
@@ -113,6 +116,49 @@ export async function documentDictionariesRoutes(api: FastifyInstance, deps: App
     await audit(db, { projectId: a.project.id, userId: a.user.id, action: "document_dictionary.created", targetType: "document_dictionary", targetId: row!.id, details: { kind: row!.kind, code: row!.code } });
     return toDto(row!);
   });
+
+  api.patch<{ Params: { pid: string; did: string } }>(
+    "/projects/:pid/document-dictionaries/:did",
+    async (req): Promise<DocumentDictionaryItemDto> => {
+      const a = await projectAccess(db, req.params.pid, req.user!);
+      requireProjectAdmin(a);
+      const body = dictionaryPatch.parse(req.body);
+      const [row] = await db
+        .select()
+        .from(documentDictionaries)
+        .where(and(eq(documentDictionaries.id, req.params.did), eq(documentDictionaries.projectId, a.project.id)));
+      if (!row) throw notFound(msg("works:documentDictionaries.errors.notFound"));
+      if (body.defaultWorkflowTemplateId) {
+        if (row.kind !== "type") throw badRequest(msg("works:documentDictionaries.errors.defaultRouteOnlyForType"));
+        const [template] = await db
+          .select({ id: workflowTemplates.id })
+          .from(workflowTemplates)
+          .where(
+            and(
+              eq(workflowTemplates.id, body.defaultWorkflowTemplateId),
+              eq(workflowTemplates.projectId, a.project.id),
+              eq(workflowTemplates.kind, "review"),
+              isNull(workflowTemplates.archivedAt),
+            ),
+          );
+        if (!template) throw badRequest(msg("works:documentDictionaries.errors.workflowTemplateNotFound"));
+      }
+      const [updated] = await db
+        .update(documentDictionaries)
+        .set({ defaultWorkflowTemplateId: body.defaultWorkflowTemplateId })
+        .where(eq(documentDictionaries.id, row.id))
+        .returning();
+      await audit(db, {
+        projectId: a.project.id,
+        userId: a.user.id,
+        action: "document_dictionary.updated",
+        targetType: "document_dictionary",
+        targetId: row.id,
+        details: { kind: row.kind, code: row.code, defaultWorkflowTemplateId: body.defaultWorkflowTemplateId },
+      });
+      return toDto(updated!);
+    },
+  );
 
   api.delete<{ Params: { pid: string; did: string } }>("/projects/:pid/document-dictionaries/:did", async (req) => {
     const a = await projectAccess(db, req.params.pid, req.user!);

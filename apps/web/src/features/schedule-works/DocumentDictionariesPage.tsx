@@ -1,8 +1,15 @@
 /** Project administrator's dictionaries for Russian document classification. */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { DocumentCategory, DocumentDictionaryItemDto, DocumentDictionaryKind, DocumentDictionariesDto } from "@sitekeep/shared";
+import type {
+  DocumentCategory,
+  DocumentDictionaryItemDto,
+  DocumentDictionaryKind,
+  DocumentDictionariesDto,
+  WorkflowTemplateDto,
+} from "@sitekeep/shared";
 import { useLoad, useProject } from "../../app/context/project";
+import { api } from "../../shared/api/api";
 import { LoadingIndicator } from "../../shared/ui/LoadingIndicator";
 import { Icon } from "../../shared/ui/Icon";
 import { documentDictionariesApi } from "./document-dictionaries-api";
@@ -19,11 +26,13 @@ function DictionarySection({
   kind,
   items,
   canEdit,
+  templates,
   onChanged,
 }: {
   kind: SectionKind;
   items: readonly DocumentDictionaryItemDto[];
   canEdit: boolean;
+  templates: readonly WorkflowTemplateDto[];
   onChanged(): void;
 }) {
   const { t } = useTranslation(["schedule", "common"]);
@@ -32,6 +41,7 @@ function DictionarySection({
   const [code, setCode] = useState("");
   const [category, setCategory] = useState<DocumentCategory>("project");
   const [busy, setBusy] = useState(false);
+  const [savingId, setSavingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const add = async () => {
     setBusy(true);
@@ -62,6 +72,19 @@ function DictionarySection({
       setError((e as Error).message);
     }
   };
+  const setDefaultRoute = async (row: DocumentDictionaryItemDto, templateId: string) => {
+    setSavingId(row.id);
+    setError(null);
+    try {
+      await documentDictionariesApi.setDefaultWorkflow(project.id, row.id, templateId || null);
+      onChanged();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setSavingId(null);
+    }
+  };
+  const templateName = (id: string | null) => templates.find((x) => x.id === id)?.name ?? null;
   const title = t(`documentDictionaries.sections.${kind}`);
   return (
     <section className="card stack" data-testid={`dictionary-${kind}`}>
@@ -76,6 +99,7 @@ function DictionarySection({
                 <th>{t("documentDictionaries.code")}</th>
                 <th>{t("documentDictionaries.name")}</th>
                 {kind === "type" && <th>{t("documentDictionaries.category")}</th>}
+                {kind === "type" && <th>{t("documentDictionaries.defaultRoute")}</th>}
                 {canEdit && <th aria-label={t("common:actions.delete")} />}
               </tr>
             </thead>
@@ -85,6 +109,27 @@ function DictionarySection({
                   <td className="mono">{row.code}</td>
                   <td>{row.name}</td>
                   {kind === "type" && <td>{t(`documentDictionaries.categoryLabels.${row.category ?? "project"}`)}</td>}
+                  {kind === "type" && (
+                    <td>
+                      {canEdit ? (
+                        <select
+                          aria-label={t("documentDictionaries.defaultRoute")}
+                          disabled={savingId === row.id}
+                          value={row.defaultWorkflowTemplateId ?? ""}
+                          onChange={(e) => void setDefaultRoute(row, e.target.value)}
+                        >
+                          <option value="">{t("documentDictionaries.noDefaultRoute")}</option>
+                          {templates.map((tpl) => (
+                            <option key={tpl.id} value={tpl.id}>
+                              {tpl.name}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        templateName(row.defaultWorkflowTemplateId) ?? "—"
+                      )}
+                    </td>
+                  )}
                   {canEdit && (
                     <td>
                       <button type="button" className="ghost" aria-label={t("common:actions.delete")} onClick={() => void remove(row)}>
@@ -136,6 +181,7 @@ export function DocumentDictionariesPage() {
   const project = useProject();
   const canEdit = !!project.isProjectAdmin;
   const load = useLoad(() => documentDictionariesApi.get(project.id), [project.id]);
+  const templatesLoad = useLoad(() => api.workflowTemplates(project.id, "review"), [project.id]);
   const data = load.data?.shifrs
     ? load.data
     : (() => {
@@ -152,12 +198,20 @@ export function DocumentDictionariesPage() {
         </div>
       </div>
       {load.error && <div className="error">{load.error}</div>}
+      {templatesLoad.error && <div className="error">{templatesLoad.error}</div>}
       {!load.data && !load.error && <LoadingIndicator />}
       {load.data && (
         <>
           {!canEdit && <p className="muted small">{t("documentDictionaries.readonlyHint")}</p>}
           {SECTIONS.map((s) => (
-            <DictionarySection key={s.kind} kind={s.kind} items={data[s.items]} canEdit={canEdit} onChanged={load.reload} />
+            <DictionarySection
+              key={s.kind}
+              kind={s.kind}
+              items={data[s.items]}
+              canEdit={canEdit}
+              templates={templatesLoad.data ?? []}
+              onChanged={load.reload}
+            />
           ))}
         </>
       )}

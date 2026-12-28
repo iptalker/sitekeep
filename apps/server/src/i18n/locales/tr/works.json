@@ -285,7 +285,9 @@
       "duplicate": "Bu sözlük değeri zaten var.",
       "invalidKind": "Bilinmeyen sözlük türü.",
       "typeCategoryRequired": "Belge türü için kategori gerekli: proje, uygulama veya refakat.",
-      "notFound": "Sözlük değeri bulunamadı."
+      "notFound": "Sözlük değeri bulunamadı.",
+      "defaultRouteOnlyForType": "Varsayılan onay akışı yalnızca belge türü için ayarlanabilir.",
+      "workflowTemplateNotFound": "Onay şablonu bulunamadı."
     }
   },
   "documentClassification": {

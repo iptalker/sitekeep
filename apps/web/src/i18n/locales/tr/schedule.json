@@ -137,6 +137,8 @@
       "project": "Proje",
       "executive": "Uygulama",
       "support": "Refakat"
-    }
+    },
+    "defaultRoute": "Varsayılan onay akışı",
+    "noDefaultRoute": "— atanmadı —"
   }
 }

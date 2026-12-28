@@ -137,6 +137,8 @@
       "project": "Project",
       "executive": "Executive",
       "support": "Accompanying"
-    }
+    },
+    "defaultRoute": "Default approval route",
+    "noDefaultRoute": "— not assigned —"
   }
 }

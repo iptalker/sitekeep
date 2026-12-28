@@ -71,4 +71,64 @@ describe("project document dictionaries", () => {
     const after = await call("GET", `/projects/${pid}/document-dictionaries`);
     expect(after.body.disciplines.some((x: { code: string }) => x.code === "АВТ")).toBe(false);
   });
+
+  it("assigns a default approval route to a document type and clears it when the route is archived", async () => {
+    const dict = await call("GET", `/projects/${pid}/document-dictionaries`);
+    const type = dict.body.types.find((x: { name: string }) => x.name === "Том");
+    const review = await call("POST", `/projects/${pid}/workflow-templates`, {
+      kind: "review",
+      name: "Маршрут тома",
+      steps: [
+        {
+          name: "Проверка",
+          assignees: [{ type: "role", id: "project_admin" }],
+          rule: "any",
+          days: 2,
+          outcomes: ["approved", "revise_resubmit"],
+        },
+      ],
+      finalOutcomes: {},
+      chain: {},
+    });
+    expect(review.status, JSON.stringify(review.body)).toBe(200);
+    const form = await call("POST", `/projects/${pid}/workflow-templates`, {
+      kind: "form",
+      name: "Форма",
+      steps: [
+        {
+          name: "Форма",
+          assignees: [{ type: "role", id: "project_admin" }],
+          rule: "any",
+          days: 2,
+          outcomes: ["reviewed"],
+        },
+      ],
+      finalOutcomes: {},
+      chain: {},
+    });
+    expect(form.status, JSON.stringify(form.body)).toBe(200);
+
+    const assigned = await call("PATCH", `/projects/${pid}/document-dictionaries/${type.id}`, {
+      defaultWorkflowTemplateId: review.body.id,
+    });
+    expect(assigned.status, JSON.stringify(assigned.body)).toBe(200);
+    expect(assigned.body.defaultWorkflowTemplateId).toBe(review.body.id);
+    const after = await call("GET", `/projects/${pid}/document-dictionaries`);
+    expect(after.body.types.find((x: { id: string }) => x.id === type.id).defaultWorkflowTemplateId).toBe(review.body.id);
+
+    expect(
+      (await call("PATCH", `/projects/${pid}/document-dictionaries/${type.id}`, { defaultWorkflowTemplateId: form.body.id })).status,
+    ).toBe(400);
+    const discipline = dict.body.disciplines[0] as { id: string };
+    expect(
+      (await call("PATCH", `/projects/${pid}/document-dictionaries/${discipline.id}`, { defaultWorkflowTemplateId: review.body.id })).status,
+    ).toBe(400);
+    expect(
+      (await call("PATCH", `/projects/${pid}/document-dictionaries/${type.id}`, { defaultWorkflowTemplateId: crypto.randomUUID() })).status,
+    ).toBe(400);
+
+    expect((await call("DELETE", `/projects/${pid}/workflow-templates/${review.body.id}`)).status).toBe(200);
+    const cleared = await call("GET", `/projects/${pid}/document-dictionaries`);
+    expect(cleared.body.types.find((x: { id: string }) => x.id === type.id).defaultWorkflowTemplateId).toBeNull();
+  });
 });

@@ -285,7 +285,9 @@
       "duplicate": "This dictionary value already exists.",
       "invalidKind": "Unknown dictionary kind.",
       "typeCategoryRequired": "A document type needs a category: project, executive or support.",
-      "notFound": "Dictionary value not found."
+      "notFound": "Dictionary value not found.",
+      "defaultRouteOnlyForType": "Only a document type can have a default approval route.",
+      "workflowTemplateNotFound": "Approval template not found."
     }
   },
   "documentClassification": {

@@ -51,6 +51,7 @@ the [developer MCP guide](onboarding/DEVELOPER_MCP.md) and
 - [CDE states (ISO 19650)](features/CDE_STATES.md)
 - [Delivery plan (TIDP / MIDP)](features/DELIVERY_PLAN.md)
 - [Document classification (Russian project dictionaries, upload and plan matching)](features/DOCUMENT_CLASSIFICATION.md)
+- [Approval route by document type](features/APPROVAL_ROUTES.md)
 - [Works schedule (Frappe timeline, WBS and dependency arrows, read-only delivery rows)](features/WORKS_SCHEDULE.md)
 - [Audit log](features/AUDIT_LOG.md)
 - [Close-out archive (ISO 19650-2 §5.8.1)](features/CLOSEOUT_ARCHIVE.md)

@@ -10,7 +10,7 @@ import type { AppDeps } from "../../app/deps.js";
 import { FolderTree, isUuid, projectAccess, requireAction, requireProjectAdmin } from "../../core/security/access.js";
 import { audit } from "../../core/platform/audit.js";
 import type { Db } from "../../db/index.js";
-import { folderSettings, workflowTemplates } from "../../db/schema.js";
+import { documentDictionaries, folderSettings, workflowTemplates } from "../../db/schema.js";
 import { badRequest, notFound } from "../../core/platform/http.js";
 import { folderGate } from "../../workflow/service.js";
 import { msg, requestLanguage } from "../../i18n/index.js";
@@ -70,6 +70,17 @@ export async function workflowRoutes(api: FastifyInstance, { db }: AppDeps) {
       .set({ ...body, updatedAt: new Date() })
       .where(eq(workflowTemplates.id, existing.id))
       .returning();
+    if (body.kind !== "review") {
+      await db
+        .update(documentDictionaries)
+        .set({ defaultWorkflowTemplateId: null })
+        .where(
+          and(
+            eq(documentDictionaries.projectId, a.project.id),
+            eq(documentDictionaries.defaultWorkflowTemplateId, existing.id),
+          ),
+        );
+    }
     await audit(db, {
       projectId: a.project.id,
       userId: a.user.id,
@@ -85,7 +96,18 @@ export async function workflowRoutes(api: FastifyInstance, { db }: AppDeps) {
     const a = await projectAccess(db, req.params.pid, req.user!);
     requireProjectAdmin(a);
     const existing = await loadTemplate(db, a.project.id, req.params.tid);
-    await db.update(workflowTemplates).set({ archivedAt: new Date() }).where(eq(workflowTemplates.id, existing.id));
+    await db.transaction(async (tx) => {
+      await tx.update(workflowTemplates).set({ archivedAt: new Date() }).where(eq(workflowTemplates.id, existing.id));
+      await tx
+        .update(documentDictionaries)
+        .set({ defaultWorkflowTemplateId: null })
+        .where(
+          and(
+            eq(documentDictionaries.projectId, a.project.id),
+            eq(documentDictionaries.defaultWorkflowTemplateId, existing.id),
+          ),
+        );
+    });
     await audit(db, {
       projectId: a.project.id,
       userId: a.user.id,
@@ -168,4 +190,3 @@ export function toTemplateDto(r: typeof workflowTemplates.$inferSelect): Workflo
     updatedAt: r.updatedAt.toISOString(),
   };
 }
-
