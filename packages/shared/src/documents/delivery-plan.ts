@@ -6,6 +6,7 @@
  * rule and the cell formats of the XLSX / CSV import and export.
  */
 import type { CdeState } from "./cde.js";
+import type { DocumentCategory } from "../works/document-classification.js";
 
 /** Status of a planned deliverable, in order: what the CDE holds for its document code. */
 export const DELIVERABLE_STATUSES = ["not_started", "wip", "shared", "published"] as const;
@@ -50,6 +51,12 @@ export interface DeliverableDto {
   title: string;
   discipline: string | null;
   docType: string | null;
+  /** Russian document classification (dictionary ids); null on legacy / unclassified rows. */
+  category: DocumentCategory | null;
+  shifrId: string | null;
+  disciplineId: string | null;
+  docTypeId: string | null;
+  stageId: string | null;
   targets: DeliverableTargetDto[];
   dueShared: string | null;
   duePublished: string | null;
@@ -96,6 +103,11 @@ export interface DeliverableInput {
   title: string;
   discipline?: string | null;
   docType?: string | null;
+  category?: DocumentCategory | null;
+  shifrId?: string | null;
+  disciplineId?: string | null;
+  docTypeId?: string | null;
+  stageId?: string | null;
   targets?: DeliverableTargetDto[];
   dueShared?: string | null;
   duePublished?: string | null;
@@ -228,11 +240,11 @@ export function parsePlanTarget(raw: string | null | undefined): { suitabilityCo
 }
 
 /** Columns of the plan export and import, in order (milestone target columns follow `docType`). */
-export const DELIVERY_PLAN_COLUMNS = ["code", "title", "team", "discipline", "docType", "dueShared", "duePublished", "notes", "status", "late", "document"] as const;
+export const DELIVERY_PLAN_COLUMNS = ["code", "title", "team", "discipline", "docType", "dueShared", "duePublished", "notes", "status", "late", "document", "category", "stage", "shifr"] as const;
 export type DeliveryPlanColumn = (typeof DELIVERY_PLAN_COLUMNS)[number];
 
 /** Columns read on import (the others are information only). */
-export const DELIVERY_PLAN_IMPORT_COLUMNS = ["code", "title", "team", "discipline", "docType", "dueShared", "duePublished", "notes"] as const satisfies readonly DeliveryPlanColumn[];
+export const DELIVERY_PLAN_IMPORT_COLUMNS = ["code", "title", "team", "discipline", "docType", "dueShared", "duePublished", "notes", "category", "stage", "shifr"] as const satisfies readonly DeliveryPlanColumn[];
 export type DeliveryPlanImportColumn = (typeof DELIVERY_PLAN_IMPORT_COLUMNS)[number];
 
 /**
@@ -248,6 +260,9 @@ export const DELIVERY_PLAN_HEADER_ALIASES: Record<DeliveryPlanImportColumn, stri
   dueShared: ["due shared", "shared due", "due for shared", "paylaşım tarihi", "paylaşılan teslim", "paylaşım teslim tarihi"],
   duePublished: ["due published", "published due", "due for published", "yayın tarihi", "yayınlanan teslim", "yayın teslim tarihi"],
   notes: ["notes", "note", "remarks", "notlar", "not", "açıklama"],
+  category: ["category", "document category", "категория", "kategori"],
+  stage: ["stage", "document stage", "стадия", "aşama", "asama"],
+  shifr: ["shifr", "project code", "шифр", "şifre", "sifre"],
 };
 
 /** Lower-cased header text for matching ("Due Shared " → "due shared"; Turkish İ / ı read as i). */

@@ -11,6 +11,7 @@ import {
   DELIVERABLE_STATUSES,
   formatPlanTarget,
   milestoneHeader,
+  type DocumentCategory,
   type DeliverableDto,
   type DeliverableStatus,
   type DeliveryMilestoneDto,
@@ -28,6 +29,7 @@ import { Dialog } from "../../shared/ui/Dialog";
 import { Icon } from "../../shared/ui/Icon";
 import { LoadingIndicator } from "../../shared/ui/LoadingIndicator";
 import { deliveryPlanApi } from "./api";
+import { documentDictionariesApi } from "../schedule-works/document-dictionaries-api";
 import { DeliveryPlanTimeline } from "./DeliveryPlanTimeline";
 import type { DeliveryPlanView } from "./delivery-plan-timeline";
 import "./delivery-plan.css";
@@ -322,7 +324,9 @@ function DeliverableTable({
   setMsg(m: Msg): void;
 }) {
   const { t } = useTranslation("cde");
+  const { t: td } = useTranslation("documents");
   const project = useProject();
+  const dicts = useLoad(() => documentDictionariesApi.get(project.id), [project.id]).data;
   const { confirm } = useAsk();
   const [q, setQ] = useState("");
   const [teamFilter, setTeamFilter] = useState("");
@@ -404,6 +408,9 @@ function DeliverableTable({
                 {!team && <th>{t("deliveryPlan.columns.team")}</th>}
                 <th>{t("deliveryPlan.columns.discipline")}</th>
                 <th>{t("deliveryPlan.columns.docType")}</th>
+                <th>{td("documentClassification.category")}</th>
+                <th>{td("documentClassification.stage")}</th>
+                <th>{td("documentClassification.shifr")}</th>
                 {plan.milestones.map((m) => (
                   <th key={m.id} title={m.dueDate ? formatDay(m.dueDate.slice(0, 10)) : undefined}>
                     {m.code || m.name}
@@ -424,6 +431,9 @@ function DeliverableTable({
                   {!team && <td>{d.teamName ?? <span className="muted">{t("deliveryPlan.noTeam")}</span>}</td>}
                   <td>{d.discipline}</td>
                   <td>{d.docType}</td>
+                  <td>{d.category ? td(`documentClassification.categories.${d.category}`) : ""}</td>
+                  <td>{d.stageId ? (dicts?.stages.find((x) => x.id === d.stageId)?.code ?? "") : ""}</td>
+                  <td>{d.shifrId ? (dicts?.shifrs.find((x) => x.id === d.shifrId)?.code ?? "") : ""}</td>
                   {plan.milestones.map((m) => (
                     <td key={m.id} className="mono">
                       {formatPlanTarget(d.targets.find((x) => x.milestoneId === m.id))}
@@ -492,15 +502,20 @@ function DeliverableDialog({
   onClose(): void;
   onSaved(): void;
 }) {
-  const { t } = useTranslation("cde");
+  const { t } = useTranslation(["cde", "common"]);
+  const { t: td } = useTranslation("documents");
   const project = useProject();
+  const dicts = useLoad(() => documentDictionariesApi.get(project.id), [project.id]).data;
   const teams = plan.teams.filter((x) => x.canEdit || x.id === row?.teamId);
   const [form, setForm] = useState({
     teamId: row?.teamId ?? defaultTeam,
     code: row?.code ?? "",
     title: row?.title ?? "",
-    discipline: row?.discipline ?? "",
-    docType: row?.docType ?? "",
+    category: (row ? row.category ?? "" : "project") as DocumentCategory | "",
+    docTypeId: row?.docTypeId ?? "",
+    disciplineId: row?.disciplineId ?? "",
+    stageId: row?.stageId ?? "",
+    shifrId: row?.shifrId ?? "",
     dueShared: row?.dueShared ?? "",
     duePublished: row?.duePublished ?? "",
     notes: row?.notes ?? "",
@@ -508,15 +523,26 @@ function DeliverableDialog({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const field = (k: keyof typeof form) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value })) });
+  const selectedType = dicts?.types.find((x) => x.id === form.docTypeId);
+  const classificationValid =
+    !!dicts &&
+    !!form.category &&
+    !!selectedType &&
+    selectedType.category === form.category &&
+    (form.category !== "project" || !!form.disciplineId);
   const save = async () => {
+    if (!classificationValid) return;
     setBusy(true);
     setError(null);
     const body = {
       teamId: form.teamId,
       code: form.code.trim(),
       title: form.title.trim(),
-      discipline: form.discipline.trim() || null,
-      docType: form.docType.trim() || null,
+      category: form.category || null,
+      docTypeId: form.docTypeId || null,
+      disciplineId: form.disciplineId || null,
+      stageId: form.stageId || null,
+      shifrId: form.shifrId || null,
       dueShared: form.dueShared || null,
       duePublished: form.duePublished || null,
       notes: form.notes.trim() || null,
@@ -562,12 +588,81 @@ function DeliverableDialog({
             <input id="dl-title" required maxLength={500} {...field("title")} />
           </div>
           <div>
-            <label htmlFor="dl-discipline">{t("deliveryPlan.columns.discipline")}</label>
-            <input id="dl-discipline" maxLength={100} {...field("discipline")} />
+            <label htmlFor="dl-category">
+              {td("documentClassification.category")}
+              <span style={{ color: "var(--danger)" }}> *</span>
+            </label>
+            <select
+              id="dl-category"
+              required
+              value={form.category}
+              onChange={(e) =>
+                setForm((f) => ({
+                  ...f,
+                  category: e.target.value as DocumentCategory | "",
+                  docTypeId: "",
+                }))
+              }
+            >
+              <option value="">{td("documentClassification.chooseCategory")}</option>
+              {(["project", "executive", "support"] as const).map((c) => (
+                <option key={c} value={c}>
+                  {td(`documentClassification.categories.${c}`)}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
-            <label htmlFor="dl-type">{t("deliveryPlan.columns.docType")}</label>
-            <input id="dl-type" maxLength={100} {...field("docType")} />
+            <label htmlFor="dl-type">
+              {td("documentClassification.type")}
+              <span style={{ color: "var(--danger)" }}> *</span>
+            </label>
+            <select id="dl-type" required value={form.docTypeId} disabled={!form.category} onChange={(e) => setForm((f) => ({ ...f, docTypeId: e.target.value }))}>
+              <option value="">{td("documentClassification.chooseType")}</option>
+              {(dicts?.types ?? [])
+                .filter((x) => x.category === form.category)
+                .map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="dl-discipline">
+              {t("deliveryPlan.columns.discipline")}
+              {form.category === "project" && <span style={{ color: "var(--danger)" }}> *</span>}
+            </label>
+            <select id="dl-discipline" value={form.disciplineId} onChange={(e) => setForm((f) => ({ ...f, disciplineId: e.target.value }))}>
+              <option value="">{td("documentClassification.chooseDiscipline")}</option>
+              {(dicts?.disciplines ?? []).map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.code} — {x.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="dl-stage">{td("documentClassification.stage")}</label>
+            <select id="dl-stage" value={form.stageId} onChange={(e) => setForm((f) => ({ ...f, stageId: e.target.value }))}>
+              <option value="">{td("documentClassification.chooseStage")}</option>
+              {(dicts?.stages ?? []).map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.code} — {x.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="dl-shifr">{td("documentClassification.shifr")}</label>
+            <select id="dl-shifr" value={form.shifrId} onChange={(e) => setForm((f) => ({ ...f, shifrId: e.target.value }))}>
+              <option value="">{td("documentClassification.chooseShifr")}</option>
+              {(dicts?.shifrs ?? []).map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.code}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
             <label htmlFor="dl-shared">{t("deliveryPlan.columns.dueShared")}</label>
@@ -590,7 +685,7 @@ function DeliverableDialog({
           <button type="button" onClick={onClose}>
             {t("deliveryPlan.cancel")}
           </button>
-          <button type="submit" className="primary" disabled={busy || !form.teamId || !form.code.trim() || !form.title.trim()}>
+          <button type="submit" className="primary" disabled={busy || !form.teamId || !form.code.trim() || !form.title.trim() || !classificationValid}>
             {t("deliveryPlan.deliverable.save")}
           </button>
         </div>

@@ -15,6 +15,7 @@ import type {
   DeliverableTargetDto,
 } from "@sitekeep/shared";
 import { fileVersions, files, folders, namingStandards, projects, users } from "./schema.js";
+import { documentDictionaries } from "./schema-document-dictionaries.js";
 import { projectRoles } from "./schema-roles.js";
 import { reviews, workflowTemplates } from "./schema-workflow.js";
 
@@ -140,10 +141,10 @@ export const deliveryDeliverables = pgTable(
     docType: text("doc_type"),
     /** Russian classification dictionary ids (legacy free-text fields remain above). */
     category: text("category").$type<"project" | "executive" | "support">(),
-    shifrId: uuid("shifr_id"),
-    disciplineId: uuid("discipline_id"),
-    docTypeId: uuid("doc_type_id"),
-    stageId: uuid("stage_id"),
+    shifrId: uuid("shifr_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    disciplineId: uuid("discipline_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    docTypeId: uuid("doc_type_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
+    stageId: uuid("stage_id").references(() => documentDictionaries.id, { onDelete: "set null" }),
     /** Planned suitability and revision per milestone. */
     targets: jsonb("targets").$type<DeliverableTargetDto[]>().notNull().default([]),
     dueShared: date("due_shared", { mode: "string" }),

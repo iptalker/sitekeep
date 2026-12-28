@@ -74,7 +74,11 @@ async function client(token: string | null, method: string, url: string, payload
   const res = await app.inject({
     method: method as "GET",
     url: u.pathname + u.search,
-    headers: { ...(token && { authorization: `Bearer ${token}` }), ...headers },
+    headers: {
+      ...(token && { authorization: `Bearer ${token}` }),
+      "x-sitekeep-classification": JSON.stringify({ category: "support", docType: "Письмо" }),
+      ...headers,
+    },
     payload: payload as string,
   });
   const json = (() => {
@@ -545,6 +549,7 @@ describe("OpenCDE Documents API 1.0", () => {
         url: u.pathname + u.search,
         headers: {
           ...(opts.auth !== false && { authorization: `Bearer ${token}` }),
+          "x-sitekeep-classification": JSON.stringify({ category: "support", docType: "Письмо" }),
           ...(opts.json !== undefined && { "content-type": "application/json" }),
           ...opts.headers,
         },

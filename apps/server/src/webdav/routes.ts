@@ -42,6 +42,7 @@ import { logClassAccess, watermarkText } from "../core/security/security-classes
 import { watermarkPdf } from "../previews/watermark.js";
 import { projectArchivedError, projectClosedError } from "../closeout/closed.js";
 import { DavScratch, isScratchName, newLockToken, type ScratchEntry } from "./scratch.js";
+import { classificationFromHeader } from "../works/document-classification.js";
 
 export const WEBDAV_SETTING = "integrations.webdav";
 export const DAV_PREFIX = "/api/v1/dav";
@@ -341,7 +342,14 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
    * attribute rules, addVersion (CDE guards, document code, required attributes, version), then
    * previews / indexing / automatic reviews and the audit entry (`via: "webdav"`).
    */
-  async function commit(p: Place, folderId: string, name: string, obj: StoredObject, lang: string) {
+  async function commit(
+    p: Place,
+    folderId: string,
+    name: string,
+    obj: StoredObject,
+    lang: string,
+    header: string | string[] | undefined,
+  ) {
     const { a, tree } = p;
     const perm = tree.permission(a.principal, folderId);
     const defs = await effectiveDefinitions(db, tree, folderId);
@@ -352,7 +360,12 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
     const freeErrors = freeAttributeErrors(a.project, defs, {}, same?.attributes ?? null, lang);
     if (freeErrors.length) throw forbidden(freeErrors.map((e) => e.message).join(" "));
     const mine = same ? (await lockOf(same.id, a.user.id)) === "mine" : false;
-    const r = await addVersion(db, a, folderId, name, obj, null, {}, can(perm.level, "edit"), defs, { lang, ignoreEditLock: mine });
+    const classification = await classificationFromHeader(db, a.project.id, header, lang);
+    const r = await addVersion(db, a, folderId, name, obj, null, {}, can(perm.level, "edit"), defs, {
+      lang,
+      ignoreEditLock: mine,
+      classification,
+    });
     await afterVersionAdded(db, jobs, a, r, { via: "webdav" });
     scratch.clearSetAside(a.user.id, r.file.id);
     return r;
@@ -512,7 +525,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
     }
     let r: Awaited<ReturnType<typeof commit>>;
     try {
-      r = await commit(t.p, t.folderId, t.name, obj, lang);
+      r = await commit(t.p, t.folderId, t.name, obj, lang, req.headers["x-sitekeep-classification"]);
     } catch (err) {
       await storage.remove(obj.key).catch(() => undefined);
       throw davWriteError(err);
@@ -617,7 +630,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
         } else if (dst.kind === "file" && e.sha256 === dst.version.sha256) {
           scratch.clearSetAside(uid, dst.file.id);
         } else {
-          await commit(dst.p, dst.folderId, dst.name, { key: e.key, size: e.size, sha256: e.sha256! }, ctx.lang);
+          await commit(dst.p, dst.folderId, dst.name, { key: e.key, size: e.size, sha256: e.sha256! }, ctx.lang, req.headers["x-sitekeep-classification"]);
           e.ownsObject = false; // the content now belongs to the version
           if (dst.kind === "scratch") await scratch.remove(uid, dst.folderId, dst.name);
         }

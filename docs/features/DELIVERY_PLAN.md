@@ -15,7 +15,7 @@ The plan is a feature, not a document: a project can still keep its MIDP as a sp
 | Concept | Where it lives | Notes |
 |---|---|---|
 | Milestone | `delivery_milestones (project_id, code, name, due_date, position)`, migration 0051 | Project-level dates of the MIDP ("M1 · Concept Design", 2027-03-31). A milestone without a date is allowed until the dates are agreed |
-| Planned deliverable | `delivery_deliverables (project_id, team_id, code, code_norm, title, discipline, doc_type, targets, due_shared, due_published, notes, position)` | One row per information container the team will deliver. `code_norm` (the code upper-cased, as in the [document code register](DOCUMENT_CODES.md)) is unique per project. `targets` is the planned suitability and revision per milestone (`[{ milestoneId, suitabilityCode, revisionCode }]`) |
+| Planned deliverable | `delivery_deliverables (project_id, team_id, code, code_norm, title, discipline, doc_type, category, shifr_id, discipline_id, doc_type_id, stage_id, targets, due_shared, due_published, notes, position)` | One row per information container the team will deliver. `code_norm` (the code upper-cased, as in the [document code register](DOCUMENT_CODES.md)) is unique per project. `targets` is the planned suitability and revision per milestone (`[{ milestoneId, suitabilityCode, revisionCode }]`). Since migration `0095` the row also uses the project [document-classification](DOCUMENT_CLASSIFICATION.md) dictionaries |
 | TIDP | the rows of one task team (`team_id`, a [task team](TASK_TEAMS.md)) | A deleted team leaves its rows in the MIDP without a team |
 | MIDP | every row, with the milestones | |
 | TIDP lead | `delivery_team_leads (team_id, project_id, user_id)` | A member of the team who edits its TIDP besides the project administrators |
@@ -32,12 +32,32 @@ file name is accepted too (for example from an imported MIDP) and stored as its 
 the standard; with `allowSuffix`, a suffix after the last field is not part of the code. A project
 without a naming standard takes any code. Two rows cannot plan the same code (409).
 
+## Russian document classification
+
+Since migration `0095` a deliverable uses the same project dictionaries as an uploaded
+document: `category`, `doc_type_id`, `discipline_id`, `stage_id` and optional `shifr_id`.
+The legacy text `discipline` / `doc_type` columns are kept in step with the dictionary choice
+for the table and export. The form in the delivery plan uses dictionary selects; category,
+type and (for a project document) discipline are required for new rows, stage and shifr are
+optional.
+
+At upload the dialog suggests plan positions with the same `type + stage + discipline`
+(and a matching shifr when the position has one). An empty plan stage is a wildcard: any
+stage matches. A `Лист` never matches a `Том`, so a sheet cannot close a volume/phase row.
+The selected link is stored in `files.plan_deliverable_id`; the status then includes that
+live file even when the plan's arbitrary code differs from the file's designation. Deleting
+a plan row clears the link. CSV/XLSX export contains `Category`, `Stage` and `Project code`;
+import maps those cells (and the discipline/type text) back to the project dictionaries.
+See [document classification](DOCUMENT_CLASSIFICATION.md) for the rules and API.
+
 ## Status and late
 
 The status of a row comes from the CDE, not from the person who planned it:
 
 1. The [document code register](DOCUMENT_CODES.md) gives the information container of the code; live
    files carrying the code (`files.document_code`) count as well, for codes from before the register.
+   Live files explicitly linked by their classification (`files.plan_deliverable_id`) count too:
+   the plan may have an arbitrary name, and a file may have a different designation string.
 2. The most advanced live file of the container gives the status: **Published** (a file in a Published
    folder, or an Archived publication), **Shared** (a file in a Shared folder that is not *withdrawn*),
    **Work in Progress** (any other file: WIP, a withdrawn Shared copy, a folder without a state),
@@ -166,4 +186,4 @@ ISO19650-2 5.4.4 / 5.4.5:
 
 Kept simple on purpose: no responsibility matrix (§5.4.2) beyond the responsible team, no
 dependencies between deliverables, no notifications for late rows, no history of plan revisions other
-than the audit log, no Gantt view.
+than the audit log.

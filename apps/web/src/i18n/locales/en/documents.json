@@ -1459,5 +1459,36 @@
       "wall_extent": "wall whose ends or base were not read",
       "other": "other"
     }
+  },
+  "documentClassification": {
+    "heading": "Document classification",
+    "help": "Required for new documents. A new version of an existing document inherits its classification.",
+    "category": "Category",
+    "chooseCategory": "— choose category —",
+    "type": "Document type",
+    "chooseType": "— choose type —",
+    "discipline": "Discipline / mark",
+    "chooseDiscipline": "— not selected —",
+    "stage": "Stage",
+    "chooseStage": "— not selected —",
+    "shifr": "Project code",
+    "chooseShifr": "— not selected —",
+    "sheetNo": "Sheet no.",
+    "required": "Fill in the required classification fields.",
+    "shifrRequired": "A project code is required for this stage.",
+    "executiveStageHint": "Executive documents start at stage ИД; you can choose another stage.",
+    "planPosition": "Delivery plan position",
+    "noPlanPosition": "— do not link to a plan position —",
+    "noCandidates": "No matching delivery plan positions. The new document can be uploaded without a link.",
+    "planAfterFields": "Choose the category, type, discipline and stage first.",
+    "planLoading": "Loading the delivery plan…",
+    "planLoadError": "Could not load the delivery plan; the document can still be uploaded without a link.",
+    "loadError": "Could not load the project dictionaries.",
+    "loading": "Loading dictionaries…",
+    "categories": {
+      "project": "Project",
+      "executive": "Executive",
+      "support": "Accompanying"
+    }
   }
 }

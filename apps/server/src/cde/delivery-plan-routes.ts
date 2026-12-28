@@ -18,6 +18,7 @@ import {
   DELIVERY_PLAN_COLUMNS,
   DELIVERY_PLAN_HEADER_ALIASES,
   DELIVERY_PLAN_IMPORT_COLUMNS,
+  DOCUMENT_CATEGORIES,
   formatPlanTarget,
   isPlanDate,
   milestoneHeader,
@@ -30,6 +31,7 @@ import {
   type DeliveryPlanDto,
   type DeliveryPlanImportColumn,
   type DeliveryPlanImportReportDto,
+  type DocumentCategory,
 } from "@sitekeep/shared";
 import type { AppDeps } from "../app/deps.js";
 import { isUuid, projectAccess, requireProjectAdmin, type ProjectAccess } from "../core/security/access.js";
@@ -38,7 +40,7 @@ import { badRequest, conflict, forbidden, notFound } from "../core/platform/http
 import { decodeText } from "../core/formats/text.js";
 import { readXlsx, writeXlsx } from "../core/formats/xlsx.js";
 import { toCsv } from "../docintel/export.js";
-import { deliveryDeliverables, deliveryMilestones, deliveryTeamLeads } from "../db/schema.js";
+import { deliveryDeliverables, deliveryMilestones, deliveryTeamLeads, files } from "../db/schema.js";
 import type { Db } from "../db/index.js";
 import { msg, requestLanguage, tFor } from "../i18n/index.js";
 import {
@@ -55,6 +57,7 @@ import {
   type DeliverableRow,
   type PlanScope,
 } from "./delivery-plan.js";
+import { listDocumentDictionaries } from "../works/document-dictionaries.js";
 
 const day = z
   .string()
@@ -80,6 +83,11 @@ const deliverableBody = z
     title: z.string().trim().min(1).max(500),
     discipline: optText(100),
     docType: optText(100),
+    category: z.enum(["project", "executive", "support"]).nullable().optional(),
+    shifrId: z.string().uuid().nullable().optional(),
+    disciplineId: z.string().uuid().nullable().optional(),
+    docTypeId: z.string().uuid().nullable().optional(),
+    stageId: z.string().uuid().nullable().optional(),
     targets: z.array(targetSchema).max(100).optional(),
     dueShared: day.nullable().optional(),
     duePublished: day.nullable().optional(),
@@ -122,7 +130,22 @@ function checkDueOrder(t: T, shared: string | null | undefined, published: strin
 /** Fields an audit row names: the code, the title and the team. */
 const auditOf = (r: Pick<DeliverableRow, "code" | "title" | "teamId">) => ({ code: r.code, title: r.title, teamId: r.teamId });
 
-const PLAN_FIELDS = ["teamId", "code", "title", "discipline", "docType", "targets", "dueShared", "duePublished", "notes"] as const;
+const PLAN_FIELDS = [
+  "teamId",
+  "code",
+  "title",
+  "discipline",
+  "docType",
+  "category",
+  "shifrId",
+  "disciplineId",
+  "docTypeId",
+  "stageId",
+  "targets",
+  "dueShared",
+  "duePublished",
+  "notes",
+] as const;
 type PlanFields = Pick<DeliverableRow, (typeof PLAN_FIELDS)[number]>;
 
 /** Field names whose values differ. */
@@ -277,6 +300,47 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
     if (input.title !== undefined) out.title = input.title;
     if (input.discipline !== undefined) out.discipline = input.discipline;
     if (input.docType !== undefined) out.docType = input.docType;
+    const classificationKeys = ["category", "shifrId", "disciplineId", "docTypeId", "stageId"] as const;
+    if (classificationKeys.some((k) => input[k] !== undefined)) {
+      const [existing] = exceptId
+        ? await db.select().from(deliveryDeliverables).where(eq(deliveryDeliverables.id, exceptId))
+        : [];
+      const val = <K extends (typeof classificationKeys)[number]>(k: K) =>
+        input[k] !== undefined ? input[k] : (existing?.[k] ?? null);
+      let category = val("category");
+      const docTypeId = val("docTypeId");
+      const disciplineId = val("disciplineId");
+      const stageId = val("stageId");
+      const shifrId = val("shifrId");
+      if (category && !(DOCUMENT_CATEGORIES as readonly string[]).includes(category)) {
+        throw badRequest(msg("works:documentClassification.errors.category"));
+      }
+      const dict = await listDocumentDictionaries(db, a.project.id);
+      const docType = docTypeId ? dict.types.find((x) => x.id === docTypeId) : undefined;
+      if (docTypeId && !docType) throw badRequest(msg("works:documentClassification.errors.type"));
+      if (docType && !category) {
+        if (input.category === null) throw badRequest(msg("works:documentClassification.errors.category"));
+        category = docType.category;
+      }
+      if (docType && docType.category !== category) throw badRequest(msg("works:documentClassification.errors.typeCategory"));
+      if (category && !docTypeId) throw badRequest(msg("works:documentClassification.errors.type"));
+      if ((disciplineId || stageId || shifrId) && (!category || !docTypeId)) {
+        throw badRequest(msg("works:documentClassification.errors.type"));
+      }
+      const discipline = disciplineId ? dict.disciplines.find((x) => x.id === disciplineId) : undefined;
+      if (disciplineId && !discipline) throw badRequest(msg("works:documentClassification.errors.disciplineUnknown"));
+      if (category === "project" && !disciplineId) throw badRequest(msg("works:documentClassification.errors.disciplineRequired"));
+      if (stageId && !dict.stages.some((x) => x.id === stageId)) throw badRequest(msg("works:documentClassification.errors.stageUnknown"));
+      if (shifrId && !dict.shifrs.some((x) => x.id === shifrId)) throw badRequest(msg("works:documentClassification.errors.shifrUnknown"));
+      out.category = category;
+      out.docTypeId = docTypeId;
+      out.disciplineId = disciplineId;
+      out.stageId = stageId;
+      out.shifrId = shifrId;
+      // Keep the legacy text columns in step with the dictionary choice (table, export, old clients).
+      if (input.disciplineId !== undefined) out.discipline = discipline?.name ?? null;
+      if (input.docTypeId !== undefined || input.category !== undefined) out.docType = docType?.name ?? null;
+    }
     if (input.notes !== undefined) out.notes = input.notes;
     if (input.dueShared !== undefined) out.dueShared = input.dueShared;
     if (input.duePublished !== undefined) out.duePublished = input.duePublished;
@@ -306,6 +370,11 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
         title: fields.title!,
         discipline: fields.discipline ?? null,
         docType: fields.docType ?? null,
+        category: fields.category ?? null,
+        shifrId: fields.shifrId ?? null,
+        disciplineId: fields.disciplineId ?? null,
+        docTypeId: fields.docTypeId ?? null,
+        stageId: fields.stageId ?? null,
         targets: fields.targets ?? [],
         dueShared: fields.dueShared ?? null,
         duePublished: fields.duePublished ?? null,
@@ -367,7 +436,13 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
     const a = await projectAccess(db, req.params.pid, req.user!);
     const before = await requireRow(db, a.project.id, req.params.id);
     requireTeamEdit(await loadPlanScope(db, a), before.teamId);
-    await db.delete(deliveryDeliverables).where(eq(deliveryDeliverables.id, before.id));
+    await db.transaction(async (tx) => {
+      await tx
+        .update(files)
+        .set({ planDeliverableId: null })
+        .where(and(eq(files.projectId, a.project.id), eq(files.planDeliverableId, before.id)));
+      await tx.delete(deliveryDeliverables).where(eq(deliveryDeliverables.id, before.id));
+    });
     await audit(db, {
       projectId: a.project.id,
       userId: a.user.id,
@@ -388,9 +463,10 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
     const lang = requestLanguage(req);
     const t = tFor(lang);
     const plan = await loadDeliveryPlan(db, a, { teamId: req.query.teamId || null });
+    const dict = await listDocumentDictionaries(db, a.project.id);
     const fixed = (k: (typeof DELIVERY_PLAN_COLUMNS)[number]) => t(`cde:deliveryPlan.columns.${k}`);
     const header = [
-      ...(["code", "title", "team", "discipline", "docType"] as const).map(fixed),
+      ...(["code", "title", "team", "discipline", "docType", "category", "stage", "shifr"] as const).map(fixed),
       ...plan.milestones.map(milestoneHeader),
       ...(["dueShared", "duePublished", "notes", "status", "late", "document"] as const).map(fixed),
     ];
@@ -400,6 +476,9 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
       d.teamName ?? "",
       d.discipline ?? "",
       d.docType ?? "",
+      d.category ? t(`works:documentClassification.categories.${d.category}`) : "",
+      d.stageId ? (dict.stages.find((x) => x.id === d.stageId)?.code ?? "") : "",
+      d.shifrId ? (dict.shifrs.find((x) => x.id === d.shifrId)?.code ?? "") : "",
       ...plan.milestones.map((m) => formatPlanTarget(d.targets.find((x) => x.milestoneId === m.id))),
       d.dueShared ?? "",
       d.duePublished ?? "",
@@ -424,7 +503,7 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
       reply.header("Content-Disposition", disposition(`${base}.csv`));
       return reply.send(toCsv(header, rows));
     }
-    const widths = [28, 40, 20, 14, 12, ...plan.milestones.map(() => 16), 14, 14, 30, 16, 26, 40];
+    const widths = [28, 40, 20, 14, 12, 16, 12, 16, ...plan.milestones.map(() => 16), 14, 14, 30, 16, 26, 40];
     const buf = await writeXlsx([
       { name: t("cde:deliveryPlan.sheetName"), columns: header.map((title, i) => ({ title, width: widths[i] })), rows },
       {
@@ -488,6 +567,7 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
 
     const check = await codeChecker(db, a.project.id, lang);
     const profile = await projectCodeProfile(db, a.project.id);
+    const importDict = await listDocumentDictionaries(db, a.project.id);
     const milestoneIds = new Set(milestones.map((m) => m.id));
     const existing = new Map((await db.select().from(deliveryDeliverables).where(eq(deliveryDeliverables.projectId, a.project.id))).map((r) => [r.codeNorm, r]));
     const teamKey = (s: string) => planHeaderKey(s);
@@ -588,6 +668,65 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
         const v = cell(col);
         return v === undefined ? undefined : v.slice(0, max) || null;
       };
+      const categoryText = cell("category");
+      let resolved: { fields: Partial<PlanFields>; typeName: string; disciplineName: string | null } | undefined;
+      if (categoryText) {
+        const key = planHeaderKey(categoryText);
+        const category = (DOCUMENT_CATEGORIES as readonly DocumentCategory[]).find(
+          (c) => planHeaderKey(c) === key || planHeaderKey(t(`works:documentClassification.categories.${c}`)) === key,
+        );
+        if (!category) {
+          fail(t("works:documentClassification.errors.category"));
+          continue;
+        }
+        const findIn = <T extends { id: string; code: string; name: string }>(list: T[], value: string | undefined): T | undefined => {
+          if (!value) return undefined;
+          const k = planHeaderKey(value);
+          return list.find((x) => planHeaderKey(x.code) === k || planHeaderKey(x.name) === k);
+        };
+        const typeText = cell("docType");
+        const typeKey = typeText ? planHeaderKey(typeText) : "";
+        const docType = importDict.types.find(
+          (x) => x.category === category && (planHeaderKey(x.code) === typeKey || planHeaderKey(x.name) === typeKey),
+        );
+        if (!docType) {
+          fail(t("works:documentClassification.errors.type"));
+          continue;
+        }
+        const disciplineText = cell("discipline");
+        const discipline = findIn(importDict.disciplines, disciplineText);
+        if (disciplineText && !discipline) {
+          fail(t("works:documentClassification.errors.disciplineUnknown"));
+          continue;
+        }
+        if (category === "project" && !discipline) {
+          fail(t("works:documentClassification.errors.disciplineRequired"));
+          continue;
+        }
+        const stageText = cell("stage");
+        const stage = findIn(importDict.stages, stageText);
+        if (stageText && !stage) {
+          fail(t("works:documentClassification.errors.stageUnknown"));
+          continue;
+        }
+        const shifrText = cell("shifr");
+        const shifr = findIn(importDict.shifrs, shifrText);
+        if (shifrText && !shifr) {
+          fail(t("works:documentClassification.errors.shifrUnknown"));
+          continue;
+        }
+        resolved = {
+          fields: {
+            category,
+            docTypeId: docType.id,
+            disciplineId: discipline?.id ?? null,
+            stageId: stage?.id ?? null,
+            shifrId: shifr?.id ?? null,
+          },
+          typeName: docType.name,
+          disciplineName: discipline?.name ?? null,
+        };
+      }
       const fields: Partial<PlanFields> & { codeNorm: string } = {
         teamId,
         code: code.code,
@@ -598,7 +737,12 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
         ...(text("notes", 2000) !== undefined ? { notes: text("notes", 2000) } : {}),
         ...dates,
         ...(targets ? { targets } : {}),
+        ...(resolved?.fields ?? {}),
       };
+      if (resolved) {
+        fields.docType = resolved.typeName;
+        fields.discipline = resolved.disciplineName;
+      }
       if (before) {
         const changed = changedFields(before, fields);
         if (changed.length) updates.push({ before, fields, changed });
@@ -612,6 +756,11 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
           title: fields.title!,
           discipline: fields.discipline ?? null,
           docType: fields.docType ?? null,
+          category: fields.category ?? null,
+          shifrId: fields.shifrId ?? null,
+          disciplineId: fields.disciplineId ?? null,
+          docTypeId: fields.docTypeId ?? null,
+          stageId: fields.stageId ?? null,
           targets: fields.targets ?? [],
           dueShared: fields.dueShared ?? null,
           duePublished: fields.duePublished ?? null,

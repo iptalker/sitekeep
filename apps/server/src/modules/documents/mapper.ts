@@ -1,5 +1,5 @@
 import path from "node:path";
-import { SECURITY_CLASSES_ENABLED, splitExtension, type FileDto, type FileVersionDto } from "@sitekeep/shared";
+import { SECURITY_CLASSES_ENABLED, splitExtension, type DocumentClassificationDto, type FileDto, type FileVersionDto } from "@sitekeep/shared";
 import { fileVersions, files } from "../../db/schema.js";
 import { readableJobError } from "../../jobs/readable-error.js";
 import { DEFAULT_LANGUAGE, currentLanguage, isMsg, render, renderStored, type Msg } from "../../i18n/index.js";
@@ -49,6 +49,18 @@ export function toVersionDto(v: VersionRow, names: Map<string, string>): FileVer
 
 /** With the folder tree the DTO carries the file's effective security class (#279), else only the own one. */
 export function toFileDto(f: FileRow, v: VersionRow, names: Map<string, string>, tree?: FolderTree): FileDto {
+  const classification: DocumentClassificationDto | null =
+    f.docCategory || f.shifrId || f.disciplineId || f.docTypeId || f.stageId || f.sheetNo || f.planDeliverableId
+      ? {
+          category: f.docCategory ?? null,
+          shifrId: f.shifrId ?? null,
+          disciplineId: f.disciplineId ?? null,
+          docTypeId: f.docTypeId ?? null,
+          stageId: f.stageId ?? null,
+          sheetNo: f.sheetNo ?? null,
+          planDeliverableId: f.planDeliverableId ?? null,
+        }
+      : null;
   return {
     id: f.id,
     folderId: f.folderId,
@@ -62,6 +74,7 @@ export function toFileDto(f: FileRow, v: VersionRow, names: Map<string, string>,
     latest: toVersionDto(v, names),
     containerId: f.containerId,
     documentCode: f.documentCode ?? null,
+    classification,
     cdeStatus: f.cdeStatus ?? null,
     ...(SECURITY_CLASSES_ENABLED
       ? tree && tree.byId.has(f.folderId)

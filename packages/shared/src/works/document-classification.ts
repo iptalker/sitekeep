@@ -40,6 +40,20 @@ export interface DocumentClassificationDto {
   planDeliverableId: string | null;
 }
 
+/** Validated classification stored with a new document (and its calculated designation). */
+export interface ResolvedDocumentClassification extends DocumentClassificationDto {
+  documentCode: string | null;
+}
+
+/** True when the file already carries the fields a new version inherits. */
+export function hasDocumentClassification(row: {
+  docCategory?: DocumentCategory | null;
+  docTypeId?: string | null;
+  disciplineId?: string | null;
+}): boolean {
+  return !!row.docCategory && !!row.docTypeId && (row.docCategory !== "project" || !!row.disciplineId);
+}
+
 /** Stage codes for which the Russian GOST requires a project shifr. */
 export const SHIFR_REQUIRED_STAGES = ["ЭП", "ПП", "П", "Р", "РД"] as const;
 

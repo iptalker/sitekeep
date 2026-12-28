@@ -287,5 +287,26 @@
       "typeCategoryRequired": "Belge türü için kategori gerekli: proje, uygulama veya refakat.",
       "notFound": "Sözlük değeri bulunamadı."
     }
+  },
+  "documentClassification": {
+    "errors": {
+      "category": "Belge kategorisini seçin.",
+      "type": "Belge türünü seçin.",
+      "typeCategory": "Seçilen belge türü bu kategoriye ait değil.",
+      "disciplineRequired": "Proje belgesi için bir disiplin seçin.",
+      "disciplineUnknown": "Seçilen disiplin proje sözlüğünde yok.",
+      "stageUnknown": "Seçilen aşama proje sözlüğünde yok.",
+      "shifrRequired": "Bu aşama için proje kodu gerekli.",
+      "shifrUnknown": "Seçilen proje kodu sözlükte yok.",
+      "planNotFound": "Seçilen teslim planı pozisyonu bulunamadı.",
+      "planMismatch": "Teslim planı pozisyonu tür, aşama veya disiplin bakımından uyuşmuyor.",
+      "bad": "Belge sınıflandırması geçersiz.",
+      "required": "Yeni belge veya sınıflandırılmamış belge için belge sınıflandırması gerekli."
+    },
+    "categories": {
+      "project": "Proje",
+      "executive": "Uygulama",
+      "support": "Refakat"
+    }
   }
 }

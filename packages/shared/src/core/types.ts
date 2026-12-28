@@ -316,6 +316,8 @@ export interface FileDto {
   containerId?: string;
   /** Unique document code (from the name, when it follows the project's naming standard). */
   documentCode?: string | null;
+  /** Russian document classification (null for files uploaded before classification existed). */
+  classification?: import("../works/document-classification.js").DocumentClassificationDto | null;
   /** Status flag beside the folder state: returned, superseded, withdrawn (docs/features/CDE_STATES.md). */
   cdeStatus?: CdeFileStatus | null;
   /** Security class (ISO 19650-5, #279): effective code, its name, and the one set on this file. */

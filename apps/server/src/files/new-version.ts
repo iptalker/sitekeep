@@ -4,7 +4,7 @@
  * (IFC, title block, previews and search text) and the same audit entries.
  */
 import { and, eq, gt, isNull } from "drizzle-orm";
-import { can, splitExtension, validateAttributes, validateName, type AttributeDefinition } from "@sitekeep/shared";
+import { can, hasDocumentClassification, splitExtension, validateAttributes, validateName, type AttributeDefinition, type ResolvedDocumentClassification } from "@sitekeep/shared";
 import type { FolderTree, ProjectAccess } from "../core/security/access.js";
 import { audit } from "../core/platform/audit.js";
 import type { Db } from "../db/index.js";
@@ -36,6 +36,8 @@ export interface AddVersionOptions {
   source?: CdeWriteSource;
   /** ISO 19650 codes of the new version (suitability, revision); checked by the CDE guards. */
   codes?: Partial<CdeCodes>;
+  /** Validated classification used when the file is new or an old file has no classification yet. */
+  classification?: ResolvedDocumentClassification;
   /** The comment as key + parameters when the system writes it (shown in the reader's language); `comment` holds it in the installation's. */
   commentMsg?: Msg | null;
 }
@@ -75,6 +77,23 @@ export async function addVersion(
       .select()
       .from(files)
       .where(and(eq(files.folderId, folderId), eq(files.name, name), isNull(files.deletedAt)));
+    const needsClassification = !existing || !hasDocumentClassification(existing);
+    if (needsClassification && !opts.classification) {
+      throw badRequest(msg("works:documentClassification.errors.required"));
+    }
+    const applied = needsClassification ? opts.classification ?? null : null;
+    const classificationColumns = applied
+      ? {
+          docCategory: applied.category,
+          shifrId: applied.shifrId,
+          disciplineId: applied.disciplineId,
+          docTypeId: applied.docTypeId,
+          stageId: applied.stageId,
+          sheetNo: applied.sheetNo,
+          planDeliverableId: applied.planDeliverableId,
+        }
+      : {};
+    const classifiedCode = applied?.documentCode ?? null;
     const derivativeStatus = isModelFile(name) ? "pending" : "none";
     // CDE guards (refusals only when the project enforces the ISO 19650 rules): state, codes, document code.
     const txDb = tx as unknown as Db;
@@ -137,6 +156,8 @@ export async function addVersion(
           currentVersion: next,
           attributes: { ...existing.attributes, ...attributes },
           ...(documentCode ? { documentCode } : {}),
+          ...classificationColumns,
+          ...(classifiedCode ? { documentCode: classifiedCode } : {}),
           ...(existing.nameFields === null ? { nameFields } : {}),
           // ISO-1 (D-2): a returned WIP document is being worked on again.
           ...(existing.cdeStatus === "returned" ? { cdeStatus: null } : {}),
@@ -148,10 +169,23 @@ export async function addVersion(
     requireAttributes(attributes);
     const [inserted] = await tx
       .insert(files)
-      .values({ projectId: a.project.id, folderId, name, attributes, createdBy: a.user.id, documentCode, nameFields })
+      .values({
+        projectId: a.project.id,
+        folderId,
+        name,
+        attributes,
+        createdBy: a.user.id,
+        documentCode,
+        nameFields,
+        ...classificationColumns,
+      })
       .returning();
     // A new container registers its code (a rendition joins the container that holds it).
-    const file = await registerNewFileCode(txDb, inserted!, guard.source, a.principal);
+    let file = await registerNewFileCode(txDb, inserted!, guard.source, a.principal);
+    if (classifiedCode && file.documentCode !== classifiedCode) {
+      const [changed] = await tx.update(files).set({ documentCode: classifiedCode }).where(eq(files.id, file.id)).returning();
+      if (changed) file = changed;
+    }
     const [version] = await tx
       .insert(fileVersions)
       .values({

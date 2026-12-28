@@ -111,7 +111,10 @@
       "notes": "Notlar",
       "status": "Durum",
       "late": "Gecikme",
-      "document": "Doküman"
+      "document": "Doküman",
+      "category": "Kategori",
+      "stage": "Aşama",
+      "shifr": "Proje kodu"
     },
     "statuses": {
       "not_started": "Başlamadı",

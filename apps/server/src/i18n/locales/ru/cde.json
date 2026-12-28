@@ -111,7 +111,10 @@
       "notes": "Примечания",
       "status": "Статус",
       "late": "Просрочено",
-      "document": "Документ"
+      "document": "Документ",
+      "category": "Категория",
+      "stage": "Стадия",
+      "shifr": "Шифр"
     },
     "statuses": {
       "not_started": "Не начато",

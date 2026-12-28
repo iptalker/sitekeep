@@ -111,7 +111,10 @@
       "notes": "Notes",
       "status": "Status",
       "late": "Late",
-      "document": "Document"
+      "document": "Document",
+      "category": "Category",
+      "stage": "Stage",
+      "shifr": "Project code"
     },
     "statuses": {
       "not_started": "Not started",

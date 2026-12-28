@@ -480,6 +480,7 @@ export const {
   guessNewRecord,
   hardwareMaxUsers,
   hardwareTier,
+  hasDocumentClassification,
   highlightParts,
   ifcClassLabel,
   ifcDirToScene,

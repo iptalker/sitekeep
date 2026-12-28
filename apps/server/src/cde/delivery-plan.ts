@@ -323,9 +323,52 @@ export async function loadDeliveryPlan(db: Db, a: ProjectAccess, opts: { teamId?
   ).filter((r) => canViewTeam(scope, r.teamId) && (!opts.teamId || r.teamId === opts.teamId));
   const tree = await FolderTree.load(db, projectId);
   const matches = await matchCodes(db, projectId, tree, [...new Set(rows.map((r) => r.codeNorm))]);
+  const planIds = rows.map((r) => r.id);
+  const linkedFiles = new Map<string, MatchedFile[]>();
+  if (planIds.length) {
+    const linked = await db
+      .select({
+        id: files.id,
+        planDeliverableId: files.planDeliverableId,
+        folderId: files.folderId,
+        name: files.name,
+        flag: files.cdeStatus,
+        securityClass: files.securityClass,
+        suitabilityCode: fileVersions.suitabilityCode,
+        revisionCode: fileVersions.revisionCode,
+        at: fileVersions.uploadedAt,
+      })
+      .from(files)
+      .leftJoin(fileVersions, and(eq(fileVersions.fileId, files.id), eq(fileVersions.version, files.currentVersion)))
+      .where(and(eq(files.projectId, projectId), isNull(files.deletedAt), inArray(files.planDeliverableId, planIds)));
+    for (const r of linked) {
+      if (!r.planDeliverableId || !tree.byId.has(r.folderId)) continue;
+      const list = linkedFiles.get(r.planDeliverableId) ?? [];
+      list.push({
+        id: r.id,
+        folderId: r.folderId,
+        name: r.name,
+        state: cdeStateOf(tree, r.folderId),
+        flag: r.flag ?? null,
+        suitabilityCode: r.suitabilityCode ?? null,
+        revisionCode: r.revisionCode ?? null,
+        at: r.at ? r.at.getTime() : 0,
+        securityClass: r.securityClass,
+      });
+      linkedFiles.set(r.planDeliverableId, list);
+    }
+  }
   const teamById = new Map(scope.teams.map((t) => [t.id, t]));
   const deliverables = rows.map((r): DeliverableDto => {
-    const match = matches.get(r.codeNorm) ?? { registered: false, files: [] };
+    const matched = matches.get(r.codeNorm) ?? { registered: false, files: [] };
+    const linked = linkedFiles.get(r.id) ?? [];
+    // A file linked by its classification closes the plan position even when its designation does
+    // not repeat the plan's arbitrary code. The status still comes from the best live file.
+    const seen = new Set<string>();
+    const match: CodeMatch = {
+      registered: matched.registered,
+      files: [...matched.files, ...linked].filter((f) => (seen.has(f.id) ? false : (seen.add(f.id), true))),
+    };
     const status = deliverableStatus(match.files);
     const best = bestFile(match);
     let document: DeliverableDocumentDto | null = null;
@@ -345,6 +388,11 @@ export async function loadDeliveryPlan(db: Db, a: ProjectAccess, opts: { teamId?
       title: r.title,
       discipline: r.discipline,
       docType: r.docType,
+      category: r.category,
+      shifrId: r.shifrId,
+      disciplineId: r.disciplineId,
+      docTypeId: r.docTypeId,
+      stageId: r.stageId,
       targets: CDE_CODES_ENABLED ? (r.targets ?? []) : [],
       dueShared: r.dueShared,
       duePublished: r.duePublished,

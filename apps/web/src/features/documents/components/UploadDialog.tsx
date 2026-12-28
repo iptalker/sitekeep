@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   allowedSuitability,
@@ -8,6 +8,12 @@ import {
   suggestedCodes,
   validateAttributes,
   validateCodes,
+  hasDocumentClassification,
+  SHIFR_REQUIRED_STAGES,
+  type DeliverableDto,
+  type DocumentCategory,
+  type DocumentClassificationDto,
+  type DocumentDictionariesDto,
   type EffectiveAttributeDto,
   type FolderDto,
   type SuggestFileResultDto,
@@ -23,6 +29,8 @@ import { Dialog } from "../../../shared/ui/Dialog";
 import { FieldLabel, hintId } from "../../../shared/ui/FieldLabel";
 import { LoadingSpinner } from "../../../shared/ui/LoadingIndicator";
 import { codeErrorText, codeHints, useFolderCodes } from "./cde/CodeChips";
+import { deliveryPlanApi } from "../../delivery-plan/api";
+import { documentDictionariesApi } from "../../schedule-works/document-dictionaries-api";
 
 /** PDFs up to this size are sent for a title-block suggestion (server limit, nothing is stored). */
 const SUGGEST_MAX_BYTES = 30 * 1024 * 1024;
@@ -60,7 +68,7 @@ export function UploadDialog({
   attributes?: EffectiveAttributeDto[];
   files: File[];
   /** Files already in the folder: an upload with the same name becomes their next version. */
-  existing?: { name: string; currentVersion: number; latest?: { revisionCode?: string | null } }[];
+  existing?: { name: string; currentVersion: number; latest?: { revisionCode?: string | null }; classification?: DocumentClassificationDto | null }[];
   onClose(): void;
   onDone(): void;
 }) {
@@ -94,6 +102,35 @@ export function UploadDialog({
   const [suitability, setSuitability] = useState("");
   const [revision, setRevision] = useState("");
   const [codesPrefilled, setCodesPrefilled] = useState(false);
+  // Russian document classification (new files only; a new version inherits the existing one).
+  const [dicts, setDicts] = useState<DocumentDictionariesDto | null>(null);
+  const [dictsError, setDictsError] = useState(false);
+  const [planRows, setPlanRows] = useState<DeliverableDto[] | null>(null);
+  const [planLoadError, setPlanLoadError] = useState(false);
+  const [cls, setCls] = useState({
+    category: "" as DocumentCategory | "",
+    docTypeId: "",
+    disciplineId: "",
+    stageId: "",
+    shifrId: "",
+    sheetNo: "",
+    planDeliverableId: "",
+  });
+
+  useEffect(() => {
+    let alive = true;
+    documentDictionariesApi.get(projectId).then(
+      (d) => alive && setDicts(d),
+      () => alive && setDictsError(true),
+    );
+    deliveryPlanApi.plan(projectId).then(
+      (p) => alive && setPlanRows(p.deliverables),
+      () => alive && setPlanLoadError(true),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [projectId]);
 
   useEffect(() => {
     let alive = true;
@@ -207,9 +244,52 @@ export function UploadDialog({
   const codeState = codeRules?.state ?? null;
   const priorOf = (f: File) => {
     const next = preview?.[keyOf(f)]?.nextVersion;
-    return next ? { name: effectiveName(f), currentVersion: next - 1, latest: prior(effectiveName(f))?.latest } : prior(effectiveName(f));
+    const p = prior(effectiveName(f));
+    return next ? { name: effectiveName(f), currentVersion: next - 1, latest: p?.latest, classification: p?.classification ?? null } : p;
   };
   const newVersions = files.filter((f) => priorOf(f));
+  // A new document or a new version of a still unclassified (legacy) file needs classification.
+  const needsClassification = valid.some((f) => {
+    const p = priorOf(f);
+    return (
+      !p ||
+      !hasDocumentClassification({
+        docCategory: p.classification?.category ?? null,
+        docTypeId: p.classification?.docTypeId ?? null,
+        disciplineId: p.classification?.disciplineId ?? null,
+      })
+    );
+  });
+  const selectedType = dicts?.types.find((x) => x.id === cls.docTypeId);
+  const selectedStage = dicts?.stages.find((x) => x.id === cls.stageId);
+  const disciplineRequired = cls.category === "project";
+  const shifrRequired = !!selectedStage && (SHIFR_REQUIRED_STAGES as readonly string[]).includes(selectedStage.code);
+  const classificationValid =
+    !!cls.category &&
+    !!selectedType &&
+    selectedType.category === cls.category &&
+    (!disciplineRequired || !!cls.disciplineId) &&
+    (!shifrRequired || !!cls.shifrId);
+  const planCandidates = useMemo(
+    () =>
+      (planRows ?? []).filter(
+        (p) =>
+          cls.category &&
+          p.category === cls.category &&
+          p.docTypeId === cls.docTypeId &&
+          (p.disciplineId ?? null) === (cls.disciplineId || null) &&
+          (!p.stageId || p.stageId === (cls.stageId || null)) &&
+          (!p.shifrId || p.shifrId === (cls.shifrId || null)),
+      ),
+    [planRows, cls.category, cls.docTypeId, cls.disciplineId, cls.stageId, cls.shifrId],
+  );
+  const planCandidateKey = planCandidates.map((p) => p.id).join("|");
+  useEffect(() => {
+    if (cls.planDeliverableId && !planCandidates.some((p) => p.id === cls.planDeliverableId)) {
+      setCls((c) => ({ ...c, planDeliverableId: "" }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planCandidateKey, cls.planDeliverableId]);
   // WIP: S0 and the proposed revision (P01.01 for new documents, the next one for a single new version).
   useEffect(() => {
     if (!codeRules || codesPrefilled || codeState !== "wip") return;
@@ -261,7 +341,7 @@ export function UploadDialog({
 
   async function upload() {
     setTouched(true);
-    if (attrErrors.length || planAttrErrors.length || codeErrors.length) return;
+    if (attrErrors.length || planAttrErrors.length || codeErrors.length || (needsClassification && !classificationValid)) return;
     setBusy(true);
     setError(null);
     setFailed({});
@@ -279,8 +359,19 @@ export function UploadDialog({
         }
       }
       const folderOf = (f: File) => targets.get(dirOf(f).join("/")) ?? folder.id;
+      const classification = needsClassification
+        ? {
+            category: cls.category || undefined,
+            docTypeId: cls.docTypeId || undefined,
+            disciplineId: cls.disciplineId || undefined,
+            stageId: cls.stageId || undefined,
+            shifrId: cls.shifrId || undefined,
+            sheetNo: cls.sheetNo.trim() || undefined,
+            planDeliverableId: cls.planDeliverableId || undefined,
+          }
+        : undefined;
       const send = async (target: string, list: File[], attrs: Record<string, string>, codes = codeCheck?.codes) => {
-        const r = await documentsApi.upload(projectId, target, list, comment || undefined, attrs, codes);
+        const r = await documentsApi.upload(projectId, target, list, comment || undefined, attrs, codes, classification);
         std = r.standard;
         return r.results ?? [];
       };
@@ -531,6 +622,167 @@ export function UploadDialog({
         </div>
       )}
       {planAttrErrors.length > 0 && <p className="error small">{planAttrErrors.join(" ")}</p>}
+      {!result && needsClassification && (
+        <div className="card" style={{ padding: 12, marginTop: 12 }} data-testid="upload-classification">
+          <h3>{t("documentClassification.heading")}</h3>
+          <p className="muted small" style={{ marginTop: 0 }}>
+            {t("documentClassification.help")}
+          </p>
+          {dictsError ? (
+            <p className="error small">{t("documentClassification.loadError")}</p>
+          ) : !dicts ? (
+            <p className="muted small">{t("documentClassification.loading")}</p>
+          ) : (
+            <>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "0 12px" }}>
+                <div>
+                  <label htmlFor="upload-doc-category">
+                    {t("documentClassification.category")}
+                    <span style={{ color: "var(--danger)" }}> *</span>
+                  </label>
+                  <select
+                    id="upload-doc-category"
+                    value={cls.category}
+                    onChange={(e) => {
+                      const category = e.target.value as DocumentCategory | "";
+                      setCls((c) => ({
+                        ...c,
+                        category,
+                        docTypeId: "",
+                        stageId: category === "executive" ? (dicts.stages.find((s) => s.code === "ИД")?.id ?? "") : "",
+                        shifrId: "",
+                        planDeliverableId: "",
+                      }));
+                    }}
+                  >
+                    <option value="">{t("documentClassification.chooseCategory")}</option>
+                    {(["project", "executive", "support"] as const).map((c) => (
+                      <option key={c} value={c}>
+                        {t(`documentClassification.categories.${c}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="upload-doc-type">
+                    {t("documentClassification.type")}
+                    <span style={{ color: "var(--danger)" }}> *</span>
+                  </label>
+                  <select
+                    id="upload-doc-type"
+                    value={cls.docTypeId}
+                    disabled={!cls.category}
+                    onChange={(e) => setCls((c) => ({ ...c, docTypeId: e.target.value, planDeliverableId: "" }))}
+                  >
+                    <option value="">{t("documentClassification.chooseType")}</option>
+                    {dicts.types
+                      .filter((x) => x.category === cls.category)
+                      .map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.name}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="upload-doc-discipline">
+                    {t("documentClassification.discipline")}
+                    {disciplineRequired && <span style={{ color: "var(--danger)" }}> *</span>}
+                  </label>
+                  <select
+                    id="upload-doc-discipline"
+                    value={cls.disciplineId}
+                    onChange={(e) => setCls((c) => ({ ...c, disciplineId: e.target.value, planDeliverableId: "" }))}
+                  >
+                    <option value="">{t("documentClassification.chooseDiscipline")}</option>
+                    {dicts.disciplines.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.code} — {x.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="upload-doc-stage">{t("documentClassification.stage")}</label>
+                  <select
+                    id="upload-doc-stage"
+                    value={cls.stageId}
+                    onChange={(e) => setCls((c) => ({ ...c, stageId: e.target.value, planDeliverableId: "" }))}
+                  >
+                    <option value="">{t("documentClassification.chooseStage")}</option>
+                    {dicts.stages.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.code} — {x.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="upload-doc-shifr">
+                    {t("documentClassification.shifr")}
+                    {shifrRequired && <span style={{ color: "var(--danger)" }}> *</span>}
+                  </label>
+                  <select
+                    id="upload-doc-shifr"
+                    value={cls.shifrId}
+                    onChange={(e) => setCls((c) => ({ ...c, shifrId: e.target.value, planDeliverableId: "" }))}
+                  >
+                    <option value="">{t("documentClassification.chooseShifr")}</option>
+                    {dicts.shifrs.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.code}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="upload-doc-sheet">{t("documentClassification.sheetNo")}</label>
+                  <input
+                    id="upload-doc-sheet"
+                    value={cls.sheetNo}
+                    maxLength={50}
+                    onChange={(e) => setCls((c) => ({ ...c, sheetNo: e.target.value }))}
+                  />
+                </div>
+              </div>
+              {shifrRequired && <p className="small muted">{t("documentClassification.shifrRequired")}</p>}
+              {cls.category === "executive" && (
+                <p className="small muted">{t("documentClassification.executiveStageHint")}</p>
+              )}
+              {touched && !classificationValid && (
+                <p className="error small">{t("documentClassification.required")}</p>
+              )}
+              <div style={{ marginTop: 10 }}>
+                <label htmlFor="upload-doc-plan">{t("documentClassification.planPosition")}</label>
+                {planLoadError ? (
+                  <p className="muted small">{t("documentClassification.planLoadError")}</p>
+                ) : planRows === null ? (
+                  <p className="muted small">{t("documentClassification.planLoading")}</p>
+                ) : classificationValid ? (
+                  planCandidates.length ? (
+                    <select
+                      id="upload-doc-plan"
+                      value={cls.planDeliverableId}
+                      onChange={(e) => setCls((c) => ({ ...c, planDeliverableId: e.target.value }))}
+                    >
+                      <option value="">{t("documentClassification.noPlanPosition")}</option>
+                      {planCandidates.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.code} — {p.title}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <p className="muted small">{t("documentClassification.noCandidates")}</p>
+                  )
+                ) : (
+                  <p className="muted small">{t("documentClassification.planAfterFields")}</p>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      )}
       {!result && codeRules && codeState && (
         <div className="card" style={{ padding: 12, marginTop: 12 }} data-testid="upload-codes">
           <h3>{tc("codes.upload.heading")}</h3>
@@ -578,7 +830,14 @@ export function UploadDialog({
             <button onClick={onClose}>{t("common:actions.cancel")}</button>
             <button
               className="primary"
-              disabled={busy || !valid.length || attrErrors.length > 0 || planAttrErrors.length > 0 || codeErrors.length > 0}
+              disabled={
+                busy ||
+                !valid.length ||
+                attrErrors.length > 0 ||
+                planAttrErrors.length > 0 ||
+                codeErrors.length > 0 ||
+                (needsClassification && !classificationValid)
+              }
               onClick={() => void upload()}
             >
               {busy ? <LoadingSpinner className="small" /> : t("upload.actions.upload", { count: valid.length })}

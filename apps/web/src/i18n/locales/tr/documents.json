@@ -1459,5 +1459,36 @@
       "wall_extent": "ucu veya tabanı okunamayan duvar",
       "other": "diğer"
     }
+  },
+  "documentClassification": {
+    "heading": "Belge sınıflandırması",
+    "help": "Yeni belgeler için zorunludur. Mevcut belgenin yeni sürümü sınıflandırmayı devralır.",
+    "category": "Kategori",
+    "chooseCategory": "— kategori seçin —",
+    "type": "Belge türü",
+    "chooseType": "— tür seçin —",
+    "discipline": "Disiplin / marka",
+    "chooseDiscipline": "— seçilmedi —",
+    "stage": "Aşama",
+    "chooseStage": "— seçilmedi —",
+    "shifr": "Proje kodu",
+    "chooseShifr": "— seçilmedi —",
+    "sheetNo": "Sayfa no.",
+    "required": "Zorunlu sınıflandırma alanlarını doldurun.",
+    "shifrRequired": "Bu aşama için proje kodu gerekli.",
+    "executiveStageHint": "Uygulama belgeleri İD aşamasıyla başlar; başka bir aşama seçebilirsiniz.",
+    "planPosition": "Teslim planı pozisyonu",
+    "noPlanPosition": "— plan pozisyonuna bağlamayın —",
+    "noCandidates": "Uygun teslim planı pozisyonu yok. Yeni belge bağlantısız yüklenebilir.",
+    "planAfterFields": "Önce kategori, tür, disiplin ve aşamayı seçin.",
+    "planLoading": "Teslim planı yükleniyor…",
+    "planLoadError": "Teslim planı yüklenemedi; belge bağlantısız yüklenebilir.",
+    "loadError": "Proje sözlükleri yüklenemedi.",
+    "loading": "Sözlükler yükleniyor…",
+    "categories": {
+      "project": "Proje",
+      "executive": "Uygulama",
+      "support": "Refakat"
+    }
   }
 }

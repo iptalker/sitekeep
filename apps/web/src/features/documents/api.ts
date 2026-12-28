@@ -230,12 +230,23 @@ export const documentsApi = {
     attributes?: Record<string, string>,
     /** ISO 19650 codes of the new versions (checked against the folder's state). */
     codes?: { suitabilityCode?: string | null; revisionCode?: string | null },
+    /** Russian document classification for new files. */
+    classification?: {
+      category?: string;
+      shifrId?: string;
+      disciplineId?: string;
+      docTypeId?: string;
+      stageId?: string;
+      sheetNo?: string;
+      planDeliverableId?: string;
+    },
   ) => {
     const form = new FormData();
     if (comment) form.append("comment", comment);
     if (attributes && Object.keys(attributes).length) form.append("attributes", JSON.stringify(attributes));
     if (codes?.suitabilityCode) form.append("suitabilityCode", codes.suitabilityCode);
     if (codes?.revisionCode) form.append("revisionCode", codes.revisionCode);
+    if (classification && Object.keys(classification).length) form.append("classification", JSON.stringify(classification));
     for (const file of files) form.append("file", file, file.name);
     return request<UploadResult>("POST", `/projects/${projectId}/folders/${folderId}/files`, form);
   },

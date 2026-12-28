@@ -42,9 +42,15 @@ async function login(email: string): Promise<string> {
 }
 
 const basic = (key: string) => ({ authorization: `Basic ${Buffer.from(`me:${key}`).toString("base64")}` });
+const testClassification = JSON.stringify({ category: "support", docType: "Письмо" });
 
 async function dav(key: string, method: string, url: string, headers: Record<string, string> = {}, payload?: string | Buffer) {
-  const res = await app.inject({ method: method as "GET", url: `/api/v1/dav/${enc(url)}`, headers: { ...basic(key), ...headers }, payload });
+  const res = await app.inject({
+    method: method as "GET",
+    url: `/api/v1/dav/${enc(url)}`,
+    headers: { ...basic(key), "x-sitekeep-classification": testClassification, ...headers },
+    payload,
+  });
   return { status: res.statusCode, body: res.body, headers: res.headers };
 }
 const enc = (p: string) => p.split("/").map(encodeURIComponent).join("/");

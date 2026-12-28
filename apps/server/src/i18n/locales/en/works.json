@@ -287,5 +287,26 @@
       "typeCategoryRequired": "A document type needs a category: project, executive or support.",
       "notFound": "Dictionary value not found."
     }
+  },
+  "documentClassification": {
+    "errors": {
+      "category": "Choose the document category.",
+      "type": "Choose the document type.",
+      "typeCategory": "The chosen document type does not belong to this category.",
+      "disciplineRequired": "Choose a discipline for a project document.",
+      "disciplineUnknown": "The chosen discipline is not in the project dictionary.",
+      "stageUnknown": "The chosen stage is not in the project dictionary.",
+      "shifrRequired": "A project code is required for this stage.",
+      "shifrUnknown": "The chosen project code is not in the project dictionary.",
+      "planNotFound": "The chosen delivery-plan position was not found.",
+      "planMismatch": "The delivery-plan position does not match by type, stage or discipline.",
+      "bad": "The document classification is invalid.",
+      "required": "Document classification is required for a new document or an unclassified document."
+    },
+    "categories": {
+      "project": "Project",
+      "executive": "Executive",
+      "support": "Accompanying"
+    }
   }
 }

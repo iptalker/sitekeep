@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { z } from "zod";
-import { can, SECURITY_CLASSES_ENABLED, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
+import { can, hasDocumentClassification, SECURITY_CLASSES_ENABLED, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import { FolderTree, isUuid, projectAccess, requireAction, requireProjectAdmin, userNames, type ProjectAccess } from "../../core/security/access.js";
 import { audit } from "../../core/platform/audit.js";
@@ -37,6 +37,7 @@ import { ensureGeometryUpgrade } from "../../model/service.js";
 import { logClassAccess, requireClassAllows, requireClassChangeAllowed, requireClassCode, watermarkText } from "../../core/security/security-classes.js";
 import { watermarkPdf } from "../../previews/watermark.js";
 import { folderDisplayPath } from "./path.js";
+import { validateDocumentClassification } from "../../works/document-classification.js";
 
 /** 2D drawings the viewer's split view opens (`/models?kind=drawings`). */
 const DRAWING_EXTENSIONS = new Set(["pdf", "dxf", "dwg"]);
@@ -118,6 +119,15 @@ export async function fileRoutes(api: FastifyInstance, deps: AppDeps) {
       }
     }
     const comment = fields.comment?.trim() || null;
+    let classificationRaw: unknown = null;
+    if (fields.classification) {
+      try {
+        classificationRaw = JSON.parse(fields.classification);
+      } catch {
+        classificationRaw = null;
+      }
+    }
+    const classification = await validateDocumentClassification(db, a.project.id, classificationRaw, lang);
     // ISO 19650 codes of the new versions (checked against the folder's state in addVersion).
     const codes = { suitabilityCode: fields.suitabilityCode?.trim() || null, revisionCode: fields.revisionCode?.trim() || null };
 
@@ -137,7 +147,7 @@ export async function fileRoutes(api: FastifyInstance, deps: AppDeps) {
       // Free-form attributes off: keys without a definition are refused, except those the
       // existing file of the same name already has (a new version keeps its values).
       const [same] = await db
-        .select({ attributes: files.attributes })
+        .select()
         .from(files)
         .where(and(eq(files.folderId, folderId), eq(files.name, s.name), isNull(files.deletedAt)));
       const freeErrors = freeAttributeErrors(a.project, defs, attributes, same?.attributes ?? null, lang);
@@ -146,8 +156,17 @@ export async function fileRoutes(api: FastifyInstance, deps: AppDeps) {
         results.push({ name: s.name, ok: false, errors: freeErrors.map((e) => e.message) });
         continue;
       }
+      if ((!same || !hasDocumentClassification(same)) && !classification.ok) {
+        await storage.remove(s.obj.key);
+        results.push({ name: s.name, ok: false, errors: classification.errors });
+        continue;
+      }
       try {
-        const r = await addVersion(db, a, folderId, s.name, s.obj, comment, attributes, can(perm.level, "edit"), defs, { lang, codes });
+        const r = await addVersion(db, a, folderId, s.name, s.obj, comment, attributes, can(perm.level, "edit"), defs, {
+          lang,
+          codes,
+          classification: classification.ok ? classification.value : undefined,
+        });
         // Enforcement off (D-8): a code held by another document (ISO-3) and suitability / revision
         // codes that do not fit the state (ISO-2) are stored with warnings.
         const warning = await documentCodeWarning(db, r.file, a.principal);
@@ -605,6 +624,7 @@ export async function copyFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectAcc
     .from(fileVersions)
     .where(and(eq(fileVersions.fileId, file.id), eq(fileVersions.version, file.currentVersion)));
   if (!source) throw notFound(msg("documents:entities.fileVersion"));
+  if (!hasDocumentClassification(file)) throw badRequest(msg("works:documentClassification.errors.required"));
   // The copy keeps the class of its source unless the target folder's is the same or higher (#279).
   const copyClass = tree.copyClass(file, body.folderId);
   const copied = await db.transaction(async (tx) => {
@@ -624,11 +644,22 @@ export async function copyFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectAcc
         attributes: file.attributes,
         documentCode,
         nameFields,
+        docCategory: file.docCategory,
+        shifrId: file.shifrId,
+        disciplineId: file.disciplineId,
+        docTypeId: file.docTypeId,
+        stageId: file.stageId,
+        sheetNo: file.sheetNo,
+        planDeliverableId: null,
         securityClass: copyClass,
         createdBy: a.user.id,
       })
       .returning();
-    const newFile = await registerNewFileCode(tx as unknown as Db, inserted!, "copy");
+    let newFile = await registerNewFileCode(tx as unknown as Db, inserted!, "copy");
+    if (file.documentCode && newFile.documentCode !== file.documentCode) {
+      const [changed] = await tx.update(files).set({ documentCode: file.documentCode }).where(eq(files.id, newFile.id)).returning();
+      if (changed) newFile = changed;
+    }
     const pendingDerivative = isModelFile(name);
     const [version] = await tx
       .insert(fileVersions)

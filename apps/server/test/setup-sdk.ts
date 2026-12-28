@@ -28,3 +28,20 @@ for (const id of moduleIds()) {
 // …and the outbound connections the core declares for module releases that predate
 // registerPrivacyConnection (app/modules.ts): the SDK's outboundFetch refuses undeclared ones.
 registerLegacyConnections(moduleIds());
+
+// Most tests predate the Russian document classification and upload documents without it.
+// Give their multipart uploads a valid generic accompanying-letter classification; the dedicated
+// classification tests opt out with the marker field and send (or omit) classification themselves.
+const originalFormAppend = FormData.prototype.append;
+(FormData.prototype as unknown as { append: (name: string, value: unknown, filename?: string) => void }).append = function (
+  this: FormData,
+  name: string,
+  value: unknown,
+  filename?: string,
+) {
+  if (name === "file" && !this.has("classification") && !this.has("__no_auto_classification")) {
+    originalFormAppend.call(this, "classification", JSON.stringify({ category: "support", docType: "Письмо" }));
+  }
+  if (filename === undefined) originalFormAppend.call(this, name, value as string | Blob);
+  else originalFormAppend.call(this, name, value as string | Blob, filename);
+};

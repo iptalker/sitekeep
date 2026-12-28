@@ -54,6 +54,7 @@ import {
 } from "./common.js";
 import { hashToken } from "../core/security/auth.js";
 import { DEFAULT_LANGUAGE, msg, render, requestLanguage } from "../i18n/index.js";
+import { classificationFromHeader } from "../works/document-classification.js";
 
 const callbackSchema = z.object({ url: z.string().min(1).max(2000), expires_in: z.number().int().positive() });
 
@@ -531,6 +532,12 @@ export async function documentsApiRoutes(app: FastifyInstance, deps: ResolvedDep
         ...freeAttributeErrors(a.project, defs, attributes, existingAttributes, requestLanguage(req)),
       ];
       if (attrErrors.length) throw badRequest(attrErrors.map((e) => e.message).join(" "), attrErrors);
+      const classification = await classificationFromHeader(
+        db,
+        a.project.id,
+        req.headers["x-sitekeep-classification"],
+        requestLanguage(req),
+      );
 
       async function* joined() {
         for (const p of parts) for await (const chunk of storage.get(p.storageKey)) yield chunk as Buffer;
@@ -545,6 +552,7 @@ export async function documentsApiRoutes(app: FastifyInstance, deps: ResolvedDep
         result = await addVersion(db, a, folderId, name, obj, s.comment, attributes, canEdit, defs, {
           lang: requestLanguage(req),
           source: "opencde",
+          classification,
         });
       } catch (err) {
         await storage.remove(obj.key);
@@ -594,4 +602,3 @@ function drain(req: FastifyRequest) {
   const b = req.body as NodeJS.ReadableStream | undefined;
   if (b && typeof (b as Readable).resume === "function") (b as Readable).resume();
 }
-
