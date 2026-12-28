@@ -3,7 +3,7 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код включён в **`af4443a`** (`feat: add works schedule, default routes and Russian UI default`).
+Актуальный код включён в **`540bca2`** (`feat(schedule): rework works Gantt on Frappe timeline with WBS and links`).
 Последующие коммиты после него — только документация хэндоффа.
 
 ## Сделано и запушено
@@ -21,6 +21,10 @@
 | `4adf0bd` | Убраны устаревшие подписи: проверка стандарта именования в обучении, «ISO 19650» из колонки состояния отчёта; из футера отчётов убрано упоминание ИИ (AI — отдельный Enterprise-модуль, в Community он не установлен) |
 | `6818b39` | ТЗ «График работ»: простой Frappe Gantt, работы отдельной сущностью, read-only автоподмешивание Delivery Plan при открытии |
 | `af4443a` | Реализованы: русский язык по умолчанию (web + server); турецкий скрыт из переключателя; 8 стандартных маршрутов согласования для новых проектов (только если у шаблона нет своих); «График работ» (таблица `schedule_works`, миграция `0093`, API, CSV, UI /projects/:pid/works-schedule, read-only выдача); кириллица Noto Sans latin/latin-ext/cyrillic/cyrillic-ext в DWG/DXF |
+| `540bca2` | Gantt переделан на `frappe-gantt/timeline`: WBS до 5 уровней, стрелки зависимостей (`depends_on`), zoom-кнопки/Ctrl+колесо, компактные строки, Delivery Plan отдельным read-only блоком; миграция `0094` (`parent_id`, `depends_on`); UI работ упрощён (без status/фильтров/поиска) |
+
+После `540bca2` Web: **328 passed / 3 skipped**; серверный `test/works/schedule-works.test.ts` — 4 passed; сборка и typecheck успешны.
+Последний полный серверный suite (160 файлов / 1347 тестов) был зелёным на `af4443a` до Gantt-редизайна.
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
