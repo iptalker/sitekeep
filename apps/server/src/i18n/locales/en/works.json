@@ -270,7 +270,13 @@
       "idNotFound": "Row {{row}}: no work with this ID exists in this project.",
       "duplicateId": "Row {{row}}: the ID appears more than once.",
       "workNotFound": "Work not found.",
-      "badHeader": "The CSV must contain columns for name, start and end."
+      "badHeader": "The CSV must contain columns for name, start and end.",
+      "badParent": "The parent work was not found in this project.",
+      "parentCycle": "The hierarchy contains a loop.",
+      "parentDepth": "The work hierarchy cannot be deeper than 5 levels.",
+      "badDependency": "A dependency work was not found in this project.",
+      "dependencySelf": "A work cannot depend on itself.",
+      "dependencyCycle": "The dependency links contain a loop."
     },
     "fileName": "Works schedule"
   }

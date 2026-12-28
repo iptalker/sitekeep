@@ -1,5 +1,4 @@
 .schedule-gantt-card {
-  min-height: 240px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border, #dde3ea);
@@ -8,53 +7,27 @@
 }
 
 .schedule-gantt {
-  min-height: 240px;
+  --gantt-row-height: 32px;
+  --gantt-name-width: 300px;
+  --gantt-head-height: 48px;
+  width: 100%;
+  height: min(62vh, 560px);
+  min-height: 260px;
 }
 
-.schedule-gantt .gantt-container {
-  border-radius: 10px;
+.schedule-timeline-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border, #dde3ea);
 }
 
-/* Works are editable; the delivery-plan overlay is read-only. */
-.schedule-gantt .bar-wrapper.work-row .bar {
-  fill: var(--primary, #2a63a8);
-  stroke: var(--primary, #2a63a8);
-}
-
-.schedule-gantt .bar-wrapper.work-row .bar-progress {
-  fill: rgba(255, 255, 255, 0.32);
-}
-
-.schedule-gantt .bar-wrapper.work-row .bar-label {
-  fill: #fff;
-}
-
-.schedule-gantt .bar-wrapper.delivery-row {
-  pointer-events: none;
-  opacity: 0.88;
-}
-
-.schedule-gantt .bar-wrapper.delivery-row .bar {
-  fill: var(--primary-soft, #eaf2fb);
-  stroke: var(--primary, #2a63a8);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-
-.schedule-gantt .bar-wrapper.delivery-row .bar-progress {
-  fill: #bcd7f1;
-}
-
-.schedule-gantt .bar-wrapper.delivery-row .bar-label {
-  fill: #102a43;
-}
-
-.schedule-gantt .bar-wrapper.delivery-row .handle {
-  display: none;
-}
-
-.schedule-gantt .bar-wrapper.delivery-tone-red .bar {
-  stroke: var(--danger, #b42318);
+.schedule-timeline-toolbar button {
+  min-width: 28px;
+  padding: 2px 8px;
+  font-size: 16px;
+  line-height: 1.2;
 }
 
 .schedule-gantt-card.schedule-gantt-empty {
@@ -64,6 +37,36 @@
 
 .schedule-gantt-empty .schedule-gantt {
   display: none;
+}
+
+.schedule-gantt .gantt-bar.works-task {
+  --gantt-bar-color: var(--primary, #2a63a8);
+}
+
+.schedule-gantt .gantt-bar.works-task .gantt-bar-progress {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.schedule-gantt .gantt-bar.delivery-row {
+  --gantt-bar-color: var(--primary-soft, #eaf2fb);
+  opacity: 0.9;
+  outline: 1px dashed var(--primary, #2a63a8);
+}
+
+.schedule-gantt .gantt-bar.delivery-row .gantt-bar-progress {
+  background: #bcd7f1;
+}
+
+.schedule-gantt .gantt-bar.delivery-row.delivery-tone-red {
+  outline-color: var(--danger, #b42318);
+}
+
+.schedule-gantt .gantt-group-row .gantt-group-label {
+  font-weight: 600;
+}
+
+.schedule-gantt .gantt-row .gantt-name {
+  white-space: nowrap;
 }
 
 .schedule-toolbar {
@@ -112,4 +115,8 @@
 
 .schedule-import-report {
   margin-top: 8px;
+}
+
+.schedule-gantt select[multiple] {
+  min-height: 96px;
 }

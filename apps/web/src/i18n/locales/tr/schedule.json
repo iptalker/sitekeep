@@ -110,6 +110,12 @@
     "saveFailed": "İş kaydedilemedi.",
     "row": "Satır {{row}}",
     "emptyFile": "Bir CSV dosyası seçin.",
-    "importFailed": "Dosya okunamadı."
+    "importFailed": "Dosya okunamadı.",
+    "parent": "Üst iş (WBS)",
+    "noParent": "— üst yok —",
+    "dependsOn": "Bağlı olduğu işler (diyagramda oklar)",
+    "zoomOut": "Uzaklaştır",
+    "zoomIn": "Yakınlaştır",
+    "zoomHint": "Ölçek: Ctrl + fare tekerleği"
   }
 }

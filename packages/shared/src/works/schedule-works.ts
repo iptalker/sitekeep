@@ -9,6 +9,10 @@ export interface ScheduleWorkDto {
   assignee: string | null;
   status: string | null;
   notes: string | null;
+  /** Parent work in the WBS tree; null for a root work. */
+  parentId: string | null;
+  /** Other works this work waits for (IDs of works in the same project). */
+  dependsOn: string[];
   position: number;
   createdAt: string;
   updatedAt: string;
@@ -22,6 +26,8 @@ export interface ScheduleWorkInput {
   assignee?: string | null;
   status?: string | null;
   notes?: string | null;
+  parentId?: string | null;
+  dependsOn?: string[];
   position?: number;
 }
 

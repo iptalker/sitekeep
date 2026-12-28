@@ -110,6 +110,12 @@
     "saveFailed": "The work could not be saved.",
     "row": "Row {{row}}",
     "emptyFile": "Choose a CSV file.",
-    "importFailed": "The file could not be read."
+    "importFailed": "The file could not be read.",
+    "parent": "Parent work (WBS)",
+    "noParent": "— no parent —",
+    "dependsOn": "Depends on (arrows on the chart)",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "zoomHint": "Zoom: Ctrl + mouse wheel"
   }
 }

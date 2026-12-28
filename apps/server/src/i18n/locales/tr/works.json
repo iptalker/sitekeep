@@ -270,7 +270,13 @@
       "idNotFound": "{{row}}. satır: bu projede böyle bir ID yok.",
       "duplicateId": "{{row}}. satır: ID birden fazla kez geçiyor.",
       "workNotFound": "İş bulunamadı.",
-      "badHeader": "CSV ad, başlangıç ve bitiş sütunlarını içermelidir."
+      "badHeader": "CSV ad, başlangıç ve bitiş sütunlarını içermelidir.",
+      "badParent": "Üst iş bu projede bulunamadı.",
+      "parentCycle": "Hiyerarşide bir döngü var.",
+      "parentDepth": "İş hiyerarşisi 5 seviyeden daha derin olamaz.",
+      "badDependency": "Bağımlılık işi bu projede bulunamadı.",
+      "dependencySelf": "Bir iş kendisine bağlı olamaz.",
+      "dependencyCycle": "Bağımlılık bağlantılarında bir döngü var."
     },
     "fileName": "İş programı"
   }

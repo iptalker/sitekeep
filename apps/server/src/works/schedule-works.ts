@@ -11,6 +11,7 @@
  *   POST   /projects/:pid/schedule-works/import   { fileName, content (base64), dryRun? }
  */
 import { and, asc, eq } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { ScheduleWorkDto, ScheduleWorkImportReport } from "@sitekeep/shared";
@@ -47,6 +48,8 @@ const workBody = z
     assignee: optText(200),
     status: optText(60),
     notes: optText(4000),
+    parentId: z.string().uuid().nullable().optional(),
+    dependsOn: z.array(z.string().uuid()).max(100).optional(),
     position: z.number().int().min(0).max(100_000).optional(),
   })
   .strict();
@@ -62,13 +65,15 @@ const toDto = (r: Row): ScheduleWorkDto => ({
   assignee: r.assignee,
   status: r.status,
   notes: r.notes,
+  parentId: r.parentId,
+  dependsOn: r.dependsOn ?? [],
   position: r.position,
   createdAt: r.createdAt.toISOString(),
   updatedAt: r.updatedAt.toISOString(),
 });
 const changed = (before: Row, patch: Partial<Row>): string[] =>
-  (["name", "startDate", "endDate", "progress", "assignee", "status", "notes", "position"] as const).filter(
-    (k) => patch[k] !== undefined && patch[k] !== before[k],
+  (["name", "startDate", "endDate", "progress", "assignee", "status", "notes", "position", "parentId", "dependsOn"] as const).filter(
+    (k) => patch[k] !== undefined && JSON.stringify(patch[k]) !== JSON.stringify(before[k]),
   );
 
 function checkDates(start: string, end: string): boolean {
@@ -88,6 +93,69 @@ async function requireWork(db: Db, projectId: string, id: string): Promise<Row> 
 async function nextPosition(db: Db, projectId: string): Promise<number> {
   const rows = await db.select({ position: scheduleWorks.position }).from(scheduleWorks).where(eq(scheduleWorks.projectId, projectId));
   return Math.max(-1, ...rows.map((r) => r.position)) + 1;
+}
+
+type TreeRow = Pick<Row, "id" | "parentId" | "dependsOn">;
+
+async function treeRows(db: Db, projectId: string): Promise<TreeRow[]> {
+  return db
+    .select({ id: scheduleWorks.id, parentId: scheduleWorks.parentId, dependsOn: scheduleWorks.dependsOn })
+    .from(scheduleWorks)
+    .where(eq(scheduleWorks.projectId, projectId));
+}
+
+function depthOf(id: string, parents: Map<string, string | null>): number {
+  let depth = 1;
+  let current = parents.get(id) ?? null;
+  const seen = new Set<string>([id]);
+  while (current) {
+    if (seen.has(current)) return Number.POSITIVE_INFINITY;
+    seen.add(current);
+    depth++;
+    current = parents.get(current) ?? null;
+  }
+  return depth;
+}
+
+async function checkWorkGraph(
+  db: Db,
+  projectId: string,
+  id: string,
+  parentId: string | null,
+  dependsOn: string[],
+): Promise<void> {
+  const rows = await treeRows(db, projectId);
+  const ids = new Set(rows.map((r) => r.id));
+  if (parentId) {
+    if (!ids.has(parentId) || parentId === id) throw badRequest(msg("works:scheduleWorks.errors.badParent"));
+    const parents = new Map(rows.map((r) => [r.id, r.id === id ? parentId : r.parentId]));
+    const cycle = [...parents.keys()].some((k) => !Number.isFinite(depthOf(k, parents)));
+    if (cycle) throw badRequest(msg("works:scheduleWorks.errors.parentCycle"));
+    if ([...parents.keys()].some((k) => depthOf(k, parents) > 5)) throw badRequest(msg("works:scheduleWorks.errors.parentDepth"));
+    if (!ids.has(id) && depthOf(parentId, parents) + 1 > 5) throw badRequest(msg("works:scheduleWorks.errors.parentDepth"));
+  } else if (rows.some((r) => r.id === id)) {
+    const parents = new Map(rows.map((r) => [r.id, r.id === id ? null : r.parentId]));
+    if ([...parents.keys()].some((k) => depthOf(k, parents) > 5)) throw badRequest(msg("works:scheduleWorks.errors.parentDepth"));
+  }
+  const deps = dependsOn.map((x) => String(x).trim());
+  if (new Set(deps).size !== deps.length) throw badRequest(msg("works:scheduleWorks.errors.badDependency"));
+  for (const d of deps) {
+    if (d === id) throw badRequest(msg("works:scheduleWorks.errors.dependencySelf"));
+    if (!ids.has(d)) throw badRequest(msg("works:scheduleWorks.errors.badDependency"));
+  }
+  const graph = new Map(rows.map((r) => [r.id, r.id === id ? deps : (r.dependsOn ?? [])]));
+  const visiting = new Set<string>();
+  const done = new Set<string>();
+  const hasCycle = (at: string): boolean => {
+    if (visiting.has(at)) return true;
+    if (done.has(at)) return false;
+    visiting.add(at);
+    for (const next of graph.get(at) ?? []) if (hasCycle(next)) return true;
+    visiting.delete(at);
+    done.add(at);
+    return false;
+  };
+  if ([...graph.keys()].some((k) => hasCycle(k))) throw badRequest(msg("works:scheduleWorks.errors.dependencyCycle"));
 }
 
 function parseImportDate(s: string): string | null {
@@ -141,11 +209,14 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
     const a = await projectAccess(db, req.params.pid, req.user!);
     requireProjectAdmin(a);
     const body = workBody.parse(req.body);
-    if (!checkDates(body.startDate, body.endDate)) throw badRequest("works:scheduleWorks.errors.dateOrder");
+    if (!checkDates(body.startDate, body.endDate)) throw badRequest(msg("works:scheduleWorks.errors.dateOrder"));
     const position = body.position ?? (await nextPosition(db, a.project.id));
+    const id = randomUUID();
+    await checkWorkGraph(db, a.project.id, id, body.parentId ?? null, body.dependsOn ?? []);
     const [row] = await db
       .insert(scheduleWorks)
       .values({
+        id,
         projectId: a.project.id,
         name: body.name,
         startDate: body.startDate,
@@ -154,6 +225,8 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
         assignee: body.assignee ?? null,
         status: body.status ?? null,
         notes: body.notes ?? null,
+        parentId: body.parentId ?? null,
+        dependsOn: body.dependsOn ?? [],
         position,
       })
       .returning();
@@ -175,8 +248,15 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
     const before = await requireWork(db, a.project.id, req.params.wid);
     const start = body.startDate ?? before.startDate;
     const end = body.endDate ?? before.endDate;
-    if (!checkDates(start, end)) throw badRequest("works:scheduleWorks.errors.dateOrder");
+    if (!checkDates(start, end)) throw badRequest(msg("works:scheduleWorks.errors.dateOrder"));
     if (!changed(before, body).length) return toDto(before);
+    await checkWorkGraph(
+      db,
+      a.project.id,
+      before.id,
+      body.parentId !== undefined ? body.parentId : before.parentId,
+      body.dependsOn ?? before.dependsOn ?? [],
+    );
     const [row] = await db
       .update(scheduleWorks)
       .set({ ...body, updatedAt: new Date() })
@@ -203,7 +283,21 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
     const a = await projectAccess(db, req.params.pid, req.user!);
     requireProjectAdmin(a);
     const before = await requireWork(db, a.project.id, req.params.wid);
-    await db.delete(scheduleWorks).where(and(eq(scheduleWorks.id, before.id), eq(scheduleWorks.projectId, a.project.id)));
+    await db.transaction(async (tx) => {
+      const rows = await tx.select().from(scheduleWorks).where(eq(scheduleWorks.projectId, a.project.id));
+      for (const row of rows) {
+        if (row.parentId === before.id) {
+          await tx.update(scheduleWorks).set({ parentId: null }).where(eq(scheduleWorks.id, row.id));
+        }
+        if ((row.dependsOn ?? []).includes(before.id)) {
+          await tx
+            .update(scheduleWorks)
+            .set({ dependsOn: (row.dependsOn ?? []).filter((id) => id !== before.id) })
+            .where(eq(scheduleWorks.id, row.id));
+        }
+      }
+      await tx.delete(scheduleWorks).where(and(eq(scheduleWorks.id, before.id), eq(scheduleWorks.projectId, a.project.id)));
+    });
     await audit(db, {
       projectId: a.project.id,
       userId: a.user.id,
@@ -217,7 +311,7 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
 
   api.get<{ Params: { pid: string }; Querystring: { format?: string } }>("/projects/:pid/schedule-works/export", async (req, reply) => {
     const a = await projectAccess(db, req.params.pid, req.user!);
-    if ((req.query.format ?? "csv") !== "csv") throw badRequest("works:scheduleWorks.errors.fileType");
+    if ((req.query.format ?? "csv") !== "csv") throw badRequest(msg("works:scheduleWorks.errors.fileType"));
     const lang = requestLanguage(req);
     const t = tFor(lang);
     const rows = await db
@@ -253,15 +347,15 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
       })
       .parse(req.body);
     const t = tFor(requestLanguage(req));
-    if (!/\.(csv|txt|tsv)$/i.test(body.fileName)) throw badRequest("works:scheduleWorks.errors.fileType");
+    if (!/\.(csv|txt|tsv)$/i.test(body.fileName)) throw badRequest(msg("works:scheduleWorks.errors.fileType"));
     let table: string[][];
     try {
       table = parseCsvTable(decodeText(Buffer.from(body.content, "base64")));
     } catch {
-      throw badRequest("works:scheduleWorks.errors.fileUnreadable");
+      throw badRequest(msg("works:scheduleWorks.errors.fileUnreadable"));
     }
     table = table.filter((r) => r.some((c) => String(c ?? "").trim()));
-    if (table.length < 2) throw badRequest("works:scheduleWorks.errors.empty");
+    if (table.length < 2) throw badRequest(msg("works:scheduleWorks.errors.empty"));
     if (table.length - 1 > 5000) throw badRequest(msg("works:scheduleWorks.errors.tooManyRows", { max: 5000 }));
 
     const colAt = new Map<Column, number>();
@@ -270,7 +364,7 @@ export async function scheduleWorksRoutes(api: FastifyInstance, deps: AppDeps): 
       if (c && !colAt.has(c)) colAt.set(c, i);
     });
     if (!colAt.has("name") || !colAt.has("startDate") || !colAt.has("endDate")) {
-      throw badRequest("works:scheduleWorks.errors.badHeader");
+      throw badRequest(msg("works:scheduleWorks.errors.badHeader"));
     }
     const existingRows = await db.select().from(scheduleWorks).where(eq(scheduleWorks.projectId, a.project.id));
     const byId = new Map(existingRows.map((r) => [r.id, r]));

@@ -105,4 +105,20 @@ describe("works schedule", () => {
     expect((await call("DELETE", `${base()}/${workId}`)).status).toBe(200);
     expect((await call("GET", base())).body.some((w: { id: string }) => w.id === workId)).toBe(false);
   });
+
+  it("supports a WBS parent and dependency arrows, and refuses cycles", async () => {
+    const parent = await call("POST", base(), { name: "Этап", startDate: "2027-04-01", endDate: "2027-05-01" });
+    const child = await call("POST", base(), { name: "Работа", startDate: "2027-04-02", endDate: "2027-04-15", parentId: parent.body.id });
+    expect(child.status, JSON.stringify(child.body)).toBe(200);
+    expect(child.body.parentId).toBe(parent.body.id);
+    const withDep = await call("PATCH", `${base()}/${parent.body.id}`, { dependsOn: [child.body.id] });
+    expect(withDep.status).toBe(200);
+    expect(withDep.body.dependsOn).toEqual([child.body.id]);
+    const depOn = await call("PATCH", `${base()}/${child.body.id}`, { dependsOn: [child.body.id] });
+    expect(depOn.status).toBe(400);
+    const cycle = await call("PATCH", `${base()}/${child.body.id}`, { dependsOn: [parent.body.id] });
+    expect(cycle.status).toBe(400);
+    const noParent = await call("PATCH", `${base()}/${child.body.id}`, { parentId: null });
+    expect(noParent.body.parentId).toBeNull();
+  });
 });
