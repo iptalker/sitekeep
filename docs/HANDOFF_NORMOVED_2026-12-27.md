@@ -3,7 +3,7 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код включён в **`d99f69e`** (`test(classify): cover old-file versioning and cross-language plan import`).
+Актуальный код включён в **`21bd3d0`** (`feat(workflow): preselect approval route by document type`).
 Последующие коммиты — только документация хэндоффа.
 
 ## Сделано и запушено
@@ -28,10 +28,12 @@
 | `ebe6d59` | Обязательная классификация при загрузке: поля в диалоге, привязка к позиции плана, серверная проверка в `addVersion`, наследование версией, WebDAV/OpenCDE через `X-SiteKeep-Classification`, копирование классификации; план: поля-справочники, статус по `plan_deliverable_id`, импорт/экспорт классификации, миграция `0096` (FK на словари); документация |
 | `7644d2c` | Для исполнительных документов кандидаты плана сопоставляются с учётом автоматически подставляемой стадии `ИД`; CORS OpenCDE разрешает заголовок классификации |
 | `d99f69e` | Импорт классификации плана понимает категорию на любом из языков (en/tr/ru); тест новой версии старого неклассифицированного файла |
+| `21bd3d0` | Маршрут согласования по типу документа: поле `default_workflow_template_id` у типа (миграция `0097`), назначение в справочниках, автоподстановка при запуске проверки с ручным переопределением, предупреждение при разных маршрутах, очистка при архивировании шаблона; документация |
 
-После `d99f69e` Web: **328 passed / 3 skipped**; i18n-check, typecheck и production `vite build` — успешно.
-Серверный `test/works/document-classification.test.ts` — **8 passed**. Финальный полный серверный suite на `d99f69e`:
-**`Test Files 162 passed | 10 skipped (172)`, `Tests 1358 passed | 249 skipped (1607)`, `0 failed`, duration `1046.09s`**
+После `21bd3d0` Web: **332 passed / 3 skipped**; i18n-check, typecheck и production `vite build` — успешно.
+Серверный `test/works/document-dictionaries.test.ts` — **3 passed**, `test/works/document-classification.test.ts` — **8 passed**.
+Финальный полный серверный suite на `21bd3d0`:
+**`Test Files 162 passed | 10 skipped (172)`, `Tests 1359 passed | 249 skipped (1608)`, `0 failed`, duration `1007.54s`**
 (`--pool=forks --maxWorkers=2 --fileParallelism=true`, вне sandbox).
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
