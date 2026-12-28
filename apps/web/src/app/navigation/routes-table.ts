@@ -69,6 +69,8 @@ export function placeOf(rest: string, search = ""): NavPlace | null {
       return { nav: "ayarlar", settingsTab: "konumlar" };
     case "settings":
       return { nav: "ayarlar", settingsTab: (q.get("sekme") as SettingsTabKey | null) ?? undefined };
+    case "document-dictionaries":
+      return { nav: "ayarlar" };
     default:
       return null;
   }

@@ -117,5 +117,26 @@
     "zoomOut": "Zoom out",
     "zoomIn": "Zoom in",
     "zoomHint": "Zoom: Ctrl + mouse wheel"
+  },
+  "documentDictionaries": {
+    "title": "Document dictionaries",
+    "description": "Project codes, disciplines, document types and stages. They are used when documents are uploaded and in the delivery plan.",
+    "readonlyHint": "Only a project administrator can edit the dictionaries.",
+    "empty": "No values yet.",
+    "code": "Code",
+    "name": "Name",
+    "category": "Category",
+    "deleteConfirm": "Delete “{{name}}”?",
+    "sections": {
+      "shifr": "Project codes",
+      "discipline": "Disciplines / marks",
+      "type": "Document types",
+      "stage": "Stages"
+    },
+    "categoryLabels": {
+      "project": "Project",
+      "executive": "Executive",
+      "support": "Accompanying"
+    }
   }
 }

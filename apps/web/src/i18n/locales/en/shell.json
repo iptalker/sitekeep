@@ -120,7 +120,8 @@
       "delegations": "Delegations",
       "bridges": "Bridges",
       "assets": "Assets",
-      "worksSchedule": "Works Schedule"
+      "worksSchedule": "Works Schedule",
+      "documentDictionaries": "Document dictionaries"
     }
   },
   "topbar": {

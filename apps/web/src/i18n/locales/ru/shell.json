@@ -120,7 +120,8 @@
       "delegations": "Делегирование",
       "bridges": "Мосты",
       "assets": "Активы",
-      "worksSchedule": "График работ"
+      "worksSchedule": "График работ",
+      "documentDictionaries": "Справочники документов"
     }
   },
   "topbar": {

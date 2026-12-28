@@ -117,5 +117,26 @@
     "zoomOut": "Uzaklaştır",
     "zoomIn": "Yakınlaştır",
     "zoomHint": "Ölçek: Ctrl + fare tekerleği"
+  },
+  "documentDictionaries": {
+    "title": "Belge sözlükleri",
+    "description": "Proje kodları, disiplinler, belge türleri ve aşamalar. Belge yüklerken ve teslim planında kullanılır.",
+    "readonlyHint": "Sözlükleri yalnızca proje yöneticisi düzenleyebilir.",
+    "empty": "Henüz değer yok.",
+    "code": "Kod",
+    "name": "Ad",
+    "category": "Kategori",
+    "deleteConfirm": "“{{name}}” silinsin mi?",
+    "sections": {
+      "shifr": "Proje kodları",
+      "discipline": "Disiplinler / markalar",
+      "type": "Belge türleri",
+      "stage": "Aşamalar"
+    },
+    "categoryLabels": {
+      "project": "Proje",
+      "executive": "Uygulama",
+      "support": "Refakat"
+    }
   }
 }

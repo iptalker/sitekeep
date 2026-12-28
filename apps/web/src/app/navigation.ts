@@ -44,6 +44,7 @@ const CORE_NAV: { titleKey: ShellKey; items: CoreNavItem[] }[] = [
     items: [
       { to: "deleted", labelKey: "projectNav.items.deleted", icon: "trash", adminOnly: true },
       { to: "settings", labelKey: "projectNav.items.settings", icon: "settings", adminOnly: true },
+      { to: "document-dictionaries", labelKey: "projectNav.items.documentDictionaries", icon: "doc", adminOnly: true },
       { to: "sistem-durumu", labelKey: "projectNav.items.sistemDurumu", icon: "chart", systemAdmin: true },
       { to: "forma-esitleme", labelKey: "projectNav.items.formaEsitleme", icon: "link", adminOnly: true, module: "connect" },
     ],

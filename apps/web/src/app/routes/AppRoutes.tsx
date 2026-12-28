@@ -21,6 +21,7 @@ import {
   DeletedPage,
   DeliveryPlanPage,
   ScheduleWorksPage,
+  DocumentDictionariesPage,
   DocComparePage,
   DocsPage,
   IssuesPage,
@@ -111,6 +112,7 @@ export function AppRoutes({ user }: { user: UserDto | null }) {
           <Route path="sheets/:sheetId" element={<SheetsPage />} />
           <Route path="delivery-plan" element={<DeliveryPlanPage />} />
           <Route path="works-schedule" element={<ScheduleWorksPage />} />
+          <Route path="document-dictionaries" element={<DocumentDictionariesPage />} />
           <Route path="open/:versionId" element={<OpenPage />} />
           <Route element={<WorksHub />}>
             <Route path="works" element={<WorksPage />} />
