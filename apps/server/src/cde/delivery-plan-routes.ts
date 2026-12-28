@@ -673,7 +673,9 @@ export async function deliveryPlanRoutes(api: FastifyInstance, deps: AppDeps) {
       if (categoryText) {
         const key = planHeaderKey(categoryText);
         const category = (DOCUMENT_CATEGORIES as readonly DocumentCategory[]).find(
-          (c) => planHeaderKey(c) === key || planHeaderKey(t(`works:documentClassification.categories.${c}`)) === key,
+          (c) =>
+            planHeaderKey(c) === key ||
+            ["en", "tr", lang].some((l) => planHeaderKey(tFor(l)(`works:documentClassification.categories.${c}`)) === key),
         );
         if (!category) {
           fail(t("works:documentClassification.errors.category"));

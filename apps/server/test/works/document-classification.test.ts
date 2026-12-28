@@ -7,7 +7,7 @@ import { eq } from "drizzle-orm";
 import { buildApp } from "../../src/app/build-app.js";
 import { hashPassword } from "../../src/core/security/auth.js";
 import { openDb, type DbHandle } from "../../src/db/index.js";
-import { folders, projectRoles, users } from "../../src/db/schema.js";
+import { fileVersions, files, folders, projectRoles, users } from "../../src/db/schema.js";
 import { JobQueue } from "../../src/jobs/queue.js";
 import { LocalStorage } from "../../src/core/platform/storage.js";
 
@@ -17,6 +17,7 @@ let dataDir: string;
 let cookie: string;
 let pid: string;
 let teamId: string;
+let adminId: string;
 const PW = "Sifre-1234567";
 
 beforeAll(async () => {
@@ -24,7 +25,11 @@ beforeAll(async () => {
   handle = await openDb("memory://");
   const storage = new LocalStorage(path.join(dataDir, "storage"));
   app = await buildApp({ db: handle.db, storage, jobs: new JobQueue(handle.db, storage) });
-  await handle.db.insert(users).values({ email: "admin@7d.test", name: "Admin", passwordHash: await hashPassword(PW), isAdmin: true });
+  const [admin] = await handle.db
+    .insert(users)
+    .values({ email: "admin@7d.test", name: "Admin", passwordHash: await hashPassword(PW), isAdmin: true })
+    .returning();
+  adminId = admin!.id;
   const login = await app.inject({ method: "POST", url: "/api/v1/auth/login", payload: { email: "admin@7d.test", password: PW } });
   cookie = `cde_session=${login.cookies.find((c) => c.name === "cde_session")!.value}`;
   const project = await call("POST", "/projects", { code: "CLS", name: "Classification", template: "iso19650" });
@@ -91,6 +96,7 @@ describe("document classification on upload", () => {
     ids.tom = dict.body.types.find((x: { name: string }) => x.name === "Том").id;
     ids.sheet = dict.body.types.find((x: { name: string }) => x.name === "Лист").id;
     ids.act = dict.body.types.find((x: { name: string }) => x.name === "Акт").id;
+    ids.letter = dict.body.types.find((x: { name: string }) => x.name === "Письмо").id;
     ids.kr = dict.body.disciplines.find((x: { code: string }) => x.code === "КР").id;
     ids.stageR = dict.body.stages.find((x: { code: string }) => x.code === "Р").id;
     ids.stageId = dict.body.stages.find((x: { code: string }) => x.code === "ИД").id;
@@ -147,6 +153,33 @@ describe("document classification on upload", () => {
       docTypeId: ids.act,
       stageId: ids.stageId,
     });
+  });
+
+  it("requires classification for a new version of an old unclassified file, then applies it to that version", async () => {
+    const [legacy] = await handle.db
+      .insert(files)
+      .values({ projectId: pid, folderId: wipId, name: "Legacy.pdf", attributes: {}, createdBy: adminId })
+      .returning();
+    await handle.db.insert(fileVersions).values({
+      fileId: legacy!.id,
+      version: 1,
+      storageKey: "legacy-object",
+      size: 4,
+      sha256: "legacy",
+      uploadedBy: adminId,
+      derivativeStatus: "none",
+    });
+    const refused = await upload(`/projects/${pid}/folders/${wipId}/files`, "Legacy.pdf");
+    expect(refused.status).toBe(400);
+    expect(refused.body.results[0].errors.join(" ")).toContain("classification");
+    const accepted = await upload(`/projects/${pid}/folders/${wipId}/files`, "Legacy.pdf", {
+      category: "support",
+      docTypeId: ids.letter,
+    });
+    expect(accepted.status, JSON.stringify(accepted.body)).toBe(200);
+    expect(accepted.body.results[0].version).toBe(2);
+    const file = await call("GET", `/projects/${pid}/files/${legacy!.id}`);
+    expect(file.body.classification).toMatchObject({ category: "support", docTypeId: ids.letter });
   });
 
   it("links an upload to a matching delivery-plan position and updates its status", async () => {
