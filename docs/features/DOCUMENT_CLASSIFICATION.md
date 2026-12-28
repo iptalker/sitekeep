@@ -1,6 +1,6 @@
 # Классификация документов
 
-Статус: реализовано (миграция `0095_document_classification`). Дополняет
+Статус: реализовано (миграции `0095_document_classification` и `0096_document_classification_fks`). Дополняет
 [Delivery Plan](DELIVERY_PLAN.md) и загрузку документов.
 
 ## Назначение
@@ -85,7 +85,8 @@ X-SiteKeep-Classification: {"category":"project","docType":"Том","discipline"
 ## План выдачи
 
 Поля `delivery_deliverables`: `category`, `shifr_id`, `discipline_id`, `doc_type_id`,
-`stage_id` (миграция `0095`); legacy-поля `discipline`, `doc_type` остаются для старых
+`stage_id` (миграция `0095`; id-поля ссылаются на `document_dictionaries` с `ON DELETE SET NULL`
+по миграции `0096`); legacy-поля `discipline`, `doc_type` остаются для старых
 строк и экспорта. В форме позиции плана используются те же проектные справочники.
 Для новых строк в UI категория, тип и (для проектных) дисциплина обязательны; стадия и шифр
 опциональны.

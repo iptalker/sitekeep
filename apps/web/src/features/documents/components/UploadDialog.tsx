@@ -261,7 +261,9 @@ export function UploadDialog({
     );
   });
   const selectedType = dicts?.types.find((x) => x.id === cls.docTypeId);
-  const selectedStage = dicts?.stages.find((x) => x.id === cls.stageId);
+  const autoIdStage = cls.category === "executive" ? dicts?.stages.find((x) => x.code === "ИД") : undefined;
+  const effectiveStageId = cls.stageId || autoIdStage?.id || "";
+  const selectedStage = dicts?.stages.find((x) => x.id === effectiveStageId);
   const disciplineRequired = cls.category === "project";
   const shifrRequired = !!selectedStage && (SHIFR_REQUIRED_STAGES as readonly string[]).includes(selectedStage.code);
   const classificationValid =
@@ -278,10 +280,10 @@ export function UploadDialog({
           p.category === cls.category &&
           p.docTypeId === cls.docTypeId &&
           (p.disciplineId ?? null) === (cls.disciplineId || null) &&
-          (!p.stageId || p.stageId === (cls.stageId || null)) &&
+          (!p.stageId || p.stageId === (effectiveStageId || null)) &&
           (!p.shifrId || p.shifrId === (cls.shifrId || null)),
       ),
-    [planRows, cls.category, cls.docTypeId, cls.disciplineId, cls.stageId, cls.shifrId],
+    [planRows, cls.category, cls.docTypeId, cls.disciplineId, effectiveStageId, cls.shifrId],
   );
   const planCandidateKey = planCandidates.map((p) => p.id).join("|");
   useEffect(() => {
@@ -364,7 +366,7 @@ export function UploadDialog({
             category: cls.category || undefined,
             docTypeId: cls.docTypeId || undefined,
             disciplineId: cls.disciplineId || undefined,
-            stageId: cls.stageId || undefined,
+            stageId: effectiveStageId || undefined,
             shifrId: cls.shifrId || undefined,
             sheetNo: cls.sheetNo.trim() || undefined,
             planDeliverableId: cls.planDeliverableId || undefined,
