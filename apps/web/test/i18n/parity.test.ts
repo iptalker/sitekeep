@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { NAMESPACES } from "../../src/i18n/resources";
 import * as shared from "@sitekeep/shared";
 import { turkishLabels } from "../../src/i18n/labels";
-import { currentIntlLocale, i18n, setLanguage } from "../../src/i18n";
+import { SWITCHER_LANGUAGES, currentIntlLocale, i18n, setLanguage } from "../../src/i18n";
 import { formatDay, formatNumber } from "../../src/shared/lib/format";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -118,6 +118,10 @@ describe("translation files", () => {
 });
 
 describe("switching language", () => {
+  it("offers Russian and English, with Turkish hidden from the switcher", () => {
+    expect(SWITCHER_LANGUAGES.map((l) => l.code)).toEqual(["ru", "en"]);
+  });
+
   it("changes texts, enum labels and formats, and falls back to the default for an unknown code", async () => {
     try {
       expect(await setLanguage("en", { persist: false })).toBe("en");
@@ -130,10 +134,10 @@ describe("switching language", () => {
       expect(i18n.t("labels:issueStatus.open")).toBe("Açık");
       expect(formatDay("2026-10-24")).toBe("24.10.2026");
       expect(formatNumber(1234.5)).toBe("1.234,5");
-      expect(await setLanguage("xx", { persist: false })).toBe("en");
+      expect(await setLanguage("xx", { persist: false })).toBe("ru");
       expect(await setLanguage("tr-TR", { persist: false })).toBe("tr");
     } finally {
-      await setLanguage("tr", { persist: false });
+      await setLanguage("ru", { persist: false });
     }
   });
 });

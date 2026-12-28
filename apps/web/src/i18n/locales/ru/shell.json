@@ -119,7 +119,8 @@
       "formaEsitleme": "Синхронизация с Forma",
       "delegations": "Делегирование",
       "bridges": "Мосты",
-      "assets": "Активы"
+      "assets": "Активы",
+      "worksSchedule": "График работ"
     }
   },
   "topbar": {

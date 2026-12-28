@@ -154,12 +154,12 @@ registerSharedLocales();
 
 /**
  * Language when neither the request nor the profile names one (API clients, e-mails to a user who
- * never chose): English, or the installation's CDE_DEFAULT_LANGUAGE (a Turkish customer: "tr").
+ * never chose): Russian, or the installation's CDE_DEFAULT_LANGUAGE (a Turkish customer: "tr").
  * Translations missing in any language fall back to English.
  */
 export const FALLBACK_LANGUAGE = "en";
 export const DEFAULT_LANGUAGE =
-  SERVER_LANGUAGES.find((l) => l.code === process.env.CDE_DEFAULT_LANGUAGE?.trim())?.code ?? FALLBACK_LANGUAGE;
+  SERVER_LANGUAGES.find((l) => l.code === process.env.CDE_DEFAULT_LANGUAGE?.trim())?.code ?? "ru";
 
 const i18n = i18next.createInstance();
 void i18n.init({

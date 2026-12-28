@@ -50,6 +50,7 @@ export function placeOf(rest: string, search = ""): NavPlace | null {
     case "spec":
     case "sheets":
     case "delivery-plan":
+    case "works-schedule":
       return { nav: "dokumanlar" };
     case "viewer":
     case "autodesk-viewer":

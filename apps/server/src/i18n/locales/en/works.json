@@ -245,5 +245,33 @@
     "sampleSubject": "Letterhead Preview",
     "sampleNumber": "SAMPLE",
     "sampleBody": "This page is a sample of the project's official letterhead. The logos, title and footer lines are printed like this on every page of outgoing letters.\n\nYours sincerely."
+  },
+  "scheduleWorks": {
+    "columns": {
+      "id": "ID",
+      "name": "Work",
+      "startDate": "Start",
+      "endDate": "End",
+      "progress": "Progress",
+      "assignee": "Assignee",
+      "status": "Status",
+      "notes": "Notes"
+    },
+    "errors": {
+      "dateOrder": "The end date cannot be before the start date.",
+      "fileType": "A CSV file is required.",
+      "fileUnreadable": "The CSV file could not be read.",
+      "empty": "The file is empty.",
+      "tooManyRows": "Too many rows (maximum {{max}}).",
+      "badDate": "Row {{row}}: use YYYY-MM-DD or DD.MM.YYYY.",
+      "badProgress": "Row {{row}}: progress must be a number from 0 to 100.",
+      "nameRequired": "Row {{row}}: enter the work name.",
+      "datesRequired": "Row {{row}}: enter both the start and end dates.",
+      "idNotFound": "Row {{row}}: no work with this ID exists in this project.",
+      "duplicateId": "Row {{row}}: the ID appears more than once.",
+      "workNotFound": "Work not found.",
+      "badHeader": "The CSV must contain columns for name, start and end."
+    },
+    "fileName": "Works schedule"
   }
 }

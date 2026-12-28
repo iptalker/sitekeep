@@ -54,6 +54,7 @@ import { webdavRoutes } from "../webdav/routes.js";
 import { roleRoutes } from "../access/routes.js";
 import { templateRoutes } from "../templates/routes.js";
 import { worksRoutes } from "../works/routes/works.js";
+import { scheduleWorksRoutes } from "../works/schedule-works.js";
 import { AskBridge } from "../core/platform/ask-bridge.js";
 import { coordinationRoutes } from "../coordination/routes/coordination.js";
 import { idsRoutes } from "../coordination/routes/ids.js";
@@ -295,6 +296,7 @@ export async function buildApp(input: AppDeps): Promise<FastifyInstance> {
       await taskTeamRoutes(api, deps);
       await cdeCodesRoutes(api, deps);
       await deliveryPlanRoutes(api, deps);
+      await scheduleWorksRoutes(api, deps);
       await closeoutRoutes(api, deps);
       await portabilityRoutes(api, deps);
       // Developer tools: registered only on a development server (CDE_DEV_TOOLS=1, not production).

@@ -20,7 +20,10 @@ export interface LanguageMeta {
   status: "complete" | "beta";
 }
 
-export const DEFAULT_LANGUAGE = "en";
+/** The product's default interface language. */
+export const DEFAULT_LANGUAGE = "ru";
+/** Languages that remain supported when explicitly selected, but are not offered in the switcher. */
+const HIDDEN_LANGUAGES = new Set(["tr"]);
 /** Missing keys of any language fall back to this one; it must stay complete. */
 export const FALLBACK_LANGUAGE = "en";
 /** Browser memory of the choice, read before the user is known (login page, first paint). */
@@ -31,6 +34,9 @@ const metas = import.meta.glob<Omit<LanguageMeta, "code">>("./locales/*/meta.jso
 export const LANGUAGES: LanguageMeta[] = Object.entries(metas)
   .map(([file, meta]) => ({ ...meta, code: file.split("/")[2]! }))
   .sort((a, b) => (a.code === DEFAULT_LANGUAGE ? -1 : b.code === DEFAULT_LANGUAGE ? 1 : a.name.localeCompare(b.name)));
+
+/** What the language button and the account menu offer (hidden translation files stay usable). */
+export const SWITCHER_LANGUAGES: LanguageMeta[] = LANGUAGES.filter((l) => !HIDDEN_LANGUAGES.has(l.code));
 
 export function languageMeta(code: string): LanguageMeta {
   return LANGUAGES.find((l) => l.code === code) ?? LANGUAGES.find((l) => l.code === DEFAULT_LANGUAGE)!;

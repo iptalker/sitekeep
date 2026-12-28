@@ -17,6 +17,7 @@ const CORE_NAV: { titleKey: ShellKey; items: CoreNavItem[] }[] = [
       { to: "files", labelKey: "projectNav.items.files", icon: "folder" },
       { to: "sheets", labelKey: "projectNav.items.sheets", icon: "sheets" },
       { to: "delivery-plan", labelKey: "projectNav.items.deliveryPlan", icon: "calendar" },
+      { to: "works-schedule", labelKey: "projectNav.items.worksSchedule", icon: "calendar" },
       { to: "reviews", labelKey: "projectNav.items.reviews", icon: "check" },
     ],
   },

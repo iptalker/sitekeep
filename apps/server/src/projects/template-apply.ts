@@ -75,6 +75,7 @@ import { applyTemplateCde } from "../cde/settings.js";
 import { assignWipOwnerTeams, ensureCompanyTeams, type TeamSeedCompany } from "../cde/teams.js";
 import { applyTemplateDeliveryPlan } from "../cde/delivery-plan.js";
 import { applyTemplateParts, insertTemplateRoles, templatePartAvailabilityOf } from "./template-parts.js";
+import { seedDefaultWorkflowTemplatesIfEmpty } from "../workflow/default-routes.js";
 import { applySetupExtensions, checkSetupExtensions, setupFolderList } from "./setup-extensions.js";
 import type { ResolvedDeps } from "../app/deps.js";
 import {
@@ -684,6 +685,8 @@ export async function createProjectFromTemplate(
     roleIds: prepared.roleIds,
     folderIds: realPaths,
   });
+  // A template with no routes of its own still leaves a new project with the standard 8.
+  await seedDefaultWorkflowTemplatesIfEmpty(db, projectId, user.id);
   await syncProjectCompanies(db, projectId);
   // Module steps of the wizard (SDK 0.23.0), each reported on its own; a failure keeps the project.
   const extensions = req.extensions

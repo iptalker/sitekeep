@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DEFAULT_LANGUAGE, LANGUAGES, currentLanguage, markLanguagePending, setLanguage, supportedLanguage } from "../../i18n";
+import { DEFAULT_LANGUAGE, SWITCHER_LANGUAGES, currentLanguage, markLanguagePending, setLanguage, supportedLanguage } from "../../i18n";
 import { hubApi } from "../../shared/api/api-hub";
 import { Icon } from "../../shared/ui/Icon";
 
@@ -34,12 +34,12 @@ async function chooseLanguage(code: string, signedIn: boolean) {
  */
 export function LanguageMenuItems({ onChosen }: { onChosen(): void }) {
   const { t } = useTranslation("shell");
-  if (LANGUAGES.length < 2) return null;
+  if (SWITCHER_LANGUAGES.length < 2) return null;
   const active = currentLanguage();
   return (
     <div className="menu-language-rows" role="group" aria-label={t("language.title")}>
       <div className="menu-heading">{t("language.title")}</div>
-      {LANGUAGES.map((l) => (
+      {SWITCHER_LANGUAGES.map((l) => (
         <button
           key={l.code}
           type="button"
@@ -65,7 +65,7 @@ export function LanguageSwitcher({ signedIn, variant = "topbar" }: { signedIn: b
   const { t, i18n } = useTranslation("shell");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const active = LANGUAGES.find((l) => l.code === currentLanguage()) ?? LANGUAGES[0]!;
+  const active = SWITCHER_LANGUAGES.find((l) => l.code === currentLanguage()) ?? SWITCHER_LANGUAGES[0]!;
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +79,7 @@ export function LanguageSwitcher({ signedIn, variant = "topbar" }: { signedIn: b
     };
   }, [open]);
 
-  if (LANGUAGES.length < 2) return null;
+  if (SWITCHER_LANGUAGES.length < 2) return null;
 
   const choose = async (code: string) => {
     setOpen(false);
@@ -104,7 +104,7 @@ export function LanguageSwitcher({ signedIn, variant = "topbar" }: { signedIn: b
       {open && (
         <div className="menu menu-language" role="menu" aria-label={t("language.title")}>
           <div className="menu-heading">{t("language.title")}</div>
-          {LANGUAGES.map((l) => (
+          {SWITCHER_LANGUAGES.map((l) => (
             <button
               key={l.code}
               type="button"

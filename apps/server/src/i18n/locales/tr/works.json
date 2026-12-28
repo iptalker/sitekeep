@@ -245,5 +245,33 @@
     "sampleSubject": "Antet Önizlemesi",
     "sampleNumber": "ÖRNEK",
     "sampleBody": "Bu sayfa projenin resmi yazı antedinin örneğidir. Logolar, başlık ve altbilgi satırları giden yazıların her sayfasına bu şekilde basılır.\n\nSaygılarımızla."
+  },
+  "scheduleWorks": {
+    "columns": {
+      "id": "ID",
+      "name": "İş",
+      "startDate": "Başlangıç",
+      "endDate": "Bitiş",
+      "progress": "İlerleme",
+      "assignee": "Sorumlu",
+      "status": "Durum",
+      "notes": "Notlar"
+    },
+    "errors": {
+      "dateOrder": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+      "fileType": "CSV dosyası gerekli.",
+      "fileUnreadable": "CSV dosyası okunamadı.",
+      "empty": "Dosya boş.",
+      "tooManyRows": "Çok fazla satır (en fazla {{max}}).",
+      "badDate": "{{row}}. satır: YYYY-AA-GG veya GG.AA.YYYY kullanın.",
+      "badProgress": "{{row}}. satır: ilerleme 0 ile 100 arasında bir sayı olmalıdır.",
+      "nameRequired": "{{row}}. satır: iş adını girin.",
+      "datesRequired": "{{row}}. satır: başlangıç ve bitiş tarihlerini girin.",
+      "idNotFound": "{{row}}. satır: bu projede böyle bir ID yok.",
+      "duplicateId": "{{row}}. satır: ID birden fazla kez geçiyor.",
+      "workNotFound": "İş bulunamadı.",
+      "badHeader": "CSV ad, başlangıç ve bitiş sütunlarını içermelidir."
+    },
+    "fileName": "İş programı"
   }
 }

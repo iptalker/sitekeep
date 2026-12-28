@@ -18,6 +18,8 @@ import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import notoLatin from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff?url";
 import notoLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff?url";
+import notoCyrillic from "@fontsource/noto-sans/files/noto-sans-cyrillic-400-normal.woff?url";
+import notoCyrillicExt from "@fontsource/noto-sans/files/noto-sans-cyrillic-ext-400-normal.woff?url";
 import { useLoad } from "../app/context/project";
 import { webCapability } from "../sdk";
 import { viewersApi } from "../shared/api/api-viewers";
@@ -126,7 +128,7 @@ export default function CadViewer({ projectId, info, source = "dxf", notice = nu
     const factory = source === "scene" ? sceneWorkerFactory() : () => new Worker(new URL("./dxf.worker.ts", import.meta.url), { type: "module" });
     v.Load({
       url,
-      fonts: [notoLatin, notoLatinExt],
+      fonts: [notoLatin, notoLatinExt, notoCyrillic, notoCyrillicExt],
       workerFactory: withLayerStateCapture(factory, (s) => (states = s)),
       progressCbk: (phase, done, total) => {
         if (disposed) return;

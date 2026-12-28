@@ -1,0 +1,115 @@
+.schedule-gantt-card {
+  min-height: 240px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border, #dde3ea);
+  border-radius: 10px;
+  background: var(--card, #fff);
+}
+
+.schedule-gantt {
+  min-height: 240px;
+}
+
+.schedule-gantt .gantt-container {
+  border-radius: 10px;
+}
+
+/* Works are editable; the delivery-plan overlay is read-only. */
+.schedule-gantt .bar-wrapper.work-row .bar {
+  fill: var(--primary, #2a63a8);
+  stroke: var(--primary, #2a63a8);
+}
+
+.schedule-gantt .bar-wrapper.work-row .bar-progress {
+  fill: rgba(255, 255, 255, 0.32);
+}
+
+.schedule-gantt .bar-wrapper.work-row .bar-label {
+  fill: #fff;
+}
+
+.schedule-gantt .bar-wrapper.delivery-row {
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.schedule-gantt .bar-wrapper.delivery-row .bar {
+  fill: var(--primary-soft, #eaf2fb);
+  stroke: var(--primary, #2a63a8);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.schedule-gantt .bar-wrapper.delivery-row .bar-progress {
+  fill: #bcd7f1;
+}
+
+.schedule-gantt .bar-wrapper.delivery-row .bar-label {
+  fill: #102a43;
+}
+
+.schedule-gantt .bar-wrapper.delivery-row .handle {
+  display: none;
+}
+
+.schedule-gantt .bar-wrapper.delivery-tone-red .bar {
+  stroke: var(--danger, #b42318);
+}
+
+.schedule-gantt-card.schedule-gantt-empty {
+  border: 0;
+  background: transparent;
+}
+
+.schedule-gantt-empty .schedule-gantt {
+  display: none;
+}
+
+.schedule-toolbar {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.schedule-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted, #667085);
+  font-size: 12px;
+}
+
+.schedule-swatch {
+  display: inline-block;
+  width: 15px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.schedule-swatch.work {
+  background: var(--primary, #2a63a8);
+}
+
+.schedule-swatch.delivery {
+  border: 1px dashed var(--primary, #2a63a8);
+  background: var(--primary-soft, #eaf2fb);
+}
+
+.schedule-works-scroll {
+  overflow-x: auto;
+}
+
+.schedule-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.schedule-form-wide {
+  grid-column: 1 / -1;
+}
+
+.schedule-import-report {
+  margin-top: 8px;
+}

@@ -22,7 +22,7 @@ import {
 import { DEFAULT_NAMESPACE, NAMESPACES, en } from "./resources";
 
 export { i18n } from "./instance";
-export { LANGUAGES, DEFAULT_LANGUAGE, languageMeta, supportedLanguage, type LanguageMeta } from "./languages";
+export { LANGUAGES, SWITCHER_LANGUAGES, DEFAULT_LANGUAGE, languageMeta, supportedLanguage, type LanguageMeta } from "./languages";
 export { useLabel, label, labelEntries, type LabelTable } from "./labels";
 
 /**

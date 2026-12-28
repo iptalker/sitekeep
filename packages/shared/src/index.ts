@@ -63,6 +63,7 @@ export * from "./works/intent.js";
 export * from "./platform/hub.js";
 export * from "./platform/ai-presets.js";
 export * from "./works/record-intake.js";
+export * from "./works/schedule-works.js";
 export * from "./platform/oauth.js";
 export * from "./documents/opencde-documents.js";
 export * from "./documents/cde.js";

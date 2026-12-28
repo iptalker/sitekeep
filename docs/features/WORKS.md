@@ -210,3 +210,14 @@ All paths are under `/api/v1`.
 - List and "Today" visibility are filtered in memory. This is enough for up to tens of thousands of records; PKF had 2,581 letters.
 - MCP / "Ask": `cde_works_list`, `cde_work_get`, `cde_work_thread` and the other Works tools use the same visibility rules.
 - Importing from letter attributes in Forma (Sayı, İlgi, Gereği/Bilgi — number, reference, for action/for information) is a separate task.
+
+## Standard routes in new projects
+
+Every project created without workflow templates of its own (the simple **New project** flow and a
+template with no routes) gets the eight standard routes from the ISO 19650 construction template:
+two internal checks, sharing for coordination, consultant + designer → client approval, RFI,
+material/method approval, change request and subcontractor approval. Names and step texts are in
+Russian; the default assignee is the built-in **project administrators** role (a new empty project
+has no party companies yet). The RFI and submittal work types get their matching route as
+`defaultWorkflowTemplateId`. Existing projects are not backfilled. See
+`apps/server/src/workflow/default-routes.ts` and `test/workflow/default-routes.test.ts`.

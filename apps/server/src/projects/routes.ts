@@ -28,6 +28,7 @@ import { toProjectDto } from "./dto.js";
 import { projectArchivedError } from "../closeout/closed.js";
 import { assertProjectCodeFree } from "./project-templates.js";
 import { ensureDefaultProjectRoles, ensureProjectAdminsHoldAdminRole } from "../core/security/default-roles.js";
+import { seedDefaultWorkflowTemplatesIfEmpty } from "../workflow/default-routes.js";
 import { assertRoleAssignmentAllowed } from "../core/security/cde-roles.js";
 import { gettingStartedRoutes } from "./getting-started.js";
 
@@ -106,6 +107,7 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
     const roleIds = await ensureDefaultProjectRoles(db, project.id, project.rootFolderId);
     const adminRoleId = roleIds["Yönetici"];  // i18n-ok: data (default role name)
     if (adminRoleId) await ensureProjectAdminsHoldAdminRole(db, project.id, adminRoleId);
+    await seedDefaultWorkflowTemplatesIfEmpty(db, project.id, req.user!.id);
     return toProjectDto(project, true);
   });
 

@@ -418,9 +418,12 @@ describe("works (İşler)", () => {
     });
     expect(set.status, JSON.stringify(set.body)).toBe(200);
     const auto = (await admin.get(`${P()}/work-automation`)).body;
-    expect(auto).toEqual([
-      expect.objectContaining({ templateId: reviewTemplateId, autoTransmittal: true, recipientCompanyIds: [ids.ZRT], purpose: "uygulama", send: true }),
-    ]);
+    expect(auto.find((x: { templateId: string }) => x.templateId === reviewTemplateId)).toMatchObject({
+      autoTransmittal: true,
+      recipientCompanyIds: [ids.ZRT],
+      purpose: "uygulama",
+      send: true,
+    });
 
     const files = (await murat.get(`${P()}/folders/${wipId}/contents`)).body.files;
     const versionA2 = files.find((f: { name: string }) => f.name === "A.pdf").latest.id;

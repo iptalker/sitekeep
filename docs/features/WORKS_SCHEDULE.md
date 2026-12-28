@@ -1,6 +1,6 @@
 # График работ (простой Gantt) с read-only автоподмешиванием плана выдачи
 
-Статус: согласованная модель, ещё не реализована. Дополняет [Delivery Plan](DELIVERY_PLAN.md):
+Статус: реализовано в Community (без Planning и без зависимостей работ). Дополняет [Delivery Plan](DELIVERY_PLAN.md):
 сам план выдачи остаётся как есть, это отдельный простой график работ.
 
 ## Идея
@@ -15,7 +15,8 @@
 и не требуют настройки связей ID-документов. Обновляются при каждом открытии графика из
 актуальных Delivery Plan и статусов CDE.
 
-Этот раздел — ТЗ, а не описание текущей реализации.
+Сервер: `apps/server/src/works/schedule-works.ts`, `apps/server/src/db/schema-schedule-works.ts`,
+миграция `0093_schedule_works.sql`. Web: `apps/web/src/features/schedule-works/`.
 
 ## Что сохраняется в БД (работы)
 
@@ -81,24 +82,25 @@ project administrator; при необходимости отдельная ро
 - Пустое состояние: нет работ, но есть выдача → показывать только read-only строки выдачи.
 - Ссылка из Delivery Plan не меняется: его собственный read-only timeline остаётся.
 
-## API (черновик)
+## API
 
-- `GET /api/v1/projects/:pid/schedule-works` — `{ works: WorkDto[], delivery: DeliveryTimelineDto, undated: number }`
-  (либо delivery тянется отдельным `GET /delivery-plan`; решение по контракту — за реализацией).
+- `GET /api/v1/projects/:pid/schedule-works` — `ScheduleWorkDto[]`; web-страница дополнительно
+  читает существующий `GET /delivery-plan` и строит из него read-only строки выдачи.
 - `POST /api/v1/projects/:pid/schedule-works` — создать работу.
 - `PATCH /api/v1/projects/:pid/schedule-works/:wid` — изменить; даты валидируются.
 - `DELETE /api/v1/projects/:pid/schedule-works/:wid` — удалить.
-- `POST /api/v1/projects/:pid/schedule-works/import` (csv/xlsx) и
-  `GET /api/v1/projects/:pid/schedule-works/export?format=csv|xlsx` — как минимум CSV;
-  XLSX желательно тем же reader/writer, что Delivery Plan.
+- `POST /api/v1/projects/:pid/schedule-works/import` — CSV, `{ fileName, content (base64), dryRun? }`;
+  строки с `id` обновляют существующую работу, строки без `id` создают новую.
+- `GET /api/v1/projects/:pid/schedule-works/export?format=csv` — CSV.
 - Аудит: `schedule_work.created`, `.updated`, `.deleted`, при импорте — `.imported` (code, name,
   changed fields; без лишних секретов).
 
-## CSV/XLSX (работы)
+## CSV (работы)
 
-Колонки: `Name`, `Start`, `End`, `Progress`, `Assignee`, `Status`, `Notes` (и опционально
-`Predecessor`, `DependencyType`, `LagDays`). Даты `YYYY-MM-DD`, допускать `DD.MM.YYYY` при
-импорте. Импорт атомарный: при ошибке не записывать ничего; dry-run проверки.
+Колонки: `ID` (необязательная при импорте; экспорт всегда её пишет), `Name`, `StartDate`,
+`EndDate`, `Progress`, `Assignee`, `Status`, `Notes`. Русские и английские заголовки
+принимаются. Даты `YYYY-MM-DD` или `DD.MM.YYYY`. Импорт атомарный: при ошибке не записывается
+ничего; dry-run показывает счётчики. XLSX и зависимости работ в первую версию не входят.
 
 ## Что не делаем
 

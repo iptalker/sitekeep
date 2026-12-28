@@ -288,7 +288,7 @@ describe("document reviews", () => {
     expect(t.status).toBe(200);
     templateId = t.body.id;
     const list = await semih.get(`${P()}/workflow-templates?kind=review`);
-    expect(list.body.map((x: { name: string }) => x.name)).toEqual(["CNS → HLL"]);
+    expect(list.body.map((x: { name: string }) => x.name)).toEqual(expect.arrayContaining(["CNS → HLL"]));
   });
 
   it("checks rights when a review starts", async () => {

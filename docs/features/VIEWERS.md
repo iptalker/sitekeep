@@ -182,7 +182,7 @@ IFC viewer limitations:
   scene and the browser's DXF worker build every layer and carry the states read from the LAYER table, `@sitekeep/shared`
   `cad-layers.ts`; Fit covers the shown layers; `?layer=NAME` opens with only that layer on, used by the
   [version comparison](DOCUMENT_COMPARISON.md#drawings-and-models-dwg-dxf-ifc)), "Model Space Only", dark/light background, measurement tools
-  and **Info** (below: "DWG/DXF measurement and inspection"). Noto Sans is embedded for Turkish characters. A separately loaded
+  and **Info** (below: "DWG/DXF measurement and inspection"). Noto Sans is embedded for Turkish and Cyrillic characters (latin, latin-ext, cyrillic, cyrillic-ext). A separately loaded
   lazy chunk; parsing happens in a web worker. For old DXF files the code page (`$DWGCODEPAGE`, e.g. ANSI_1254) is read on the server.
   The server prepares the **2D scene** of each drawing once; if it is ready the browser opens it without parsing the DXF at all
   (see [Large drawings: 2D scene](#large-drawings-2d-scene)). Civil 3D drawings and unreadable DWGs are explained with a card instead of an empty canvas.
@@ -390,7 +390,7 @@ opened, and the scene follows.
 | That Open Components (`@thatopen/components`, `@thatopen/components-front`, `@thatopen/fragments`) | 3.6 | MIT | web, server | Model viewer and IFC conversion. The That Open text on the canvas is turned off with the official `showLogo = false` setting; attribution is in My Account → About and in the viewer's Shortcuts dialog: "The viewer runs on That Open Company's open source components (MIT)." |
 | three.js | 0.186 | MIT | web | Already present (IFC). |
 | opentype.js | 1.3.x | MIT | web | dxf-viewer dependency. |
-| Noto Sans (`@fontsource/noto-sans`) | 5.x | OFL-1.1 | web | latin + latin-ext WOFF; DXF text. |
+| Noto Sans (`@fontsource/noto-sans`) | 5.x | OFL-1.1 | web | latin, latin-ext, cyrillic, cyrillic-ext WOFF; DXF text. |
 | pdf.js (`pdfjs-dist`) | 6.3 | Apache-2.0 | web | Already present; the slide viewer uses it too. |
 | ONLYOFFICE Docs / Collabora Online / Gotenberg | — | AGPL-3.0 / MPL-2.0 / MIT | separate service, **optional** | Converter add-on (compose profile). See OFFICE_INTEGRATION.md. Not needed for viewing. |
 | LibreOffice (soffice) | 7.x+ | MPL-2.0 | server, separate process, **optional** | Last-resort local converter; not in the Docker image. Not needed for viewing. |
