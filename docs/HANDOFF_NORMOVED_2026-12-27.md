@@ -3,8 +3,8 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код включён в **`540bca2`** (`feat(schedule): rework works Gantt on Frappe timeline with WBS and links`).
-Последующие коммиты после него — только документация хэндоффа.
+Актуальный код включён в **`d99f69e`** (`test(classify): cover old-file versioning and cross-language plan import`).
+Последующие коммиты — только документация хэндоффа.
 
 ## Сделано и запушено
 
@@ -22,9 +22,17 @@
 | `6818b39` | ТЗ «График работ»: простой Frappe Gantt, работы отдельной сущностью, read-only автоподмешивание Delivery Plan при открытии |
 | `af4443a` | Реализованы: русский язык по умолчанию (web + server); турецкий скрыт из переключателя; 8 стандартных маршрутов согласования для новых проектов (только если у шаблона нет своих); «График работ» (таблица `schedule_works`, миграция `0093`, API, CSV, UI /projects/:pid/works-schedule, read-only выдача); кириллица Noto Sans latin/latin-ext/cyrillic/cyrillic-ext в DWG/DXF |
 | `540bca2` | Gantt переделан на `frappe-gantt/timeline`: WBS до 5 уровней, стрелки зависимостей (`depends_on`), zoom-кнопки/Ctrl+колесо, компактные строки, Delivery Plan отдельным read-only блоком; миграция `0094` (`parent_id`, `depends_on`); UI работ упрощён (без status/фильтров/поиска) |
+| `2857099` | Начало классификации: project-scoped `document_dictionaries` (шифры, дисциплины, типы, стадии), seed базовых значений, API `/projects/:pid/document-dictionaries`, поля классификации у `files` и `delivery_deliverables`, миграция `0095` |
+| `28bb5eb` | Тест проектных справочников: seed, добавление/удаление, запрет дублей и типа без категории |
+| `d4d9aa2` | Страница администратора проекта «Справочники документов»: типа, стадии, дисциплины и шифры; добавление/удаление, readonly для остальных |
+| `ebe6d59` | Обязательная классификация при загрузке: поля в диалоге, привязка к позиции плана, серверная проверка в `addVersion`, наследование версией, WebDAV/OpenCDE через `X-SiteKeep-Classification`, копирование классификации; план: поля-справочники, статус по `plan_deliverable_id`, импорт/экспорт классификации, миграция `0096` (FK на словари); документация |
+| `7644d2c` | Для исполнительных документов кандидаты плана сопоставляются с учётом автоматически подставляемой стадии `ИД`; CORS OpenCDE разрешает заголовок классификации |
+| `d99f69e` | Импорт классификации плана понимает категорию на любом из языков (en/tr/ru); тест новой версии старого неклассифицированного файла |
 
-После `540bca2` Web: **328 passed / 3 skipped**; серверный `test/works/schedule-works.test.ts` — 4 passed; сборка и typecheck успешны.
-Последний полный серверный suite (160 файлов / 1347 тестов) был зелёным на `af4443a` до Gantt-редизайна.
+После `d99f69e` Web: **328 passed / 3 skipped**; i18n-check, typecheck и production `vite build` — успешно.
+Серверный `test/works/document-classification.test.ts` — **8 passed**. Финальный полный серверный suite на `d99f69e`:
+**`Test Files 162 passed | 10 skipped (172)`, `Tests 1358 passed | 249 skipped (1607)`, `0 failed`, duration `1046.09s`**
+(`--pool=forks --maxWorkers=2 --fileParallelism=true`, вне sandbox).
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
