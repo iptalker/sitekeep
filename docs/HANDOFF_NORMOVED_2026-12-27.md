@@ -3,8 +3,8 @@
 Состояние на конец сессии. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код включён в **`4adf0bd`** (`fix(ui): remove stale naming, ISO and AI upsell wording`);
-последующие коммиты после него — только документация хэндоффа.
+Актуальный код включён в **`af4443a`** (`feat: add works schedule, default routes and Russian UI default`).
+Последующие коммиты после него — только документация хэндоффа.
 
 ## Сделано и запушено
 
@@ -19,16 +19,26 @@
 | `69a633d` | Закрыты хвосты полного suite: `OBSERVER_ROLE_NAME` добавлен в сгенерированный SDK shared-shim; HTTP realm переведён на ASCII (`Normoved.Sreda`) в OAuth/WebDAV; фикстура блока 2 приведена к новому правилу ролей; тест menu-access использует отдельную роль вместо занятого имени `Gözlemci` |
 | `8d5908f` | H-марка в хедере/на входе — без белой квадратной подложки: углы синего скруглённого тайла прозрачные; `onDark`-вариант удалён |
 | `4adf0bd` | Убраны устаревшие подписи: проверка стандарта именования в обучении, «ISO 19650» из колонки состояния отчёта; из футера отчётов убрано упоминание ИИ (AI — отдельный Enterprise-модуль, в Community он не установлен) |
+| `6818b39` | ТЗ «График работ»: простой Frappe Gantt, работы отдельной сущностью, read-only автоподмешивание Delivery Plan при открытии |
+| `af4443a` | Реализованы: русский язык по умолчанию (web + server); турецкий скрыт из переключателя; 8 стандартных маршрутов согласования для новых проектов (только если у шаблона нет своих); «График работ» (таблица `schedule_works`, миграция `0093`, API, CSV, UI /projects/:pid/works-schedule, read-only выдача); кириллица Noto Sans latin/latin-ext/cyrillic/cyrillic-ext в DWG/DXF |
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
 включает §9 о брендинге.
 
+Новые стандартные маршруты (`af4443a`) сидируются только новым проектам, у которых нет своих
+шаблонов маршрутов (простой поток «Новый проект» или шаблон без маршрутов); существующие
+проекты не бэкфилятся. В пустом проекте стороны ещё не заданы, поэтому исполнители шагов по
+умолчанию — встроенная роль «Администраторы проекта»; администратор может переназначить их
+в редакторе. RFI и «Техническое согласование» получают соответствующие маршруты как
+`defaultWorkflowTemplateId`. Русский — default web и server; `tr` остаётся в файлах, но скрыт
+из переключателя, существующие `prefs.language=tr` не мигрируются.
+
 ## Что проверено
 
 - `tsc -p apps/server/tsconfig.json --noEmit` и `tsc -p apps/web/tsconfig.json --noEmit` — успешно.
 - `vite build` в `apps/web` — успешно (production web build).
-- Web-тесты после брендинга: **324 passed**, 3 skipped (52 файла passed, 1 skipped).
+- Web-тесты после основного остатка: **325 passed**, 3 skipped (52 файла passed, 1 skipped).
 - Контрастные тесты токенов: **16/16**.
 - i18n-check: успешно, `no hard-coded interface text`.
 - Серверные выборки после брендинга (license, admin-status, invitations, sign-in-security,
@@ -37,9 +47,11 @@
   `normoved-oidc.test.ts` — 15 старых + 2 новых теста блока 3; объединённые прогоны
   roles/invitations/OIDC/observer/setup-wizard/templates/i18n-139 — **69 passed**.
 - Блок 2: `test/auth/normoved-cde-gate.test.ts` — **5/5**.
-- **Полный серверный прогон после блока 3 и брендинга завершён успешно:**
-  `Test Files 158 passed | 10 skipped (168)`, `Tests 1342 passed | 249 skipped (1591)`,
-  `0 failed`, duration `972.63s`.
+- **Полный серверный прогон после основного остатка завершён успешно (28.12.2026):**
+  `Test Files 160 passed | 10 skipped (170)`, `Tests 1347 passed | 249 skipped (1596)`,
+  `0 failed`, duration `994.10s`. До этого полный прогон после блока 3/брендинга был
+  `158 passed / 1342 tests`; новые тесты — `workflow/default-routes.test.ts` и
+  `works/schedule-works.test.ts`. I18n-check web — успешно (364 файла).
   Запуск: `vitest run --pool=forks --maxWorkers=2 --fileParallelism=true` вне sandbox
   (`danger-full-access`). Причина: `--pool=threads` на этой Windows-машине транзиентно падает
   с V8 fatal `jit_page_->allocations_.erase(addr)` до завершения набора, а два теста
@@ -51,7 +63,11 @@
 
 ## Прод и сборка
 
-- VPS: `iptalker@ubuntuvps`, каталог `~/sitekeep`, сайт на `http://172.26.153.157:8081`.
+- VPS: `iptalker@ubuntuvps`, каталог `~/sitekeep`. Внешний IP меняется каждый день; на
+  28.12 старый `172.26.153.157:8081` извне недоступен. Служебный вход —
+  `http://<новый-IP>:8081/login?local=1` (локальный пароль + 2FA); он работает.
+  OIDC Нормоведа (`OIDC_REDIRECT_URIS`) всё ещё знает только старый IP и
+  `app.normoved.ru`; при смене IP вход через Нормовед не работает, пока не обновлён callback.
 - Образ собирается через `docker compose up -d --build` / `docker compose build app`;
   compose-локальный тег — `sitekeep-local:community`; `app` слушает `0.0.0.0:8081→8080`,
   `db` — `postgres:17`.
@@ -61,7 +77,8 @@
   запускать с `--progress=plain` и смотреть последний слой.
 - После ребрендинга браузер/PWA может держать старый favicon/иконку/название: проверить
   в новом окне инкогнито или очистить кэш/PWA.
-- Миграций БД для блоков 2–3 и брендинга нет. Для блока 3 role «Наблюдатель» добавляется
+- Миграций БД для блоков 2–3 и брендинга нет; новая миграция `0093_schedule_works` — для
+  «Графика работ». Для блока 3 role «Наблюдатель» добавляется
   лениво при `ensureDefaultProjectRoles`; старые open invitations при активации
   нормализуются в Observer. Миграция `0092` относится к UI-очистке.
 
