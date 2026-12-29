@@ -98,6 +98,8 @@ UI: `CoreMeetingBox` в `WorksBuild.tsx` (используется, если н�
 - `apps/web`: полный набор — 332 теста.
 - Chromium e2e: `e2e/specs/works-phase1-core.spec.ts` — карточки `+ Новое`, реестр RFI с Excel,
   блок совещания с повесткой/протоколом/поручением и входящее письмо в списке (1/1).
+- Полный серверный набор (вне sandbox, forks): **164 passed / 10 skipped файлов, 1369 passed /
+  249 skipped тестов, 0 failed**.
 - `node apps/server/scripts/copy-locales.mjs` / `node apps/web/scripts/check-i18n.mjs`,
   `tsc` для shared/server/web.
 
