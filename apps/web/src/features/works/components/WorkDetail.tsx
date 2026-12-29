@@ -129,6 +129,7 @@ export function WorkDetail({
       {w.build && (
         <BuildPanel
           w={w}
+          type={type}
           members={members ?? []}
           companies={companies}
           onChanged={() => {

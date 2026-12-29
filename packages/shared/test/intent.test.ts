@@ -104,6 +104,39 @@ describe("guessNewRecord: keyword rules of '+ Yeni'", () => {
     expect(moduleOfNewRecordKind("action")).toBe("meetings");
     expect(moduleOfNewRecordKind("review")).toBe("reviews");
   });
+
+  it("understands Russian phrases of the '+ Создать' box", () => {
+    expect(
+      guessNewRecord("открыть запрос на техническое разъяснение для Prota о раскопках в секции B3", companies),
+    ).toMatchObject({
+      kind: "rfi",
+      companyId: "prota",
+      companyRole: "to",
+      title: "О раскопках в секции B3",
+      matched: ["запрос", "на", "техническое", "разъяснение"],
+    });
+    expect(guessNewRecord("Запрос информации (RFI)")).toMatchObject({ kind: "rfi", title: "" });
+    expect(guessNewRecord("Создать совещание")).toMatchObject({ kind: "meeting", title: "" });
+    expect(guessNewRecord("Входящее письмо")).toMatchObject({ kind: "gelen-yazi", title: "" });
+    expect(guessNewRecord("Создать исходящее письмо для Prota о согласовании", companies)).toMatchObject({
+      kind: "giden-yazi",
+      companyId: "prota",
+      companyRole: "to",
+      title: "О согласовании",
+    });
+    expect(guessNewRecord("Зарегистрировать входящее письмо от CNS о фундаменте", companies)).toMatchObject({
+      kind: "gelen-yazi",
+      companyId: "cns",
+      companyRole: "from",
+      title: "О фундаменте",
+    });
+    expect(guessNewRecord("Сопроводительное письмо")).toMatchObject({ kind: "transmittal", title: "" });
+    expect(guessNewRecord("Создать поручение ответственному")).toMatchObject({ kind: "action", title: "Ответственному" });
+    expect(guessNewRecord("Создать техническое согласование материала")).toMatchObject({ kind: "submittal", title: "Материала" });
+    expect(guessNewRecord("Замечание по трещине в стене")).toMatchObject({ kind: "issue", title: "По трещине в стене" });
+    expect(guessNewRecord("Загрузить документ")).toMatchObject({ kind: "upload", title: "Документ" });
+    expect(guessNewRecord("Запрос на изменение параметра")).toMatchObject({ kind: "param-change" });
+  });
 });
 
 describe("matchByName: a form template named in the sentence", () => {

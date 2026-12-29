@@ -88,7 +88,11 @@
     "peopleOnlyRfiSubmittal": "Ortak inceleyen ve izleyen yalnızca bilgi talebi ve teknik onaylarda olur.",
     "personNotMember": "Seçilen herkes projenin üyesi olmalı.",
     "letterheadLogo": "Logo PNG ya da JPEG bir resim olmalı.",
-    "letterheadLogoSize": "Logo en çok {{kb}} KB olabilir; daha küçük bir resim seçin."
+    "letterheadLogoSize": "Logo en çok {{kb}} KB olabilir; daha küçük bir resim seçin.",
+    "notMeeting": "Bu iş bir toplantı değil.",
+    "attendeeIdentityRequired": "Katılımcı için proje üyesi veya ad gerekli.",
+    "nextMeetingExists": "Sonraki toplantı zaten oluşturulmuş.",
+    "actionTypeMissing": "Eylem iş türü yapılandırılmamış."
   },
   "intake": {
     "wordUnreadable": "Word dosyası okunamadı.",
@@ -310,5 +314,17 @@
       "executive": "Uygulama",
       "support": "Refakat"
     }
+  },
+  "meeting": {
+    "minutesTitle": "Toplantı tutanağı: {{title}}",
+    "agendaCarried": "Önceki toplantıdan devreden eylemler",
+    "pdfAttendees": "Katılımcılar",
+    "pdfAgenda": "Gündem",
+    "pdfMinutes": "Kararlar ve Eylemler",
+    "pdfNotes": "Notlar",
+    "pdfDecision": "Karar",
+    "pdfOwner": "Sorumlu",
+    "pdfDue": "Termin",
+    "pdfNoItems": "Kayıt yok."
   }
 }

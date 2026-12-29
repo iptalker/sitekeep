@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import type { ResolvedDeps } from "../../app/deps.js";
+import { moduleInstalled } from "../../app/module-ids.js";
 import { onWorkflowEvent } from "../../workflow/service.js";
 import { autoTransmittalListener } from "../service.js";
 import { createWorksRouteContext } from "./route-helpers.js";
@@ -10,6 +11,8 @@ import { registerWorkActionRoutes } from "./work-actions.js";
 import { registerWorkTodayRoutes } from "./work-today.js";
 import { registerLetterheadRoutes } from "./letterhead.js";
 import { workFlowRoutes } from "./work-flow.js";
+import { registerRfiLogRoutes } from "./rfi-log.js";
+import { registerCoreMeetingRoutes } from "./meetings.js";
 
 /** Registers works endpoints in their historical order. */
 export async function worksRoutes(api: FastifyInstance, deps: ResolvedDeps) {
@@ -26,4 +29,10 @@ export async function worksRoutes(api: FastifyInstance, deps: ResolvedDeps) {
   registerWorkTodayRoutes(routes);
   registerLetterheadRoutes(routes);
   await workFlowRoutes(api, deps);
+  // Manage used to supply registers and the meeting builder. In Community those are core; when
+  // the private package is installed, its routes keep ownership.
+  if (!moduleInstalled("manage")) {
+    registerRfiLogRoutes(routes);
+    registerCoreMeetingRoutes(routes);
+  }
 }

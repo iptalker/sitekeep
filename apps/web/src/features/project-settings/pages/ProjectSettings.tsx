@@ -150,7 +150,7 @@ export function ProjectSettingsPage() {
  * still open, only new records are refused.
  */
 /** Switches of Manage's categories (apps/server/src/projects/modules.ts PRODUCT_SWITCHES): off without Manage. */
-const MANAGE_SWITCHES: readonly string[] = ["correspondence", "rfi", "submittals", "meetings", "spec"];
+const MANAGE_SWITCHES: readonly string[] = ["submittals", "spec"];
 
 function ModulesSettings() {
   const { t } = useTranslation("projectSettings");

@@ -521,7 +521,11 @@
       "delegated": "on behalf of {{name}} (as delegate)"
     },
     "resubmitAtOnce": "Resubmit for Approval at Once",
-    "resubmitFailed": "The revision was opened but could not be submitted: {{error}}"
+    "resubmitFailed": "The revision was opened but could not be submitted: {{error}}",
+    "preflight": {
+      "emptyAssignees": "Some route steps have no assignees. Assign them in the settings, otherwise submission will be rejected.",
+      "openRoutes": "Open task routes"
+    }
   },
   "meeting": {
     "title": "Meeting",
@@ -602,10 +606,20 @@
       "import": "Import Specification Register"
     },
     "columns": {
+      "number": "Number",
       "subject": "Subject",
+      "status": "Status",
+      "category": "Category",
       "discipline": "Discipline",
+      "priority": "Priority",
+      "from": "From",
+      "to": "To",
       "ballInCourt": "Ball in Court",
+      "due": "Due",
       "daysOpen": "Days Open",
+      "submitted": "Submitted",
+      "answered": "Answered",
+      "response": "Official response",
       "package": "Package"
     },
     "options": {

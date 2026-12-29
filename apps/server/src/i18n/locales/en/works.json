@@ -88,7 +88,11 @@
     "peopleOnlyRfiSubmittal": "Co-reviewers and watchers apply to RFIs and submittals only.",
     "personNotMember": "Everyone named must be a member of the project.",
     "letterheadLogo": "The logo must be a PNG or JPEG image.",
-    "letterheadLogoSize": "A logo may be at most {{kb}} KB; choose a smaller image."
+    "letterheadLogoSize": "A logo may be at most {{kb}} KB; choose a smaller image.",
+    "notMeeting": "This work is not a meeting.",
+    "attendeeIdentityRequired": "An attendee needs a project member or a name.",
+    "nextMeetingExists": "The next meeting has already been created.",
+    "actionTypeMissing": "No action work type is configured."
   },
   "intake": {
     "wordUnreadable": "The Word file could not be read.",
@@ -310,5 +314,17 @@
       "executive": "Executive",
       "support": "Accompanying"
     }
+  },
+  "meeting": {
+    "minutesTitle": "Meeting minutes: {{title}}",
+    "agendaCarried": "Actions carried over from previous meetings",
+    "pdfAttendees": "Attendees",
+    "pdfAgenda": "Agenda",
+    "pdfMinutes": "Decisions and actions",
+    "pdfNotes": "Notes",
+    "pdfDecision": "Decision",
+    "pdfOwner": "Responsible",
+    "pdfDue": "Due",
+    "pdfNoItems": "No items."
   }
 }

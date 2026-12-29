@@ -12,6 +12,7 @@ import { RecordCards, usePhoneWidth } from "../../../shared/ui/RecordCards";
 import { ReportShortcut, worksSectionModule } from "../../documents/components/ReportShortcut";
 import { MyItems } from "../components/MyItems";
 import { WorkDetail } from "../components/WorkDetail";
+import { RfiRegister } from "../components/RfiRegister";
 import { WORK_COLUMNS, WORK_COLUMN_STORAGE, WorksTable, type WorkColumn } from "../components/WorksList";
 import { ColumnChooser, useColumnPrefs } from "../../../shared/ui/ColumnChooser";
 import { CreateWorkDialog, MemberSelect } from "../components/CreateWorkDialog";
@@ -57,7 +58,7 @@ function monthLabel(ym: string): string {
  * records are hidden unless "Show cancelled" (?iptal=1), the status filter or the Cancelled view asks for them.
  */
 export function WorksPage() {
-  // The submittal register and RFI log views are Manage's.
+  // Manage adds the submittal register and its RFI register; the core renders the RFI log.
   const RegisterView = webCapability("manage.ui")?.RegisterView;
   const { t } = useTranslation(["works", "common"]);
   const { t: ts } = useTranslation("shell");
@@ -380,7 +381,9 @@ export function WorksPage() {
             </>
           }
         />
-        {q0?.view && RegisterView ? (
+        {q0?.view === "rfi" && !RegisterView ? (
+          <RfiRegister stamp={works} onOpen={open_} />
+        ) : q0?.view && RegisterView ? (
           <RegisterView kind={q0.view} stamp={works} onOpen={open_} />
         ) : (
           <>

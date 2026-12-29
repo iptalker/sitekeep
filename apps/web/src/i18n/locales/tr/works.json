@@ -521,7 +521,11 @@
       "delegated": "{{name}} adına (vekâleten)"
     },
     "resubmitAtOnce": "Hemen Tekrar Onaya Gönder",
-    "resubmitFailed": "Revizyon açıldı ama onaya gönderilemedi: {{error}}"
+    "resubmitFailed": "Revizyon açıldı ama onaya gönderilemedi: {{error}}",
+    "preflight": {
+      "emptyAssignees": "Rotada atanmamış adımlar var. Ayarlardan atayın; aksi halde gönderim reddedilir.",
+      "openRoutes": "Görev rotalarını aç"
+    }
   },
   "meeting": {
     "title": "Toplantı",
@@ -602,10 +606,20 @@
       "import": "Şartname Listesini İçe Aktar"
     },
     "columns": {
+      "number": "Numara",
       "subject": "Konu",
+      "status": "Durum",
+      "category": "Kategori",
       "discipline": "Disiplin",
+      "priority": "Öncelik",
+      "from": "Gönderen",
+      "to": "Alıcı",
       "ballInCourt": "Sıradaki Taraf",
+      "due": "Termin",
       "daysOpen": "Açık Gün",
+      "submitted": "Gönderim",
+      "answered": "Cevap",
+      "response": "Resmi Cevap",
       "package": "Paket"
     },
     "options": {

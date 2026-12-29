@@ -1,8 +1,10 @@
 # Manage module
 
-SiteKeep Manage: project management categories. These are RFIs (bilgi talebi), submittals (teknik onay) and their
-packages, meetings and minutes (tutanak), actions, formal correspondence (yazışma) and the specification register. Product description:
-SiteKeep editions and modules §2, §3.2.
+SiteKeep Manage: project management categories and tools. The Community core owns RFIs, meetings/actions
+and formal correspondence since phase 1 (29.12.2026); Manage adds submittals (teknik onay) and their
+packages, the specification register, the submittal register/import, AI drafts and "Drop and save".
+Product description: SiteKeep editions and modules §2, §3.2. See
+[Works core, phase 1](../features/WORKS_CORE_PHASE1.md).
 
 | | |
 |---|---|
@@ -22,11 +24,12 @@ infrastructure, receipt record) is in the core. The reasons:
 - Letter data (subject, recipient, signatory, PDF, email, KEP) is shared with the transmittal cover and the sending channels.
 
 Manage adds its own categories and the tools specific to them on top of this engine. When it is not installed,
-the `correspondence`, `rfi`, `submittals`, `meetings` and `spec` project switches are **off in every project**
-(`apps/server/src/projects/modules.ts` `PRODUCT_SWITCHES`). The stored setting is kept; when Manage is
-reinstalled, it returns to its previous state. The switches that are off apply everywhere through the existing mechanism. A new record
-gets `403 module_disabled`. The Works sections in the menu, the "+ New" options, the Ask tools, the report
-catalogue and the Modules tab do not show these categories. Existing records can be opened and read.
+the `submittals` and `spec` project switches are **off in every project**
+(`apps/server/src/projects/modules.ts` `PRODUCT_SWITCHES`). `correspondence`, `rfi` and `meetings`
+(the last also covers `action`) are Community core switches and are stored per project like any other
+switch. The off switches apply everywhere through the existing mechanism. A new record gets
+`403 module_disabled`; the Works sections in the menu, the "+ New" options, the Ask tools, the report
+catalogue and the Modules tab do not show those categories. Existing records can be opened and read.
 
 Parts moved into the core:
 
@@ -39,16 +42,22 @@ Parts moved into the core:
 | `contracts/works.ts` | AI schemas for actions, RFI draft and "Drop and save" (the AI module also validates them) |
 | `reports/datasets-works.ts` | `correspondence`, `rfis`, `submittals`, `meetings`, `actions` datasets; registered only when Manage is installed |
 | web `BuildPanel` | The workflow panel in the work detail |
+| `works/routes/rfi-log.ts` | RFI log (`GET /projects/:pid/rfis/log`, Excel/CSV export) and its visibility rules |
+| `works/routes/meetings.ts` | Attendees/agenda, minutes → action works, next meeting with carried actions, minutes PDF |
+| `works/meeting-pdf.ts` | A4 meeting minutes PDF |
+| `works/routes/works.ts` | Registers the core RFI log and meeting routes only when Manage is not installed |
+| web `RfiRegister` | RFI log table and Excel link (fallback when `manage.ui.RegisterView` is absent) |
+| web `CoreMeetingBox` | Attendees, agenda, minutes, actions and carried actions (fallback when `manage.ui.MeetingBox` is absent) |
 
 ## What is in the package
 
 | Location (in the repository) | Contents |
 |---|---|
 | `server/index.ts` | Module: routes |
-| `server/routes/build-works.ts` | Submittal package items, meetings (agenda, minutes, next meeting, PDF), submittal register and RFI log (Excel), import from the specification register, numbering preset, AI action suggestion and RFI draft |
+| `server/routes/build-works.ts` | Submittal package items, submittal register and RFI log (Excel), import from the specification register, numbering preset, AI action suggestion and RFI draft; its meeting/RFI-log handlers take over when the package is installed |
 | `server/routes/intake.ts`, `intake*.ts` | "Drop and save": record draft from a PDF / email / Office file, optional AI pass |
 | `server/build.ts`, `meetings.ts`, `build-ai.ts` | Registers, meetings, AI drafts |
-| `web/` | Package items, meeting box, register views, import, RFI draft, "Drop and save" (`manage.ui`) |
+| `web/` | Package items, meeting box, register views, import, RFI draft, "Drop and save" (`manage.ui`); the core renders its own meeting box and RFI register without the package |
 
 It has no tables or migrations of its own; the records are in the core's `works` tables.
 
@@ -57,10 +66,10 @@ It has no tables or migrations of its own; the records are in the core's `works`
 | Core | How |
 |---|---|
 | Routes | `ServerModule.routes` |
-| Project switches | `PRODUCT_SWITCHES.manage` (off if not installed) |
+| Project switches | `PRODUCT_SWITCHES.manage` = `submittals`, `spec` (off if not installed) |
 | Report datasets | In the core, with `moduleInstalled("manage")` |
-| Work detail: package items, meeting | web `manage.ui` (`PackageItems`, `MeetingBox`) |
-| Works: register and log views | `manage.ui.RegisterView` |
+| Work detail: package items, meeting | web `manage.ui` (`PackageItems`, `MeetingBox`); the core has `CoreMeetingBox` when absent |
+| Works: register and log views | `manage.ui.RegisterView`; the core renders `RfiRegister` for the RFI log when absent |
 | Specification analysis: import the register | `manage.ui.ImportDialog` |
 | New work item: RFI draft; "+ New": record from file, dropping a file onto Works | `manage.ui.RfiDraftBox`, `FileRecordDialog`, `FileDropZone` |
 | Project Settings → Modules | Manage switches are visible only when installed |
@@ -91,12 +100,13 @@ runs once the installed version has the handler.
 |---|---|
 | `sitekeep-manage`: `npm test` | Boundary check, matching for record from file |
 | `apps/server/test/modules/manage/` | Registers, meetings, workflow steps, "Drop and save", formal correspondence, project template settings (`template-apply.test.ts`, skipped while the installed version has no handler) |
-| Cross-cutting tests | Steps that create RFIs / correspondence / meetings run with `hasManage` |
+| Core phase 1 | `apps/server/test/works/phase1-core.test.ts`: RFI log + Excel, letters and reply chain, meeting attendees/minutes/actions/next meeting/PDF, module-off rules |
+| Cross-cutting tests | Older steps that create RFIs / correspondence / meetings still run with `hasManage`; the core has its own tests above |
 
 ## What stays in the core
 
 No open work (10.11.2026). The following stay in the core on purpose or are shared with other modules:
 
 - Submittal list import, Drop and save helpers and meeting action extraction are in the package (`shared/`); the Works engine DTOs (work types, fields, response options, RFI/submittal rows) are in the core. Strings are in the module (`locales/`); the Works engine's `works` keys are in the core.
-- In an install without Manage, the Works engine is tested through transmittals (`test/works/works.test.ts`: transmittal form, automatic transmittal from a review, draft visibility, numbering, list filters). The receipt chain, KEP and "Today" inbox scenarios are set up with correspondence, so they only run when Manage is installed.
+- In an install without Manage, the Works engine is tested through transmittals (`test/works/works.test.ts`) and the phase 1 core suite (`test/works/phase1-core.test.ts`). Older receipt-chain, KEP and "Today" inbox scenarios that still guard on `hasManage` need the package to run, although the underlying correspondence routes are core.
 - Specification analysis (`docintel/spec.ts`) is in the core; since the `spec` switch is off without Manage, its page is hidden.

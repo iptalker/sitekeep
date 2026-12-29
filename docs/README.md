@@ -82,6 +82,7 @@ the [developer MCP guide](onboarding/DEVELOPER_MCP.md) and
 - [AI Providers](features/AI_PROVIDERS.md)
 - [Correspondence](features/CORRESPONDENCE.md)
 - [Works](features/WORKS.md)
+- [Works core, phase 1: RFI, meetings, letters](features/WORKS_CORE_PHASE1.md)
 - [Reports](features/REPORTS.md)
 - [Form PDF](features/FORM_PDF.md)
 - [Document Comparison](features/DOCUMENT_COMPARISON.md)

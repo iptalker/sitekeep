@@ -13,6 +13,8 @@ coverage for critical browser journeys:
 - coordination empty states and issue/BCF export UI;
 - form creation, editing, persistence, and reload;
 - works correspondence creation, review visibility/actions, and dashboard creation;
+- Works core phase 1 in Community: the `+ New` cards for RFI, meetings and letters, the RFI log with
+  its Excel link, a meeting's attendees/agenda/minutes/action list, and incoming letters in the list;
 - CSV schedule import;
 - contracts and progress payments: contract card (consultant, responsible person, SGK), unit price item
   with lump-sum weight and activity, period formula, document link box, payment fill → submit → approve,

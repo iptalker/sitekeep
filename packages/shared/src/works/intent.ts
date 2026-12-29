@@ -127,18 +127,30 @@ interface Rule {
 const RULES: Rule[] = [
   { kind: "gelen-yazi", re: /\bgelen (yazi|evrak|mektup)\w*/ },
   { kind: "gelen-yazi", re: /\byazi\w* (geldi|gelmis|alindi)\b/ },
+  { kind: "gelen-yazi", re: /(?<![\p{L}\p{N}])(?:входящ\p{L}*\s+(?:письм\p{L}*|документ\p{L}*|корреспонденц\p{L}*|записк\p{L}*)|входящ\p{L}*|(?:письм\p{L}*|документ\p{L}*|корреспонденц\p{L}*)\s+(?:пришл\p{L}*|поступ\p{L}*|получен\p{L}*|от\s+\p{L}+))(?![\p{L}\p{N}])/u },
   { kind: "transmittal", re: /\b(gonderim formu\w*|transmittal\w*)/ },
+  { kind: "transmittal", re: /(?<![\p{L}\p{N}])(?:сопроводительн\p{L}*\s+письм\p{L}*|сопроводительн\p{L}*|трансмиттал\p{L}*)(?![\p{L}\p{N}])/u },
   { kind: "submittal", re: /\b(teknik onay\w*|submittal\w*|malzeme onay\w*|numune onay\w*)/ },
+  { kind: "submittal", re: /(?<![\p{L}\p{N}])(?:техническ\p{L}*\s+согласован\p{L}*|техсогласован\p{L}*|согласован\p{L}*\s+(?:материал\p{L}*|образц\p{L}*|чертеж\p{L}*|решен\p{L}*))(?![\p{L}\p{N}])/u },
+  { kind: "rfi", re: /(?<![\p{L}\p{N}])(?:запрос(?:ить|ы|а|у|ом|е)?\s+(?:(?:на|о|об)\s+)?(?:техническ\p{L}*\s+)?(?:информац\p{L}*|разъяснен\p{L}*)|техническ\p{L}*\s+разъяснен\p{L}*|rfi)(?![\p{L}\p{N}])/u },
   { kind: "rfi", re: /\b(bilgi tale[pb]\w*|rfi\b|bt\b)/ },
   { kind: "meeting", re: /\b(toplanti\w*|tutanag\w*|tutanak\w*)/ },
+  { kind: "meeting", re: /(?<![\p{L}\p{N}])(?:совещан\p{L}*|планерк\p{L}*|летучк\p{L}*)(?![\p{L}\p{N}])/u },
   { kind: "action", re: /\b(eylem\w*|aksiyon\w*|yapilacak\w*)/ },
+  { kind: "action", re: /(?<![\p{L}\p{N}])(?:поручен\p{L}*|поручить)(?![\p{L}\p{N}])/u },
   { kind: "review", re: /\b(inceleme\w*|onaya (gonder|sun)\w*|review\w*)/ },
+  { kind: "review", re: /(?<![\p{L}\p{N}])(?:проверк\p{L}*|проверить|review)(?![\p{L}\p{N}])/u },
   { kind: "param-change", re: /\b(parametre degis\w*|parametre\w* degistir\w*|degisiklik talebi\w*)/ },
+  { kind: "param-change", re: /(?<![\p{L}\p{N}])(?:изменен\p{L}*\s+параметр\p{L}*|изменить\s+параметр\p{L}*|запрос\p{L}*\s+на\s+изменен\p{L}*)(?![\p{L}\p{N}])/u },
   { kind: "issue", re: /\b(sorun\w*|uygunsuzluk\w*|kusur\w*|ariza\w*|hasar\w*|catlak\w*|problem\w*|hata\w*)/, strip: /\bsorun\w*/g },
+  { kind: "issue", re: /(?<![\p{L}\p{N}])(?:замечан\p{L}*|проблем\p{L}*|несоответств\p{L}*|дефект\p{L}*|поврежден\p{L}*|трещин\p{L}*|ошибк\p{L}*|неисправност\p{L}*)(?![\p{L}\p{N}])/u, strip: /(?<![\p{L}\p{N}])(?:замечан\p{L}*|проблем\p{L}*|несоответств\p{L}*)(?![\p{L}\p{N}])/gu },
   { kind: "form", re: /\b(form\w*|kontrol listesi\w*|denetim\w*|santiye raporu\w*|gunluk rapor\w*)/, strip: /\bform\w*/g },
+  { kind: "form", re: /(?<![\p{L}\p{N}])(?:форм\p{L}*|чек-?лист\p{L}*|контрольн\p{L}*\s+список\p{L}*|отчет\p{L}*)(?![\p{L}\p{N}])/u, strip: /(?<![\p{L}\p{N}])форм\p{L}*/gu },
   // "yüklenici" (contractor) is not an upload.
   { kind: "upload", re: /\b(yukle(?!nici)\w*|dosya ekle\w*|dokuman ekle\w*)/ },
+  { kind: "upload", re: /(?<![\p{L}\p{N}])(?:загруз\p{L}*|загрузить|прикрепи\p{L}*|приложить|файл\p{L}*|документ\p{L}*)(?![\p{L}\p{N}])/u, strip: /(?<![\p{L}\p{N}])(?:загруз\p{L}*|загрузить|прикрепи\p{L}*|приложить|файл\p{L}*)(?![\p{L}\p{N}])/gu },
   { kind: "giden-yazi", re: /\b(giden yazi\w*|resmi yazi\w*|yazi\w*|ust yazi\w*)/ },
+  { kind: "giden-yazi", re: /(?<![\p{L}\p{N}])(?:исходящ\p{L}*\s+(?:письм\p{L}*|документ\p{L}*|корреспонденц\p{L}*)?|исходящ\p{L}*|официальн\p{L}*\s+письм\p{L}*|письм\p{L}*)(?![\p{L}\p{N}])/u },
 ];
 
 /** Verbs and fillers dropped from the title (folded). */
@@ -164,10 +176,60 @@ const FILLERS = new Set([
   "lutfen",
   "yeni",
   "bir",
+  // Russian verbs and fillers ("создать", "открыть", "пожалуйста", ...).
+  "создать",
+  "создай",
+  "создайте",
+  "открыть",
+  "открой",
+  "откройте",
+  "добавить",
+  "добавь",
+  "добавьте",
+  "зарегистрировать",
+  "зарегистрируй",
+  "зарегистрируйте",
+  "новое",
+  "новый",
+  "новая",
+  "новые",
+  "нового",
+  "новой",
+  "запросить",
+  "запроси",
+  "запросите",
+  "сделать",
+  "сделай",
+  "сделайте",
+  "пожалуйста",
+  "сформировать",
+  "сформируй",
+  "запустить",
+  "запусти",
+  "подать",
+  "подай",
+  "отправить",
+  "отправь",
+  "отправьте",
+  "нужно",
+  "надо",
+  "давай",
+  "давайте",
+  "можно",
+  "хочу",
+  "хотим",
+  "запись",
+  "записи",
+  "rfi",
 ]);
 
 /** Words that may not open or close a title (folded). */
-const CONNECTORS = new Set(["icin", "hakkinda", "ile", "ve", "olarak", "uzerine", "konusunda", "ilgili", "-", ":", ","]);
+const CONNECTORS = new Set([
+  "icin", "hakkinda", "ile", "ve", "olarak", "uzerine", "konusunda", "ilgili", "-", ":", ",",
+  // Russian prepositions and conjunctions that may not open or close a title.
+  "для", "от",
+  "и", "или", "а", "но", "что", "чтобы", "это", "этот", "эта", "эти", "как", "касательно", "относительно",
+]);
 
 /** Company name words that do not identify a company (folded). */
 const GENERIC_NAME_WORDS = new Set([

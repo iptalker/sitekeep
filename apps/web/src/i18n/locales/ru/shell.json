@@ -16,8 +16,8 @@
     "workSections": {
       "yazismalar": "Переписка",
       "yazismalarNew": "Новое письмо",
-      "bilgiTalepleri": "Запросы на разъяснение",
-      "bilgiTalepleriNew": "Новый запрос на разъяснение",
+      "bilgiTalepleri": "Запросы информации (RFI)",
+      "bilgiTalepleriNew": "Новый запрос информации (RFI)",
       "teknikOnaylar": "Технические согласования",
       "teknikOnaylarNew": "Новое техническое согласование",
       "toplantilar": "Совещания",
@@ -26,11 +26,11 @@
       "gonderimlerNew": "Новое сопроводительное письмо"
     },
     "quickFilters": {
-      "rfi": "Запросы на разъяснение",
+      "rfi": "Запросы информации (RFI)",
       "submittal": "Техническое согласование",
       "meeting": "Совещание",
       "action": "Поручение",
-      "rfiLog": "Реестр запросов на разъяснение",
+      "rfiLog": "Реестр RFI",
       "register": "Реестр технических согласований",
       "awaiting": "Ожидает ответа",
       "unmailed": "Не отправлено по эл. почте",
@@ -41,7 +41,7 @@
       "bana": "Назначено мне",
       "tum": "Вся работа",
       "yazismalar": "Переписка",
-      "bilgiTalepleri": "Запросы на разъяснение",
+      "bilgiTalepleri": "Запросы информации (RFI)",
       "teknikOnaylar": "Технические согласования",
       "toplantilar": "Совещания",
       "gonderimler": "Сопроводительные письма",

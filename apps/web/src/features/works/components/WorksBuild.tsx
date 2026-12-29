@@ -2,14 +2,24 @@
  * RFI, submittal and meeting extras inside the "İşler" detail panel: the workflow panel of works; Manage adds package items, meetings, registers and the spec import
  * (manage.ui). Same CSS classes as Works.tsx; kept plain on purpose.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { type CompanyDto, type MemberDto, type WorkCategory, type WorkDetailDto, type WorkFlowStepDto } from "@sitekeep/shared";
-import { formatDate, intlLocale } from "../../../shared/api/api";
-import { buildApi } from "../../../shared/api/api-works";
+import {
+  type CompanyDto,
+  type MeetingAgendaItem,
+  type MeetingAttendee,
+  type MemberDto,
+  type MinutesItem,
+  type WorkCategory,
+  type WorkDetailDto,
+  type WorkFlowStepDto,
+  type WorkTypeDto,
+} from "@sitekeep/shared";
+import { api, formatDate, intlLocale } from "../../../shared/api/api";
+import { buildApi, type MinutesItemInput } from "../../../shared/api/api-works";
 import { useAsk } from "../../../shared/ui/Ask";
-import { useProject } from "../../../app/context/project";
+import { useLoad, useProject } from "../../../app/context/project";
 import { webCapability } from "../../../sdk/capabilities";
 
 const STEP_STATE: Record<WorkFlowStepDto["state"], [string, string]> = {
@@ -27,11 +37,13 @@ export function cancelLabelKey(category: WorkCategory) {
 
 export function BuildPanel({
   w,
+  type,
   members,
   companies,
   onChanged,
 }: {
   w: WorkDetailDto;
+  type: WorkTypeDto;
   members: MemberDto[];
   companies: CompanyDto[];
   onChanged(): void;
@@ -46,10 +58,27 @@ export function BuildPanel({
   const [msg, setMsg] = useState<string | null>(null);
   const [comment, setComment] = useState("");
   const [resubmit, setResubmit] = useState<boolean | null>(null);
+  const { data: templates } = useLoad(
+    () => (b?.canSubmit && type.defaultWorkflowTemplateId ? api.workflowTemplates(project.id) : Promise.resolve([])),
+    [project.id, type.defaultWorkflowTemplateId, b?.canSubmit],
+  );
   if (!b) return null;
   const resubmitOn = resubmit ?? !!b.autoResubmit;
   const n = (id: string) => w.names[id] ?? companies.find((c) => c.id === id)?.name ?? "?";
   const cancelLabel = cancelLabelKey(b.category);
+  const route = templates?.find((x) => x.id === type.defaultWorkflowTemplateId);
+  const emptyAssignees = !!b.canSubmit && !!route && route.steps.some((s) => s.assignees.length === 0 && !s.assigneeRule);
+
+  const goNextMeeting = async () => {
+    setMsg(null);
+    try {
+      const r = await buildApi.nextMeeting(project.id, w.id);
+      onChanged();
+      navigate(`/projects/${project.id}/works/${r.id}`);
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+  };
 
   async function act(fn: () => Promise<unknown>) {
     setMsg(null);
@@ -77,6 +106,12 @@ export function BuildPanel({
           </span>
         )}
       </div>
+      {emptyAssignees && (
+        <div className="card" role="alert" style={{ marginTop: 8 }}>
+          <p className="small" style={{ margin: 0 }}>{t("build.preflight.emptyAssignees")}</p>
+          <Link to={`/projects/${project.id}/settings?sekme=is-tipleri`}>{t("build.preflight.openRoutes")}</Link>
+        </div>
+      )}
       {(b.canSubmit || b.canRevise || b.canCancel) && (
         <div className="row wrap" style={{ marginTop: 8 }}>
           {b.canSubmit && (
@@ -189,24 +224,13 @@ export function BuildPanel({
 
       {b.category === "submittal_package" && manage && <manage.PackageItems w={w} onChanged={onChanged} />}
 
-      {b.category === "meeting" && b.meeting && manage && (
-        <manage.MeetingBox
-          w={w}
-          members={members}
-          companies={companies}
-          onChanged={onChanged}
-          onNext={async () => {
-            setMsg(null);
-            try {
-              const r = await buildApi.nextMeeting(project.id, w.id);
-              onChanged();
-              navigate(`/projects/${project.id}/works/${r.id}`);
-            } catch (e) {
-              setMsg((e as Error).message);
-            }
-          }}
-        />
-      )}
+      {b.category === "meeting" &&
+        b.meeting &&
+        (manage ? (
+          <manage.MeetingBox w={w} members={members} companies={companies} onChanged={onChanged} onNext={goNextMeeting} />
+        ) : (
+          <CoreMeetingBox w={w} members={members} companies={companies} onChanged={onChanged} onNext={goNextMeeting} />
+        ))}
     </div>
   );
 }
@@ -283,6 +307,356 @@ function FlowBox({ w, onChanged }: { w: WorkDetailDto; onChanged(): void }) {
             </button>
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+function minutesInput(item: MinutesItem): MinutesItemInput {
+  return {
+    id: item.id,
+    konu: item.konu,
+    karar: item.karar ?? "",
+    sorumluUserId: item.sorumluUserId ?? null,
+    sorumluCompanyId: item.sorumluCompanyId ?? null,
+    termin: item.termin ?? null,
+  };
+}
+
+/** Attendees, agenda, minutes and carried actions of a meeting when the Manage package is absent. */
+function CoreMeetingBox({
+  w,
+  members,
+  companies,
+  onChanged,
+  onNext,
+}: {
+  w: WorkDetailDto;
+  members: MemberDto[];
+  companies: CompanyDto[];
+  onChanged(): void;
+  onNext(): void;
+}) {
+  const { t } = useTranslation(["works", "common"]);
+  const project = useProject();
+  const meeting = w.build!.meeting!;
+  const editable = w.canEdit;
+  const [attendees, setAttendees] = useState<MeetingAttendee[]>(meeting.attendees);
+  const [agenda, setAgenda] = useState<MeetingAgendaItem[]>(meeting.agenda);
+  const [items, setItems] = useState<MinutesItemInput[]>(meeting.minutes.items.map(minutesInput));
+  const [notes, setNotes] = useState(meeting.minutes.notes ?? "");
+  const [externalName, setExternalName] = useState("");
+  const [externalCompany, setExternalCompany] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAttendees(meeting.attendees);
+    setAgenda(meeting.agenda);
+    setItems(meeting.minutes.items.map(minutesInput));
+    setNotes(meeting.minutes.notes ?? "");
+  }, [meeting]);
+
+  const attendeeName = (a: MeetingAttendee) =>
+    (a.userId ? members.find((m) => m.userId === a.userId)?.name : null) ?? a.name ?? "?";
+  const attendeeCompany = (a: MeetingAttendee) =>
+    (a.companyId ? companies.find((c) => c.id === a.companyId)?.name ?? members.find((m) => m.userId === a.userId)?.companyName : null) ??
+    a.companyText ??
+    "";
+  const freeMembers = members.filter((m) => !attendees.some((a) => a.userId === m.userId));
+  const patchItem = (index: number, patch: Partial<MinutesItemInput>) =>
+    setItems((cur) => cur.map((x, i) => (i === index ? { ...x, ...patch } : x)));
+
+  async function saveMeeting() {
+    setMsg(null);
+    setError(null);
+    try {
+      await buildApi.saveMeeting(project.id, w.id, { attendees, agenda: agenda.filter((a) => a.text.trim()) });
+      setMsg(t("meeting.messages.saved"));
+      onChanged();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function saveMinutes() {
+    setMsg(null);
+    setError(null);
+    try {
+      const payload = items
+        .filter((x) => x.konu.trim())
+        .map((x) => ({
+          ...x,
+          karar: x.karar?.trim() || null,
+          sorumluUserId: x.sorumluUserId || null,
+          sorumluCompanyId: x.sorumluCompanyId || null,
+          termin: x.termin || null,
+        }));
+      const r = await buildApi.saveMinutes(project.id, w.id, { items: payload, notes: notes.trim() || null });
+      setMsg(t("meeting.messages.minutesSaved", { created: r.created, updated: r.updated }));
+      onChanged();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  const actions = w.build?.children ?? [];
+  const carried = w.build?.carried ?? [];
+
+  return (
+    <div className="card" style={{ marginTop: 12 }}>
+      <div className="row wrap">
+        <h3 style={{ margin: 0 }}>{t("meeting.title")}</h3>
+        <div className="spacer" />
+        <a className="btn" href={buildApi.minutesPdfUrl(project.id, w.id)} target="_blank" rel="noreferrer">
+          {t("meeting.actions.minutesPdf")}
+        </a>
+        {meeting.nextMeetingId ? (
+          <Link className="btn" to={`/projects/${project.id}/works/${meeting.nextMeetingId}`}>
+            {t("meeting.actions.openNext")}
+          </Link>
+        ) : (
+          w.canEdit && (
+            <button className="small" onClick={() => onNext()}>
+              {t("meeting.actions.createNext")}
+            </button>
+          )
+        )}
+      </div>
+      {msg && <p className="muted small" role="status">{msg}</p>}
+      {error && <p className="error">{error}</p>}
+
+      <h4>{t("meeting.attendees.title")}</h4>
+      {attendees.map((a, i) => (
+        <div key={`${a.userId ?? a.name ?? "attendee"}-${i}`} className="row wrap small">
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={!!a.present}
+              disabled={!editable}
+              onChange={(e) => setAttendees((cur) => cur.map((x, j) => (j === i ? { ...x, present: e.target.checked } : x)))}
+            />{" "}
+            {t("meeting.attendees.options.present")}
+          </label>
+          <span>{attendeeName(a)}</span>
+          {attendeeCompany(a) && <span className="muted">{attendeeCompany(a)}</span>}
+          {editable && (
+            <button type="button" className="ghost small" onClick={() => setAttendees((cur) => cur.filter((_, j) => j !== i))}>
+              {t("common:actions.remove")}
+            </button>
+          )}
+        </div>
+      ))}
+      {editable && (
+        <div className="row wrap">
+          <select
+            aria-label={t("meeting.attendees.options.addMember")}
+            value=""
+            onChange={(e) => {
+              const m = members.find((x) => x.userId === e.target.value);
+              if (!m) return;
+              setAttendees((cur) => [...cur, { userId: m.userId, name: m.name, companyId: m.companyId, companyText: null, present: false }]);
+            }}
+          >
+            <option value="">{t("meeting.attendees.options.addMember")}</option>
+            {freeMembers.map((m) => (
+              <option key={m.userId} value={m.userId}>
+                {m.name}
+                {m.companyName ? ` — ${m.companyName}` : ""}
+              </option>
+            ))}
+          </select>
+          <input
+            placeholder={t("meeting.attendees.namePlaceholder")}
+            value={externalName}
+            onChange={(e) => setExternalName(e.target.value)}
+          />
+          <input
+            placeholder={t("common:fields.company")}
+            value={externalCompany}
+            onChange={(e) => setExternalCompany(e.target.value)}
+          />
+          <button
+            type="button"
+            disabled={!externalName.trim()}
+            onClick={() => {
+              setAttendees((cur) => [
+                ...cur,
+                { userId: null, name: externalName.trim(), companyId: null, companyText: externalCompany.trim() || null, present: false },
+              ]);
+              setExternalName("");
+              setExternalCompany("");
+            }}
+          >
+            {t("meeting.attendees.actions.addExternal")}
+          </button>
+        </div>
+      )}
+
+      <h4>{t("meeting.agenda.title")}</h4>
+      {agenda.map((a, i) => (
+        <div key={i} className="row wrap">
+          <input
+            style={{ flex: 1, minWidth: 180 }}
+            value={a.text}
+            disabled={!editable}
+            onChange={(e) => setAgenda((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
+          />
+          {editable && (
+            <button type="button" className="ghost small" onClick={() => setAgenda((cur) => cur.filter((_, j) => j !== i))}>
+              {t("common:actions.remove")}
+            </button>
+          )}
+        </div>
+      ))}
+      {editable && (
+        <div className="row wrap">
+          <button type="button" onClick={() => setAgenda((cur) => [...cur, { text: "", note: null }])}>
+            {t("meeting.agenda.actions.add")}
+          </button>
+          <button type="button" className="primary" onClick={() => void saveMeeting()}>
+            {t("common:actions.save")}
+          </button>
+        </div>
+      )}
+
+      <h4>{t("meeting.minutes.title")}</h4>
+      <p className="muted small">{t("meeting.minutes.hint")}</p>
+      <div style={{ overflowX: "auto" }}>
+        <table className="phone-cards">
+          <thead>
+            <tr>
+              <th>{t("meeting.minutes.subjectPlaceholder")}</th>
+              <th>{t("meeting.minutes.decisionPlaceholder")}</th>
+              <th>{t("common:fields.assignee")}</th>
+              <th>{t("common:fields.company")}</th>
+              <th>{t("common:fields.dueDate")}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item, i) => (
+              <tr key={item.id ?? `new-${i}`}>
+                <td>
+                  <input value={item.konu} disabled={!editable} onChange={(e) => patchItem(i, { konu: e.target.value })} />
+                </td>
+                <td>
+                  <input
+                    placeholder={t("meeting.minutes.decisionPlaceholder")}
+                    value={item.karar ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => patchItem(i, { karar: e.target.value })}
+                  />
+                </td>
+                <td>
+                  <select
+                    aria-label={t("common:fields.assignee")}
+                    value={item.sorumluUserId ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => patchItem(i, { sorumluUserId: e.target.value || null })}
+                  >
+                    <option value="">—</option>
+                    {members.map((m) => (
+                      <option key={m.userId} value={m.userId}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <select
+                    aria-label={t("common:fields.company")}
+                    value={item.sorumluCompanyId ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => patchItem(i, { sorumluCompanyId: e.target.value || null })}
+                  >
+                    <option value="">—</option>
+                    {companies.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="date"
+                    aria-label={t("common:fields.dueDate")}
+                    value={item.termin ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => patchItem(i, { termin: e.target.value || null })}
+                  />
+                </td>
+                <td>
+                  {editable && (
+                    <button type="button" className="ghost small" onClick={() => setItems((cur) => cur.filter((_, j) => j !== i))}>
+                      {t("common:actions.remove")}
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {editable && (
+        <div className="row wrap">
+          <button
+            type="button"
+            onClick={() =>
+              setItems((cur) => [
+                ...cur,
+                { konu: "", karar: "", sorumluUserId: null, sorumluCompanyId: null, termin: null },
+              ])
+            }
+          >
+            {t("meeting.minutes.actions.addItem")}
+          </button>
+        </div>
+      )}
+      <label>
+        {t("meeting.minutes.fields.notes")}
+        <textarea rows={2} value={notes} disabled={!editable} onChange={(e) => setNotes(e.target.value)} />
+      </label>
+      {editable && (
+        <div className="row wrap">
+          <div className="spacer" />
+          <button type="button" className="primary" onClick={() => void saveMinutes()}>
+            {t("meeting.minutes.actions.save")}
+          </button>
+        </div>
+      )}
+
+      <h4>{t("meeting.actionsList.title")}</h4>
+      {actions.length === 0 ? (
+        <p className="muted small">{t("meeting.actionsList.empty")}</p>
+      ) : (
+        <ul>
+          {actions.map((x) => (
+            <li key={x.id}>
+              <Link to={`/projects/${project.id}/works/${x.id}`}>
+                {x.number} · {x.title}
+              </Link>{" "}
+              <span className={`badge ${x.statusTone}`}>{x.statusLabel}</span>
+              {x.dueDate && <span className="muted small"> · {formatDate(x.dueDate)}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {carried.length > 0 && (
+        <>
+          <h4>{t("meeting.carried.title")}</h4>
+          <ul>
+            {carried.map((x) => (
+              <li key={x.id}>
+                <Link to={`/projects/${project.id}/works/${x.id}`}>
+                  {x.number} · {x.title}
+                </Link>{" "}
+                <span className={`badge ${x.statusTone}`}>{x.statusLabel}</span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );
