@@ -121,7 +121,7 @@ export const MODEL_TABS: { key: "viewer" | "coordination" | "schedule" | "params
 
 export type SettingsTabKey =
   | "uyeler" | "roller" | "moduller" | "konumlar" | "sablon" | "yapay-zeka"
-  | "isimlendirme" | "is-akislari" | "otomatik-inceleme" | "is-tipleri" | "sorun-alanlari" | "oznitelikler" | "cde" | "aktivite" | "kapanis" | "disa-aktarma" | "sistem-durumu";
+  | "isimlendirme" | "is-akislari" | "notifications" | "otomatik-inceleme" | "is-tipleri" | "sorun-alanlari" | "oznitelikler" | "cde" | "aktivite" | "kapanis" | "disa-aktarma" | "sistem-durumu";
 
 /**
  * Tabs of Proje Ayarları (?sekme=…). Advanced tabs show after "Gelişmiş Ayarları Göster";
@@ -135,6 +135,7 @@ export const SETTINGS_TABS: { key: SettingsTabKey; labelKey: ShellKey; advanced?
   { key: "sablon", labelKey: "nav.settingsTabs.sablon" },
   { key: "yapay-zeka", labelKey: "nav.settingsTabs.yapayZeka", everyone: true },
   { key: "is-akislari", labelKey: "nav.settingsTabs.isAkislari", advanced: true },
+  { key: "notifications", labelKey: "nav.settingsTabs.notifications", advanced: true },
   { key: "otomatik-inceleme", labelKey: "nav.settingsTabs.otomatikInceleme", advanced: true },
   { key: "is-tipleri", labelKey: "nav.settingsTabs.isTipleri", advanced: true },
   { key: "sorun-alanlari", labelKey: "nav.settingsTabs.sorunAlanlari" },

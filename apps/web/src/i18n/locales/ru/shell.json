@@ -7,7 +7,7 @@
   "nav": {
     "items": {
       "bugun": "Сегодня",
-      "isler": "Работа",
+      "isler": "Задачи",
       "dokumanlar": "Документы",
       "model": "Модель",
       "raporlar": "Отчёты",
@@ -64,16 +64,17 @@
       "sablon": "Шаблон",
       "yapayZeka": "ИИ",
       "isimlendirme": "Стандарты именования",
-      "isAkislari": "Рабочие процессы",
+      "isAkislari": "Маршруты согласования",
       "otomatikInceleme": "Правила автоматической проверки",
-      "isTipleri": "Виды работ",
+      "isTipleri": "Типы задач",
       "sorunAlanlari": "Поля замечаний",
       "oznitelikler": "Атрибуты",
       "cde": "СОД",
       "aktivite": "Журнал аудита",
       "sistemDurumu": "Состояние системы",
       "kapanis": "Закрытие проекта",
-      "disaAktarma": "Экспорт"
+      "disaAktarma": "Экспорт",
+      "notifications": "Уведомления"
     },
     "hub": {
       "views": "Представления",
@@ -97,7 +98,7 @@
     },
     "items": {
       "today": "Сегодня",
-      "works": "Работа",
+      "works": "Задачи",
       "files": "Документы",
       "sheets": "Листы",
       "deliveryPlan": "План проекта",

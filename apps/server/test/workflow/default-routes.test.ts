@@ -3,10 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
+import { eq } from "drizzle-orm";
 import { buildApp } from "../../src/app/build-app.js";
 import { hashPassword } from "../../src/core/security/auth.js";
 import { openDb, type DbHandle } from "../../src/db/index.js";
-import { users } from "../../src/db/schema.js";
+import { folders, users } from "../../src/db/schema.js";
 import { JobQueue } from "../../src/jobs/queue.js";
 import { LocalStorage } from "../../src/core/platform/storage.js";
 
@@ -51,17 +52,17 @@ describe("default workflow routes for new projects", () => {
     expect(templates.status).toBe(200);
     expect(templates.body).toHaveLength(8);
     expect(templates.body.map((t: { kind: string }) => t.kind).sort()).toEqual(
-      ["form", "form", "review", "review", "review", "review", "rfi", "submittal"].sort(),
+      ["review", "review", "review", "review", "review", "review", "rfi", "submittal"].sort(),
     );
     const rfi = templates.body.find((t: { kind: string }) => t.kind === "rfi");
     const submittal = templates.body.find((t: { kind: string }) => t.kind === "submittal");
     expect(rfi.name).toContain("RFI");
-    expect(rfi.steps).toHaveLength(4);
-    expect(submittal.name).toContain("Согласование материалов");
-    expect(submittal.steps).toHaveLength(3);
+    expect(rfi.steps).toHaveLength(2);
+    expect(submittal.name).toContain("Техническое согласование");
+    expect(submittal.steps).toHaveLength(1);
     for (const t of templates.body) {
       expect(t.steps.length).toBeGreaterThan(0);
-      for (const s of t.steps) expect(s.assignees).toContainEqual({ type: "role", id: "project_admin" });
+      for (const s of t.steps) expect(s.assignees).toEqual([]);
     }
 
     const types = await call("GET", `/projects/${pid}/work-types`);
@@ -70,6 +71,41 @@ describe("default workflow routes for new projects", () => {
     const submittalType = types.body.find((t: { key: string }) => t.key === "submittal-kalemi");
     expect(rfiType?.defaultWorkflowTemplateId).toBe(rfi.id);
     expect(submittalType?.defaultWorkflowTemplateId).toBe(submittal.id);
+
+    const dict = (await call("GET", `/projects/${pid}/document-dictionaries`)).body;
+    const defaultRoute = templates.body.find((t: { name: string }) => t.name === "Проверка техзаказчиком");
+    for (const type of dict.types.filter((t: { category: string }) => t.category === "project")) {
+      expect(type.defaultWorkflowTemplateId).toBe(defaultRoute.id);
+    }
+  });
+
+  it("creates pipeline folders, route targets and the default document route when requested", async () => {
+    const created = await call("POST", "/projects", { code: "PIPE", name: "Pipeline", template: "empty", pipeline: true });
+    expect(created.status, JSON.stringify(created.body)).toBe(200);
+    const pid = created.body.id as string;
+
+    const rows = await handle.db.select().from(folders).where(eq(folders.projectId, pid));
+    const byState = (state: string) => rows.find((f) => f.state === state)?.id;
+    expect(["wip", "shared", "published", "archived"].every((s) => !!byState(s))).toBe(true);
+
+    const templates = (await call("GET", `/projects/${pid}/workflow-templates`)).body as {
+      id: string;
+      name: string;
+      kind: string;
+      chain: { originParty?: string | null; copyTarget?: { folderId?: string | null } | null };
+    }[];
+    const defaultRoute = templates.find((t) => t.name === "Проверка техзаказчиком")!;
+    expect(defaultRoute.kind).toBe("review");
+    expect(defaultRoute.chain.originParty).toBe("designer");
+    expect(defaultRoute.chain.copyTarget?.folderId).toBe(byState("published"));
+    expect(templates.find((t) => t.name === "Проверка генпроектировщиком")!.chain.copyTarget?.folderId).toBe(byState("shared"));
+    expect(templates.find((t) => t.name === "RFI: Заказчик → Проектировщик → Заказчик")!.chain.copyTarget).toBeUndefined();
+
+    const dict = (await call("GET", `/projects/${pid}/document-dictionaries`)).body;
+    const projectTypes = dict.types.filter((t: { category: string }) => t.category === "project");
+    expect(projectTypes.length).toBeGreaterThan(0);
+    for (const type of projectTypes) expect(type.defaultWorkflowTemplateId).toBe(defaultRoute.id);
+    expect(dict.types.find((t: { category: string }) => t.category === "executive").defaultWorkflowTemplateId).toBeNull();
   });
 
   it("does not backfill an existing project", async () => {

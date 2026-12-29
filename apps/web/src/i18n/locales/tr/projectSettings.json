@@ -988,7 +988,10 @@
         "addValue": "+ Değer"
       },
       "valuePlaceholder": "Değer, ör. S"
-    }
+    },
+    "tasksHeading": "Görev Akışları",
+    "tasksDescription": "Bilgi talebi, teknik onay ve gönderim formu için akış şablonları. Görev başlatılırken seçilir ve görev türüne bağlanır.",
+    "unassigned": "Atananlar seçilmedi"
   },
   "auditLog": {
     "description": "Bu projedeki her değişiklik, görüntüleme ve indirme, en yenisi üstte. Kayıtlar değiştirilemez ve silinemez; her kayıt bir öncekine bağlıdır (hash), böylece kurcalama fark edilir. Her kaydın IP adresi ve tarayıcı bilgisi zincirden ayrı tutulur, Gizlilik Merkezi'nde belirlenen saklama süresi dolunca silinir.",

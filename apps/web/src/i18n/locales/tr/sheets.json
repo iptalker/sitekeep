@@ -240,5 +240,6 @@
       "changed": "Değişti",
       "same": "Aynı"
     }
-  }
+  },
+  "ocrHint": "Metni olmayan sayfalar bu sunucuda (İngilizce, Türkçe ve Rusça), yalnız antet bölgesinde okunur. Hiçbir yere bir şey gönderilmez. OCR ile okunan değerler kontrol için işaretlenir."
 }

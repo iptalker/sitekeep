@@ -1,14 +1,17 @@
 /**
- * The eight standard approval routes seeded into a new project when no project template defines
- * its own routes. They are editable copies of the ISO 19650 construction template's routes, with
- * Russian names and a runnable default assignee: project administrators (a blank project has no
- * contractor/designer/consultant/client groups yet; the project administrator can edit them later).
+ * The eight standard routes seeded into a new project when no project template defines
+ * its own routes: six document review routes and two task routes (RFI and technical submittal).
+ *
+ * The routes are prepared for the Designer → Client → General Contractor pipeline: the party
+ * stages are set, while the actual step assignees are deliberately empty until a project
+ * administrator picks a company, person or project role. Existing projects are never backfilled.
  */
-import { and, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import type { ReviewChainConfig, WorkflowKind, WorkflowStep } from "@sitekeep/shared";
-import { workflowTemplates } from "../db/schema-workflow.js";
+import { documentDictionaries, folders, workflowTemplates } from "../db/schema.js";
 import { workTypes } from "../db/schema-works.js";
 import type { Db } from "../db/index.js";
+import { ensureDocumentDictionaries } from "../works/document-dictionaries.js";
 import { ensureBuiltInTypes } from "../works/work-core.js";
 
 export interface DefaultWorkflowTemplate {
@@ -16,170 +19,124 @@ export interface DefaultWorkflowTemplate {
   name: string;
   steps: WorkflowStep[];
   chain: ReviewChainConfig;
+  /** State folder whose approved copies finish the route; absent for task routes. */
+  targetState?: "shared" | "published";
 }
 
+/** The default approval route for project document types. */
+export const PIPELINE_DEFAULT_ROUTE_NAME = "Проверка техзаказчиком";
+
 const REVIEW_OUTCOMES = ["approved", "approved_with_comments", "revise_resubmit", "rejected"] as const;
-const ADMIN = { type: "role", id: "project_admin" } as const;
+const DAYS = 2;
+
+const step = (
+  name: string,
+  stage: number,
+  options: { rule?: WorkflowStep["rule"]; outcomes?: readonly WorkflowStep["outcomes"][number][] } = {},
+): WorkflowStep => ({
+  name,
+  assignees: [],
+  rule: options.rule ?? "any",
+  days: DAYS,
+  outcomes: [...(options.outcomes ?? REVIEW_OUTCOMES)],
+  stage,
+});
 
 /** Russian names of the 8 standard routes. */
 export const DEFAULT_WORKFLOW_TEMPLATES: DefaultWorkflowTemplate[] = [
   {
     kind: "review",
-    name: "Внутренняя проверка подрядчика → передача на согласование",
-    steps: [
-      { name: "Проверка", assignees: [ADMIN], rule: "any", days: 2, outcomes: [...REVIEW_OUTCOMES] },
-      { name: "Рассмотрение", assignees: [ADMIN], rule: "any", days: 2, outcomes: [...REVIEW_OUTCOMES] },
-      { name: "Утверждение", assignees: [ADMIN], rule: "any", days: 1, outcomes: [...REVIEW_OUTCOMES] },
-    ],
-    chain: { originParty: "contractor" },
-  },
-  {
-    kind: "review",
-    name: "Внутренняя проверка проектировщика → передача на согласование",
-    steps: [
-      { name: "Проверка", assignees: [ADMIN], rule: "any", days: 2, outcomes: [...REVIEW_OUTCOMES] },
-      { name: "Рассмотрение", assignees: [ADMIN], rule: "any", days: 2, outcomes: [...REVIEW_OUTCOMES] },
-      { name: "Утверждение", assignees: [ADMIN], rule: "any", days: 1, outcomes: [...REVIEW_OUTCOMES] },
-    ],
-    chain: { originParty: "designer" },
-  },
-  {
-    kind: "review",
-    name: "Передача на координацию (S1–S3)",
-    steps: [
-      {
-        name: "Руководитель команды утверждает",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 2,
-        outcomes: ["approved", "revise_resubmit", "rejected"],
-      },
-    ],
-    chain: {},
-  },
-  {
-    kind: "review",
-    name: "Согласование: консультант + проектировщик → приёмка заказчиком → публикация",
-    steps: [
-      {
-        name: "Согласование консультантом и проектировщиком",
-        assignees: [ADMIN],
-        rule: "all",
-        days: 5,
-        outcomes: ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
-        outcomeOptions: [
-          { code: "MUS-A", label: "КОНСУЛЬТАНТ СОГЛАСОВАЛ", kind: "approved" },
-          { code: "MUS-B", label: "КОНСУЛЬТАНТ СОГЛАСОВАЛ С ЗАМЕЧАНИЯМИ", kind: "approved_with_comments" },
-          { code: "MUS-C", label: "КОНСУЛЬТАНТ: НА ДОРАБОТКУ", kind: "revise" },
-          { code: "MUS-D", label: "КОНСУЛЬТАНТ ОТКЛОНИЛ", kind: "rejected" },
-        ],
-        stage: 0,
-      },
-      {
-        name: "Приёмка заказчиком",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 3,
-        outcomes: ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
-        outcomeOptions: [
-          { code: "IDR-A", label: "ЗАКАЗЧИК СОГЛАСОВАЛ", kind: "approved" },
-          { code: "IDR-B", label: "ЗАКАЗЧИК СОГЛАСОВАЛ С ЗАМЕЧАНИЯМИ", kind: "approved_with_comments" },
-          { code: "IDR-C", label: "ЗАКАЗЧИК: НА ДОРАБОТКУ", kind: "revise" },
-          { code: "IDR-D", label: "ЗАКАЗЧИК ОТКЛОНИЛ", kind: "rejected" },
-        ],
-        stage: 1,
-      },
-    ],
+    name: PIPELINE_DEFAULT_ROUTE_NAME,
+    steps: [step("Проверка техзаказчиком", 0)],
     chain: {
-      stages: [
-        { name: "Консультант и проектировщик", party: "consultant", days: 5, onRevise: "stop" },
-        { name: "Заказчик", party: "client", days: 3, onRevise: "stop" },
-      ],
-      originParty: "contractor",
+      originParty: "designer",
+      stages: [{ name: "Заказчик", party: "client", days: DAYS, onRevise: "stop" }],
     },
+    targetState: "published",
+  },
+  {
+    kind: "review",
+    name: "Проверка техзаказчиком с консультантом",
+    steps: [step("Проверка техзаказчиком и консультантом", 0, { rule: "all" })],
+    chain: {
+      originParty: "designer",
+      stages: [{ name: "Заказчик и Консультант", party: "client", days: DAYS, onRevise: "stop" }],
+    },
+    targetState: "published",
+  },
+  {
+    kind: "review",
+    name: "Проверка генпроектировщиком",
+    steps: [step("Проверка генпроектировщиком", 0)],
+    chain: {
+      originParty: "designer",
+      stages: [{ name: "Генпроектировщик", party: "general_designer", days: DAYS, onRevise: "stop" }],
+    },
+    targetState: "shared",
+  },
+  {
+    kind: "review",
+    name: "Проверка генпроектировщиком и техзаказчиком",
+    steps: [step("Проверка генпроектировщиком", 0), step("Проверка техзаказчиком", 1)],
+    chain: {
+      originParty: "designer",
+      stages: [
+        { name: "Генпроектировщик", party: "general_designer", days: DAYS, onRevise: "stop" },
+        { name: "Заказчик", party: "client", days: DAYS, onRevise: "stop" },
+      ],
+    },
+    targetState: "published",
+  },
+  {
+    kind: "review",
+    name: "Выдача генподрядчику",
+    steps: [step("Проверка генподрядчиком", 0)],
+    chain: {
+      originParty: "client",
+      stages: [{ name: "Генподрядчик", party: "general_contractor", days: DAYS, onRevise: "stop" }],
+    },
+    targetState: "published",
+  },
+  {
+    kind: "review",
+    name: "Выдача через генподрядчика строителю",
+    steps: [step("Проверка генподрядчиком", 0), step("Проверка подрядчиком", 1)],
+    chain: {
+      originParty: "client",
+      stages: [
+        { name: "Генподрядчик", party: "general_contractor", days: DAYS, onRevise: "stop" },
+        { name: "Подрядчик", party: "contractor", days: DAYS, onRevise: "stop" },
+      ],
+    },
+    targetState: "published",
   },
   {
     kind: "rfi",
-    name: "RFI: консультант координирует → проектировщик отвечает → консультант даёт официальный ответ → заказчик закрывает",
-    steps: [
-      { name: "Координация консультантом", assignees: [ADMIN], rule: "any", days: 1, outcomes: ["reviewed", "rejected"] },
-      { name: "Ответ проектировщика", assignees: [ADMIN], rule: "any", days: 3, outcomes: ["reviewed"] },
-      { name: "Официальный ответ консультанта", assignees: [ADMIN], rule: "any", days: 1, outcomes: ["reviewed", "revise_resubmit"] },
-      { name: "Закрытие заказчиком", assignees: [ADMIN], rule: "any", days: 2, outcomes: ["approved", "revise_resubmit"] },
-    ],
-    chain: {},
+    name: "RFI: Заказчик → Проектировщик → Заказчик",
+    steps: [step("Ответ проектировщика", 0, { outcomes: ["reviewed"] }), step("Закрытие заказчиком", 1, { outcomes: ["approved", "revise_resubmit"] })],
+    chain: {
+      originParty: "client",
+      stages: [
+        { name: "Проектировщик", party: "designer", days: DAYS, onRevise: "stop" },
+        { name: "Заказчик", party: "client", days: DAYS, onRevise: "stop" },
+      ],
+    },
   },
   {
     kind: "submittal",
-    name: "Согласование материалов/методов: консультант (+ заключение проектировщика) → заказчик",
-    steps: [
-      {
-        name: "Техническое заключение проектировщика",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 3,
-        outcomes: ["reviewed", "approved_with_comments", "revise_resubmit"],
-      },
-      {
-        name: "Оценка консультантом",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 2,
-        outcomes: ["approved", "approved_with_comments", "reviewed", "revise_resubmit", "rejected"],
-      },
-      {
-        name: "Окончательное решение заказчика",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 3,
-        outcomes: ["approved", "approved_with_comments", "reviewed", "revise_resubmit", "rejected"],
-      },
-    ],
-    chain: {},
-  },
-  {
-    kind: "form",
-    name: "Запрос на изменение: консультант → заказчик",
-    steps: [
-      {
-        name: "Оценка консультантом",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 5,
-        outcomes: [...REVIEW_OUTCOMES],
-      },
-      {
-        name: "Решение заказчика",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 5,
-        outcomes: ["approved", "approved_with_comments", "rejected"],
-      },
-    ],
-    chain: {},
-  },
-  {
-    kind: "form",
-    name: "Согласование субподрядчика: консультант → заказчик",
-    steps: [
-      {
-        name: "Оценка консультантом",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 5,
-        outcomes: [...REVIEW_OUTCOMES],
-      },
-      {
-        name: "Решение заказчика",
-        assignees: [ADMIN],
-        rule: "any",
-        days: 5,
-        outcomes: ["approved", "approved_with_comments", "rejected"],
-      },
-    ],
-    chain: {},
+    name: "Техническое согласование: Заказчик → Проектировщик",
+    steps: [step("Техническое заключение проектировщика", 0)],
+    chain: {
+      originParty: "client",
+      stages: [{ name: "Проектировщик", party: "designer", days: DAYS, onRevise: "stop" }],
+    },
   },
 ];
+
+function withTarget(workflow: DefaultWorkflowTemplate, targets: Partial<Record<"shared" | "published", string>>): ReviewChainConfig {
+  const folderId = workflow.targetState ? targets[workflow.targetState] : undefined;
+  return folderId ? { ...workflow.chain, copyTarget: { folderId, pattern: "" } } : workflow.chain;
+}
 
 /** Inserts the 8 standard routes for a new project. No existing project is touched. */
 export async function seedDefaultWorkflowTemplates(
@@ -187,6 +144,15 @@ export async function seedDefaultWorkflowTemplates(
   projectId: string,
   createdBy: string | null,
 ): Promise<Map<string, string>> {
+  const stateFolders = await db
+    .select({ id: folders.id, state: folders.state })
+    .from(folders)
+    .where(and(eq(folders.projectId, projectId), isNull(folders.deletedAt)))
+    .orderBy(asc(folders.createdAt));
+  const targets: Partial<Record<"shared" | "published", string>> = {};
+  for (const folder of stateFolders) {
+    if ((folder.state === "shared" || folder.state === "published") && !targets[folder.state]) targets[folder.state] = folder.id;
+  }
   const rows = await db
     .insert(workflowTemplates)
     .values(
@@ -196,7 +162,7 @@ export async function seedDefaultWorkflowTemplates(
         name: workflow.name,
         steps: workflow.steps,
         finalOutcomes: {},
-        chainConfig: workflow.chain,
+        chainConfig: withTarget(workflow, targets),
         createdBy,
       })),
     )
@@ -206,20 +172,19 @@ export async function seedDefaultWorkflowTemplates(
 
 /**
  * For a new project that has no workflow templates of its own: add the 8 standard routes and
- * attach the clear ones to the built-in work types (RFI / technical submittal). Existing projects
- * are never backfilled.
+ * attach the clear task routes to the built-in work types (RFI / technical submittal).
  */
 export async function seedDefaultWorkflowTemplatesIfEmpty(
   db: Db,
   projectId: string,
   createdBy: string | null,
-): Promise<boolean> {
+): Promise<Map<string, string>> {
   const [existing] = await db
     .select({ id: workflowTemplates.id })
     .from(workflowTemplates)
     .where(eq(workflowTemplates.projectId, projectId))
     .limit(1);
-  if (existing) return false;
+  if (existing) return new Map();
 
   const ids = await seedDefaultWorkflowTemplates(db, projectId, createdBy);
   const rfiId = ids.get(DEFAULT_WORKFLOW_TEMPLATES.find((w) => w.kind === "rfi")!.name);
@@ -243,5 +208,22 @@ export async function seedDefaultWorkflowTemplatesIfEmpty(
         ),
       );
   }
-  return true;
+  const defaultRouteId = ids.get(PIPELINE_DEFAULT_ROUTE_NAME);
+  if (defaultRouteId) await applyPipelineDocumentDefaults(db, projectId, defaultRouteId);
+  return ids;
+}
+
+/** Assigns the standard document-review route to every project document type of a new project. */
+export async function applyPipelineDocumentDefaults(db: Db, projectId: string, routeId: string): Promise<void> {
+  await ensureDocumentDictionaries(db, projectId);
+  await db
+    .update(documentDictionaries)
+    .set({ defaultWorkflowTemplateId: routeId })
+    .where(
+      and(
+        eq(documentDictionaries.projectId, projectId),
+        eq(documentDictionaries.kind, "type"),
+        eq(documentDictionaries.category, "project"),
+      ),
+    );
 }

@@ -988,7 +988,10 @@
         "addValue": "+ Value"
       },
       "valuePlaceholder": "Value, e.g. S"
-    }
+    },
+    "tasksHeading": "Task routes",
+    "tasksDescription": "Route templates for RFIs, technical submittals and transmittals. They are selected when a task starts and are linked to a task type.",
+    "unassigned": "Assignees not selected"
   },
   "auditLog": {
     "description": "Every change, view and download in this project, newest first. Entries cannot be changed or deleted; each one is chained to the one before it (hash), so tampering is detected. The IP address and browser of each entry are kept apart from the chain and deleted after the retention period set in the Privacy Centre.",

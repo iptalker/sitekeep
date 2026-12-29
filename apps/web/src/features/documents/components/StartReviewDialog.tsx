@@ -266,7 +266,13 @@ export function StartReviewDialog({
         <button onClick={onClose}>{t("common:actions.cancel")}</button>
         <button
           className="primary"
-          disabled={busy || !template || !name.trim() || (copy && (!targetId || !target?.canUpload))}
+          disabled={
+            busy ||
+            !template ||
+            !name.trim() ||
+            (copy && (!targetId || !target?.canUpload)) ||
+            (!!preview && !preview.ok)
+          }
           onClick={() => void start()}
         >
           {t("startReview.actions.start")}

@@ -973,7 +973,8 @@
       "inherited": "Üst Klasörden"
     },
     "namingHelpNone": "Bu klasörde ve devralan alt klasörlerinde adlar denetlenmez; bir alt klasör yeniden kendi standardını seçebilir (Forma'daki gibi standart klasör bazında atanır).",
-    "namingHelpInherit": "En yakın üst klasörün standardı geçerli; yoksa projenin doküman kodu standardı (CDE ayarları)."
+    "namingHelpInherit": "En yakın üst klasörün standardı geçerli; yoksa projenin doküman kodu standardı (CDE ayarları).",
+    "stateHint": "ISO 19650 kapsamında klasör yaşam döngüsü aşaması."
   },
   "antet": {
     "confidence": {

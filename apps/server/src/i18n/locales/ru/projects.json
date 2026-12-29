@@ -57,10 +57,10 @@
   "seed": {
     "rootFolder": "Файлы проекта",
     "isoFolders": {
-      "wip": "01-WIP (В работе)",
-      "shared": "02-SHARED (Общий доступ)",
-      "published": "03-PUBLISHED (Опубликовано)",
-      "archived": "04-ARCHIVED (Архив)"
+      "wip": "01-Разработка",
+      "shared": "02-Согласование",
+      "published": "03-Опубликовано",
+      "archived": "04-Архив"
     }
   }
 }

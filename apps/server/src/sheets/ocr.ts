@@ -5,8 +5,8 @@
  * - Only the title block is read: the project's title-block rectangle for the paper orientation,
  *   else the bottom-right quarter of the page, rendered at SITEKEEP_SHEETS_OCR_DPI (300) and capped
  *   at OCR_MAX_PIXELS (lower resolution for very large rectangles).
- * - The language data (English and Turkish, tessdata "best_int") ships in npm packages installed
- *   with the server (@tesseract.js-data/eng, @tesseract.js-data/tur); the engine never downloads
+ * - The language data (English, Turkish and Russian, tessdata "best_int") ships in npm packages installed
+ *   with the server (@tesseract.js-data/eng, @tesseract.js-data/tur, @tesseract.js-data/rus); the engine never downloads
  *   anything: langPath is a local folder and the cache is off. No outbound connection is made
  *   (privacy/outbound.ts lists none for OCR).
  * - Runs inside the sheets job (job queue): rendering in a worker thread with a heap limit, OCR in
@@ -32,7 +32,10 @@ import type { RenderInput, RenderedRegion, RenderRequest } from "./ocr-render-wo
 const require = createRequire(import.meta.url);
 
 /** Languages read (Tesseract codes), bundled as npm packages. */
-export const OCR_LANGUAGES = ["eng", "tur"] as const;
+export const OCR_LANGUAGES = ["eng", "tur", "rus"] as const;
+/** Two passes: a Latin/Turkish pass and a Cyrillic pass. The Cyrillic pass wins when it reads Cyrillic text. */
+const LATIN_LANGUAGES = ["eng", "tur"] as const;
+const RUSSIAN_LANGUAGES = ["eng", "rus"] as const;
 const envNumber = (name: string, def: number, min: number, max: number) => {
   const v = Number(process.env[name]);
   return Number.isFinite(v) && v > 0 ? Math.min(max, Math.max(min, Math.round(v))) : def;
@@ -146,6 +149,13 @@ export interface OcrPage {
   confidence: number;
 }
 
+function preferRussianPass(page: OcrPage): boolean {
+  const text = page.items.map((item) => item.s).join(" ");
+  const cyr = text.match(/[А-Яа-яЁё]/g)?.length ?? 0;
+  const lat = text.match(/[A-Za-z]/g)?.length ?? 0;
+  return cyr >= 5 && cyr > lat * 0.5;
+}
+
 /**
  * OCR confuses O with 0 and I/l with 1 in codes ("PO3", "A-1O1"): in a short word with a digit, the
  * letters next to a digit are digits. Words without a digit ("ROOM") are left alone.
@@ -221,16 +231,31 @@ export async function ocrPdfPages(
   if (!pages.length) return result;
   const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
   const left = () => (opts.deadline ? opts.deadline - Date.now() : Infinity);
-  let worker: Tesseract.Worker;
+  let latinWorker: Tesseract.Worker | null = null;
+  let russianWorker: Tesseract.Worker | null = null;
   try {
     const { default: Tesseract } = await import("tesseract.js");
-    worker = await Tesseract.createWorker([...OCR_LANGUAGES].join("+"), Tesseract.OEM.LSTM_ONLY, {
+    const options = {
       langPath: languageDir(),
       cacheMethod: "none",
       gzip: true,
       logger: () => undefined,
       errorHandler: (e: unknown) => log?.(`OCR: ${text(e)}`),
-    });
+    } as const;
+    try {
+      latinWorker = await Tesseract.createWorker([...LATIN_LANGUAGES].join("+"), Tesseract.OEM.LSTM_ONLY, options);
+    } catch (err) {
+      log?.(`OCR Latin languages unavailable: ${text(err)}`);
+    }
+    try {
+      russianWorker = await Tesseract.createWorker([...RUSSIAN_LANGUAGES].join("+"), Tesseract.OEM.LSTM_ONLY, options);
+    } catch (err) {
+      log?.(`OCR Russian language unavailable: ${text(err)}`);
+    }
+    if (!latinWorker && !russianWorker) {
+      opts.onStop?.("unavailable");
+      return result;
+    }
   } catch (err) {
     // The engine or its language data cannot be loaded: the pages are numbered without OCR.
     log?.(`OCR unavailable: ${text(err)}`);
@@ -256,10 +281,23 @@ export async function ocrPdfPages(
           opts.onStop?.("deadline");
           return result;
         }
-        await worker.setParameters({ user_defined_dpi: String(Math.round(region.scale * 72)) });
-        const r = await withTimeout(worker.recognize(Buffer.from(region.png), {}, { blocks: true }), Math.min(PAGE_TIMEOUT_MS, left()), `OCR of page ${region.n}`);
-        const lines = (r.data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
-        result.set(region.n, wordsToItems(region, lines));
+        const pagesRead: { kind: "latin" | "russian"; page: OcrPage }[] = [];
+        for (const [kind, worker] of [["latin", latinWorker], ["russian", russianWorker]] as const) {
+          if (!worker) continue;
+          try {
+            await worker.setParameters({ user_defined_dpi: String(Math.round(region.scale * 72)) });
+            const r = await withTimeout(worker.recognize(Buffer.from(region.png), {}, { blocks: true }), Math.min(PAGE_TIMEOUT_MS, left()), `OCR of page ${region.n}`);
+            const lines = (r.data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
+            pagesRead.push({ kind, page: wordsToItems(region, lines) });
+          } catch (err) {
+            log?.(`OCR ${kind} pass failed on page ${region.n}: ${text(err)}`);
+          }
+        }
+        if (!pagesRead.length) throw new Error(`OCR of page ${region.n} failed`);
+        const latin = pagesRead.find((p) => p.kind === "latin")?.page;
+        const russian = pagesRead.find((p) => p.kind === "russian")?.page;
+        const chosen = russian && preferRussianPass(russian) ? russian : (latin ?? russian!);
+        result.set(region.n, chosen);
       }
     }
   } catch (err) {
@@ -267,7 +305,8 @@ export async function ocrPdfPages(
     log?.(`OCR stopped: ${text(err)}`);
     opts.onStop?.(left() <= 0 ? "deadline" : "error");
   } finally {
-    await worker.terminate().catch(() => undefined);
+    await latinWorker?.terminate().catch(() => undefined);
+    await russianWorker?.terminate().catch(() => undefined);
   }
   return result;
 }

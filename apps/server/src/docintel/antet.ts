@@ -26,11 +26,11 @@ import { buildLines, foldKey, parseDate, type Line, type Segment } from "./text.
 
 /** Folded labels (see foldKey) per field. Longer labels win over their prefixes. */
 const LABELS: Record<AntetFieldKey, string[]> = {
-  projectNo: ["proje no", "proje numarasi", "proje kodu", "project no", "project number", "project code", "is no", "job no"],
-  projectName: ["proje adi", "proje", "project", "project name", "is adi", "isin adi", "projenin adi"],
-  drawingNo: ["cizim no", "cizim numarasi", "cizim kodu", "drawing no", "drawing number", "dwg no", "resim no"],
-  docNo: ["dokuman no", "dokuman kodu", "dokuman numarasi", "belge no", "document no", "document number", "doc no", "dosya no", "dokuman kod no"],
-  sheetNo: ["pafta no", "pafta numarasi", "pafta kodu", "sheet no", "sheet number", "sayfa no"],
+  projectNo: ["proje no", "proje numarasi", "proje kodu", "project no", "project number", "project code", "is no", "job no", "шифр", "шифр проекта", "код проекта"],
+  projectName: ["proje adi", "proje", "project", "project name", "is adi", "isin adi", "projenin adi", "объект", "наименование объекта", "стройка", "название объекта", "проект"],
+  drawingNo: ["cizim no", "cizim numarasi", "cizim kodu", "drawing no", "drawing number", "dwg no", "resim no", "номер чертежа"],
+  docNo: ["dokuman no", "dokuman kodu", "dokuman numarasi", "belge no", "document no", "document number", "doc no", "dosya no", "dokuman kod no", "обозначение", "обозначение документа", "код документа", "номер документа"],
+  sheetNo: ["pafta no", "pafta numarasi", "pafta kodu", "sheet no", "sheet number", "sayfa no", "лист", "номер листа"],
   title: [
     "pafta adi",
     "cizim adi",
@@ -42,16 +42,22 @@ const LABELS: Record<AntetFieldKey, string[]> = {
     "sheet title",
     "baslik",
     "resim adi",
+    "наименование",
+    "наименование изображения",
+    "наименование чертежа",
+    "наименование листа",
+    "название листа",
+    "название",
   ],
-  revision: ["rev", "rev no", "revizyon", "revizyon no", "revision", "rev nr"],
-  date: ["tarih", "date", "cizim tarihi", "pafta tarihi"],
-  scale: ["olcek", "scale"],
-  drawnBy: ["cizen", "drawn", "drawn by", "hazirlayan", "tasarlayan", "designed by", "dizayn"],
-  checkedBy: ["kontrol", "kontrol eden", "checked", "checked by"],
-  approvedBy: ["onay", "onaylayan", "onaylayan", "approved", "approved by"],
-  discipline: ["disiplin", "discipline", "bolum"],
-  status: ["durum", "statu", "status", "asama", "suitability"],
-  company: ["firma", "yuklenici", "contractor"],
+  revision: ["rev", "rev no", "revizyon", "revizyon no", "revision", "rev nr", "изм", "изменение", "редакция"],
+  date: ["tarih", "date", "cizim tarihi", "pafta tarihi", "дата"],
+  scale: ["olcek", "scale", "масштаб"],
+  drawnBy: ["cizen", "drawn", "drawn by", "hazirlayan", "tasarlayan", "designed by", "dizayn", "разраб", "разработал", "выполнил"],
+  checkedBy: ["kontrol", "kontrol eden", "checked", "checked by", "пров", "проверил", "контроль", "нормоконтроль", "н контр"],
+  approvedBy: ["onay", "onaylayan", "onaylayan", "approved", "approved by", "утв", "утвердил", "гип"],
+  discipline: ["disiplin", "discipline", "bolum", "дисциплина", "раздел", "марка"],
+  status: ["durum", "statu", "status", "asama", "suitability", "стадия", "статус", "этап"],
+  company: ["firma", "yuklenici", "contractor", "организация", "фирма", "проектировщик"],
 };
 
 const LABEL_LOOKUP = new Map<string, AntetFieldKey>();
@@ -63,7 +69,7 @@ const TABLE_DATE = new Set(["tarih", "date"]);
 const TABLE_DESC = new Set(["aciklama", "aciklamalar", "description", "tanim", "degisiklik", "revizyon aciklamasi", "konu", "amac", "purpose"]);
 
 const SCALE_RE = /^(1\s*[:/]\s*\d+(?:[.,]\d+)?(?:\s*[,;/]\s*1\s*[:/]\s*\d+)*|\d+\s*:\s*1|olceksiz|nts|n\.t\.s\.?|yok|-|cesitli|various|gosterildigi gibi|as shown)$/i;
-const CODE_RE = /^[A-Za-z0-9]{1,10}(?:[-_.][A-Za-z0-9]{1,10}){3,}$/;
+const CODE_RE = /^[\p{L}\p{N}]{1,15}(?:[-/._][\p{L}\p{N}]{1,15}){3,}$/u;
 
 /** Type checks: true = plausible value, false = wrong type, null = no check for this key. */
 function plausible(key: AntetFieldKey, value: string): boolean | null {
@@ -398,6 +404,9 @@ export function analyzePage(page: WorkerPage, pageCount: number, lang: string = 
   }
 
   const codes = findCodes(lines, region);
+  if (codes[0] && !fields.some((f) => f.key === "docNo" || f.key === "drawingNo")) {
+    fields.push({ key: "docNo", label: "Шифр", value: codes[0], confidence: 0.7, source: "pattern", page: page.n });
+  }
   const kind: AntetResult["kind"] = region || fields.length >= 3 ? "drawing" : "text";
   const result: AntetResult = {
     ...base,
@@ -447,7 +456,7 @@ function findCodes(lines: Line[], region: Box | null): string[] {
       const target = region && inBox(seg, region) ? inside : outside;
       for (const tok of seg.text.split(/[\s:;,()]+/)) {
         const t = tok.replace(/^[.\-_]+|[.\-_]+$/g, "");
-        if (CODE_RE.test(t) && /\d/.test(t) && /[A-Za-z]/.test(t) && !parseDate(t)) target.push(t);
+        if (CODE_RE.test(t) && /\d/.test(t) && /\p{L}/u.test(t) && !parseDate(t)) target.push(t);
       }
     }
   return [...new Set([...inside, ...outside])].slice(0, 20);

@@ -56,6 +56,7 @@ RUN npm run build -w @sitekeephq/bim-viewer \
  && find node_modules/tesseract.js-core -maxdepth 1 -type f -name '*.wasm.js' -delete \
  && test -s node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz \
  && test -s node_modules/@tesseract.js-data/tur/4.0.0_best_int/tur.traineddata.gz \
+ && test -s node_modules/@tesseract.js-data/rus/4.0.0_best_int/rus.traineddata.gz \
  && if [ "$EDITION" = community ]; then \
       rm -rf node_modules/@sitekeephq/sitekeep-ee-* \
       && node tools/third-party-notices.mjs --ee-only | xargs -r rm -rf \

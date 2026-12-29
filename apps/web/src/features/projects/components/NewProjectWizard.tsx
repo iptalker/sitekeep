@@ -85,6 +85,7 @@ function QuickCreate({ onBack, onCreated }: { onBack(): void; onCreated(id: stri
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [codeTouched, setCodeTouched] = useState(false);
+  const [pipeline, setPipeline] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -113,9 +114,11 @@ function QuickCreate({ onBack, onCreated }: { onBack(): void; onCreated(id: stri
     try {
       const body = { code: code.trim(), name: name.trim() };
       const p =
-        choice.kind === "blank"
-          ? await api.createProject({ ...body, template: "empty" })
-          : await api.createProjectFromTemplate({
+        pipeline
+          ? await api.createProject({ ...body, template: "empty", pipeline: true })
+          : choice.kind === "blank"
+            ? await api.createProject({ ...body, template: "empty" })
+            : await api.createProjectFromTemplate({
               ...body,
               language,
               ...(choice.kind === "builtin" ? { templateId: choice.id } : { template: choice.template }),
@@ -130,26 +133,37 @@ function QuickCreate({ onBack, onCreated }: { onBack(): void; onCreated(id: stri
   return (
     <div className="stack">
       <p className="wizard-lead">{t("wizard.template.lead")}</p>
+      <label className="row" style={{ gap: 8 }}>
+        <input type="checkbox" checked={pipeline} onChange={(e) => setPipeline(e.target.checked)} data-testid="new-project-pipeline" />
+        <span>{t("setup.quick.pipeline")}</span>
+      </label>
+      <p className="muted small" style={{ margin: "0 0 10px" }}>
+        {t("setup.quick.pipelineHint")}
+      </p>
       <div className="wizard-form">
-        <label htmlFor="np-template">{t("setup.quick.template")}</label>
-        <select
-          id="np-template"
-          value={choice.kind === "builtin" ? choice.id : choice.kind}
-          onChange={(e) => setChoice(e.target.value === "blank" ? { kind: "blank" } : { kind: "builtin", id: e.target.value })}
-        >
-          {templates?.map((tpl) => (
-            <option key={tpl.id} value={tpl.id}>
-              {tpl.builtIn ? tpl.name : t("setup.quick.companyTemplate", { name: tpl.name })}
-            </option>
-          ))}
-          {choice.kind === "file" && <option value="file">{choice.fileName}</option>}
-          <option value="blank">{t("wizard.template.blank.title")}</option>
-        </select>
-        <span />
-        <label className="btn small setup-file-button">
-          <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
-          {t("wizard.template.fromFile.title")}
-        </label>
+        {!pipeline && (
+          <>
+            <label htmlFor="np-template">{t("setup.quick.template")}</label>
+            <select
+              id="np-template"
+              value={choice.kind === "builtin" ? choice.id : choice.kind}
+              onChange={(e) => setChoice(e.target.value === "blank" ? { kind: "blank" } : { kind: "builtin", id: e.target.value })}
+            >
+              {templates?.map((tpl) => (
+                <option key={tpl.id} value={tpl.id}>
+                  {tpl.builtIn ? tpl.name : t("setup.quick.companyTemplate", { name: tpl.name })}
+                </option>
+              ))}
+              {choice.kind === "file" && <option value="file">{choice.fileName}</option>}
+              <option value="blank">{t("wizard.template.blank.title")}</option>
+            </select>
+            <span />
+            <label className="btn small setup-file-button">
+              <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
+              {t("wizard.template.fromFile.title")}
+            </label>
+          </>
+        )}
         <label htmlFor="np-name">{t("wizard.details.fields.name")}</label>
         <input
           id="np-name"

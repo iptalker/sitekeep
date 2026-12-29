@@ -361,7 +361,9 @@
     "contractor": "Contractor",
     "consultant": "Consultant",
     "client": "Client",
-    "other": "Other"
+    "other": "Other",
+    "general_designer": "General Designer",
+    "general_contractor": "General Contractor"
   },
   "rolePackageAction": {
     "create": "A new permission will be written",

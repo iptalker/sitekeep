@@ -62,8 +62,8 @@
     "changed": "Изменено"
   },
   "folderState": {
-    "wip": "В работе",
-    "shared": "Общий доступ",
+    "wip": "Разработка",
+    "shared": "Согласование",
     "published": "Опубликовано",
     "archived": "Архив"
   },
@@ -346,8 +346,8 @@
       "failed": "Ошибка"
     },
     "folderState": {
-      "wip": "В работе",
-      "shared": "Общий доступ",
+      "wip": "Разработка",
+      "shared": "Согласование",
       "published": "Опубликовано",
       "archived": "Архив"
     },
@@ -361,7 +361,9 @@
     "contractor": "Подрядчик",
     "consultant": "Консультант",
     "client": "Заказчик",
-    "other": "Другая сторона"
+    "other": "Другая сторона",
+    "general_designer": "Генпроектировщик",
+    "general_contractor": "Генподрядчик"
   },
   "rolePackageAction": {
     "create": "Будет создано новое право доступа",

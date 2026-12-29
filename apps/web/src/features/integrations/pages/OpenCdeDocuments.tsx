@@ -11,6 +11,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import {
   CDE_CODES_ENABLED,
+  NAMING_STANDARDS_ENABLED,
   OPENCDE_REVISION_KEY,
   OPENCDE_SUITABILITY_KEY,
   suitabilityOptions,
@@ -252,7 +253,7 @@ export function OpenCdeUploadPage() {
               </label>
             )}
             {rules?.gateMessage && <p className="error small">{rules.gateMessage}</p>}
-            {rules && !onlyVersions && (
+            {NAMING_STANDARDS_ENABLED && rules && !onlyVersions && (
               <p className="muted small">{rules.standard ? t("opencde.upload.standard", { name: rules.standard.name }) : t("opencde.upload.noStandard")}</p>
             )}
 

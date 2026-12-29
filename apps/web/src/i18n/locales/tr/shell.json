@@ -73,7 +73,8 @@
       "aktivite": "Denetim Kaydı",
       "sistemDurumu": "Sistem Durumu",
       "kapanis": "Kapanış",
-      "disaAktarma": "Dışa Aktarma"
+      "disaAktarma": "Dışa Aktarma",
+      "notifications": "Bildirimler"
     },
     "hub": {
       "views": "Görünümler",

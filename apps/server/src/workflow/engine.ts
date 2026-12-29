@@ -213,7 +213,6 @@ export function checkTemplate(steps: readonly WorkflowStep[], lang: string = cur
   steps.forEach((s, i) => {
     const step = i + 1;
     if (!s.name.trim()) problems.push(t("workflow:errors.stepNameEmpty", { step }));
-    if (!s.assignees.length) problems.push(t("workflow:errors.stepNoAssignee", { step }));
     if (!s.outcomes.length) problems.push(t("workflow:errors.stepNoOutcome", { step }));
     const keys = s.assignees.map((a) => `${a.type}:${a.id}`);
     if (new Set(keys).size !== keys.length) problems.push(t("workflow:errors.stepDuplicateAssignee", { step }));

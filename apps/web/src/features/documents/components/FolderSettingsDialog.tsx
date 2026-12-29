@@ -104,14 +104,10 @@ export function FolderSettingsDialog({
           </option>
         ))}
       </select>
+      <p className="muted small" style={{ marginTop: 2 }}>
+        {t("folderSettings.stateHint")}
+      </p>
       <OwnerTeamField folder={folder} onChanged={onChanged} />
-      <label>{t("folderSettings.fields.standard")}</label>
-      <input
-        aria-label={t("folderSettings.fields.standard")}
-        value={t("folderSettings.options.noStandard")}
-        readOnly
-        disabled
-      />
       <label className="row" style={{ color: "var(--text)", fontSize: 13, marginTop: 14 }}>
         <input type="checkbox" style={{ width: "auto" }} checked={gate} onChange={(e) => setGate(e.target.checked)} />
         {t("folderSettings.options.gate")}

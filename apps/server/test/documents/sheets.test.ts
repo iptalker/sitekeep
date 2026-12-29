@@ -747,7 +747,7 @@ describe("title-block template and OCR of scanned sheets (API)", () => {
     // The installation switch: system administrators only.
     expect((await member.get("/admin/sheets-ocr")).status).toBe(403);
     expect((await member.put("/admin/sheets-ocr", { enabled: false })).status).toBe(403);
-    expect((await admin.get("/admin/sheets-ocr")).body).toEqual({ enabled: true, disabledByEnv: false, languages: ["eng", "tur"], dpi: 300 });
+    expect((await admin.get("/admin/sheets-ocr")).body).toEqual({ enabled: true, disabledByEnv: false, languages: ["eng", "tur", "rus"], dpi: 300 });
     expect((await admin.put("/admin/sheets-ocr", { enabled: false })).body).toMatchObject({ enabled: false });
     expect((await admin.get(`/projects/${pid}/sheet-settings`)).body).toMatchObject({ ocr: true, ocrInstance: false });
     await admin.post(`/projects/${pid}/versions/${(await sheetOf("Kapali"))[0].versionId}/sheets/extract`);

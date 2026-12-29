@@ -147,7 +147,9 @@
     },
     "quick": {
       "template": "Template",
-      "companyTemplate": "{{name}} (company template)"
+      "companyTemplate": "{{name}} (company template)",
+      "pipeline": "Create a project for the Designer → Client → General Contractor pipeline",
+      "pipelineHint": "When checked, the folders \"Development\", \"Approval\", \"Published\" and \"Archive\" are created. The eight standard routes (a project administrator assigns their executors manually) and the default route for project document types are part of every new project."
     },
     "stepsLabel": "Setup steps",
     "steps": {

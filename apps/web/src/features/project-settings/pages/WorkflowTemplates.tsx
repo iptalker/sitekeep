@@ -31,12 +31,16 @@ import { FolderTree } from "../../documents/components/FolderTree";
 import { label as labelOf, labelEntries, useLabel } from "../../../i18n";
 
 /** Project settings tab: workflow (review) templates. */
-export function WorkflowTemplates() {
+export function WorkflowTemplates({ mode = "review" }: { mode?: "review" | "task" } = {}) {
   const { t: tr } = useTranslation(["projectSettings", "common"]);
   const label = useLabel();
   const { confirm } = useAsk();
   const project = useProject();
-  const { data: templates, error, reload } = useLoad(() => api.workflowTemplates(project.id), [project.id]);
+  const allowedKinds: readonly WorkflowKind[] = mode === "task" ? ["rfi", "submittal", "transmittal"] : ["review"];
+  const { data: templates, error, reload } = useLoad(
+    () => api.workflowTemplates(project.id).then((list) => list.filter((tpl) => allowedKinds.includes(tpl.kind))),
+    [project.id, mode],
+  );
   const { data: members } = useLoad(() => api.members(project.id), [project.id]);
   const { data: companies } = useLoad(() => api.projectCompanies(project.id), [project.id]);
   const { data: roles } = useLoad(() => api.roles(project.id), [project.id]);
@@ -61,13 +65,14 @@ export function WorkflowTemplates() {
     [
       ...s.assignees.map((a) => assigneeLabel(a, names)),
       ...(s.assigneeRule ? [tr("workflows.byAttribute", { attribute: s.assigneeRule.attribute })] : []),
-    ].join(", ");
+    ].join(", ") || tr("workflows.unassigned");
 
   return (
     <div className="stack">
+      {mode === "task" && <h2 style={{ margin: 0 }}>{tr("workflows.tasksHeading")}</h2>}
       <div className="row">
         <p className="muted" style={{ margin: 0 }}>
-          {tr("workflows.description")}
+          {tr(mode === "task" ? "workflows.tasksDescription" : "workflows.description")}
         </p>
         <div className="spacer" />
         <button className="primary" onClick={() => setEditing("new")}>
@@ -132,6 +137,7 @@ export function WorkflowTemplates() {
       {editing && (
         <TemplateEditor
           initial={editing === "new" ? null : editing}
+          allowedKinds={allowedKinds}
           members={members}
           companies={companies}
           roles={roles}
@@ -156,6 +162,7 @@ type Pickers = Pick<Parameters<typeof AssigneePicker>[0], "members" | "companies
 
 function TemplateEditor({
   initial,
+  allowedKinds,
   members,
   companies,
   roles,
@@ -163,6 +170,7 @@ function TemplateEditor({
   onSaved,
 }: {
   initial: WorkflowTemplateDto | null;
+  allowedKinds: readonly WorkflowKind[];
   members: Pickers["members"];
   companies: Pickers["companies"];
   roles: Pickers["roles"];
@@ -173,7 +181,7 @@ function TemplateEditor({
   const label = useLabel();
   const project = useProject();
   const [name, setName] = useState(initial?.name ?? "");
-  const [kind, setKind] = useState<WorkflowKind>(initial?.kind ?? "review");
+  const [kind, setKind] = useState<WorkflowKind>(initial?.kind ?? allowedKinds[0] ?? "review");
   const [steps, setSteps] = useState<WorkflowStep[]>(initial?.steps ?? [emptyStep()]);
   const [finalOutcomes, setFinalOutcomes] = useState<FinalOutcomeMap>(initial?.finalOutcomes ?? {});
   const [stages, setStages] = useState<ReviewStage[]>(initial?.chain?.stages ?? []);
@@ -229,12 +237,18 @@ function TemplateEditor({
     <Dialog title={initial ? t("workflows.editor.editTitle") : t("workflows.editor.newTitle")} onClose={onClose} wide>
       <label>{t("common:fields.name")}</label>
       <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("workflows.editor.namePlaceholder")} />
-      <label>{t("workflows.editor.fields.kind")}</label>
-      <select value={kind} disabled={!!initial} onChange={(e) => setKind(e.target.value as WorkflowKind)}>
-        <option value="review">{label("workflowKind", "review")}</option>
-        <option value="form">{label("workflowKind", "form")}</option>
-        <option value="progress_payment">{label("workflowKind", "progress_payment")}</option>
-      </select>
+      {allowedKinds.length > 1 && (
+        <>
+          <label>{t("workflows.editor.fields.kind")}</label>
+          <select value={kind} disabled={!!initial} onChange={(e) => setKind(e.target.value as WorkflowKind)}>
+            {allowedKinds.map((k) => (
+              <option key={k} value={k}>
+                {label("workflowKind", k)}
+              </option>
+            ))}
+          </select>
+        </>
+      )}
 
       <h3 style={{ marginTop: 16 }}>{t("workflows.editor.stagesHeading")}</h3>
       <p className="muted small" style={{ marginTop: 0 }}>

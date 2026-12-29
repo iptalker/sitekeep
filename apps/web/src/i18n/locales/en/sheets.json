@@ -240,5 +240,6 @@
       "changed": "Changed",
       "same": "Same"
     }
-  }
+  },
+  "ocrHint": "Pages without text are read on this server (English, Turkish and Russian), only in the title block. Nothing is sent anywhere. Values read by OCR are marked for checking."
 }

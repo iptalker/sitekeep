@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { PreviewFolderDto, TemplateSlot } from "@sitekeep/shared";
+import { NAMING_STANDARDS_ENABLED, type PreviewFolderDto, type TemplateSlot } from "@sitekeep/shared";
 import { useLabel } from "../../../i18n";
 import { Icon } from "../../../shared/ui/Icon";
 
@@ -29,7 +29,7 @@ export function PreviewNode({ node, depth, slots }: { node: PreviewFolderDto; de
         )}
         <span className="row"><Icon name="folder" size={15} /> {node.name}</span>
         {node.state && <span className="badge info">{node.stateLabel ?? levelLabel("folderState", node.state)}</span>}
-        {node.naming && <span className="badge" title={t("wizard.preview.namingStandard")}>{node.naming}</span>}
+        {NAMING_STANDARDS_ENABLED && node.naming && <span className="badge" title={t("wizard.preview.namingStandard")}>{node.naming}</span>}
         {node.gate && <span className="badge warn">{t("wizard.preview.badges.gate")}</span>}
         {node.grants?.map((g) => (
           <span key={g.slot} className="badge ok" title={levelLabel("level", g.level)}>

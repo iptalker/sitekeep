@@ -17,7 +17,7 @@ export function fold(s: string): string {
 /** fold() without punctuation: "Pafta / Doküman Adı:" → "pafta dokuman adi". */
 export function foldKey(s: string): string {
   return fold(s)
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 

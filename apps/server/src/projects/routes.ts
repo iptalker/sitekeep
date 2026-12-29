@@ -64,6 +64,8 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
         name: z.string().trim().min(1).max(200),
         description: z.string().trim().max(2000).optional(),
         template: z.enum(["empty", "iso19650"]).default("iso19650"),
+        /** Prepare the new project for the Designer → Client → General Contractor pipeline. */
+        pipeline: z.boolean().default(false),
       })
       .parse(req.body);
     await assertProjectCodeFree(db, body.code);
@@ -77,7 +79,7 @@ export async function projectRoutes(api: FastifyInstance, { db }: AppDeps) {
         .insert(folders)
         .values({ projectId: p!.id, parentId: null, name: seedText("projects:seed.rootFolder"), createdBy: req.user!.id })
         .returning();
-      if (body.template === "iso19650") {
+      if (body.template === "iso19650" || body.pipeline) {
         await tx.insert(folders).values(
           ISO_TEMPLATE.map((f) => ({
             projectId: p!.id,

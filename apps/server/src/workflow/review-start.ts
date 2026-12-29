@@ -133,6 +133,9 @@ export async function prepareReview(ctx: ReviewCtx, a: ProjectAccess, input: Sta
 
   const resolved = resolveAssigneeRules(template.steps, fields, lang);
   problems.push(...resolved.problems);
+  for (const step of resolved.steps) {
+    if (!step.assignees.length) problems.push(tFor(lang)("workflow:errors.stepNoAssignee", { step: step.name }));
+  }
   const codePrefix: string | null = null;
   if (!input.name?.trim()) problems.push(tFor(lang)("workflow:errors.reviewNameRequired"));
   // ISO 19650 transition (enforced projects): the table must allow this review, with its workflow.

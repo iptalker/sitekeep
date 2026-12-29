@@ -115,12 +115,14 @@ export function baseCodesOf(options: readonly OutcomeOption[]): OutcomeCode[] {
 
 // ---- Parties and stages ---------------------------------------------------------------------
 
-export const REVIEW_PARTIES = ["designer", "contractor", "consultant", "client", "other"] as const;
+export const REVIEW_PARTIES = ["designer", "general_designer", "contractor", "general_contractor", "consultant", "client", "other"] as const;
 export type ReviewParty = (typeof REVIEW_PARTIES)[number];
 
 export const REVIEW_PARTY_LABELS_TR: Record<ReviewParty, string> = {
   designer: "Tasarımcı",
+  general_designer: "Genel Tasarımcı",
   contractor: "Yüklenici",
+  general_contractor: "Genel Yüklenici",
   consultant: "Müşavir",
   client: "İdare",
   other: "Diğer",
@@ -136,7 +138,15 @@ export function partyOutcomeOptions(
   lang: string = SHARED_DEFAULT_LANGUAGE,
 ): OutcomeOption[] {
   const letter: Record<OutcomeKind, string> = { approved: "A", approved_with_comments: "B", info: "I", revise: "C", rejected: "D" };
-  const codePrefix = { designer: "TAS-", contractor: "YUK-", consultant: "MUS-", client: "IDR-", other: "" }[party];
+  const codePrefix = {
+    designer: "TAS-",
+    general_designer: "GDT-",
+    contractor: "YUK-",
+    general_contractor: "GYK-",
+    consultant: "MUS-",
+    client: "IDR-",
+    other: "",
+  }[party];
   return kinds.map((k) => {
     const outcome = sharedText(lang, `chains.partyOutcome.${k}`);
     return {

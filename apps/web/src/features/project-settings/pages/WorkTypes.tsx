@@ -16,6 +16,7 @@ import { worksApi, type WorkTypeInput } from "../../../shared/api/api-works";
 import { Dialog } from "../../../shared/ui/Dialog";
 import { useLoad, useProject } from "../../../app/context/project";
 import { useLabel } from "../../../i18n";
+import { webModules } from "../../../app/modules";
 
 /** Project settings → "İş tipleri": types (fields, numbering) and review → transmittal automation. */
 export function WorkTypesSettings() {
@@ -108,6 +109,12 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
   const label = useLabel();
   const project = useProject();
   const { data: templates } = useLoad(() => api.workflowTemplates(project.id), [project.id]);
+  const installed = new Set(webModules.map((m) => m.id));
+  const availableTemplates = templates?.filter((t) => {
+    if (t.kind === "form") return installed.has("field");
+    if (t.kind === "progress_payment") return installed.has("cost");
+    return true;
+  });
   const [name, setName] = useState(type?.name ?? "");
   const [category, setCategory] = useState<WorkCategory>(type?.category ?? "generic");
   const [icon, setIcon] = useState(type?.icon ?? "");
@@ -176,7 +183,7 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
           <label>{tr("workTypes.editor.fields.workflow")}</label>
           <select value={workflowId} onChange={(e) => setWorkflowId(e.target.value)}>
             <option value="">—</option>
-            {templates?.map((t) => (
+            {availableTemplates?.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
               </option>

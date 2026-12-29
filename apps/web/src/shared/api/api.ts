@@ -542,7 +542,7 @@ export const api = {
 
   projects: () => get<ProjectDto[]>("/projects"),
   project: (pid: string) => get<ProjectDto>(`/projects/${pid}`),
-  createProject: (p: { code: string; name: string; description?: string; template: "empty" | "iso19650" }) =>
+  createProject: (p: { code: string; name: string; description?: string; template: "empty" | "iso19650"; pipeline?: boolean }) =>
     post<ProjectDto>("/projects", p),
   deleteProject: (pid: string) => del<{ ok: boolean }>(`/projects/${pid}`),
   /** Administration -> Projects: every project, `status` active | archived | all. */

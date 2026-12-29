@@ -973,7 +973,8 @@
       "inherited": "From Parent Folder"
     },
     "namingHelpNone": "Names are not checked in this folder and in its subfolders that inherit; a subfolder can set its own standard again (as in Forma, where a standard is assigned per folder).",
-    "namingHelpInherit": "Uses the nearest parent folder's standard; without one, the project's document code standard (CDE settings)."
+    "namingHelpInherit": "Uses the nearest parent folder's standard; without one, the project's document code standard (CDE settings).",
+    "stateHint": "Folder lifecycle stage under ISO 19650."
   },
   "antet": {
     "confidence": {

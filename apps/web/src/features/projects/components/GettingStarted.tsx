@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { GETTING_STARTED_STEPS, type GettingStartedDto } from "@sitekeep/shared";
+import { GETTING_STARTED_STEPS, NAMING_STANDARDS_ENABLED, type GettingStartedDto } from "@sitekeep/shared";
 import { get } from "../../../shared/api/client";
 import { useLoad, useProject } from "../../../app/context/project";
 import { remembered, remember } from "../../../shared/lib/remember";
@@ -24,6 +24,8 @@ export const STEP_LINKS: Record<Step, string> = {
 };
 
 const hiddenKey = (projectId: string) => `cde.gettingStarted.hidden.${projectId}`;
+// Naming standards are hidden in this build; the remaining steps are the onboarding flow.
+const VISIBLE_STEPS = NAMING_STANDARDS_ENABLED ? GETTING_STARTED_STEPS : GETTING_STARTED_STEPS.filter((s) => s !== "naming");
 
 export function GettingStarted() {
   const { t } = useTranslation("projects");
@@ -35,15 +37,15 @@ export function GettingStarted() {
     [project.id, show],
   );
   if (!show || !data) return null;
-  const done = GETTING_STARTED_STEPS.filter((s) => data[s]).length;
-  if (done === GETTING_STARTED_STEPS.length) return null;
+  const done = VISIBLE_STEPS.filter((s) => data[s]).length;
+  if (done === VISIBLE_STEPS.length) return null;
   return (
     <section className="card getting-started" aria-labelledby="gs-title" data-testid="getting-started">
       <div className="row">
         <h2 id="gs-title" style={{ margin: 0 }}>
           {t("gettingStarted.title")}
         </h2>
-        <span className="muted small">{t("gettingStarted.progress", { done, total: GETTING_STARTED_STEPS.length })}</span>
+        <span className="muted small">{t("gettingStarted.progress", { done, total: VISIBLE_STEPS.length })}</span>
         <div className="spacer" />
         <button
           type="button"
@@ -56,11 +58,11 @@ export function GettingStarted() {
           {t("gettingStarted.hide")}
         </button>
       </div>
-      <div className="gs-bar" role="progressbar" aria-valuemin={0} aria-valuemax={GETTING_STARTED_STEPS.length} aria-valuenow={done} aria-label={t("gettingStarted.title")}>
-        <span style={{ width: `${(done / GETTING_STARTED_STEPS.length) * 100}%` }} />
+      <div className="gs-bar" role="progressbar" aria-valuemin={0} aria-valuemax={VISIBLE_STEPS.length} aria-valuenow={done} aria-label={t("gettingStarted.title")}>
+        <span style={{ width: `${(done / VISIBLE_STEPS.length) * 100}%` }} />
       </div>
       <ol className="gs-steps">
-        {GETTING_STARTED_STEPS.map((s) => (
+        {VISIBLE_STEPS.map((s) => (
           <li key={s} className={data[s] ? "done" : undefined}>
             <span className="gs-mark" aria-hidden="true">
               {data[s] ? "✓" : ""}

@@ -100,7 +100,8 @@ describe("workflow engine", () => {
 
   it("validates templates", () => {
     expect(checkTemplate([])).toHaveLength(1);
-    expect(checkTemplate([step({ name: " ", assignees: [], outcomes: [] })])).toHaveLength(3);
+    expect(checkTemplate([step({ name: " ", assignees: [], outcomes: [] })])).toHaveLength(2);
+    expect(checkTemplate([step({ name: "Проверка", assignees: [], outcomes: ["approved"] })])).toEqual([]);
     expect(
       checkTemplate([step({ assignees: [{ type: "user", id: "u1" }, { type: "user", id: "u1" }] })])[0],
     ).toContain("iki kez");
@@ -289,6 +290,31 @@ describe("document reviews", () => {
     templateId = t.body.id;
     const list = await semih.get(`${P()}/workflow-templates?kind=review`);
     expect(list.body.map((x: { name: string }) => x.name)).toEqual(expect.arrayContaining(["CNS → HLL"]));
+  });
+
+  it("saves a template without assignees but refuses to start its review until they are set", async () => {
+    const t = await admin.post(`${P()}/workflow-templates`, {
+      kind: "review",
+      name: "Без исполнителей",
+      steps: [{ name: "Проверка", assignees: [], rule: "any", days: 2, outcomes: ["approved"] }],
+    });
+    expect(t.status, JSON.stringify(t.body)).toBe(200);
+    const preview = await admin.post(`${P()}/reviews/preview`, {
+      templateId: t.body.id,
+      versionIds: [versionA],
+      targetFolderId: sharedId,
+    });
+    expect(preview.status, JSON.stringify(preview.body)).toBe(200);
+    expect(preview.body.ok).toBe(false);
+    expect(preview.body.problems.join(" ")).toContain("atanan");
+    const start = await admin.post(`${P()}/reviews`, {
+      name: "Без исполнителей",
+      templateId: t.body.id,
+      versionIds: [versionA],
+      targetFolderId: sharedId,
+    });
+    expect(start.status).toBe(400);
+    expect((await admin.del(`${P()}/workflow-templates/${t.body.id}`)).status).toBe(200);
   });
 
   it("checks rights when a review starts", async () => {

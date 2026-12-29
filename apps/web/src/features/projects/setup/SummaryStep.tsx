@@ -1,6 +1,7 @@
 /** Wizard step 11 (summary and the server's dry run) and the report after the project was created. */
 import { useTranslation } from "react-i18next";
 import {
+  NAMING_STANDARDS_ENABLED,
   TEMPLATE_PARTS,
   resolveModules,
   type ProjectDto,
@@ -37,7 +38,9 @@ export function SummaryStep({ draft, template, companies, preview, refreshPrevie
     [t("cde:transitionEditor.enforce"), cde.enforceTransitions ? t("common:actions.yes") : t("common:actions.no")],
     [t("cde:settings.teams.wipPolicy"), t(`cde:wipPolicies.${cde.wipPolicy ?? "grants"}`)],
     [t("cde:settings.teams.adminSeesWip"), cde.adminSeesWip === false ? t("common:actions.no") : t("common:actions.yes")],
-    [t("cde:documentCode.standard.label"), cde.containerStandard ?? t("common:status.none")],
+    ...(NAMING_STANDARDS_ENABLED
+      ? [[t("cde:documentCode.standard.label"), cde.containerStandard ?? t("common:status.none")] as [string, string]]
+      : []),
     [t("setup.summary.people"), String(draft.people.filter((p) => p.email.trim()).length)],
     // The modules' steps (SDK 0.23.0): each says what it will do.
     ...(moduleSteps ?? []).flatMap((m) => {

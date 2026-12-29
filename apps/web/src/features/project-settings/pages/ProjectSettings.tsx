@@ -122,13 +122,14 @@ export function ProjectSettingsPage() {
       {tab === "is-akislari" && (
         <div className="stack">
           <WorkflowTemplates />
-          <EmailNotificationsCard projectId={project.id} />
         </div>
       )}
+      {tab === "notifications" && <EmailNotificationsCard projectId={project.id} />}
       {tab === "otomatik-inceleme" && <AutoReviewRules />}
       {tab === "is-tipleri" && (
         <div className="stack">
           <WorkTypesSettings />
+          <WorkflowTemplates mode="task" />
           <LetterheadSettings />
         </div>
       )}

@@ -147,7 +147,9 @@
     },
     "quick": {
       "template": "Şablon",
-      "companyTemplate": "{{name}} (şirket şablonu)"
+      "companyTemplate": "{{name}} (şirket şablonu)",
+      "pipeline": "Tasarımcı → İdare → Genel Yüklenici akışı için proje oluştur",
+      "pipelineHint": "İşaretlendiğinde \"Geliştirme\", \"Onay\", \"Yayınlanan\" ve \"Arşiv\" klasörleri oluşturulur. Sekiz standart akış (atananları proje yöneticisi elle belirler) ve proje belge türleri için varsayılan akış her yeni projede bulunur."
     },
     "stepsLabel": "Kurulum adımları",
     "steps": {
