@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { localizeTemplate, parseCsvTable, parsePeopleTable, type PeopleImportOptions, type ProjectTemplate, type UserDto } from "@sitekeep/shared";
-import { emptyDraft, loadDraft, saveDraft, toRequest, withTemplate, type SetupDraft } from "../../src/features/projects/setup/draft";
+import { emptyDraft, loadDraft, newWizardDraft, saveDraft, toRequest, withTemplate, type SetupDraft } from "../../src/features/projects/setup/draft";
 import { importRowOutcome, mergeImportedPeople } from "../../src/features/projects/setup/people-import";
 import { clearInvitationToken, invitationToken, markInviteOidc, readInvitationToken, takeInviteOidcReturn } from "../../src/features/auth/invitation-token";
 
@@ -157,7 +157,7 @@ describe("wizard request with invitations", () => {
     const g = globalThis as { window?: unknown };
     g.window = { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } };
     try {
-      const { invite: _i, inviteLanguage: _l, ...older } = draft();
+      const { invite: _i, inviteLanguage: _l, ...older } = newWizardDraft();
       saveDraft("u-old", older as SetupDraft);
       expect(loadDraft("u-old")).toMatchObject({ invite: true, inviteLanguage: "" });
     } finally {

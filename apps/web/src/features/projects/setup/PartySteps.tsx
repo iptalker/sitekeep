@@ -1,7 +1,7 @@
 /** Wizard steps 4–5: parties → companies → task teams and lead; people into parties and project roles. */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { INVITATION_LANGUAGES, PARTIES, asciiUpper, companyCodeInput, isGroupAddress, type InvitationLanguage, type Party, type TemplateTaskTeam } from "@sitekeep/shared";
+import { PARTIES, asciiUpper, companyCodeInput, isGroupAddress, type Party, type TemplateTaskTeam } from "@sitekeep/shared";
 import { api, dataLocale } from "../../../shared/api/api";
 import { useLabel } from "../../../i18n";
 import { NEW_COMPANY, templateTaskTeams, type SetupPerson } from "./draft";
@@ -263,19 +263,6 @@ export function PeopleStep({ draft, update, template, users, companies }: StepPr
           <input type="checkbox" checked={draft.invite} onChange={(e) => update({ invite: e.target.checked })} />
           {t("setup.people.invite")}
         </label>
-        {draft.invite && (
-          <label className="row" style={{ gap: 6 }}>
-            <span className="small">{t("setup.people.inviteLanguage")}</span>
-            <select value={draft.inviteLanguage} onChange={(e) => update({ inviteLanguage: e.target.value as "" | InvitationLanguage })}>
-              <option value="">{t("setup.people.inviteLanguageDefault")}</option>
-              {INVITATION_LANGUAGES.map((l) => (
-                <option key={l} value={l}>
-                  {t(`setup.people.languages.${l}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
         <span className="muted small">{draft.invite ? t("setup.people.inviteHint") : t("setup.people.noInviteHint")}</span>
       </div>
       <datalist id="setup-users">

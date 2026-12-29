@@ -108,6 +108,55 @@ describe("default workflow routes for new projects", () => {
     expect(dict.types.find((t: { category: string }) => t.category === "executive").defaultWorkflowTemplateId).toBeNull();
   });
 
+  it("creates a project from the Russian pipeline template with empty standard routes and defaults", async () => {
+    const created = await call("POST", "/projects/from-template", {
+      code: "TMPL",
+      name: "Pipeline template",
+      templateId: "pipeline-ru",
+      language: "ru",
+    });
+    expect(created.status, JSON.stringify(created.body)).toBe(200);
+    const pid = created.body.id as string;
+
+    const rows = await handle.db.select().from(folders).where(eq(folders.projectId, pid));
+    const top = rows.filter((f) => f.parentId === created.body.rootFolderId);
+    expect(top.map((f) => f.name).sort()).toEqual(["01-Разработка", "02-Согласование", "03-Опубликовано", "04-Архив"].sort());
+    expect(Object.fromEntries(top.map((f) => [f.name, f.state]))).toEqual({
+      "01-Разработка": "wip",
+      "02-Согласование": "shared",
+      "03-Опубликовано": "published",
+      "04-Архив": "archived",
+    });
+
+    const templates = (await call("GET", `/projects/${pid}/workflow-templates`)).body as {
+      id: string;
+      name: string;
+      kind: string;
+      steps: { assignees: unknown[] }[];
+      chain: { copyTarget?: { folderId?: string | null } | null };
+    }[];
+    expect(templates).toHaveLength(8);
+    expect(templates.map((t) => t.kind).sort()).toEqual(["review", "review", "review", "review", "review", "review", "rfi", "submittal"].sort());
+    for (const t of templates) for (const s of t.steps) expect(s.assignees).toEqual([]);
+    const byName = (name: string) => templates.find((t) => t.name === name)!;
+    const byState = (state: string) => top.find((f) => f.state === state)!.id;
+    expect(byName("Проверка техзаказчиком").chain.copyTarget?.folderId).toBe(byState("published"));
+    expect(byName("Проверка генпроектировщиком").chain.copyTarget?.folderId).toBe(byState("shared"));
+    const exported = (await call("GET", `/projects/${pid}/export-template`)).body;
+    expect(exported.workflows.find((w: { name: string }) => w.name === "Проверка техзаказчиком").steps[0].assignees).toEqual([]);
+
+    const defaultRoute = byName("Проверка техзаказчиком");
+    const dict = (await call("GET", `/projects/${pid}/document-dictionaries`)).body;
+    for (const type of dict.types.filter((t: { category: string }) => t.category === "project")) {
+      expect(type.defaultWorkflowTemplateId).toBe(defaultRoute.id);
+    }
+    const types = (await call("GET", `/projects/${pid}/work-types`)).body as { key: string; defaultWorkflowTemplateId: string | null }[];
+    expect(types.find((t) => t.key === "rfi")?.defaultWorkflowTemplateId).toBe(byName("RFI: Заказчик → Проектировщик → Заказчик").id);
+    expect(types.find((t) => t.key === "submittal-kalemi")?.defaultWorkflowTemplateId).toBe(
+      byName("Техническое согласование: Заказчик → Проектировщик").id,
+    );
+  });
+
   it("does not backfill an existing project", async () => {
     const created = await call("POST", "/projects", { code: "OLD", name: "Old", template: "empty" });
     const pid = created.body.id as string;

@@ -26,19 +26,16 @@ test("iPhone: the set-up wizard fits every step and creates a project", async ({
   await dialog.getByTestId("new-project-wizard").click();
   const next = () => dialog.getByRole("button", { name: "İleri", exact: true }).click();
 
-  await dialog.getByRole("radio", { name: /Türkçe/ }).check();
-  await assertNoSidewaysScroll(page);
-  await next();
-  await dialog.locator('[data-template="iso19650-temel"]').click();
+  await expect(dialog.locator('[data-template="pipeline-ru"]')).toHaveClass(/selected/);
   await expect(dialog.getByTestId("setup-template-parts")).toBeVisible();
   await assertNoSidewaysScroll(page);
   await next();
   await dialog.getByLabel("Proje adı").fill(`Mobil Sihirbaz ${s}`);
   await dialog.getByLabel("Proje kodu").fill(`MS${s}`);
   await assertNoSidewaysScroll(page);
-  for (let step = 4; step <= 10; step++) {
+  for (let step = 3; step <= 7; step++) {
     await next();
-    await expect(dialog.getByRole("heading", { name: new RegExp(`Adım ${step} / 11`) })).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: new RegExp(`Adım ${step} / 8`) })).toBeVisible();
     await assertNoSidewaysScroll(page);
   }
   await next();

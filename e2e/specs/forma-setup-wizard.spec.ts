@@ -81,14 +81,16 @@ async function openAccStep(page: Page) {
   await page.getByRole("button", { name: "Yeni proje" }).click();
   const dialog = page.getByRole("dialog", { name: "Yeni Proje" });
   await dialog.getByTestId("new-project-wizard").click();
-  await dialog.getByRole("radio", { name: /English/ }).check();
-  await next(page);
-  await dialog.locator('[data-template="iso19650-yapim-en"]').click();
   await next(page);
   await dialog.getByLabel("Proje adı").fill(`ACC Wizard ${s}`);
   await dialog.getByLabel("Proje kodu").fill(`ACC${s}`);
-  for (let i = 0; i < 8; i++) await next(page);
-  await expect(dialog.getByRole("heading", { name: /Adım 11 \/ 12: ACC \/ Forma'ya Bağla/ })).toBeVisible();
+  for (let i = 0; i < 8; i++) {
+    if (await dialog.getByTestId("acc-setup-step").isVisible().catch(() => false)) break;
+    await next(page);
+    await page.waitForTimeout(150);
+  }
+  await expect(dialog.getByTestId("acc-setup-step")).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: /ACC \/ Forma'ya Bağla/ })).toBeVisible();
   return dialog;
 }
 
@@ -150,7 +152,7 @@ test("set-up wizard: with the mirror turned off, Connect to ACC / Forma signs in
   const autodesk = await fakeAutodeskSetup(page);
   // What the wizard sends is kept, and the create answer gets the step's report.
   const sent = await keepCreateRequests(page);
-  // The module's step, before the summary: 12 steps with Connect offered.
+  // The module's step, before the summary.
   let dialog = await openAccStep(page);
   const step = dialog.getByTestId("acc-setup-step");
   await step.getByTestId("acc-setup-connect").check();
@@ -166,16 +168,16 @@ test("set-up wizard: with the mirror turned off, Connect to ACC / Forma signs in
   // Back from Autodesk: the projects page opens the wizard again on the same step with its choices.
   await expect(page).toHaveURL(/\/home\?newProject=1/);
   dialog = page.getByRole("dialog", { name: "Yeni Proje" });
-  await expect(dialog.getByRole("heading", { name: /Adım 11 \/ 12/ })).toBeVisible();
+  await expect(dialog.getByTestId("acc-setup-step")).toBeVisible();
   const again = dialog.getByTestId("acc-setup-step");
   await expect(again.getByText("Autodesk'e giriş yapıldı (okuma ve yazma)")).toBeVisible();
   await expect(again.getByTestId("acc-setup-direction")).toHaveValue("both");
   await expect(again.getByTestId("acc-setup-mirror")).not.toBeChecked();
   await again.getByTestId("acc-setup-project").selectOption({ label: "Metro Hattı" });
-  // Shared → 20-SHARED and Published → 30-PUBLISHED are proposed; WIP is not.
+  // Shared → 02-Согласование and Published → 03-Опубликовано are proposed; WIP is not.
   const mappings = again.getByTestId("acc-setup-mappings");
   await expect(mappings.locator("tbody tr")).toHaveCount(2);
-  await expect(again.getByTestId("acc-setup-outbound")).toContainText("20-SHARED");
+  await expect(again.getByTestId("acc-setup-outbound")).toContainText("02-Согласование");
   await next(page);
 
   // Summary: the step's lines, then create.
@@ -195,7 +197,7 @@ test("set-up wizard: with the mirror turned off, Connect to ACC / Forma signs in
       recordDirection: "both",
       mirror: { on: false },
       mappings: [
-        { externalFolderId: "urn:shared", externalFolderPath: "Project Files/Shared", folderPath: "20-SHARED", direction: "both" },
+        { externalFolderId: "urn:shared", externalFolderPath: "Project Files/Shared", folderPath: "02-Согласование", direction: "both" },
         { externalFolderId: "urn:published", externalFolderPath: "Project Files/Published", direction: "both" },
       ],
     },

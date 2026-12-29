@@ -20,15 +20,12 @@ async function openWizardAtPeople(page: Page, name: string, code: string) {
   const dialog = page.getByRole("dialog", { name: "Yeni Proje" });
   await dialog.getByTestId("new-project-wizard").click();
   const next = () => dialog.getByRole("button", { name: "İleri", exact: true }).click();
-  await dialog.getByRole("radio", { name: /Türkçe/ }).check();
-  await next();
-  await dialog.locator('[data-template="iso19650-temel"]').click();
   await next();
   await dialog.getByLabel("Proje adı").fill(name);
   await dialog.getByLabel("Proje kodu").fill(code);
   await next();
   await next();
-  await expect(dialog.getByRole("heading", { name: /Adım 5 \/ 11/ })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: /Adım 4 \/ 8/ })).toBeVisible();
   return { dialog, next };
 }
 
@@ -60,7 +57,10 @@ test("wizard: a new address is invited, the link is accepted and the person sees
   const row = dialog.locator(`[data-email="${email}"]`);
   await expect(row).toContainText("Hesap yok: davet edilecek");
   await row.getByLabel(`${email} adı`).fill("Deniz Davetli");
-  for (let step = 6; step <= 11; step++) await next();
+  for (let step = 5; step <= 8; step++) {
+    await next();
+    await expect(dialog.getByRole("heading", { name: new RegExp(`Adım ${step} / 8`) })).toBeVisible();
+  }
 
   // Summary: the dry run says the address will be invited.
   await expect(dialog.getByText("Her şey uygun. Proje oluşturulabilir.")).toBeVisible();

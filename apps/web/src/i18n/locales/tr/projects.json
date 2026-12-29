@@ -139,7 +139,7 @@
     "entry": {
       "lead": "Projeyi sihirbazla adım adım kurun ya da bir şablondan hızlıca oluşturup ayarları sonra değiştirin.",
       "wizard": "Kurulum Sihirbazı",
-      "wizardHint": "11 adım: dil, şablon, taraflar ve görev ekipleri, kişiler, klasörler, doküman kodları, iş akışları ve ISO 19650 kuralları.",
+    "wizardHint": "8 adım: şablon, taraflar ve görev ekipleri, kişiler, klasörler, iş akışları ve ISO 19650 kuralları. Dil seçimi olmayan, Rusya için hazırlanmış boru hattı projesi.",
       "quick": "Hızlı Oluştur",
       "quickHint": "Bir şablon, bir ad ve bir kod; geri kalan her şey şablondaki gibi.",
       "copy": "Projeyi Kopyala",

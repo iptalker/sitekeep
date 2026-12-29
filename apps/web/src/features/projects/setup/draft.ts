@@ -23,6 +23,11 @@ import {
 /** Slot company value while a new company is being typed in (never sent). */
 export const NEW_COMPANY = "__new__";
 
+/** The built-in Russian project template every setup-wizard project starts from. */
+export const PIPELINE_TEMPLATE_ID = "pipeline-ru";
+/** The wizard sets up Russian project content; the interface language stays each person's own. */
+export const WIZARD_PROJECT_LANGUAGE = "ru";
+
 export type SetupTemplateChoice = { kind: "builtin"; id: string } | { kind: "file"; fileName: string; json: unknown };
 
 export interface SetupPerson {
@@ -41,7 +46,7 @@ export interface SetupStepChoice {
 }
 
 export interface SetupDraft {
-  v: 1;
+  v: 2;
   step: number;
   /** Project language: picks the template file of a family and its per-language values. */
   language: string;
@@ -87,7 +92,7 @@ export interface SetupDraft {
 
 export function emptyDraft(language: string): SetupDraft {
   return {
-    v: 1,
+    v: 2,
     step: 0,
     language,
     template: null,
@@ -112,6 +117,11 @@ export function emptyDraft(language: string): SetupDraft {
     transitions: {},
     modules: {},
   };
+}
+
+/** A fresh setup-wizard draft: Russian content on the pipeline template, with no language or template picker. */
+export function newWizardDraft(): SetupDraft {
+  return { ...emptyDraft(WIZARD_PROJECT_LANGUAGE), template: { kind: "builtin", id: PIPELINE_TEMPLATE_ID } };
 }
 
 /** The draft after another template was chosen: the template-specific choices are reset. */
@@ -245,7 +255,15 @@ export function toRequest(draft: SetupDraft, template: ProjectTemplate, stepIds:
 
 /** A project code proposal from the name: initials or the first letters, upper-case ASCII. */
 export function suggestCode(name: string): string {
+  const cyrillic: Record<string, string> = {
+    А: "A", Б: "B", В: "V", Г: "G", Д: "D", Е: "E", Ё: "E", Ж: "ZH", З: "Z", И: "I", Й: "Y",
+    К: "K", Л: "L", М: "M", Н: "N", О: "O", П: "P", Р: "R", С: "S", Т: "T", У: "U", Ф: "F",
+    Х: "H", Ц: "TS", Ч: "CH", Ш: "SH", Щ: "SHCH", Ъ: "", Ы: "Y", Ь: "", Э: "E", Ю: "YU", Я: "YA",
+  };
   const ascii = name
+    .normalize("NFC")
+    .toUpperCase()
+    .replace(/[А-ЯЁ]/g, (c) => cyrillic[c] ?? c)
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/ı/g, "i")
@@ -260,7 +278,7 @@ export function suggestCode(name: string): string {
 
 // ---- Browser draft --------------------------------------------------------------------------------
 
-const DRAFT_KEY = "sitekeep.projectSetup.draft.v1";
+const DRAFT_KEY = "sitekeep.projectSetup.draft.v2";
 const keyFor = (userId: string) => `${DRAFT_KEY}.${userId}`;
 
 export function loadDraft(userId: string): SetupDraft | null {
@@ -268,7 +286,9 @@ export function loadDraft(userId: string): SetupDraft | null {
     const raw = window.localStorage.getItem(keyFor(userId));
     if (!raw) return null;
     const draft = JSON.parse(raw) as SetupDraft;
-    return draft && draft.v === 1 ? { ...emptyDraft(draft.language || "en"), ...draft } : null;
+    if (!draft || draft.v !== 2 || draft.language !== WIZARD_PROJECT_LANGUAGE) return null;
+    if (draft.template?.kind !== "builtin" || draft.template.id !== PIPELINE_TEMPLATE_ID) return null;
+    return { ...newWizardDraft(), ...draft };
   } catch {
     return null;
   }

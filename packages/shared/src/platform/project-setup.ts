@@ -352,10 +352,9 @@ export function applySetupOverrides(
       errors.push(text("stepNotFound", { workflow: change.workflow, step: change.step + 1 }));
       continue;
     }
-    if (change.assignees) {
-      if (!change.assignees.length && !step.assigneeRule) errors.push(text("stepNoAssignee", { workflow: workflow.name, step: step.name }));
-      else step.assignees = change.assignees;
-    }
+    // An empty list is allowed: the project administrator assigns the executors later and the
+    // review start refuses a step without them.
+    if (change.assignees) step.assignees = change.assignees;
     if (change.days !== undefined) {
       if (!Number.isInteger(change.days) || change.days < 0 || change.days > 365) errors.push(text("stepDays", { workflow: workflow.name, step: step.name }));
       else step.days = change.days;

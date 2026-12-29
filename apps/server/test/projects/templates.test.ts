@@ -118,10 +118,18 @@ describe("project templates", () => {
   it("ships valid built-in templates", async () => {
     const list = await admin.get("/templates");
     expect(list.status).toBe(200);
-    expect(list.body.map((t: { id: string }) => t.id).sort()).toEqual(["bina-veri-merkezi", "iso19650-temel", "iso19650-yapim-en", "iso19650-yapim-tr", "metro-ibb"]);
+    expect(list.body.map((t: { id: string }) => t.id).sort()).toEqual([
+      "bina-veri-merkezi",
+      "iso19650-temel",
+      "iso19650-yapim-en",
+      "iso19650-yapim-tr",
+      "metro-ibb",
+      "pipeline-ru",
+    ]);
     for (const [id, t] of builtInTemplates()) {
       expect(checkProjectTemplate(t), id).toEqual([]);
-      const p = await admin.post("/templates/preview", { templateId: id, code: "TST", slotCompanies });
+      const mapped = Object.fromEntries(Object.entries(slotCompanies).filter(([key]) => t.slots.some((slot) => slot.key === key)));
+      const p = await admin.post("/templates/preview", { templateId: id, code: "TST", slotCompanies: mapped });
       expect(p.status).toBe(200);
       expect(p.body.errors, id).toEqual([]);
       expect(p.body.ok).toBe(true);

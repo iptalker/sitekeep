@@ -268,7 +268,7 @@ export async function exportProjectTemplate(db: Db, projectId: string, lang: str
       const assignees = toTemplateAssignees(source.assignees);
       const out: TemplateWorkflowStep = {
         name: source.name,
-        assignees: assignees.length || source.assigneeRule ? assignees : [{ role: "project_admin" as const }],
+        assignees,
         rule: source.rule,
         days: source.days,
         outcomes: source.outcomes,

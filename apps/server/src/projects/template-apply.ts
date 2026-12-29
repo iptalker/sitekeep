@@ -248,7 +248,10 @@ async function prepare(db: Db, template: ProjectTemplate, req: PreviewRequest, p
           warnings.push(t("projects:warnings.attributeRuleWithoutCompany", { workflow: workflow.name, step: source.name }));
         }
       }
-      if (!assignees.length && !step.assigneeRule) {
+      // An empty assignee list written in the template stays empty: the project administrator
+      // assigns people later (review start refuses a step without executors). Only a non-empty
+      // assignment that could not be resolved to a company falls back to the project admins.
+      if (!assignees.length && !step.assigneeRule && (source.assignees.length > 0 || !!source.assigneeRule)) {
         assignees.push({ type: "role", id: "project_admin" });
         warnings.push(t("projects:warnings.stepWithoutCompany", { workflow: workflow.name, step: source.name }));
       }

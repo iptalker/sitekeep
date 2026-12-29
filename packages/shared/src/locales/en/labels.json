@@ -278,6 +278,8 @@
     "consultant": "Consultant",
     "contractor": "Contractor",
     "designer": "Designer",
+    "general_designer": "General Designer",
+    "general_contractor": "General Contractor",
     "subcontractor": "Subcontractor / Supplier",
     "other": "Other"
   },

@@ -102,7 +102,6 @@ const workflowSchema = z.object({
           outcomes: z.array(outcome).max(OUTCOME_CODES.length).default([]),
           ...chainStepFields(assigneeSchema),
         })
-        .refine((s) => s.assignees.length > 0 || !!s.assigneeRule, { message: "Adımda en az bir atanan gerekli." }) // i18n-ok: zod issue detail, fixed at schema build time (later wave)
         .refine((s) => s.outcomes.length > 0 || !!s.outcomeOptions?.length, { message: "Adımda en az bir sonuç kodu gerekli." }), // i18n-ok: zod issue detail, fixed at schema build time (later wave)
     )
     .min(1)

@@ -7,6 +7,10 @@ Dijital Olarak Hazırlanması Hakkında Yönetmelik", Resmî Gazete 5 August 202
 on a project code given by the authority (EK-1). SiteKeep ships it as a built-in naming standard,
 **ÇŞB 2026 (EK-2)**, on top of the ordinary [naming standards](DOCUMENT_CODES.md). Community.
 
+> **Current build:** naming standards are disabled (`NAMING_STANDARDS_ENABLED=false`) and their UI is
+> hidden. The setup wizard uses only the Russian `pipeline-ru` template and has no document-code step.
+> The profile, template files and APIs below are retained for builds where naming standards are on.
+
 ```
 Proje Kodu_Bina Kodu_Disiplin_Alt Disiplin/Öge_Dosya Türü_Dosya Tipi_Kat/Konum_Sıra No_Revizyon No
 270001    _00       _MM      _DUVA             _PL        _MMC       _K01      _01     _000      .dwg
@@ -20,7 +24,7 @@ name; the examples on this page are built from its tables.
 - **Turkish construction template** (`iso19650-yapim-tr`, [project templates](PROJECT_TEMPLATES.md)):
   the template brings the profile as a third naming standard next to the ISO 19650 document naming and
   the correspondence naming. The ISO 19650 naming stays the default document code standard.
-- **Set-up wizard** ([project set-up wizard](PROJECT_SETUP_WIZARD.md)): step 7 (Document Codes) offers
+- **Set-up wizard** ([project set-up wizard](PROJECT_SETUP_WIZARD.md), when naming standards are enabled): step 7 (Document Codes) offers
   **ÇŞB 2026 (EK-2)** as the document code standard. Choosing it also points the folders named by the
   template's document code standard (Shared, Published and below) at the profile; correspondence keeps
   its own naming. Step 3 (Project Basics) asks for the **ÇŞB project code (EK-1)** when the template
@@ -50,7 +54,7 @@ Alt Disiplin / Öge code of another discipline (`MM_BETO`: BETO is a Statik code
 
 The authority gives each project a six-character code: the two-digit year of the application and a
 four-digit sequence number of that year (e.g. `270001`). Tablo 2.1 calls the field alphanumeric, so
-letters are accepted too. The code is a project attribute: the wizard stores it in the project details
+letters are accepted too. The code is a project attribute: the wizard (when naming standards are enabled) stores it in the project details
 (`details.csbProjectCode`, `POST /projects/from-template`) and the template's `{EK1}` token fills it
 into the profile, so Proje Kodu becomes a one-value list: names are suggested with it and other codes
 are refused. Without the code (it is often given only when the application is made), Proje Kodu takes

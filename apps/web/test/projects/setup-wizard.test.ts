@@ -9,6 +9,7 @@ import {
   clearDraft,
   emptyDraft,
   loadDraft,
+  newWizardDraft,
   saveDraft,
   suggestCode,
   toRequest,
@@ -32,17 +33,16 @@ const problems = (step: (typeof SETUP_STEPS)[number], d: SetupDraft, t: ProjectT
   stepProblems(step, d, t, "en").map((p) => ("text" in p ? p.text : p.key));
 
 describe("set-up wizard steps", () => {
-  it("has nine steps, language first and summary last, without naming-standard or code steps", () => {
-    expect(SETUP_STEPS).toHaveLength(9);
-    expect(SETUP_STEPS[0]).toBe("language");
-    expect(SETUP_STEPS[8]).toBe("summary");
+  it("has eight steps, the fixed template first and summary last, without a language step", () => {
+    expect(SETUP_STEPS).toHaveLength(8);
+    expect(SETUP_STEPS[0]).toBe("template");
+    expect(SETUP_STEPS[7]).toBe("summary");
+    expect(SETUP_STEPS).not.toContain("language");
     expect(SETUP_STEPS).not.toContain("naming");
     expect(SETUP_STEPS).not.toContain("codes");
   });
 
-  it("language and template: a project language and a loaded template", () => {
-    expect(problems("language", draft({ language: "de" }))).toEqual(["language"]);
-    expect(problems("language", draft())).toEqual([]);
+  it("template: a loaded template", () => {
     expect(problems("template", draft({ template: null }))).toEqual(["template"]);
     expect(problems("template", draft(), null)).toEqual(["templateLoading"]);
     expect(problems("template", draft())).toEqual([]);
@@ -91,21 +91,19 @@ describe("set-up wizard steps", () => {
     expect(problems("workflows", draft({ steps: { [`${APPROVAL}\u00001`]: { assignees: [{ slot: "ghost" }] } } }))).toEqual([
       `"${APPROVAL}" step 2: role "ghost" is not defined.`,
     ]);
-    expect(problems("workflows", draft({ steps: { [`${APPROVAL}\u00001`]: { assignees: [] } } }))).toEqual([
-      `"${APPROVAL}", step "Client acceptance": choose at least one approver.`,
-    ]);
+    expect(problems("workflows", draft({ steps: { [`${APPROVAL}\u00001`]: { assignees: [] } } }))).toEqual([]);
   });
 
   it("summary: every check; the first blocked step", () => {
     const bad = draft({ code: "", folderRemoves: ["40-ARCHIVED"] });
-    expect(firstBlockedStep(bad, template, "en")).toBe(2);
+    expect(firstBlockedStep(bad, template, "en")).toBe(1);
     expect(problems("summary", bad)).toEqual(['"40-ARCHIVED" carries an ISO 19650 state or generated folders and cannot be left out.']);
     expect(firstBlockedStep(draft(), template, "en")).toBeNull();
   });
 });
 
 describe("module steps (SDK 0.23.0)", () => {
-  it("puts the offered module steps before the summary; without modules the core's ten steps", () => {
+  it("puts the offered module steps before the summary; without modules the core's eight steps", () => {
     expect(wizardSteps([])).toEqual([...SETUP_STEPS]);
     const steps = wizardSteps(["connect.autodesk"]);
     expect(steps.at(-2)).toBe(moduleStepKey("connect.autodesk"));
@@ -180,6 +178,7 @@ describe("set-up wizard request", () => {
   it("proposes a project code from the name", () => {
     expect(suggestCode("Zafer Alışveriş Merkezi")).toBe("ZAM");
     expect(suggestCode("Istanbul")).toBe("ISTANB");
+    expect(suggestCode("Строительство школы")).toBe("SS");
     expect(suggestCode("")).toBe("");
   });
 });
@@ -201,7 +200,11 @@ describe("browser draft", () => {
         removeItem: (k: string) => void store.delete(k),
       },
     };
-    saveDraft("u1", draft({ step: 4 }));
+    saveDraft("u1", draft());
+    expect(loadDraft("u1")).toBeNull();
+    saveDraft("u1", newWizardDraft());
+    expect(loadDraft("u1")?.language).toBe("ru");
+    saveDraft("u1", { ...newWizardDraft(), step: 4 });
     expect(loadDraft("u1")?.step).toBe(4);
     expect(loadDraft("u2")).toBeNull();
     clearDraft("u1");

@@ -278,6 +278,8 @@
     "consultant": "Консультант",
     "contractor": "Подрядчик",
     "designer": "Проектировщик",
+    "general_designer": "Генпроектировщик",
+    "general_contractor": "Генподрядчик",
     "subcontractor": "Субподрядчик / Поставщик",
     "other": "Другая сторона"
   },

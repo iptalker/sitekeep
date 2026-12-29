@@ -1,7 +1,7 @@
 /**
- * Project set-up wizard (docs/features/PROJECT_SETUP_WIZARD.md): eleven steps on top of a project
- * template. Every choice becomes an override of the template (draft.ts), each step checks its own
- * choices (steps.ts), the summary runs the server's dry run and the project is created in one
+ * Project set-up wizard (docs/features/PROJECT_SETUP_WIZARD.md): eight steps on top of the fixed
+ * Russian pipeline template. Every choice becomes an override of the template (draft.ts), each
+ * step checks its own choices (steps.ts), the summary runs the server's dry run and the project is created in one
  * request; afterwards the per-part report shows what was applied, partly applied, skipped or failed.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -22,9 +22,20 @@ import { useAuth } from "../../../app/context/auth";
 import { Icon } from "../../../shared/ui/Icon";
 import { webModules } from "../../../app/modules";
 import type { ProjectSetupStep } from "../../../sdk/module";
-import { clearDraft, dimensionOverrides, emptyDraft, loadDraft, saveDraft, toRequest, toSetup, withTemplate, type SetupDraft } from "./draft";
+import {
+  clearDraft,
+  dimensionOverrides,
+  loadDraft,
+  newWizardDraft,
+  PIPELINE_TEMPLATE_ID,
+  saveDraft,
+  toRequest,
+  toSetup,
+  withTemplate,
+  type SetupDraft,
+} from "./draft";
 import { SETUP_STEPS, moduleStepKey, stepProblems, wizardSteps, type StepProblem } from "./steps";
-import { BasicsStep, LanguageStep, TemplateStep } from "./StartSteps";
+import { BasicsStep, TemplateStep } from "./StartSteps";
 import { PartiesStep, PeopleStep } from "./PartySteps";
 import { FoldersStep } from "./StructureSteps";
 import { RulesStep, WorkflowsStep } from "./ProcessSteps";
@@ -65,9 +76,10 @@ export function ProjectSetupWizard({ onCancel, onCreated }: { onCancel(): void; 
   const { t, i18n } = useTranslation(["projects", "common"]);
   const { user } = useAuth();
   const userId = user?.id ?? "anonymous";
-  const uiLanguage = i18n.language.slice(0, 2) === "tr" ? "tr" : "en";
+  const uiPrefix = i18n.language.slice(0, 2);
+  const uiLanguage = ["en", "ru", "tr"].includes(uiPrefix) ? uiPrefix : "en";
   const [restored] = useState<SetupDraft | null>(() => loadDraft(userId));
-  const [draft, setDraft] = useState<SetupDraft>(() => restored ?? emptyDraft(uiLanguage));
+  const [draft, setDraft] = useState<SetupDraft>(() => restored ?? newWizardDraft());
   const [showRestored, setShowRestored] = useState(!!restored && restored.step > 0);
   const [base, setBase] = useState<ProjectTemplate | null>(null);
   const [parts, setParts] = useState<TemplatePartAvailabilityDto[] | null>(null);
@@ -128,7 +140,7 @@ export function ProjectSetupWizard({ onCancel, onCreated }: { onCancel(): void; 
   const template = useMemo(() => (base ? applySetupOverrides(base, toSetup(draft, base), uiLanguage).template : null), [base, draft, uiLanguage]);
 
   const steps = useMemo(() => wizardSteps(stepIds), [stepIds]);
-  const step = steps[draft.step] ?? "language";
+  const step = steps[draft.step] ?? "template";
   const tl = t as unknown as LooseT;
   const moduleStep = (moduleSteps ?? []).find((m) => moduleStepKey(m.id) === step) ?? null;
   const problems: StepProblem[] = useMemo(
@@ -189,7 +201,7 @@ export function ProjectSetupWizard({ onCancel, onCreated }: { onCancel(): void; 
 
   function startOver() {
     clearDraft(userId);
-    setDraft(emptyDraft(uiLanguage));
+    setDraft(newWizardDraft());
     setShowRestored(false);
     setPreview(null);
   }
@@ -241,10 +253,10 @@ export function ProjectSetupWizard({ onCancel, onCreated }: { onCancel(): void; 
           {t("setup.stepHeading", { current: draft.step + 1, total: steps.length, name: stepName(step) })}
         </h3>
         <p className="wizard-lead">{moduleStep ? (moduleStep.leadKey ? tl(moduleStep.leadKey) : "") : tl(`projects:setup.leads.${step}`)}</p>
-        {step === "language" && <LanguageStep {...props} />}
         {step === "template" && (
           <TemplateStep
             {...props}
+            only={[PIPELINE_TEMPLATE_ID]}
             choose={(next) => {
               setPreview(null);
               setDraft((d) => withTemplate(d, next));

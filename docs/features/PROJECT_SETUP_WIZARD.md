@@ -1,12 +1,15 @@
 # Project set-up wizard
 
-Projects → **New Project** offers two ways to create a project:
+Projects → **New Project** offers three ways to create a project:
 
 - **Quick Create**: a template (or a blank project), a name and a code. Everything else is what the
   template sets; parties, people and settings are changed later in Project Settings.
-- **Setup Wizard**: eleven steps on top of a [project template](PROJECT_TEMPLATES.md). Every choice of
-  the wizard is an explicit override of the template, checked by the same template checks, so a wizard
-  project is a template project plus these choices.
+- **Setup Wizard**: eight steps on top of the built-in Russian pipeline template
+  (`pipeline-ru`, see [approval routes](APPROVAL_ROUTES.md#пайплайн-при-создании-проекта)). The project
+  content is Russian; the language step and the English/Turkish templates are not offered. Every
+  choice of the wizard is an explicit override of the template, checked by the same template checks.
+- **Copy Project**: the structure of an existing project (folders, naming, roles, templates and
+  settings, optionally members).
 
 Community ([map](../MAP.md#2-community-or-enterprise)). Only system administrators create projects,
 with either path. The design and its background (in Turkish) are in
@@ -16,17 +19,14 @@ PROJE_KURULUM_SIHIRBAZI.md.
 
 | # | Step | What is chosen | Becomes |
 |---|---|---|---|
-| 1 | Language | The project language (English or Turkish): folder, workflow and list names. The interface language stays each person's own | `language` of the request: picks the template file of a family (`iso19650-yapim-en` / `-tr`) and the per-language values |
-| 2 | Template | A built-in template or a template file. The card shows what the template brings (parties, naming standards, workflows, ISO 19650 rules) and each v2 part with who applies it: SiteKeep Community, or SiteKeep Manage / Field. A part whose module is not installed shows **Requires SiteKeep Manage** and is skipped; the rest of the template is set up. Parts with a project module switch (issues, transmittals, RFI, submittals, meetings, forms) can be left out | `setup.modules` (an off switch reports the part as `skipped`, `module_off`) |
-| 3 | Project basics | Name, code (proposed from the name), description, start and end dates, location, client; the ÇŞB project code (EK-1) when a naming standard of the template uses it ([ÇŞB 2026 profile](NAMING_CSB_2026.md)) | `code`, `name`, `description`; `details` → project settings (`settings.details`, returned as `details` on the project; `csbProjectCode` fills the `{EK1}` token) |
-| 4 | Parties and task teams | A company per party (pick or create, with its short code), the party code used by the naming tokens, more parties (e.g. the client's technical unit), which parties get a task team, and the lead appointed party | `slotCompanies`, `slotCodes`, `setup.parties` (added slots), `setup.taskTeams` (replaces `cde.taskTeams`) |
-| 5 | People and roles | People by e-mail (several at once, or [from a CSV / Excel file](#importing-people)), the party each joins and the template's project roles; project administrators; **Invite People Without an Account** (on by default) and the invitation language | `people`: members in the company of their party, in its task team, with the roles. With `invite`, addresses without an account are [invited](INVITATIONS.md) (a name can be given); without it they are listed and not added. Shared mailboxes (info@, noreply@ …) are never added |
-| 6 | Folder structure | The tree of the template (server preview), the skeleton dimensions (disciplines, zones …), folders added below template folders, template folders left out | `dimensions`, `setup.folders.add` / `remove` |
-| 7 | Document codes | The document code standard (the Turkish construction template also offers **ÇŞB 2026 (EK-2)**); the codes of the list fields of each naming standard (one per line, code then description; fields filled from the project and party codes are shown resolved; a dependent list shows the field it depends on and its codes keep their parents); the length, characters and suggested codes of text fields; a sample name checked against the standard while typing | `setup.containerStandard` (another standard than the template's also renames the folders named by the template's document code standard), `setup.naming` |
-| 8 | Revision and suitability codes | ISO 19650 (UK NA: S0–S4, A, B, CR; P01.01 / P01 / C01) or legacy R00, with the codes each state allows | `setup.cde.codeScheme` |
-| 9 | Workflows | The ISO 19650 transition table (D-7) with the workflow of each review transition, and every workflow step: duration, rule (any / all) and approvers: a party's task team, a project role or the project administrators | `setup.transitions`, `setup.workflows` |
-| 10 | ISO 19650 rules | Enforce the transition table; who sees work in progress (folder permissions / owning task team only); whether project administrators see all WIP | `setup.cde.enforceTransitions`, `wipPolicy`, `adminSeesWip` |
-| 11 | Summary | The choices (invitations on or off, their language), the task teams with the lead, and the server's dry run: errors, warnings (parties without a company, people without an account when invitations are off), each person with what will happen (added, will be invited, no account, shared mailbox), folder and workflow counts, and per part whether it will be applied, is switched off or requires a module | `POST /projects/setup/preview`; **Create Project** sends the request to `POST /projects/from-template` |
+| 1 | Template | The fixed built-in Russian pipeline template `pipeline-ru`: six parties, four state folders, eight standard workflows, task teams and the default CDE settings. The wizard offers no English/Turkish template, no file upload and no language choice | `templateId: "pipeline-ru"`, `language: "ru"` |
+| 2 | Project basics | Name, code (proposed from the name; Cyrillic is transliterated), description, start and end dates, location, client; the ÇŞB EK-1 code only when a template's naming standard uses it | `code`, `name`, `description`; `details` → project settings (`settings.details`, returned as `details` on the project; `csbProjectCode` fills the `{EK1}` token) |
+| 3 | Parties and task teams | A company per party (Проектировщик, Технический заказчик, Генпроектировщик, Генподрядчик, Подрядчик, Консультант): pick or create it, with its short code; more parties; which parties get a task team; the lead appointed party | `slotCompanies`, `slotCodes`, `setup.parties` (added slots), `setup.taskTeams` (replaces `cde.taskTeams`) |
+| 4 | People and roles | People by e-mail (several at once, or [from a CSV / Excel file](#importing-people)), the party each joins and the template's project roles; project administrators; **Invite People Without an Account** (on by default; the invitation uses the installation language) | `people`: members in the company of their party, in its task team, with the roles. With `invite`, addresses without an account are [invited](INVITATIONS.md) (a name can be given); without it they are listed and not added. Shared mailboxes (info@, noreply@ …) are never added |
+| 5 | Folder structure | The template's four state folders: 01-Разработка, 02-Согласование, 03-Опубликовано, 04-Архив; folders added below them. State folders cannot be removed | `setup.folders.add` / `remove` |
+| 6 | Workflows | The eight standard routes: six document reviews, RFI and technical submittal. Each step's executors start empty; a party's task team or the project administrators can be assigned here or later. A step may stay empty: review start blocks until an executor is assigned | `setup.workflows` (assignees, days, rule), `setup.transitions` |
+| 7 | ISO 19650 rules | Enforce the transition table; who sees work in progress (folder permissions / owning task team only); whether project administrators see all WIP. `pipeline-ru` starts with enforcement off and default visibility | `setup.cde.enforceTransitions`, `wipPolicy`, `adminSeesWip` |
+| 8 | Summary | The choices (invitations on or off), the task teams with the lead, and the server's dry run: errors, warnings (parties without a company, people without an account when invitations are off), each person with what will happen (added, will be invited, no account, shared mailbox), folder and workflow counts, and per part whether it will be applied, is switched off or requires a module | `POST /projects/setup/preview`; **Create Project** sends the request to `POST /projects/from-template` |
 
 After creation the wizard shows the report of the create answer: per part **Applied**, **Partly
 Applied**, **Skipped** or **Failed** with the reason (module not installed, switched off, the installed
@@ -48,14 +48,16 @@ depend on the choices:
   inherit the state, permissions and naming of their parent). A folder can be left out only when neither
   it nor anything below it carries a CDE state or a skeleton, and the template does not use it (archive
   folder, review copy targets, meeting minutes folders).
-- Naming: only the codes of list fields change; fields, their order and the separator stay.
-- Workflows: assignees, duration and rule of existing steps; steps are not added or removed. Review
-  transitions take a workflow of the template or any approved review; modes stay those of the template.
-- Code profiles: ISO 19650 and legacy R00. A project's own suitability list (`custom`) is set in Project
-  Settings → CDE after creation.
+- Workflows: assignees (including none), duration and rule of existing steps; steps are not added or
+  removed. Review transitions take a workflow of the template or any approved review; modes stay
+  those of the template.
 - People: at most 200. Without an account they are invited ([invitations](INVITATIONS.md)) or, with
   invitations off, reported.
 - Parties: at most 10 added; keys are generated from the name.
+
+Naming standards, document-code steps and revision/suitability-code steps are not part of the
+wizard in this build (`NAMING_STANDARDS_ENABLED=false`); they are configured in Project Settings
+after creation.
 
 ### Importing people
 
@@ -82,9 +84,11 @@ the file's party, roles and name; its administrator flag stays). The server only
 ### Draft
 
 The wizard keeps its state in the browser, per user (`localStorage`,
-`sitekeep.projectSetup.draft.v1.<userId>`), on every change. Opening **New Project** with a draft goes
+`sitekeep.projectSetup.draft.v2.<userId>`), on every change. Opening **New Project** with a draft goes
 straight to the wizard and says it was restored; **Start Over** discards it. The draft is removed when
-the project is created. Storage that is blocked or full is ignored; the wizard works without it.
+the project is created. Drafts from the old v1 key are not restored: the wizard now has a fixed
+Russian template and no language choice, so old template-specific choices would not apply. Storage
+that is blocked or full is ignored; the wizard works without it.
 Nothing is stored on the server before **Create Project**.
 
 ### Module steps
@@ -96,7 +100,7 @@ Autodesk is configured; [Forma Sync](FORMA_SYNC.md#new-project-wizard)). The ste
 shown in the summary and applied by the module once the project exists; the report lists each module step with
 **Applied**, **Partly Applied**, **Skipped** or **Failed** and its notes. A step that sends the person to another site
 (an Autodesk sign-in) returns to `/home?newProject=1`, which opens the wizard again on that step with the draft.
-Without modules (Community) the wizard has its eleven steps and the request carries no `extensions`.
+Without modules (Community) the wizard has its eight steps and the request carries no `extensions`.
 
 ## Server
 
@@ -115,25 +119,20 @@ choices is exactly a template request.
 
 ```jsonc
 {
-  "templateId": "iso19650-yapim-en", "language": "en", "code": "ZAVM", "name": "Zafer Shopping Centre",
-  "slotCompanies": { "idare": "…", "tasarimci": "…", "teknik": "…" },
+  "templateId": "pipeline-ru", "language": "ru", "code": "ZAVM", "name": "Жилой комплекс",
+  "slotCompanies": { "designer": "…", "client": "…", "general_contractor": "…" },
   "setup": {
-    "parties": [{ "key": "teknik", "label": "Client technical unit", "party": "client", "code": "CTU" }],
-    "taskTeams": [{ "slot": "idare" }, { "slot": "tasarimci", "lead": true }, { "slot": "teknik" }],
-    "folders": { "add": [{ "parent": "00-GENERAL", "name": "09-Photographs" }], "remove": ["00-GENERAL/08-Site Handover Records"] },
-    "containerStandard": "ISO 19650 Document Naming",
-    "naming": [{ "standard": "ISO 19650 Document Naming", "field": "Volume", "values": [{ "code": "ZZ" }, { "code": "B1", "description": "Block 1" }] }],
-    "workflows": [{ "workflow": "Approval: …", "step": 1, "assignees": [{ "slot": "idare" }, { "projectRole": "idare-onay" }], "rule": "all", "days": 3 }],
-    "transitions": [{ "from": "wip", "to": "shared", "workflow": "Designer internal check → share for approval" }],
-    "cde": { "codeScheme": "legacy_r", "enforceTransitions": true, "wipPolicy": "team_only", "adminSeesWip": false },
-    "modules": { "meetings": false }
+    "parties": [{ "key": "auditor", "label": "Технический аудитор", "party": "consultant", "code": "AUD" }],
+    "folders": { "add": [{ "parent": "01-Разработка", "name": "Авторский надзор" }] },
+    "workflows": [{ "workflow": "Проверка техзаказчиком", "step": 0, "assignees": [{ "slot": "client" }], "days": 2 }],
+    "cde": { "enforceTransitions": false, "wipPolicy": "grants" }
   },
   "details": { "startDate": "2026-12-01", "endDate": "2028-06-30", "location": "Istanbul", "client": "…" },
   "people": [
-    { "email": "ayse@designer.example", "slot": "tasarimci", "roles": ["tasarimci-yetki"], "projectAdmin": false },
-    { "email": "new.person@client.example", "name": "New Person", "slot": "idare" }
+    { "email": "ivan@designer.example", "slot": "designer", "projectAdmin": false },
+    { "email": "new.person@client.example", "name": "Новый человек", "slot": "client" }
   ],
-  "invite": { "language": "tr" }
+  "invite": {}
 }
 ```
 
@@ -168,15 +167,14 @@ invitation has its own `invitation.created` row.
 | Choices applied to a copy, refused outside the limits, references checked; dry run (choices, code taken, accounts, administrators only); create with choices: task teams from parties and the lead, people in their party's company, team and roles, CDE settings, document code standard and codes, approvers, transition workflow, folders, details, part report with a switched-off module, audit; a request without choices equals a template request | `apps/server/test/projects/setup-wizard.test.ts` |
 | Step validation, request built from the draft, template change, code proposal, browser draft; module steps (order, values sent, folder states) | `apps/web/test/projects/setup-wizard.test.ts` |
 | Module steps: dry-run check with the template's folders, apply after create with folder ids and states, a failing step keeps the project, an unknown step is skipped, a request without steps unchanged | `apps/server/test/projects/setup-extensions.test.ts` |
-| ÇŞB 2026 profile: EK-1 code in the basics step and the request, sample name | `apps/web/test/projects/setup-csb.test.ts`; server side `apps/server/test/projects/naming-csb2026.test.ts` |
-| The full wizard with the English construction template (teams, lead, people, folder, codes profile, approver, ISO rules, part report with and without modules); the draft after a reload; quick create | `e2e/specs/project-setup-wizard.spec.ts` |
+| The full wizard with the fixed Russian pipeline template (parties, lead, people, folder, eight empty routes, ISO rules, defaults); the draft after a reload; quick create | `e2e/specs/project-setup-wizard.spec.ts` |
 | iPhone: every step without sideways scrolling, a project created | `e2e/specs/mobile-project-setup-wizard.spec.ts` |
 | Invitations in the dry run and on create, people files; people import, the request with invitations | `apps/server/test/auth/invitations.test.ts`, `apps/web/test/projects/invitations.test.ts` |
 | A new address invited, the link accepted, the project visible; people from a CSV file | `e2e/specs/invitations.spec.ts` |
 
 ## Planned
 
-- Disciplines and levels as their own step (today: the skeleton dimensions and the naming codes).
+- Disciplines and levels as their own step (today: the skeleton dimensions).
 - Working-day calendars for step durations; importing a Forma naming workbook
   ([project templates](PROJECT_TEMPLATES.md#planned)).
 - A set-up report (PDF) and an end-to-end trial (WIP → check → Shared → approval → Published) after

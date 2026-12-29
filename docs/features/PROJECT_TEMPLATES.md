@@ -8,6 +8,8 @@ step (Projects → **New Project** → Quick Create, or `POST /api/v1/projects/f
 [project set-up wizard](PROJECT_SETUP_WIZARD.md), which adds explicit choices (parties and task teams,
 people, folders, codes, approvers, ISO 19650 rules) on top of the template; any project can be exported
 as a template (Project Settings → **Export as Template**).
+The setup wizard starts from the built-in Russian pipeline template `pipeline-ru`; its language and
+foreign-template choice is fixed (see [approval routes](APPROVAL_ROUTES.md#пайплайн-при-создании-проекта)).
 
 Templates are Community ([map](../MAP.md#2-community-or-enterprise)): ISO 19650 requirements that are
 documents (BEP, information requirements, delivery plans) are delivered as template folders, not as
@@ -17,13 +19,14 @@ features ([ISO 19650 alignment](../compliance/ISO19650.md#covered-by-documents-a
 
 `apps/server/templates/*.json`, read once at start-up; the file name is the template id.
 
-| Id | Name (en / tr) | Content language | What it sets up |
+| Id | Name (en / tr / ru) | Content language | What it sets up |
 |---|---|---|---|
 | `iso19650-temel` | ISO 19650 Basic / ISO 19650 Temel | tr | Four parties, WIP per party, Shared (review, approval), Published, Archived; one naming standard; the D-7 transitions on ([CDE states](CDE_STATES.md#transitions)) |
 | `iso19650-yapim-en` | ISO 19650 Construction Project (multi-party, English names) | en | Client, consultant, designer, contractor: general area with information requirement, BEP / delivery plan and standards folders, WIP per party, Shared (for review, for approval, construction documents), Published (+ as-built), Archived; document and correspondence naming with the UK NA codes; 8 workflows; ISO 19650 rules on; every v2 part |
 | `iso19650-yapim-tr` | ISO 19650 Yapım Projesi (çok taraflı, Türkçe adlarla) | tr | The same in Turkish, with 3-letter Turkish discipline codes (MIM, INS, MEK …), plus the [ÇŞB 2026 (EK-2) naming profile](NAMING_CSB_2026.md) as an option for the document code standard |
 | `metro-ibb` | Rail System / Raylı Sistem | tr | Zone × discipline × document type skeleton, on-demand folders, party WIP areas 96–99; the naming standard on the design and construction state folders (WIP areas free, as in the ISO templates) |
 | `bina-veri-merkezi` | Data Centre / Veri Merkezi | tr | Demo: state folders, discipline folders in WIP, a data-centre naming system and a four-step approval. Company codes are invented examples |
+| `pipeline-ru` | Проектировщик → Технический заказчик → Генподрядчик | ru | Russian pipeline used by the setup wizard: 01-Разработка, 02-Согласование, 03-Опубликовано, 04-Архив; six parties (designer, technical customer, general designer, general contractor, contractor, consultant); six document routes plus RFI and technical submittal with empty assignees; task teams; transition enforcement off |
 
 The two construction templates are generated from one source: see [authoring](#authoring-with-the-generator).
 

@@ -1,7 +1,8 @@
 /**
- * The eleven steps of the project set-up wizard and what blocks "Next" on each (pure, unit tested).
- * Each step checks only its own choices against the template; the summary step runs every check
- * and the server's dry run.
+ * The steps of the project set-up wizard and what blocks "Next" on each (pure, unit tested).
+ * The pipeline template is fixed and the project content is Russian, so there is no language or
+ * template choice. Each step checks only its own choices against the template; the summary step
+ * runs every check and the server's dry run.
  */
 import {
   applySetupOverrides,
@@ -14,7 +15,6 @@ import {
 import { dimensionOverrides, toSetup, type SetupDraft } from "./draft";
 
 export const SETUP_STEPS = [
-  "language",
   "template",
   "basics",
   "parties",
@@ -34,11 +34,7 @@ export function wizardSteps(moduleStepIds: readonly string[]): string[] {
   return [...SETUP_STEPS.slice(0, -1), ...moduleStepIds.map(moduleStepKey), "summary"];
 }
 
-/** Languages a project's content can be set up in (template families exist in both). */
-export const PROJECT_LANGUAGES = ["en", "tr"] as const;
-
 export type ProblemKey =
-  | "language"
   | "template"
   | "templateLoading"
   | "codeRequired"
@@ -65,9 +61,6 @@ export function stepProblems(step: SetupStep, draft: SetupDraft, template: Proje
   const out: StepProblem[] = [];
   const texts = (list: string[]) => list.map((text) => ({ text }));
   switch (step) {
-    case "language":
-      if (!(PROJECT_LANGUAGES as readonly string[]).includes(draft.language)) out.push({ key: "language" });
-      return out;
     case "template":
       if (!draft.template) out.push({ key: "template" });
       else if (!template) out.push({ key: "templateLoading" });

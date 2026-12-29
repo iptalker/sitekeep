@@ -1,0 +1,277 @@
+{
+  "format": "7d-cde/project-template@2",
+  "name": "Проектировщик → Технический заказчик → Генподрядчик",
+  "description": "Русский проект по пайплайну: папки 01-Разработка, 02-Согласование, 03-Опубликовано и 04-Архив, стороны проектировщика, технического заказчика и генподрядчика, шесть документных маршрутов, RFI и техническое согласование. Исполнители шагов назначаются администратором проекта вручную.",
+  "language": "ru",
+  "cde": {
+    "codeScheme": "iso_uk_na",
+    "enforceTransitions": false,
+    "wipPolicy": "grants",
+    "adminSeesWip": true,
+    "archiveFolder": "04-Архив",
+    "taskTeams": [
+      { "slot": "designer" },
+      { "slot": "client" },
+      { "slot": "general_designer" },
+      { "slot": "general_contractor" },
+      { "slot": "contractor" },
+      { "slot": "consultant" }
+    ],
+    "transitions": [
+      { "from": null, "to": "wip", "mode": "direct" },
+      { "from": "wip", "to": "shared", "mode": "review" },
+      { "from": "shared", "to": "wip", "mode": "auto" },
+      { "from": "shared", "to": "published", "mode": "review" },
+      { "from": "published", "to": "archived", "mode": "auto" }
+    ]
+  },
+  "slots": [
+    {
+      "key": "designer",
+      "label": "Проектировщик",
+      "party": "designer",
+      "code": "PR",
+      "description": "Проектная организация: выпускает документацию и передаёт её на проверку."
+    },
+    {
+      "key": "client",
+      "label": "Технический заказчик",
+      "party": "client",
+      "code": "TZ",
+      "description": "Технический заказчик: проверяет и согласовывает документацию."
+    },
+    {
+      "key": "general_designer",
+      "label": "Генпроектировщик",
+      "party": "general_designer",
+      "code": "GP",
+      "description": "Генпроектировщик: проверяет документацию проектировщика."
+    },
+    {
+      "key": "general_contractor",
+      "label": "Генподрядчик",
+      "party": "general_contractor",
+      "code": "GK",
+      "description": "Генподрядчик: получает и проверяет документацию, передаёт её подрядчику."
+    },
+    {
+      "key": "contractor",
+      "label": "Подрядчик",
+      "party": "contractor",
+      "code": "POD",
+      "description": "Подрядчик (строитель): получает документацию через генподрядчика."
+    },
+    {
+      "key": "consultant",
+      "label": "Консультант",
+      "party": "consultant",
+      "code": "KON",
+      "description": "Консультант: проверяет документацию параллельно с техническим заказчиком."
+    }
+  ],
+  "folders": [
+    {
+      "name": "01-Разработка",
+      "state": "wip"
+    },
+    {
+      "name": "02-Согласование",
+      "state": "shared",
+      "gate": true
+    },
+    {
+      "name": "03-Опубликовано",
+      "state": "published",
+      "gate": true
+    },
+    {
+      "name": "04-Архив",
+      "state": "archived"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Проверка техзаказчиком",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка техзаказчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        }
+      ],
+      "chain": {
+        "originParty": "designer",
+        "stages": [{ "name": "Заказчик", "party": "client", "days": 2, "onRevise": "stop" }],
+        "copyTarget": { "folder": "03-Опубликовано" }
+      }
+    },
+    {
+      "name": "Проверка техзаказчиком с консультантом",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка техзаказчиком и консультантом",
+          "assignees": [],
+          "rule": "all",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        }
+      ],
+      "chain": {
+        "originParty": "designer",
+        "stages": [{ "name": "Заказчик и Консультант", "party": "client", "days": 2, "onRevise": "stop" }],
+        "copyTarget": { "folder": "03-Опубликовано" }
+      }
+    },
+    {
+      "name": "Проверка генпроектировщиком",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка генпроектировщиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        }
+      ],
+      "chain": {
+        "originParty": "designer",
+        "stages": [{ "name": "Генпроектировщик", "party": "general_designer", "days": 2, "onRevise": "stop" }],
+        "copyTarget": { "folder": "02-Согласование" }
+      }
+    },
+    {
+      "name": "Проверка генпроектировщиком и техзаказчиком",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка генпроектировщиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        },
+        {
+          "name": "Проверка техзаказчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 1
+        }
+      ],
+      "chain": {
+        "originParty": "designer",
+        "stages": [
+          { "name": "Генпроектировщик", "party": "general_designer", "days": 2, "onRevise": "stop" },
+          { "name": "Заказчик", "party": "client", "days": 2, "onRevise": "stop" }
+        ],
+        "copyTarget": { "folder": "03-Опубликовано" }
+      }
+    },
+    {
+      "name": "Выдача генподрядчику",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка генподрядчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        }
+      ],
+      "chain": {
+        "originParty": "client",
+        "stages": [{ "name": "Генподрядчик", "party": "general_contractor", "days": 2, "onRevise": "stop" }],
+        "copyTarget": { "folder": "03-Опубликовано" }
+      }
+    },
+    {
+      "name": "Выдача через генподрядчика строителю",
+      "kind": "review",
+      "steps": [
+        {
+          "name": "Проверка генподрядчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        },
+        {
+          "name": "Проверка подрядчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 1
+        }
+      ],
+      "chain": {
+        "originParty": "client",
+        "stages": [
+          { "name": "Генподрядчик", "party": "general_contractor", "days": 2, "onRevise": "stop" },
+          { "name": "Подрядчик", "party": "contractor", "days": 2, "onRevise": "stop" }
+        ],
+        "copyTarget": { "folder": "03-Опубликовано" }
+      }
+    },
+    {
+      "name": "RFI: Заказчик → Проектировщик → Заказчик",
+      "kind": "rfi",
+      "steps": [
+        {
+          "name": "Ответ проектировщика",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["reviewed"],
+          "stage": 0
+        },
+        {
+          "name": "Закрытие заказчиком",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "revise_resubmit"],
+          "stage": 1
+        }
+      ],
+      "chain": {
+        "originParty": "client",
+        "stages": [
+          { "name": "Проектировщик", "party": "designer", "days": 2, "onRevise": "stop" },
+          { "name": "Заказчик", "party": "client", "days": 2, "onRevise": "stop" }
+        ]
+      }
+    },
+    {
+      "name": "Техническое согласование: Заказчик → Проектировщик",
+      "kind": "submittal",
+      "steps": [
+        {
+          "name": "Техническое заключение проектировщика",
+          "assignees": [],
+          "rule": "any",
+          "days": 2,
+          "outcomes": ["approved", "approved_with_comments", "revise_resubmit", "rejected"],
+          "stage": 0
+        }
+      ],
+      "chain": {
+        "originParty": "client",
+        "stages": [{ "name": "Проектировщик", "party": "designer", "days": 2, "onRevise": "stop" }]
+      }
+    }
+  ]
+}

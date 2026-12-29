@@ -139,7 +139,7 @@
     "entry": {
       "lead": "Set up the project step by step with the wizard, or create it quickly from a template and change the settings later.",
       "wizard": "Setup Wizard",
-      "wizardHint": "11 steps: language, template, parties and task teams, people, folders, document codes, workflows and the ISO 19650 rules.",
+    "wizardHint": "8 steps: template, parties and task teams, people, folders, workflows and the ISO 19650 rules. A Russian pipeline project with no language choice.",
       "quick": "Quick Create",
       "quickHint": "A template, a name and a code; everything else as the template sets it.",
       "copy": "Copy a Project",

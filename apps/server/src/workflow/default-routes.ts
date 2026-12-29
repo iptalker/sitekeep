@@ -25,6 +25,10 @@ export interface DefaultWorkflowTemplate {
 
 /** The default approval route for project document types. */
 export const PIPELINE_DEFAULT_ROUTE_NAME = "Проверка техзаказчиком";
+/** The standard RFI route. */
+export const PIPELINE_RFI_ROUTE_NAME = "RFI: Заказчик → Проектировщик → Заказчик";
+/** The standard technical-submittal route. */
+export const PIPELINE_SUBMITTAL_ROUTE_NAME = "Техническое согласование: Заказчик → Проектировщик";
 
 const REVIEW_OUTCOMES = ["approved", "approved_with_comments", "revise_resubmit", "rejected"] as const;
 const DAYS = 2;
@@ -112,7 +116,7 @@ export const DEFAULT_WORKFLOW_TEMPLATES: DefaultWorkflowTemplate[] = [
   },
   {
     kind: "rfi",
-    name: "RFI: Заказчик → Проектировщик → Заказчик",
+    name: PIPELINE_RFI_ROUTE_NAME,
     steps: [step("Ответ проектировщика", 0, { outcomes: ["reviewed"] }), step("Закрытие заказчиком", 1, { outcomes: ["approved", "revise_resubmit"] })],
     chain: {
       originParty: "client",
@@ -124,7 +128,7 @@ export const DEFAULT_WORKFLOW_TEMPLATES: DefaultWorkflowTemplate[] = [
   },
   {
     kind: "submittal",
-    name: "Техническое согласование: Заказчик → Проектировщик",
+    name: PIPELINE_SUBMITTAL_ROUTE_NAME,
     steps: [step("Техническое заключение проектировщика", 0)],
     chain: {
       originParty: "client",
@@ -170,26 +174,11 @@ export async function seedDefaultWorkflowTemplates(
   return new Map(rows.map((row) => [row.name, row.id]));
 }
 
-/**
- * For a new project that has no workflow templates of its own: add the 8 standard routes and
- * attach the clear task routes to the built-in work types (RFI / technical submittal).
- */
-export async function seedDefaultWorkflowTemplatesIfEmpty(
-  db: Db,
-  projectId: string,
-  createdBy: string | null,
-): Promise<Map<string, string>> {
-  const [existing] = await db
-    .select({ id: workflowTemplates.id })
-    .from(workflowTemplates)
-    .where(eq(workflowTemplates.projectId, projectId))
-    .limit(1);
-  if (existing) return new Map();
-
-  const ids = await seedDefaultWorkflowTemplates(db, projectId, createdBy);
-  const rfiId = ids.get(DEFAULT_WORKFLOW_TEMPLATES.find((w) => w.kind === "rfi")!.name);
-  const submittalId = ids.get(DEFAULT_WORKFLOW_TEMPLATES.find((w) => w.kind === "submittal")!.name);
-  await ensureBuiltInTypes(db, projectId);
+/** Attaches the standard task routes and the project-document default route when a new project has them by name. */
+async function linkStandardRouteDefaults(db: Db, projectId: string, routes: ReadonlyMap<string, string>): Promise<void> {
+  const rfiId = routes.get(PIPELINE_RFI_ROUTE_NAME);
+  const submittalId = routes.get(PIPELINE_SUBMITTAL_ROUTE_NAME);
+  if (rfiId || submittalId) await ensureBuiltInTypes(db, projectId);
   if (rfiId) {
     await db
       .update(workTypes)
@@ -208,8 +197,31 @@ export async function seedDefaultWorkflowTemplatesIfEmpty(
         ),
       );
   }
-  const defaultRouteId = ids.get(PIPELINE_DEFAULT_ROUTE_NAME);
+  const defaultRouteId = routes.get(PIPELINE_DEFAULT_ROUTE_NAME);
   if (defaultRouteId) await applyPipelineDocumentDefaults(db, projectId, defaultRouteId);
+}
+
+/**
+ * For a new project without workflow templates of its own: add the 8 standard routes. For every
+ * new project whose routes include the standard names (including the Russian pipeline template),
+ * attach RFI / technical submittal to the built-in work types and the default document route.
+ */
+export async function seedDefaultWorkflowTemplatesIfEmpty(
+  db: Db,
+  projectId: string,
+  createdBy: string | null,
+): Promise<Map<string, string>> {
+  const existing = await db
+    .select({ id: workflowTemplates.id, name: workflowTemplates.name })
+    .from(workflowTemplates)
+    .where(eq(workflowTemplates.projectId, projectId));
+  if (existing.length) {
+    await linkStandardRouteDefaults(db, projectId, new Map(existing.map((row) => [row.name, row.id])));
+    return new Map();
+  }
+
+  const ids = await seedDefaultWorkflowTemplates(db, projectId, createdBy);
+  await linkStandardRouteDefaults(db, projectId, ids);
   return ids;
 }
 

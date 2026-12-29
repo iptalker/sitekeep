@@ -36,7 +36,16 @@ const TEMPLATE_PART_MODULE = Object.fromEntries(TEMPLATE_PARTS.map((p) => [p.par
 // Kept from the product's former name: exported template files carry it, renaming would reject them.
 export const TEMPLATE_FORMAT = "7d-cde/project-template@1";
 
-export const PARTIES = ["client", "consultant", "contractor", "designer", "subcontractor", "other"] as const;
+export const PARTIES = [
+  "client",
+  "consultant",
+  "contractor",
+  "designer",
+  "general_designer",
+  "general_contractor",
+  "subcontractor",
+  "other",
+] as const;
 export type Party = (typeof PARTIES)[number];
 
 export const PARTY_LABELS_TR: Record<Party, string> = {
@@ -44,6 +53,8 @@ export const PARTY_LABELS_TR: Record<Party, string> = {
   consultant: "Müşavir / Danışman",
   contractor: "Yüklenici",
   designer: "Tasarımcı",
+  general_designer: "Genel Tasarımcı",
+  general_contractor: "Genel Yüklenici",
   subcontractor: "Alt Yüklenici / Tedarikçi",
   other: "Diğer",
 };
@@ -524,7 +535,6 @@ export function checkProjectTemplate(
     if (!w.steps.length) errors.push(sharedText(lang, "template.workflowNoSteps", { name: w.name }));
     w.steps.forEach((s, i) => {
       const rule = s.assigneeRule;
-      if (!s.assignees.length && !rule) errors.push(sharedText(lang, "template.stepNoAssignee", { name: w.name, step: i + 1 }));
       const all = [...s.assignees, ...(rule ? [...Object.values(rule.map).flat(), ...(rule.fallback ?? [])] : [])];
       for (const a of all)
         if ("slot" in a && !slotKeys.has(a.slot))

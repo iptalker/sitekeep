@@ -1,33 +1,12 @@
-/** Wizard steps 1–3: project language, template (what it brings, which parts need a module), basics. */
+/** Wizard steps 1–2: template (what it brings, which parts need a module), basics. */
 import { useEffect, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { TEMPLATE_PARTS, type TemplateSummaryDto } from "@sitekeep/shared";
 import { api } from "../../../shared/api/api";
 import { useLabel } from "../../../i18n";
-import { languageMeta } from "../../../i18n/languages";
 import { Icon } from "../../../shared/ui/Icon";
 import { suggestCode, type SetupTemplateChoice } from "./draft";
-import { PROJECT_LANGUAGES } from "./steps";
 import type { StepProps } from "./ProjectSetupWizard";
-
-export function LanguageStep({ draft, update }: StepProps) {
-  const { t } = useTranslation("projects");
-  return (
-    <fieldset className="setup-fieldset">
-      <legend className="visually-hidden">{t("setup.language.legend")}</legend>
-      <div className="choices">
-        {PROJECT_LANGUAGES.map((code) => (
-          <label key={code} className={`choice${draft.language === code ? " selected" : ""}`}>
-            <input type="radio" name="setup-language" value={code} checked={draft.language === code} onChange={() => update({ language: code })} />
-            <strong>{languageMeta(code).name}</strong>
-            <span className="muted">{t(`setup.language.hint.${code}`)}</span>
-          </label>
-        ))}
-      </div>
-      <p className="field-hint">{t("setup.language.uiNote")}</p>
-    </fieldset>
-  );
-}
 
 /** Templates offered in the project language: one per family, the family member in that language. */
 export function forLanguage(list: TemplateSummaryDto[], language: string): TemplateSummaryDto[] {
@@ -38,7 +17,14 @@ export function forLanguage(list: TemplateSummaryDto[], language: string): Templ
   });
 }
 
-export function TemplateStep({ draft, base, parts, choose, update }: StepProps & { choose(next: SetupTemplateChoice | null): void }) {
+export function TemplateStep({
+  draft,
+  base,
+  parts,
+  choose,
+  update,
+  only,
+}: StepProps & { choose(next: SetupTemplateChoice | null): void; only?: readonly string[] }) {
   const { t } = useTranslation(["projects", "common"]);
   const label = useLabel();
   const [list, setList] = useState<TemplateSummaryDto[] | null>(null);
@@ -48,7 +34,7 @@ export function TemplateStep({ draft, base, parts, choose, update }: StepProps &
     api.templates(draft.language).then(setList, (e: Error) => setError(e.message));
   }, [draft.language]);
 
-  const offered = list ? forLanguage(list, draft.language) : [];
+  const offered = (list ? forLanguage(list, draft.language) : []).filter((tpl) => !only || only.includes(tpl.id));
   const chosen = draft.template;
 
   // A family template chosen in another language follows the project language.
@@ -109,17 +95,19 @@ export function TemplateStep({ draft, base, parts, choose, update }: StepProps &
           );
         })}
       </div>
-      <label className={`tpl-alt${chosen?.kind === "file" ? " selected" : ""}`}>
-        <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
-        <span className="tpl-alt-icon">
-          <Icon name="upload" size={18} />
-        </span>
-        <span className="tpl-alt-text">
-          <strong>{t("wizard.template.fromFile.title")}</strong>
-          <span className="muted">{chosen?.kind === "file" ? chosen.fileName : t("wizard.template.fromFile.description")}</span>
-        </span>
-        <span className="btn small">{chosen?.kind === "file" ? t("wizard.template.fromFile.actions.change") : t("wizard.template.fromFile.actions.choose")}</span>
-      </label>
+      {!only && (
+        <label className={`tpl-alt${chosen?.kind === "file" ? " selected" : ""}`}>
+          <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
+          <span className="tpl-alt-icon">
+            <Icon name="upload" size={18} />
+          </span>
+          <span className="tpl-alt-text">
+            <strong>{t("wizard.template.fromFile.title")}</strong>
+            <span className="muted">{chosen?.kind === "file" ? chosen.fileName : t("wizard.template.fromFile.description")}</span>
+          </span>
+          <span className="btn small">{chosen?.kind === "file" ? t("wizard.template.fromFile.actions.change") : t("wizard.template.fromFile.actions.choose")}</span>
+        </label>
+      )}
       {error && <p className="error">{error}</p>}
 
       {chosen && base && (
