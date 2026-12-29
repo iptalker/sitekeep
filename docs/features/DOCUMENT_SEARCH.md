@@ -189,7 +189,7 @@ equality ignores case, spaces and dashes and compares numbers by value, like "Mo
 ## OCR
 
 Scanned PDFs are searchable: pages without a text layer are read with OCR, offline, by the engine of
-[drawing sheets OCR](SHEETS.md#ocr) (tesseract.js with the bundled English and Turkish "best_int"
+[drawing sheets OCR](SHEETS.md#ocr) (tesseract.js with the bundled English, Turkish and Russian "best_int"
 models; nothing is downloaded), here the whole page.
 
 - **When**: the text of a PDF version is read at upload (the "text" preview); when pages have no text

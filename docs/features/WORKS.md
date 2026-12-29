@@ -2,6 +2,8 @@
 
 Date: 10.10.2026. Scope: [docs/product/CONCEPT.md](../product/CONCEPT.md) §1 "One box: Works" and docs/archive/YOL_HARITASI.md PKF/MBE priorities #6 and #7.
 
+In the Russian interface the project menu item is **«Задачи»**, the settings tab is **«Типы задач»**, and the cross-project personal list remains **«Мои задачи»**. Request-type workflow templates (RFI, submittal, transmittal) are managed in that settings tab; document-review routes live in **«Маршруты согласования»**.
+
 ## Model
 
 Letters, transmittals, RFIs (bilgi talebi) and similar records are kept in a single **Work** table. A type is a template. Types are added through settings, not code.
@@ -213,11 +215,16 @@ All paths are under `/api/v1`.
 
 ## Standard routes in new projects
 
-Every project created without workflow templates of its own (the simple **New project** flow and a
-template with no routes) gets the eight standard routes from the ISO 19650 construction template:
-two internal checks, sharing for coordination, consultant + designer → client approval, RFI,
-material/method approval, change request and subcontractor approval. Names and step texts are in
-Russian; the default assignee is the built-in **project administrators** role (a new empty project
-has no party companies yet). The RFI and submittal work types get their matching route as
-`defaultWorkflowTemplateId`. Existing projects are not backfilled. See
+Every newly created project without workflow templates of its own gets the six document routes
+and the two task routes of the standard pipeline: six document reviews (Designer → Client,
+Client + Consultant in parallel, General Designer, General Designer → Client, Client → General
+Contractor, Client → General Contractor → Contractor) plus RFI and technical submittal
+(Client → Designer). The steps have empty assignees: project administrators assign the actual
+companies, people or roles. Internal checks finish in **Согласование**; final routes copy the
+approved files to **Опубликовано** automatically. The RFI and submittal work types get their
+matching route as `defaultWorkflowTemplateId`. Existing projects are not backfilled.
+
+A blank project created with the pipeline checkbox also gets the four state folders
+(`01-Разработка`, `02-Согласование`, `03-Опубликовано`, `04-Архив`) and the route
+«Проверка техзаказчиком» as the default for every project document type. See
 `apps/server/src/workflow/default-routes.ts` and `test/workflow/default-routes.test.ts`.

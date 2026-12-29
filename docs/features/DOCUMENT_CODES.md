@@ -1,5 +1,10 @@
 # Unique document codes (ISO-3)
 
+> **Current build:** file-name validation by naming standards is disabled (`NAMING_STANDARDS_ENABLED=false`)
+> and the naming-standards UI is hidden. New documents get their code from the Russian document
+> classification (`{шифр}-{дисциплина}`, see [document classification](DOCUMENT_CLASSIFICATION.md)).
+> The naming-standard tables, APIs, legacy settings and validation code are retained.
+
 ISO 19650-1 §12.1 and ISO 19650-2 §5.1.7(a) ask for a unique identifier for every information
 container, based on an agreed naming convention. SiteKeep takes it from the project's naming
 standards. Part of the [CDE states](CDE_STATES.md) work; clause mapping:

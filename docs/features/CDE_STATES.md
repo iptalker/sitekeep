@@ -19,6 +19,11 @@ construction templates, [project templates](PROJECT_TEMPLATES.md)) start with th
 mapping, the steps to switch the rules on and the ISO 19650 test pack (`npm run test:iso`) are in
 [ISO 19650 alignment](../compliance/ISO19650.md).
 
+In the Russian interface the four states are displayed as **Разработка** (`wip`), **Согласование**
+(`shared`), **Опубликовано** (`published`) and **Архив** (`archived`); the stored enum values and
+the English/Turkish labels are unchanged. New projects created with the pipeline preset also get
+state folders named `01-Разработка`, `02-Согласование`, `03-Опубликовано` and `04-Архив`.
+
 ## Model
 
 | Concept | Where it lives | Notes |

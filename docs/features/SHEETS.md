@@ -34,7 +34,8 @@ get their sheets). The job does nothing when the file's folder is outside the se
    1. the project's [title-block template](#title-block-template) for the page's orientation, when it
       maps the field and finds a value (`sheets/titleblock.ts`);
    2. the rule-based reader of document intelligence (`docintel/antet.ts`: labels such as *Pafta No*,
-      *Sheet No*, *Drawing No*, *Pafta Adı*, *Title*, *Rev*, *Disiplin*, *Tarih*) inside the
+      *Sheet No*, *Drawing No*, *Pafta Adı*, *Title*, *Rev*, *Disiplin*, *Tarih*, Russian
+      *Стадия*, *Лист*, *Дата*, *Шифр* etc.) inside the
       template's rectangle;
    3. the same reader on the whole page (the only step without a template).
 
@@ -90,18 +91,21 @@ Scanned sheets (PDF pages without any text) get their title block read with OCR,
   engine compiled to WebAssembly, run in its own worker thread in the server process. Chosen over a
   `tesseract` binary in the image: it is an npm dependency like the rest of the server, so tests,
   development machines, the Docker image and the installation bundle run the same OCR with no system
-  package, and the image grows by about 31 MB (the WebAssembly builds for CPUs with and without SIMD
-  ~20 MB, the English and Turkish models 5 MB, JavaScript) instead of the 107 MB (63 Debian packages)
+  package, and the image grows by about 33 MB (the WebAssembly builds for CPUs with and without SIMD
+  ~20 MB, the English, Turkish and Russian models 7.4 MB, JavaScript) instead of the 107 MB (63 Debian packages)
   of `tesseract-ocr` with its language packages on the same base image. WebAssembly is slower than the
   native binary, which does not matter for the small area that is read: the bottom-right quarter of
   an A3 scan at 300 dpi is recognised in about 0.3 s, about 2.5 s with starting the engine and
   rendering (measured in the image, arm64).
-- **Language data**: English and Turkish (`eng`, `tur`, tessdata "best_int" LSTM models) from the npm
-  packages `@tesseract.js-data/eng` and `@tesseract.js-data/tur`, installed with the server by
+- **Language data**: English, Turkish and Russian (`eng`, `tur`, `rus`, tessdata "best_int" LSTM
+  models) from the npm packages `@tesseract.js-data/eng`, `@tesseract.js-data/tur` and
+  `@tesseract.js-data/rus`, installed with the server by
   `npm ci`. The engine is given a local folder (`langPath`) and its cache is off: nothing is
   downloaded or written at run time, and no outbound connection exists for OCR (`privacy/outbound.ts`
   has none). The Dockerfile removes the legacy models and the browser builds and stops when a model is
   missing.
+  The reader makes two passes — Latin/Turkish and Cyrillic — and selects the Cyrillic result when
+  the page contains Russian text.
 - **What is read**: only the title block: the template's rectangle for the page's orientation, else
   the bottom-right quarter of the page. pdf.js renders that rectangle alone (`sheets/ocr-render-worker.ts`,
   worker thread with @napi-rs/canvas) at 300 dpi (`SITEKEEP_SHEETS_OCR_DPI`), lowered to stay under
