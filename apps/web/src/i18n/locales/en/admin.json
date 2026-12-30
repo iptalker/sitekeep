@@ -52,7 +52,7 @@
       "systemAdmin": "System Administrator",
       "lastLogin": "Last sign-in"
     },
-    "passwordPrompt": "New password for {{name}} (at least 10 characters).",
+    "passwordPrompt": "New password for {{name}}.",
     "pending": "Invited",
     "anonymised": "Erased and pseudonymised",
     "personal": {
@@ -163,7 +163,7 @@
     "capacityWarning": "With this addition: {{finding}}. {{action}} Details: System Status → Capacity.",
     "fields": {
       "fullName": "Full Name",
-      "initialPassword": "Initial Password (at least 10 characters — the user changes it under My Account)",
+      "initialPassword": "Initial Password (the user changes it under My Account)",
       "systemAdmin": "System Administrator",
       "auditor": "Auditor (read-only: security log, Privacy Centre, audit logs)"
     }

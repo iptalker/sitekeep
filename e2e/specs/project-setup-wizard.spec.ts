@@ -68,6 +68,7 @@ test("set-up wizard: the fixed Russian pipeline template, parties, folder, empty
   await next(page);
 
   // 4 People: an existing user joins the client's party; the pipeline template has no custom roles.
+  await expect(dialog.getByTestId("setup-people-after-creation")).toContainText("Proje Ayarları → Üyeler");
   await dialog.getByLabel("E-posta Adresleri").fill(personEmail);
   await dialog.getByRole("button", { name: "Ekle", exact: true }).click();
   const row = dialog.locator(`[data-email="${personEmail}"]`);

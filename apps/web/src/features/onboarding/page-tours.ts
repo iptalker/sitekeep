@@ -53,6 +53,7 @@ export const PAGE_TOURS: Readonly<Record<string, PageTourStep[]>> = {
   reviews: steps("reviews"),
   sheets: steps("sheets"),
   "delivery-plan": steps("deliveryPlan"),
+  "works-schedule": steps("worksSchedule"),
   forms: steps("forms"),
   photos: steps("photos", { action: true, list: [".project-outlet .photo-grid"] }),
   coordination: steps("coordination"),
@@ -79,6 +80,19 @@ export const PAGE_TOURS: Readonly<Record<string, PageTourStep[]>> = {
   ],
   spec: steps("spec", { action: true }),
   deleted: steps("deleted", { action: true }),
+  "document-dictionaries": [
+    { targets: TITLE, titleKey: "pageTour.documentDictionaries.title", bodyKey: "pageTour.documentDictionaries.body" },
+    {
+      targets: ['[data-testid^="dictionary-"]', ...LIST],
+      titleKey: "pageTour.documentDictionaries.sections.title",
+      bodyKey: "pageTour.documentDictionaries.sections.body",
+    },
+    {
+      targets: ['[data-testid^="dictionary-"] form', ...FILTERS],
+      titleKey: "pageTour.documentDictionaries.edit.title",
+      bodyKey: "pageTour.documentDictionaries.edit.body",
+    },
+  ],
   settings: [
     { targets: TITLE, titleKey: "pageTour.settings.title", bodyKey: "pageTour.settings.body" },
     { targets: [".project-outlet .settings-tabs"], titleKey: "pageTour.settings.tabs.title", bodyKey: "pageTour.settings.tabs.body" },

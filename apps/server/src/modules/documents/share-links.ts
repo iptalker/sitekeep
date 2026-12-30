@@ -48,7 +48,7 @@ const createBody = z.object({
   title: z.string().trim().min(1).max(200),
   message: z.string().trim().max(2000).optional(),
   expiresInDays: z.number().int().min(1).max(365).optional(),
-  password: z.string().min(8).max(200).optional(),
+  password: z.string().max(200).optional(),
   /** Present = an external transmittal: one link (and one status) per recipient. */
   recipients: z
     .array(z.object({ name: z.string().trim().min(1).max(200), email: z.string().trim().toLowerCase().max(320).pipe(z.email()).optional() }))

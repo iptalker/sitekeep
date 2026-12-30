@@ -84,6 +84,11 @@ adds the reason `task_team_wip` for members outside the team, and the explanatio
   limits the teams to the listed slots and marks the lead appointed party's team (`is_lead`); the
   construction templates make the contractor's team the lead. A WIP folder whose direct grants name
   exactly one slot company is owned by that company's team; its subfolders inherit the owner.
+
+The `is_lead` flag is informational in the core: the Russian interface calls it
+**«Ответственная сторона»** and shows it as a badge; it does not change folder access or approval
+routes. The user who edits a team's TIDP is a separate assignment (`delivery_team_leads`), shown on
+the delivery plan as **«Ответственный за план»**.
 - **New member, or a member's company changed.** The member joins their company's team if the
   project has one.
 - **Existing projects.** These are seeded once per installation at server start

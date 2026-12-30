@@ -260,6 +260,7 @@
       "emailsPlaceholder": "one or more addresses, separated by commas or new lines",
       "add": "Add",
       "hint": "Existing accounts are added; people without an account are invited (below); shared mailboxes (info@, noreply@ …) are not added.",
+      "afterCreation": "People can also be added later in Project Settings → Members. All other project settings can be changed after creation as well.",
       "empty": "Nobody added yet. You can add people later in Project Settings → Members.",
       "email": "E-mail",
       "party": "Party",

@@ -256,6 +256,7 @@ export function PeopleStep({ draft, update, template, users, companies }: StepPr
           </button>
         </div>
         <p className="field-hint">{t("setup.people.hint")}</p>
+        <p className="field-hint" data-testid="setup-people-after-creation">{t("setup.people.afterCreation")}</p>
         <PeopleImport draft={draft} update={update} template={template} companies={companies} users={users} />
       </div>
       <div className="setup-invite" data-testid="setup-invite">

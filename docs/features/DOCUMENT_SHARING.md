@@ -9,7 +9,7 @@ In Dokümanlar, select files (or open a file's "⋮" menu) and choose **Paylaş 
 
 - **Project members.** Copies the file's address in SiteKeep. The person must be signed in and have access to the folder.
 - **External link.** Creates a link anyone can open without signing in. Choose how long it is valid (up to the
-  limit the administrator set, 90 days by default) and, if you want, a password (at least 8 characters). Send the
+ limit the administrator set, 90 days by default) and, if you want, a password. Send the
   password in a separate message. The link is shown once, in the dialog; SiteKeep stores only a fingerprint of it.
 - **To recipients (external transmittal).** One link per recipient, all for the same files. The list under the dialog shows,
   for each recipient, when the link was first opened ("Opened") and when files were downloaded ("Downloaded"), with

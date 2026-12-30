@@ -129,13 +129,12 @@ stays in the `tokens` table. API tokens keep their own expiry.
 
 A new password (account, invitation, administrator, `ADMIN_PASSWORD` of the first start) must:
 
-- have at least 10 characters;
+- not be empty (there is no minimum length);
 - not be a common or breached password: `apps/server/assets/passwords/common-passwords.txt`, the
   50,000 most frequent passwords of at least 10 characters from SecLists'
   `xato-net-10-million-passwords-1000000.txt` (MIT; source, commit and licence in
   [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)), compared without regard to case. The list
-  is bundled; no network is needed. Shorter entries are not kept because the length rule already
-  refuses them;
+  is bundled; no network is needed. Shorter passwords are allowed but are not in this list;
 - not contain the person's name or e-mail address (any part of 4 characters or more).
 
 The provisioning password (`1234567890`, "change at first sign-in") can still be set by an

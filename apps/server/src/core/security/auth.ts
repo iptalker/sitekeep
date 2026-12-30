@@ -58,12 +58,11 @@ export function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
-export const MIN_PASSWORD_LENGTH = 10;
-
 /**
  * Common and breached passwords (G-5): the 50,000 most frequent passwords of at least 10 characters
  * in SecLists' xato-net-10-million-passwords-1000000.txt (MIT, see THIRD_PARTY_NOTICES.md), in lower
- * case, one per line. Bundled with the server, so no network is needed.
+ * case, one per line. Bundled with the server, so no network is needed. Shorter passwords are allowed
+ * but are not in this list.
  */
 const COMMON_PASSWORDS_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../assets/passwords/common-passwords.txt");
 
@@ -105,12 +104,13 @@ export interface PasswordContext {
 }
 
 /**
- * Why a new password is refused, or null (G-5): shorter than 10 characters, a common or breached
- * password, or one containing the person's name or e-mail address. The provisioning password is left
- * to the callers: an administrator may set it with "change at first sign-in", people may not choose it.
+ * Why a new password is refused, or null (G-5): empty, a common or breached password, or one
+ * containing the person's name or e-mail address. There is no minimum length. The provisioning
+ * password is left to the callers: an administrator may set it with "change at first sign-in",
+ * people may not choose it.
  */
 export function passwordProblem(password: string, context: PasswordContext = {}): Msg | null {
-  if (password.length < MIN_PASSWORD_LENGTH) return msg("errors:passwordTooShort");
+  if (!password) return msg("errors:passwordRequired");
   if (password === PROVISION_PASSWORD) return null;
   if (isCommonPassword(password)) return msg("errors:passwordCommon");
   const lower = password.toLowerCase();

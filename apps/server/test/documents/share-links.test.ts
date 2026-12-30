@@ -169,6 +169,15 @@ describe("external links and external transmittals", () => {
     expect((await open("10.2.2.1", token, "gizli-parola-1")).status).toBe(200);
   });
 
+  it("accepts a one-character link password: public links have no minimum password length", async () => {
+    const created = await call(admin, "POST", `${P()}/shares`, { versionIds: [versionId], title: "Kısa parola", password: "1" });
+    expect(created.status).toBe(200);
+    const token = tokenOf(created.body.links[0].url);
+    const good = await open("10.2.5.1", token, "1");
+    expect(good.status).toBe(200);
+    expect(good.body.items).toHaveLength(1);
+  });
+
   it("cannot be used to lock the real recipient out: guesses from many addresses leave the link open", async () => {
     const created = await call(admin, "POST", `${P()}/shares`, { versionIds: [versionId], title: "Kilit", password: "gizli-parola-2" });
     const token = tokenOf(created.body.links[0].url);

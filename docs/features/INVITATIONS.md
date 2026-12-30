@@ -16,8 +16,11 @@ Community ([map](../MAP.md#2-community-or-enterprise)).
 2. **Deliver.** When an e-mail server is configured (Administration → E-mail (SMTP), or `CDE_SMTP_URL` / `CDE_SMTP_FROM`) and e-mail is
    switched on in the Privacy Centre, the invitation e-mail is sent (English or Turkish: the
    inviter's choice, else the installation's language, `CDE_DEFAULT_LANGUAGE`). Otherwise, or when
-   sending fails, the inviter gets the **invitation link** to copy and hand over. No e-mail is ever
-   sent while e-mail is switched off ([privacy](PRIVACY.md)).
+   sending fails, the inviter gets the **invitation link** to copy and hand over. Its copy button
+   uses the Clipboard API and falls back to selecting the link and the selection copy command when
+   the browser has no Clipboard API (plain HTTP); if every method is refused, the link stays
+   selected and the inviter is told to press Ctrl+C. No e-mail is ever sent while e-mail is
+   switched off ([privacy](PRIVACY.md)).
 3. **Accept.** The link opens `/invite#<token>`. The token is in the fragment, so it is never sent to
    the server in a URL (no request log, no `Referer`). The page shows who invited the person to which
    projects; the person sets a name and password ([password rules](SIGN_IN_SECURITY.md#password-rules-g-5)), or, when

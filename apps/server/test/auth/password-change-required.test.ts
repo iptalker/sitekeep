@@ -121,7 +121,8 @@ describe("first administrator from ADMIN_PASSWORD", () => {
   it("refuses the temporary password and passwords the normal rules refuse", () => {
     expect(adminPasswordProblem(PROVISION_PASSWORD, "a@b.test")).not.toBeNull();
     expect(render("en", adminPasswordProblem(PROVISION_PASSWORD, "a@b.test")!)).toContain("temporary password");
-    expect(adminPasswordProblem("short", "a@b.test")).not.toBeNull();
+    expect(adminPasswordProblem("short", "a@b.test")).toBeNull();
+    expect(adminPasswordProblem("", "a@b.test")).not.toBeNull();
     expect(adminPasswordProblem("password123", "a@b.test")).not.toBeNull();
     expect(adminPasswordProblem("admin-account-pass", "admin-account@b.test")).not.toBeNull();
     expect(adminPasswordProblem("Gunes-Kar-Bulut-81", "a@b.test")).toBeNull();

@@ -217,7 +217,6 @@ export function AcceptInvitationPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  minLength={10}
                   autoComplete="new-password"
                   disabled={busy}
                 />
@@ -226,9 +225,6 @@ export function AcceptInvitationPage() {
                 {t("invite.fields.repeat")}
                 <input type="password" value={repeat} onChange={(e) => setRepeat(e.target.value)} required autoComplete="new-password" disabled={busy} />
               </label>
-              <p className="muted small" style={{ margin: 0 }}>
-                {t("invite.passwordHint")}
-              </p>
               {error && (
                 <p className="error" role="alert">
                   {error}

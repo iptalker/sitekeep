@@ -1361,8 +1361,6 @@
     },
     "days_one": "{{count}} day",
     "days_other": "{{count}} days",
-    "passwordPlaceholder": "At least 8 characters",
-    "passwordShort": "The password needs at least 8 characters.",
     "addRecipient": "Add recipient",
     "sendMail": "Send the Link by E-mail (needs the mail server and an address)",
     "createLink": "Create link",

@@ -41,7 +41,7 @@ import { trustProxyFromEnv } from "./app/trust-proxy.js";
  *   DATA_DIR           default ./data — files, derivatives and the embedded database
  *   DATABASE_URL       postgres://… ; when unset an embedded PGlite database in DATA_DIR/db is used
  *   ADMIN_EMAIL        first administrator, created when the user table is empty
- *   ADMIN_PASSWORD     at least 10 characters, not common, not the temporary password 1234567890
+ *   ADMIN_PASSWORD     not empty, not common, not the temporary password 1234567890
  *   ADMIN_MUST_CHANGE_PASSWORD  default on: the first administrator changes the password at first sign-in;
  *                      0 turns it off (development, e2e, an installer password the person chose)
  *   WEB_DIST           built web app to serve (default ../web/dist)

@@ -1361,8 +1361,6 @@
     },
     "days_one": "{{count}} gün",
     "days_other": "{{count}} gün",
-    "passwordPlaceholder": "En az 8 karakter",
-    "passwordShort": "Parola en az 8 karakter olmalı.",
     "addRecipient": "Alıcı ekle",
     "sendMail": "Bağlantıyı E-postayla Gönder (posta sunucusu ve adres gerekir)",
     "createLink": "Bağlantı oluştur",

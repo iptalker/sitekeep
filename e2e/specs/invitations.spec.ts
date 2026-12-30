@@ -176,3 +176,27 @@ test("members screen: invite, send again, revoke; an existing account is added a
   const actions = audit.map((a) => a.action);
   for (const action of ["invitation.created", "invitation.resent", "invitation.revoked", "invitation.accepted"]) expect(actions).toContain(action);
 });
+
+test("members screen: the invitation link copies without navigator.clipboard (plain HTTP)", async ({ page, request }) => {
+  const s = randomUUID().slice(0, 6).toUpperCase();
+  const project = await ok<{ id: string }>(await request.post("/api/v1/projects", { data: { code: `KL${s}`, name: `Kopya ${s}` } }), "project");
+  await page.goto(`/projects/${project.id}/settings?sekme=uyeler`);
+  const section = page.getByTestId("member-invitations");
+  const email = `kopya-${s.toLowerCase()}@example.com`;
+  await section.getByLabel("Davet edilecek e-posta adresi").fill(email);
+  await section.getByRole("button", { name: "Davet Et", exact: true }).click();
+  const link = section.getByTestId("invitation-link");
+  await expect(link.getByRole("textbox")).toBeVisible();
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+    document.execCommand = (command: string) => {
+      if (command !== "copy") return false;
+      (window as unknown as { __legacyCopy?: boolean }).__legacyCopy = true;
+      return true;
+    };
+  });
+  await link.getByRole("button", { name: "Bağlantıyı Kopyala" }).click();
+  await expect(link.getByRole("button", { name: "Kopyalandı" })).toBeVisible();
+  expect(await page.evaluate(() => Boolean((window as unknown as { __legacyCopy?: boolean }).__legacyCopy))).toBe(true);
+});

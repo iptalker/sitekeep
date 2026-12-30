@@ -220,10 +220,11 @@ describe("G-4 sessions", () => {
 });
 
 describe("G-5 password rules", () => {
-  it("refuses common passwords, the person's name or address, and short ones", () => {
+  it("allows a short password, but refuses empty, common and personal ones", () => {
     expect(isCommonPassword("Password123")).toBe(true);
     expect(isCommonPassword("qwertyuiop")).toBe(true);
-    expect(passwordProblem("short")?.key).toBe("errors:passwordTooShort");
+    expect(passwordProblem("short")).toBeNull();
+    expect(passwordProblem("")?.key).toBe("errors:passwordRequired");
     expect(passwordProblem("password123")?.key).toBe("errors:passwordCommon");
     expect(passwordProblem("Hasan-Kuzey-2026", { name: "Hasan Kuzey" })?.key).toBe("errors:passwordPersonal");
     expect(passwordProblem("ozdemir.ofis-71", { email: "Ozdemir@7d.test" })?.key).toBe("errors:passwordPersonal");

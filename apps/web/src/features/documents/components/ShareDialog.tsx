@@ -97,8 +97,6 @@ export function ShareDialog({
   const dayOptions = DAYS.filter((d) => d <= (settings?.maxDays ?? 90));
   const validRecipients = recipients.filter((r) => r.name.trim());
   const emailsOk = validRecipients.every((r) => !r.email.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email.trim()));
-  const passwordOk = !password || password.length >= 8;
-
   async function create() {
     setBusy(true);
     setError(null);
@@ -261,12 +259,10 @@ export function ShareDialog({
                 type="text"
                 autoComplete="off"
                 value={password}
-                placeholder={t("share.passwordPlaceholder")}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
           </div>
-          {!passwordOk && <p className="error small">{t("share.passwordShort")}</p>}
           <label htmlFor="share-message">{t("share.fields.message")}</label>
           <textarea id="share-message" rows={2} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
           {error && <p className="error">{error}</p>}
@@ -275,7 +271,7 @@ export function ShareDialog({
             <button
               className="primary"
               data-testid="share-create"
-              disabled={busy || !title.trim() || !passwordOk || (mode === "recipients" && (!validRecipients.length || !emailsOk))}
+              disabled={busy || !title.trim() || (mode === "recipients" && (!validRecipients.length || !emailsOk))}
               onClick={() => void create()}
             >
               {busy ? <LoadingSpinner className="small" /> : mode === "external" ? t("share.createLink") : t("share.createTransmittal", { count: validRecipients.length })}

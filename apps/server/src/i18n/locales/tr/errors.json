@@ -14,7 +14,7 @@
   "unauthorized": "Oturum açmanız gerekiyor.",
   "routeNotFound": "Bulunamadı.",
   "projectAdminRequired": "Bu işlem proje yöneticisi yetkisi gerektirir.",
-  "passwordTooShort": "Şifre en az 10 karakter olmalı.",
+  "passwordRequired": "Bir şifre girin.",
   "passwordChangeRequired": "Devam etmeden önce geçici şifrenizi değiştirmeniz gerekiyor.",
   "tokenScope": {
     "consentSessionOnly": "Uygulama onayı yalnız tarayıcı oturumundan verilir.",

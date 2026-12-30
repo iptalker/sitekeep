@@ -347,6 +347,24 @@
       "actionTitle": "Save",
       "create": "Save your choices; adding rules and channels is open to administrators.",
       "list": "For each notification type, get e-mail at once, daily or weekly."
+    },
+    "worksSchedule": {
+      "title": "Schedule",
+      "body": "A simple Gantt chart of project work. The document delivery plan appears below as read-only rows and refreshes when the page opens.",
+      "create": "Add a work item: name, dates, progress, assignee and dependencies.",
+      "list": "Work items and dependencies; dates can be dragged on the chart. Only project administrators can edit work items."
+    },
+    "documentDictionaries": {
+      "title": "Document Dictionaries",
+      "body": "Document shifrs, disciplines, types and stages. They are used when documents are uploaded and in the delivery plan.",
+      "sections": {
+        "title": "Dictionary sections",
+        "body": "Each section is a separate list. For document types you can choose the default approval workflow."
+      },
+      "edit": {
+        "title": "Adding and deleting",
+        "body": "A project administrator adds values with the form at the bottom of a section and deletes them with the bin button. Other members see the dictionaries read-only."
+      }
     }
   },
   "help": {
@@ -473,6 +491,18 @@
         "body": "Members, roles, companies, folder structure, naming rule, modules and menu access.",
         "tip1": "Turn off modules you do not use; the menu gets simpler.",
         "tip2": "In menu access, choose which pages each role (site, design, consultant) sees."
+      },
+      "works-schedule": {
+        "title": "Schedule",
+        "body": "A Gantt chart of project work and a separate document delivery plan.",
+        "tip1": "Add work items and dependencies; dates can be changed right on the chart.",
+        "tip2": "Document delivery plan rows are read-only."
+      },
+      "document-dictionaries": {
+        "title": "Document Dictionaries",
+        "body": "The project's document shifrs, disciplines, document types and stages.",
+        "tip1": "These values are offered when documents are uploaded and in the delivery plan.",
+        "tip2": "For document types you can set the default approval workflow."
       }
     },
     "glossary": {

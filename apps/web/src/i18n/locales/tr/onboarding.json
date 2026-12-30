@@ -347,6 +347,24 @@
       "actionTitle": "Kaydet",
       "create": "Seçimlerinizi kaydedin; kural ve kanal eklemek yöneticilere açıktır.",
       "list": "Her bildirim türü için e-postayı hemen, günlük ya da haftalık alın."
+    },
+    "worksSchedule": {
+      "title": "İş Programı",
+      "body": "Projenin işleri için sade Gantt grafiği. Belge teslim planı aşağıda salt okunur satırlar olarak gösterilir ve sayfa açıldığında güncellenir.",
+      "create": "Bir iş ekleyin: ad, tarihler, ilerleme, sorumlu ve bağımlılıklar.",
+      "list": "İşler ve bağımlılıklar; tarihler doğrudan grafikte değiştirilebilir. İşleri yalnızca proje yöneticileri düzenleyebilir."
+    },
+    "documentDictionaries": {
+      "title": "Belge Sözlükleri",
+      "body": "Belge şifreleri, disiplinler, türler ve aşamalar. Belge yüklenirken ve teslim planında kullanılır.",
+      "sections": {
+        "title": "Sözlük bölümleri",
+        "body": "Her bölüm ayrı bir listedir. Belge türlerinde varsayılan onay akışını seçebilirsiniz."
+      },
+      "edit": {
+        "title": "Ekleme ve silme",
+        "body": "Proje yöneticisi bölümün altındaki formla değer ekler ve çöp kutusu düğmesiyle siler. Diğer üyeler sözlükleri salt okunur görür."
+      }
     }
   },
   "help": {
@@ -473,6 +491,18 @@
         "body": "Üyeler, roller, firmalar, klasör yapısı, adlandırma kuralı, modüller ve menü erişimi.",
         "tip1": "Kullanılmayan modülleri kapatın; menü sadeleşir.",
         "tip2": "Menü erişiminden her rolün (saha, tasarım, müşavir) hangi sayfaları göreceğini seçin."
+      },
+      "works-schedule": {
+        "title": "İş Programı",
+        "body": "Proje işlerinin Gantt grafiği ve ayrı belge teslim planı.",
+        "tip1": "İş ve bağımlılık ekleyin; tarihler doğrudan grafikte değiştirilebilir.",
+        "tip2": "Belge teslim planı satırları salt okunurdur."
+      },
+      "document-dictionaries": {
+        "title": "Belge Sözlükleri",
+        "body": "Projenin belge şifreleri, disiplinleri, belge türleri ve aşamaları.",
+        "tip1": "Bu değerler belge yüklenirken ve teslim planında kullanılır.",
+        "tip2": "Belge türleri için varsayılan onay akışını atayabilirsiniz."
       }
     },
     "glossary": {

@@ -5,8 +5,6 @@ import { api } from "../../../shared/api/api";
 import { useAuth } from "../../../app/context/auth";
 import { Icon } from "../../../shared/ui/Icon";
 
-const MIN_LEN = 10;
-
 /** Blocks the app until a provisioned user replaces their temporary password. */
 export function ForcePasswordChange() {
   const { t } = useTranslation(["auth", "common"]);
@@ -22,9 +20,8 @@ export function ForcePasswordChange() {
     setCurrent(pendingCurrentPassword || PROVISION_PASSWORD);
   }, [pendingCurrentPassword]);
 
-  const longEnough = next.length >= MIN_LEN;
   const matches = next.length > 0 && next === again;
-  const canSave = !busy && current.length > 0 && longEnough && matches && next !== current;
+  const canSave = !busy && current.length > 0 && next.length > 0 && matches && next !== current;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -67,7 +64,6 @@ export function ForcePasswordChange() {
             onReveal={() => setShow((s) => ({ ...s, next: !s.next }))}
             onChange={setNext}
           />
-          <p className="force-password-hint">{t("forcePassword.minLength", { count: MIN_LEN })}</p>
           <label htmlFor="force-again">{t("forcePassword.fields.again")}</label>
           <PasswordInput
             id="force-again"

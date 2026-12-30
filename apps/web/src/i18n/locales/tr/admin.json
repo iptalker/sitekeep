@@ -52,7 +52,7 @@
       "systemAdmin": "Sistem Yöneticisi",
       "lastLogin": "Son giriş"
     },
-    "passwordPrompt": "{{name}} için yeni şifre (en az 10 karakter).",
+    "passwordPrompt": "{{name}} için yeni şifre.",
     "pending": "Davetli",
     "anonymised": "Silindi ve takma adlandırıldı",
     "personal": {
@@ -163,7 +163,7 @@
     "capacityWarning": "Bu ekleme ile {{finding}}. {{action}} Ayrıntı: Sistem Durumu → Kapasite.",
     "fields": {
       "fullName": "Ad Soyad",
-      "initialPassword": "İlk Şifre (en az 10 karakter — kullanıcı Hesabım ekranından değiştirir)",
+      "initialPassword": "İlk Şifre (kullanıcı Hesabım ekranından değiştirir)",
       "systemAdmin": "Sistem Yöneticisi",
       "auditor": "Denetçi (salt okunur: güvenlik kaydı, Gizlilik Merkezi, denetim kayıtları)"
     }

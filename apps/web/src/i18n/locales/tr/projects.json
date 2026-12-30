@@ -260,6 +260,7 @@
       "emailsPlaceholder": "bir ya da daha çok adres, virgül ya da satır başıyla ayrılmış",
       "add": "Ekle",
       "hint": "Hesabı olanlar eklenir; hesabı olmayanlar davet edilir (aşağıda); ortak posta kutuları (info@, noreply@ …) eklenmez.",
+      "afterCreation": "Kişileri sonra Proje Ayarları → Üyeler'den de ekleyebilirsiniz. Projenin diğer ayarlarını da oluşturduktan sonra değiştirebilirsiniz.",
       "empty": "Henüz kimse eklenmedi. Kişileri sonra Proje Ayarları → Üyeler'den de ekleyebilirsiniz.",
       "email": "E-posta",
       "party": "Taraf",

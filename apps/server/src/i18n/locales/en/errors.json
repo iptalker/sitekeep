@@ -14,7 +14,7 @@
   "unauthorized": "You need to sign in.",
   "routeNotFound": "Not found.",
   "projectAdminRequired": "This action requires project administrator permission.",
-  "passwordTooShort": "The password must be at least 10 characters long.",
+  "passwordRequired": "Enter a password.",
   "passwordChangeRequired": "You must change your temporary password before you can continue.",
   "tokenScope": {
     "consentSessionOnly": "App consent can only be given from a browser session.",

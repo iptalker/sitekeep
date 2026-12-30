@@ -1473,8 +1473,6 @@
     "days_few": "{{count}} дня",
     "days_many": "{{count}} дней",
     "days_other": "{{count}} дня",
-    "passwordPlaceholder": "Не менее 8 символов",
-    "passwordShort": "Пароль должен содержать не менее 8 символов.",
     "addRecipient": "Добавить адресата",
     "sendMail": "Отправить ссылку по эл. почте (нужны почтовый сервер и адрес)",
     "createLink": "Создать ссылку",
