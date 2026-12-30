@@ -3,9 +3,11 @@
 Состояние на 30.12.2026. Репозиторий SiteKeep: `C:\Users\user\Downloads\DSH\sitekeep`,
 ветка `main`, удалённый `origin/main` синхронизирован. Рабочее дерево чистое.
 
-Актуальный код этапа 1 включён в **`e3cbb53`** (`feat(works): bring RFI, meetings and letters into the core`).
-ТЗ этапа 2 и решения по шифру обновлены 30.12.2026; этот handoff — их документальная фиксация.
-Предыдущий мастер `9e2d4ea` и этап 1 в production ещё не развёрнуты — нужна пересборка.
+Актуальный код этапов 1–2 и доработки шифра включён в **`c1d0c34`**
+(`feat(works): add stage 2 submittals, spec registers and free-form shifr`);
+этот handoff — следующий коммит документации.
+Предыдущий мастер `9e2d4ea`, этап 1 `e3cbb53` и этап 2 `c1d0c34` в production ещё не
+развёрнуты — нужна пересборка.
 На VPS развёрнут предыдущий релиз `b621fbf` (29.12.2026).
 
 ## Сделано и запушено
@@ -34,6 +36,7 @@
 | `ccd60e7` | Релиз: русские названия CDE (Разработка/Согласование), меню «Задачи», вкладки «Типы задач»/«Маршруты согласования»/«Уведомления»; скрыты UI стандартов именования и Field/Cost-шаблонов; 6 документных + RFI + техсогласование стандартных маршрутов с пустыми исполнителями, папки/маршруты пайплайна и default-route проектных типов; русские основная надпись и OCR (`@tesseract.js-data/rus`); тесты и документация |
 | `9e2d4ea` | Мастер настройки проекта: встроенный русский шаблон `pipeline-ru` — папки `01-Разработка`/`02-Согласование`/`03-Опубликовано`/`04-Архив`, шесть сторон, восемь стандартных маршрутов с пустыми исполнителями; язык проекта `ru`; шаг выбора языка, английские/турецкие шаблоны, загрузка JSON и выбор языка приглашения в мастере убраны; пустые исполнители разрешены в шаблонах, экспорте и переопределениях мастера; тесты, e2e-сценарии и документация |
 | `e3cbb53` | Этап 1 Works в Community: RFI и реестр RFI (Excel), совещания с участниками/повесткой/протоколом/поручениями/следующим совещанием/PDF, входящие и исходящие письма с цепочкой ответов, русский разбор фраз; карточки и разделы «Задач» доступны без Manage; предупреждение о пустых исполнителях маршрута; тесты, e2e и документация |
+| `c1d0c34` | Этап 2 Works и шифр: свободный шифр из основной надписи, автосоздание справочника, разбор марки тома, классификация по файлам и исправление шифра в карточке; технические согласования, комплекты, реестр, импорт JSON/CSV/XLSX, анализ спецификаций; все Works-модули ядра; отчёты; тесты, e2e, документация |
 
 Нормоведский репозиторий не изменялся. Его обновлённое ТЗ `TZ_SITEKEEP_BLOCK3.md`
 (`4a5eb15`) уже описывает ту же упрощённую модель; `DESIGN_TZ_NORMOVED_3.md` v1.1
@@ -94,12 +97,39 @@
 
 Подробности, API и ограничения — в [WORKS_CORE_PHASE1.md](features/WORKS_CORE_PHASE1.md).
 
+## Этап 2 Works и шифр (30.12.2026)
+
+Реализовано в коммите `c1d0c34` по
+[WORKS_CORE_PHASE2_TZ.md](features/WORKS_CORE_PHASE2_TZ.md):
+
+- **Технические согласования.** Позиции, комплекты (`PackageItems` в UI), ревизии,
+  повторная подача, ответы маршрута и отмена работают в Community. Ядровые маршруты:
+  `POST /works/:wid/items`, `DELETE /works/:wid/items/:iid`,
+  `GET /projects/:pid/submittals/register` (+ Excel/CSV),
+  `POST /projects/:pid/submittals/import`.
+- **Реестр и импорт.** Реестр показывает раздел, тип, дисциплину, комплект, ревизию, срок,
+  даты, итог, следующую сторону и отправителя. Импорт принимает JSON/CSV/XLSX, делает
+  предпросмотр строк и комплектов и создаёт позиции/комплекты; ошибки строк не блокируют
+  валидные строки. UI — `SubmittalRegister` и `SubmittalImportDialog`.
+- **Спецификации.** `docintel/spec.ts` и страница «Анализ спецификации» доступны без
+  Manage; импорт из страницы открывает ядровый диалог.
+- **Модули и отчёты.** `PRODUCT_SWITCHES.manage` теперь пуст; `submittals`, `spec`,
+  `rfi`, `correspondence`, `meetings` — обычные проектные переключатели. Датасеты
+  отчётов `correspondence`, `rfis`, `submittals`, `meetings`, `actions` и
+  `spec_registers` зарегистрированы в ядре и фильтруются по модулям проекта.
+- **Шифр.** Подробности ниже; изменения затрагивают
+  `works/document-classification.ts`, `modules/documents/files.ts`,
+  `UploadDialog.tsx` и `FileClassificationDialog.tsx`.
+- **Тесты.** `apps/server/test/works/phase2-core.test.ts` (5 тестов),
+  `document-classification.test.ts` (10), web-тест подсказки шифра,
+  `e2e/specs/works-phase2-shifr.spec.ts` (2/2).
+
 ## Замечание тестировщика: шифр в диалоге загрузки (30.12.2026)
 
-Код не менялся: сначала зафиксирована логика и ТЗ. Тестировщик не смог подставить шифр
-документа «Предложение по основной надписи» при загрузке файла.
+Замечание закрыто в этапе 2 (`c1d0c34`). Тестировщик не смог подставить шифр документа
+«Предложение по основной надписи» при загрузке файла.
 
-Что выяснено по текущему коду:
+До доработки было так:
 
 - в диалоге загрузки есть блок «Классификация документа» и поле «Шифр объекта/раздела», но это
   выпадающий список из проектного справочника, без свободного ввода и без добавления из
@@ -136,15 +166,31 @@
   администратор проекта; пересчёт кода, проверка конфликта и аудит обязательны;
 - OCR сканов без текстового слоя и AI-классификация в этап 2 не входят.
 
+После доработки:
+
+- поле шифра — свободный ввод с подсказками из справочника; новый шифр создаётся при
+  сохранении классификации, администратор не обязан заводить его заранее;
+- полное обозначение из основной надписи разбирается на шифр и марку тома (например,
+  `-КЖ` → дисциплина), формула `documentCode` сохраняется;
+- для PDF с текстовым слоем `docIntelSuggest` уже до загрузки возвращает
+  `docNo`/`drawingNo`/`codes`; диалог показывает предложение с кнопкой «Применить»,
+  введённое значение не перезаписывается;
+- при нескольких файлах шифр, дисциплина и позиция плана задаются по каждому файлу,
+  общие значения — по умолчанию;
+- после загрузки редактор (право редактирования) или администратор может изменить шифр
+  в карточке файла; код пересчитывается, конфликт проверяется, аудит пишется;
+- новые сценарии покрыты `document-classification.test.ts`, web-тестом подсказки и
+  Chromium e2e.
+
 **Выкладка на VPS не выполнялась.** На момент записи в production остаётся `b621fbf`;
-`9e2d4ea` и этап 1 `e3cbb53` не развёрнуты. Рекомендация: не выкатывать этап 1 до устранения
-замечания по шифру, а затем выкатывать полным циклом (`git pull --ff-only` и пересборка
+`9e2d4ea`, этап 1 `e3cbb53` и этап 2 `c1d0c34` не развёрнуты. После проверки этап 2 можно
+выкатывать полным циклом (`git pull --ff-only` и пересборка
 `docker compose up -d --build`); простой `git pull` без пересборки работающий контейнер не
 обновит.
 
 ## Что проверено
 
-- `tsc` для shared, server и web, `i18n-check` (369 файлов, захардкоженного текста нет) и
+- `tsc` для shared, server и web, `i18n-check` (372 файла, захардкоженного текста нет) и
   production `vite build` — успешно.
 - Web-тесты (`9e2d4ea`, 29.12.2026): **332 passed / 3 skipped** (54 файла passed, 1 skipped);
   shared-тесты: **241 passed** (36 файлов).
@@ -153,6 +199,13 @@
   `works-phase1-core.spec.ts` — **1 passed**. Полный server suite (вне sandbox, forks):
   **`Test Files 164 passed | 10 skipped (174)`, `Tests 1369 passed | 249 skipped (1618)`,
   `0 failed`, duration `1038.27s`**.
+- Этап 2 (`c1d0c34`, 30.12.2026): shared — **244 passed** (37 файлов); web — **335 passed /
+  3 skipped** (55 файлов passed, 1 skipped); серверные целевые — `phase2-core.test.ts` **5/5**,
+  `document-classification.test.ts` **10/10**, `reports.test.ts` **15/15**; e2e
+  `works-phase1-core.spec.ts` + `works-phase2-shifr.spec.ts` — **3/3**.
+  Полный server suite после исправления SDK-shim (`--pool=forks --maxWorkers=2
+  --fileParallelism=true`, вне sandbox): **`Test Files 165 passed | 10 skipped (175)`,
+  `Tests 1376 passed | 249 skipped (1625)`, `0 failed`, duration `1007.09s`**.
 - Полный серверный suite (`9e2d4ea`, 29.12.2026; `--pool=forks --maxWorkers=2
   --fileParallelism=true`, вне sandbox): **`Test Files 163 passed | 10 skipped (173)`,
   `Tests 1364 passed | 249 skipped (1613)`, `0 failed`, duration `990.28s`**.
@@ -203,7 +256,7 @@
   пересобран с русской OCR-моделью `@tesseract.js-data/rus`; новых миграций БД в этом
   релизе нет. Проверка после рестарта — health endpoint, команды ниже.
 - Коммиты `9e2d4ea` (мастер настройки и шаблон `pipeline-ru`) и `e3cbb53` (этап 1 Works)
-  на VPS ещё не развёрнуты: после `git pull --ff-only` нужна пересборка
+  и `c1d0c34` (этап 2 Works и шифр) на VPS ещё не развёрнуты: после `git pull --ff-only` нужна пересборка
   `docker compose up -d --build`.
 - После ребрендинга браузер/PWA может держать старый favicon/иконку/название: проверить
   в новом окне инкогнито или очистить кэш/PWA.
@@ -244,10 +297,13 @@ curl -fsS http://127.0.0.1:8081/api/v1/health
   `apps/web/src/features/works/components/{RfiRegister,WorksBuild}.tsx`,
   `apps/server/test/works/phase1-core.test.ts`,
   `e2e/specs/works-phase1-core.spec.ts`.
-- Этап 2 (ТЗ): [WORKS_CORE_PHASE2_TZ.md](features/WORKS_CORE_PHASE2_TZ.md); текущая логика
-  загрузки — `apps/web/src/features/documents/components/UploadDialog.tsx`,
-  `apps/web/src/features/schedule-works/DocumentDictionariesPage.tsx`,
-  `packages/shared/src/works/document-classification.ts`.
+- Этап 2 и шифр: [WORKS_CORE_PHASE2_TZ.md](features/WORKS_CORE_PHASE2_TZ.md),
+  [DOCUMENT_CLASSIFICATION.md](features/DOCUMENT_CLASSIFICATION.md),
+  `apps/server/src/works/routes/{submittal-register,package-items}.ts`,
+  `apps/web/src/features/works/components/{SubmittalRegister,SubmittalImportDialog,WorksBuild}.tsx`,
+  `apps/web/src/features/documents/components/{UploadDialog,FileClassificationDialog}.tsx`,
+  `apps/server/test/works/phase2-core.test.ts`,
+  `e2e/specs/works-phase2-shifr.spec.ts`.
 
 ## Важные ограничения / следующие шаги
 

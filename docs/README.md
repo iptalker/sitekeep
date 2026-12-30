@@ -83,7 +83,7 @@ the [developer MCP guide](onboarding/DEVELOPER_MCP.md) and
 - [Correspondence](features/CORRESPONDENCE.md)
 - [Works](features/WORKS.md)
 - [Works core, phase 1: RFI, meetings, letters](features/WORKS_CORE_PHASE1.md)
-- [Works core, phase 2 TZ: submittals, spec registers, upload shifr](features/WORKS_CORE_PHASE2_TZ.md)
+- [Works core, phase 2: submittals, spec registers, upload shifr](features/WORKS_CORE_PHASE2_TZ.md)
 - [Reports](features/REPORTS.md)
 - [Form PDF](features/FORM_PDF.md)
 - [Document Comparison](features/DOCUMENT_COMPARISON.md)
