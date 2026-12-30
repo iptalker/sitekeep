@@ -234,6 +234,7 @@ export const documentsApi = {
     classification?: {
       category?: string;
       shifrId?: string;
+      shifr?: string;
       disciplineId?: string;
       docTypeId?: string;
       stageId?: string;
@@ -255,7 +256,26 @@ export const documentsApi = {
   updateFile: (
     projectId: string,
     fileId: string,
-    input: { name?: string; folderId?: string; attributes?: Record<string, string>; description?: string | null; securityClass?: string | null },
+    input: {
+      name?: string;
+      folderId?: string;
+      attributes?: Record<string, string>;
+      description?: string | null;
+      securityClass?: string | null;
+      classification?: {
+        category?: string | null;
+        docTypeId?: string | null;
+        docType?: string | null;
+        disciplineId?: string | null;
+        discipline?: string | null;
+        stageId?: string | null;
+        stage?: string | null;
+        shifrId?: string | null;
+        shifr?: string | null;
+        sheetNo?: string | null;
+        planDeliverableId?: string | null;
+      };
+    },
   ) => patch<FileDto>(`/projects/${projectId}/files/${fileId}`, input),
   copyFile: (projectId: string, fileId: string, input: { folderId: string; name?: string }) =>
     post<FileDto>(`/projects/${projectId}/files/${fileId}/copy`, input),

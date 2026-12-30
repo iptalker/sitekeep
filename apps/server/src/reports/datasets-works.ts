@@ -35,7 +35,6 @@ import { projectMemberRows } from "../workflow/service.js";
 import { msg, type Msg } from "../i18n/index.js";
 import { UNASSIGNED, iso, labelValues, reportDatasets, type DatasetField, type ReportContext } from "./datasets.js";
 import { dayKey } from "./engine.js";
-import { moduleInstalled } from "../app/module-ids.js";
 
 const DAY_MS = 86_400_000;
 
@@ -228,9 +227,9 @@ reportDatasets.register("works", {
 
 // ---- correspondence -------------------------------------------------------------------------------
 
-// Manage's categories (correspondence, RFIs, submittals, meetings, actions): read-only views of the
-// core's works, registered only when Manage is installed (docs/modules/manage.md).
-if (moduleInstalled("manage")) {
+// Correspondence, RFIs, submittals, meetings and actions are core categories since phases 1-2.
+// The report engine filters these datasets by the project's own module switches.
+{
   reportDatasets.register("correspondence", {
     label: msg("reports:datasets.correspondence.label"),
     description: msg("reports:datasets.correspondence.description"),

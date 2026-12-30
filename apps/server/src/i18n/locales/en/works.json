@@ -92,7 +92,10 @@
     "notMeeting": "This work is not a meeting.",
     "attendeeIdentityRequired": "An attendee needs a project member or a name.",
     "nextMeetingExists": "The next meeting has already been created.",
-    "actionTypeMissing": "No action work type is configured."
+    "actionTypeMissing": "No action work type is configured.",
+    "notSubmittalPackage": "This work is not a submittal package.",
+    "notSubmittalItem": "Only submittal items can be added to the package.",
+    "itemNotInPackage": "The item does not belong to this package."
   },
   "intake": {
     "wordUnreadable": "The Word file could not be read.",
@@ -304,6 +307,7 @@
       "stageUnknown": "The chosen stage is not in the project dictionary.",
       "shifrRequired": "A project code is required for this stage.",
       "shifrUnknown": "The chosen project code is not in the project dictionary.",
+      "shifrInvalid": "A document code may contain only letters, digits and the separators - / .",
       "planNotFound": "The chosen delivery-plan position was not found.",
       "planMismatch": "The delivery-plan position does not match by type, stage or discipline.",
       "bad": "The document classification is invalid.",

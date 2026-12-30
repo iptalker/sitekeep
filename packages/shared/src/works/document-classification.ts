@@ -63,6 +63,51 @@ export function hasDocumentClassification(row: {
 /** Stage codes for which the Russian GOST requires a project shifr. */
 export const SHIFR_REQUIRED_STAGES = ["ЭП", "ПП", "П", "Р", "РД"] as const;
 
+/** Canonical text of a free-form document code: NFC, single spaces, no surrounding blanks. */
+export function normalizeShifrText(value: string): string {
+  return value.normalize("NFC").replace(/\s+/g, " ").trim();
+}
+
+/** Case-insensitive key used to find a shifr already known in the project dictionary. */
+export function shifrLookupKey(value: string): string {
+  return normalizeShifrText(value).toLocaleLowerCase("ru-RU");
+}
+
+/**
+ * A GOST-like document designation: letters, digits and the separators `-`, `/`, `.`
+ * (spaces inside are normalized). The code need not have a fixed number of parts.
+ */
+export function isShifrText(value: string): boolean {
+  const text = normalizeShifrText(value);
+  return (
+    text.length > 0 &&
+    text.length <= 120 &&
+    /^[\p{L}\p{N}][\p{L}\p{N}\s\-/._]*$/u.test(text) &&
+    /[\p{L}\p{N}]/u.test(text)
+  );
+}
+
+/**
+ * Splits a full designation (`XXX-XXX-XX/XXX-КЖ`) into the project/section shifr and the trailing
+ * volume mark. Only a known discipline code at the end is split; otherwise the text stays whole.
+ */
+export function splitShifrDiscipline(
+  value: string,
+  disciplineCodes: readonly string[],
+): { shifr: string; disciplineCode: string | null } {
+  const raw = normalizeShifrText(value);
+  let best: { shifr: string; code: string; length: number } | null = null;
+  for (const code of disciplineCodes) {
+    const known = normalizeShifrText(code);
+    if (!known) continue;
+    const escaped = known.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = raw.match(new RegExp(`^(.*?)\\s*[-/.]\\s*${escaped}$`, "iu"));
+    const shifr = match?.[1]?.trim();
+    if (shifr && (!best || known.length > best.length)) best = { shifr, code: known, length: known.length };
+  }
+  return best ? { shifr: best.shifr, disciplineCode: best.code } : { shifr: raw, disciplineCode: null };
+}
+
 export const DEFAULT_DOCUMENT_STAGES: readonly { code: string; name: string }[] = [
   { code: "ПП", name: "Предпроектная подготовка" },
   { code: "ЭП", name: "Эскизный проект" },

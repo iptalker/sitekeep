@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { z } from "zod";
-import { can, hasDocumentClassification, SECURITY_CLASSES_ENABLED, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
+import { can, DOCUMENT_CATEGORIES, hasDocumentClassification, SECURITY_CLASSES_ENABLED, splitExtension, validateAttributes, validateName, type CdeCodeWarningDto } from "@sitekeep/shared";
 import type { AppDeps } from "../../app/deps.js";
 import { FolderTree, isUuid, projectAccess, requireAction, requireProjectAdmin, userNames, type ProjectAccess } from "../../core/security/access.js";
 import { audit } from "../../core/platform/audit.js";
@@ -127,7 +127,7 @@ export async function fileRoutes(api: FastifyInstance, deps: AppDeps) {
         classificationRaw = null;
       }
     }
-    const classification = await validateDocumentClassification(db, a.project.id, classificationRaw, lang);
+    const classification = await validateDocumentClassification(db, a.project.id, classificationRaw, lang, a.user.id);
     // ISO 19650 codes of the new versions (checked against the folder's state in addVersion).
     const codes = { suitabilityCode: fields.suitabilityCode?.trim() || null, revisionCode: fields.revisionCode?.trim() || null };
 
@@ -442,6 +442,22 @@ export const fileUpdateSchema = z
     description: z.string().trim().max(500).nullable().optional(),
     /** Security class code set on the file (#279); null = the folder's class. */
     securityClass: z.string().trim().min(1).max(40).nullable().optional(),
+    classification: z
+      .object({
+        category: z.enum(DOCUMENT_CATEGORIES).nullable().optional(),
+        docTypeId: z.string().uuid().nullable().optional(),
+        docType: z.string().trim().max(200).nullable().optional(),
+        disciplineId: z.string().uuid().nullable().optional(),
+        discipline: z.string().trim().max(200).nullable().optional(),
+        stageId: z.string().uuid().nullable().optional(),
+        stage: z.string().trim().max(80).nullable().optional(),
+        shifrId: z.string().uuid().nullable().optional(),
+        shifr: z.string().trim().max(120).nullable().optional(),
+        sheetNo: z.string().trim().max(50).nullable().optional(),
+        planDeliverableId: z.string().uuid().nullable().optional(),
+      })
+      .strict()
+      .optional(),
     /** Reason for a change that needs one (e.g. renaming a document that is shared). */
     reason: z.string().trim().max(500).optional(),
   });
@@ -508,6 +524,35 @@ export async function updateFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectA
     if (body.securityClass !== undefined) requireClassChangeAllowed(tree, a, classBefore, classAfter);
     else if (tree.securityClass(classAfter).rank < tree.securityClass(classBefore).rank && !a.isProjectAdmin) securityClass = classBefore;
   }
+  let classificationColumns: Partial<typeof files.$inferInsert> | undefined;
+  let classificationCode: string | null | undefined;
+  if (body.classification !== undefined) {
+    const input = body.classification;
+    const merged: Record<string, unknown> = {
+      category: file.docCategory,
+      docTypeId: file.docTypeId,
+      disciplineId: file.disciplineId,
+      stageId: file.stageId,
+      shifrId: file.shifrId,
+      sheetNo: file.sheetNo,
+      planDeliverableId: file.planDeliverableId,
+      ...input,
+    };
+    // A new free-form shifr replaces the stored dictionary id; without this the old id would win.
+    if (input.shifr !== undefined && input.shifrId === undefined) delete merged.shifrId;
+    const checked = await validateDocumentClassification(db, a.project.id, merged, lang, a.user.id);
+    if (!checked.ok) throw badRequest(checked.errors.join(" "));
+    classificationColumns = {
+      docCategory: checked.value.category,
+      shifrId: checked.value.shifrId,
+      disciplineId: checked.value.disciplineId,
+      docTypeId: checked.value.docTypeId,
+      stageId: checked.value.stageId,
+      sheetNo: checked.value.sheetNo,
+      planDeliverableId: checked.value.planDeliverableId,
+    };
+    classificationCode = checked.value.documentCode;
+  }
   let documentCode = file.documentCode;
   let nameFields = file.nameFields;
   if (newName !== file.name || targetFolder !== file.folderId) {
@@ -520,6 +565,12 @@ export async function updateFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectA
     documentCode = checked.documentCode ?? documentCode;
     nameFields = checked.nameFields;
   }
+  if (classificationCode !== undefined) documentCode = classificationCode;
+  // A classification edit changes the document's designation. Register the new code first so an
+  // enforced conflict is reported before the file is changed.
+  if (classificationCode !== undefined && documentCode !== file.documentCode && documentCode) {
+    await registerNewFileCode(db, { ...file, documentCode }, "move", a.principal);
+  }
   const [row] = await db
     .update(files)
     .set({
@@ -530,6 +581,7 @@ export async function updateFile(deps: Pick<AppDeps, "db" | "jobs">, a: ProjectA
       documentCode,
       nameFields,
       securityClass,
+      ...(classificationColumns ?? {}),
     })
     .where(eq(files.id, file.id))
     .returning();

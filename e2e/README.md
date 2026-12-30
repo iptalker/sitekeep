@@ -15,6 +15,9 @@ coverage for critical browser journeys:
 - works correspondence creation, review visibility/actions, and dashboard creation;
 - Works core phase 1 in Community: the `+ New` cards for RFI, meetings and letters, the RFI log with
   its Excel link, a meeting's attendees/agenda/minutes/action list, and incoming letters in the list;
+- Works core phase 2 in Community: free-form shifr in the upload dialog (with automatic dictionary
+  entry and post-upload correction), the submittal register and CSV import dialog, and package items
+  in the work detail without Manage;
 - CSV schedule import;
 - contracts and progress payments: contract card (consultant, responsible person, SGK), unit price item
   with lump-sum weight and activity, period formula, document link box, payment fill → submit → approve,

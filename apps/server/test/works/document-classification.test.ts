@@ -84,6 +84,7 @@ async function upload(url: string, name: string, classification?: unknown) {
 describe("document classification on upload", () => {
   const ids: Record<string, string> = {};
   let wipId: string;
+  let freeFileId = "";
 
   it("prepares project dictionaries and a WIP folder", async () => {
     const allFolders = await handle.db.select().from(folders).where(eq(folders.projectId, pid));
@@ -139,6 +140,36 @@ describe("document classification on upload", () => {
     const after = await call("GET", `/projects/${pid}/files/${up.body.results[0].fileId}`);
     expect(after.body.classification).toMatchObject(classification);
     expect(after.body.documentCode).toBe("КЖ1-КР");
+  });
+
+  it("accepts a free-form shifr, splits the volume mark and creates the dictionary entry", async () => {
+    const up = await upload(`/projects/${pid}/folders/${wipId}/files`, "Free code.pdf", {
+      category: "project",
+      docTypeId: ids.tom,
+      stageId: ids.stageR,
+      shifr: "123-456-78/90-КР",
+    });
+    expect(up.status, JSON.stringify(up.body)).toBe(200);
+    freeFileId = up.body.results[0].fileId;
+    const file = await call("GET", `/projects/${pid}/files/${freeFileId}`);
+    expect(file.body.classification).toMatchObject({ disciplineId: ids.kr, shifrId: expect.any(String) });
+    expect(file.body.documentCode).toBe("123-456-78/90-КР");
+    const dict = await call("GET", `/projects/${pid}/document-dictionaries`);
+    expect(dict.body.shifrs.find((x: { code: string }) => x.code === "123-456-78/90")).toMatchObject({
+      kind: "shifr",
+      code: "123-456-78/90",
+    });
+  });
+
+  it("lets an editor change the shifr of an existing file and recalculates the document code", async () => {
+    const patched = await call("PATCH", `/projects/${pid}/files/${freeFileId}`, {
+      classification: { shifr: "NEW-001" },
+    });
+    expect(patched.status, JSON.stringify(patched.body)).toBe(200);
+    expect(patched.body.documentCode).toBe("NEW-001-КР");
+    const file = await call("GET", `/projects/${pid}/files/${freeFileId}`);
+    expect(file.body.documentCode).toBe("NEW-001-КР");
+    expect(file.body.classification).toMatchObject({ disciplineId: ids.kr, shifrId: expect.any(String) });
   });
 
   it("sets the ИД stage automatically for an executive document and accepts it without a discipline", async () => {

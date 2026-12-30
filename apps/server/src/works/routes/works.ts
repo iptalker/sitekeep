@@ -13,6 +13,8 @@ import { registerLetterheadRoutes } from "./letterhead.js";
 import { workFlowRoutes } from "./work-flow.js";
 import { registerRfiLogRoutes } from "./rfi-log.js";
 import { registerCoreMeetingRoutes } from "./meetings.js";
+import { registerCorePackageItemRoutes } from "./package-items.js";
+import { registerCoreSubmittalRoutes } from "./submittal-register.js";
 
 /** Registers works endpoints in their historical order. */
 export async function worksRoutes(api: FastifyInstance, deps: ResolvedDeps) {
@@ -34,5 +36,7 @@ export async function worksRoutes(api: FastifyInstance, deps: ResolvedDeps) {
   if (!moduleInstalled("manage")) {
     registerRfiLogRoutes(routes);
     registerCoreMeetingRoutes(routes);
+    registerCorePackageItemRoutes(routes);
+    registerCoreSubmittalRoutes(routes);
   }
 }

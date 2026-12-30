@@ -360,7 +360,7 @@ async function davScope(api: FastifyInstance, deps: AppDeps) {
     const freeErrors = freeAttributeErrors(a.project, defs, {}, same?.attributes ?? null, lang);
     if (freeErrors.length) throw forbidden(freeErrors.map((e) => e.message).join(" "));
     const mine = same ? (await lockOf(same.id, a.user.id)) === "mine" : false;
-    const classification = await classificationFromHeader(db, a.project.id, header, lang);
+    const classification = await classificationFromHeader(db, a.project.id, header, lang, a.user.id);
     const r = await addVersion(db, a, folderId, name, obj, null, {}, can(perm.level, "edit"), defs, {
       lang,
       ignoreEditLock: mine,

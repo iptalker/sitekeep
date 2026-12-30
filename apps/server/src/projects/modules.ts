@@ -24,9 +24,9 @@ type ProjectRow = { settings?: ProjectSettings | null };
  * nor accepted. The stored switches are kept for when the product is installed again.
  */
 export const PRODUCT_SWITCHES: Readonly<Record<string, readonly ProjectModule[]>> = {
-  // RFI, meetings/actions and letters are part of the Community core in phase 1. Submittals and
-  // the specification/spec register stay Manage-only until phase 2.
-  manage: ["submittals", "spec"],
+  // Phase 2 moved the last Manage categories (submittals and the spec register) into the core.
+  // The entry stays for installations of the private package, but no project switch is forced off.
+  manage: [],
 };
 
 /** Stored switches with those of products that are not installed turned off. */

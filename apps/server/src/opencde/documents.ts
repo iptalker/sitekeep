@@ -537,6 +537,7 @@ export async function documentsApiRoutes(app: FastifyInstance, deps: ResolvedDep
         a.project.id,
         req.headers["x-sitekeep-classification"],
         requestLanguage(req),
+        a.user.id,
       );
 
       async function* joined() {

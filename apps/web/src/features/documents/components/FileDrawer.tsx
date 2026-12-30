@@ -12,6 +12,7 @@ import { AntetPanel } from "./AntetPanel";
 import { ApprovalBadge } from "./ApprovalBadge";
 import { AttributeInput } from "../../../shared/ui/AttributeInput";
 import { FileTransferDialog } from "./FileTransferDialog";
+import { FileClassificationDialog } from "./FileClassificationDialog";
 import { ModelGeometryNote } from "./ModelGeometryBadge";
 import { WhoCanSeeDialog } from "./WhoCanSeeDialog";
 import { webCapability } from "../../../sdk";
@@ -57,6 +58,7 @@ export function FileDrawer({
   const [msg, setMsg] = useState<string | null>(null);
   const [whoOpen, setWhoOpen] = useState(false);
   const [transfer, setTransfer] = useState<"move" | "copy" | null>(null);
+  const [classOpen, setClassOpen] = useState(false);
   const canEdit = can(level, "edit");
   const viewer = viewerFor(file?.name ?? "", i18n.language);
   const paramFile = paramFileCapability();
@@ -258,6 +260,7 @@ export function FileDrawer({
                 >
                   {t("drawer.actions.rename")}
                 </button>
+                <button onClick={() => setClassOpen(true)}>{t("drawer.actions.classify")}</button>
                 <button
                   className="danger"
                   onClick={() =>
@@ -514,6 +517,18 @@ export function FileDrawer({
       )}
       {whoOpen && file && (
         <WhoCanSeeDialog projectId={projectId} folderId={file.folderId} fileId={file.id} onClose={() => setWhoOpen(false)} />
+      )}
+      {classOpen && file && (
+        <FileClassificationDialog
+          projectId={projectId}
+          file={file}
+          onClose={() => setClassOpen(false)}
+          onDone={() => {
+            setClassOpen(false);
+            reload();
+            onChanged();
+          }}
+        />
       )}
       {transfer && file && (
         <FileTransferDialog

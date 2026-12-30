@@ -17,7 +17,7 @@ import {
   type WorkTypeDto,
 } from "@sitekeep/shared";
 import { api, formatDate, intlLocale } from "../../../shared/api/api";
-import { buildApi, type MinutesItemInput } from "../../../shared/api/api-works";
+import { buildApi, worksApi, type MinutesItemInput } from "../../../shared/api/api-works";
 import { useAsk } from "../../../shared/ui/Ask";
 import { useLoad, useProject } from "../../../app/context/project";
 import { webCapability } from "../../../sdk/capabilities";
@@ -222,7 +222,8 @@ export function BuildPanel({
         </div>
       ) : null}
 
-      {b.category === "submittal_package" && manage && <manage.PackageItems w={w} onChanged={onChanged} />}
+      {b.category === "submittal_package" &&
+        (manage ? <manage.PackageItems w={w} onChanged={onChanged} /> : <CorePackageItems w={w} onChanged={onChanged} />)}
 
       {b.category === "meeting" &&
         b.meeting &&
@@ -231,6 +232,96 @@ export function BuildPanel({
         ) : (
           <CoreMeetingBox w={w} members={members} companies={companies} onChanged={onChanged} onNext={goNextMeeting} />
         ))}
+    </div>
+  );
+}
+
+/** Submittal items of a package when the Manage package is absent. */
+function CorePackageItems({ w, onChanged }: { w: WorkDetailDto; onChanged(): void }) {
+  const { t } = useTranslation(["works", "common"]);
+  const project = useProject();
+  const children = w.build?.children ?? [];
+  const childIds = new Set(children.map((x) => x.id));
+  const { data: all, reload } = useLoad(
+    () => worksApi.list(project.id, { category: "submittal" }),
+    [project.id, w.id, children.length],
+  );
+  const available = (all ?? []).filter((x) => !childIds.has(x.id));
+  const [picked, setPicked] = useState<string[]>([]);
+  const [msg, setMsg] = useState<string | null>(null);
+  const editable = w.canEdit;
+
+  async function add() {
+    if (!picked.length) return;
+    setMsg(null);
+    try {
+      await buildApi.addItems(project.id, w.id, picked);
+      setPicked([]);
+      reload();
+      onChanged();
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+  }
+
+  async function remove(id: string) {
+    setMsg(null);
+    try {
+      await buildApi.removeItem(project.id, w.id, id);
+      reload();
+      onChanged();
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+  }
+
+  return (
+    <div className="card" style={{ marginTop: 12 }}>
+      <h3 style={{ marginTop: 0 }}>{t("build.package.title")}</h3>
+      <p className="muted small">{t("build.package.hint")}</p>
+      {children.length === 0 ? (
+        <p className="muted small">{t("build.package.empty")}</p>
+      ) : (
+        <ul>
+          {children.map((x) => (
+            <li key={x.id}>
+              <Link to={`/projects/${project.id}/works/${x.id}`}>
+                {x.number} · {x.title}
+              </Link>{" "}
+              <span className={`badge ${x.statusTone}`}>{x.statusLabel}</span>
+              {editable && (
+                <button type="button" className="ghost small" onClick={() => void remove(x.id)}>
+                  {t("common:actions.remove")}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {editable &&
+        (available.length === 0 ? (
+          <p className="muted small">{t("build.package.availableEmpty")}</p>
+        ) : (
+          <div className="row wrap">
+            <select
+              multiple
+              aria-label={t("build.package.choose")}
+              size={Math.min(8, Math.max(3, available.length))}
+              value={picked}
+              onChange={(e) => setPicked([...e.target.selectedOptions].map((o) => o.value))}
+            >
+              {available.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.number} · {x.title}
+                </option>
+              ))}
+            </select>
+            <button type="button" className="primary" disabled={!picked.length} onClick={() => void add()}>
+              {t("build.package.add")}
+            </button>
+          </div>
+        ))}
+      {msg && <p className="error small">{msg}</p>}
     </div>
   );
 }

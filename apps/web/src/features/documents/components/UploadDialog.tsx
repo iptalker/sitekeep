@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   allowedSuitability,
@@ -9,9 +9,14 @@ import {
   validateAttributes,
   validateCodes,
   hasDocumentClassification,
+  isShifrText,
+  normalizeShifrText,
+  shifrLookupKey,
+  splitShifrDiscipline,
   SHIFR_REQUIRED_STAGES,
   type DeliverableDto,
   type DocumentCategory,
+  type DocumentDictionaryItemDto,
   type DocumentClassificationDto,
   type DocumentDictionariesDto,
   type EffectiveAttributeDto,
@@ -47,6 +52,44 @@ interface Plan {
 }
 
 const isPdf = (f: File) => /\.pdf$/i.test(f.name);
+
+interface ClassificationOverride {
+  shifr?: string;
+  disciplineId?: string;
+  planDeliverableId?: string;
+}
+
+type ClassDraft = {
+  category: DocumentCategory | "";
+  docTypeId: string;
+  disciplineId: string;
+  stageId: string;
+  shifr: string;
+  sheetNo: string;
+  planDeliverableId: string;
+};
+
+/** Document codes offered by the title block, best candidates first. */
+export function shifrCandidates(info: SuggestFileResultDto | undefined): string[] {
+  const antet = info?.antet;
+  if (!antet) return [];
+  const fields = ["docNo", "drawingNo"].flatMap((key) => antet.fields.filter((f) => f.key === key).map((f) => f.value));
+  return [...new Set([...fields, ...antet.codes].map((v) => normalizeShifrText(v)).filter((v) => v && isShifrText(v)))].slice(0, 3);
+}
+
+export function shifrSuggestion(
+  info: SuggestFileResultDto | undefined,
+  disciplines: readonly DocumentDictionaryItemDto[],
+): { value: string; display: string; disciplineId?: string } | null {
+  for (const candidate of shifrCandidates(info)) {
+    const split = splitShifrDiscipline(candidate, disciplines.map((x) => x.code));
+    const tail = split.disciplineCode
+      ? disciplines.find((x) => shifrLookupKey(x.code) === shifrLookupKey(split.disciplineCode!))
+      : undefined;
+    return { value: split.shifr, display: candidate, disciplineId: tail?.id };
+  }
+  return null;
+}
 
 /**
  * Uploads the valid files. Naming standards are disabled in this fork: file names are not checked.
@@ -112,10 +155,12 @@ export function UploadDialog({
     docTypeId: "",
     disciplineId: "",
     stageId: "",
-    shifrId: "",
+    shifr: "",
     sheetNo: "",
     planDeliverableId: "",
   });
+  /** Per-file overrides for at least shifr, discipline and the plan link; common fields are defaults. */
+  const [fileCls, setFileCls] = useState<Record<string, ClassificationOverride>>({});
 
   useEffect(() => {
     let alive = true;
@@ -249,7 +294,7 @@ export function UploadDialog({
   };
   const newVersions = files.filter((f) => priorOf(f));
   // A new document or a new version of a still unclassified (legacy) file needs classification.
-  const needsClassification = valid.some((f) => {
+  const needsClassificationOf = (f: File) => {
     const p = priorOf(f);
     return (
       !p ||
@@ -259,32 +304,66 @@ export function UploadDialog({
         disciplineId: p.classification?.disciplineId ?? null,
       })
     );
-  });
-  const selectedType = dicts?.types.find((x) => x.id === cls.docTypeId);
-  const autoIdStage = cls.category === "executive" ? dicts?.stages.find((x) => x.code === "ИД") : undefined;
-  const effectiveStageId = cls.stageId || autoIdStage?.id || "";
-  const selectedStage = dicts?.stages.find((x) => x.id === effectiveStageId);
-  const disciplineRequired = cls.category === "project";
-  const shifrRequired = !!selectedStage && (SHIFR_REQUIRED_STAGES as readonly string[]).includes(selectedStage.code);
-  const classificationValid =
-    !!cls.category &&
-    !!selectedType &&
-    selectedType.category === cls.category &&
-    (!disciplineRequired || !!cls.disciplineId) &&
-    (!shifrRequired || !!cls.shifrId);
-  const planCandidates = useMemo(
-    () =>
-      (planRows ?? []).filter(
-        (p) =>
-          cls.category &&
-          p.category === cls.category &&
-          p.docTypeId === cls.docTypeId &&
-          (p.disciplineId ?? null) === (cls.disciplineId || null) &&
-          (!p.stageId || p.stageId === (effectiveStageId || null)) &&
-          (!p.shifrId || p.shifrId === (cls.shifrId || null)),
-      ),
-    [planRows, cls.category, cls.docTypeId, cls.disciplineId, effectiveStageId, cls.shifrId],
-  );
+  };
+  const needsClassification = valid.some(needsClassificationOf);
+  const classificationFiles = valid.filter(needsClassificationOf);
+  const perFileClassification = classificationFiles.length > 1;
+  const overrideOf = (f: File): ClassificationOverride => fileCls[keyOf(f)] ?? {};
+  const effectiveCls = (f: File): ClassDraft => {
+    const o = overrideOf(f);
+    return {
+      ...cls,
+      shifr: o.shifr !== undefined ? o.shifr : cls.shifr,
+      disciplineId: o.disciplineId !== undefined ? o.disciplineId : cls.disciplineId,
+      planDeliverableId: o.planDeliverableId !== undefined ? o.planDeliverableId : cls.planDeliverableId,
+    };
+  };
+  const metaFor = (c: ClassDraft) => {
+    const docType = dicts?.types.find((x) => x.id === c.docTypeId);
+    const autoIdStage = c.category === "executive" ? dicts?.stages.find((x) => x.code === "ИД") : undefined;
+    const stageId = c.stageId || autoIdStage?.id || "";
+    const stage = dicts?.stages.find((x) => x.id === stageId);
+    const disciplineReq = c.category === "project";
+    const shifrReq = !!stage && (SHIFR_REQUIRED_STAGES as readonly string[]).includes(stage.code);
+    return {
+      docType,
+      stageId,
+      stage,
+      disciplineRequired: disciplineReq,
+      shifrRequired: shifrReq,
+      valid:
+        !!c.category &&
+        !!docType &&
+        docType.category === c.category &&
+        (!disciplineReq || !!c.disciplineId) &&
+        (!shifrReq || !!c.shifr.trim()),
+    };
+  };
+  const commonMeta = metaFor(cls);
+  const disciplineRequired = commonMeta.disciplineRequired;
+  const shifrRequired = commonMeta.shifrRequired;
+  const effectiveStageId = commonMeta.stageId;
+  const classificationValid = commonMeta.valid;
+  const classificationValidFor = (f: File) => metaFor(effectiveCls(f)).valid;
+  const classificationValidAll = !needsClassification || classificationFiles.every(classificationValidFor);
+  const planShifrMatches = (p: DeliverableDto, shifr: string) => {
+    if (!p.shifrId) return true;
+    const known = dicts?.shifrs.find((x) => x.id === p.shifrId);
+    return !!known && shifrLookupKey(known.code) === shifrLookupKey(shifr);
+  };
+  const planCandidatesFor = (c: ClassDraft) => {
+    const meta = metaFor(c);
+    return (planRows ?? []).filter(
+      (p) =>
+        c.category &&
+        p.category === c.category &&
+        p.docTypeId === c.docTypeId &&
+        (p.disciplineId ?? null) === (c.disciplineId || null) &&
+        (!p.stageId || p.stageId === (meta.stageId || null)) &&
+        planShifrMatches(p, c.shifr),
+    );
+  };
+  const planCandidates = planCandidatesFor(cls);
   const planCandidateKey = planCandidates.map((p) => p.id).join("|");
   useEffect(() => {
     if (cls.planDeliverableId && !planCandidates.some((p) => p.id === cls.planDeliverableId)) {
@@ -341,9 +420,69 @@ export function UploadDialog({
     if (codes.suitabilityCode) setSuitability(codes.suitabilityCode);
   }
 
+  const suggestionOf = (f: File) => shifrSuggestion(intelOf(f), dicts?.disciplines ?? []);
+
+  /** When a manually entered designation ends with a known volume mark, split it like the recognizer. */
+  const splitShifrInput = (value: string) => {
+    if (!dicts) return { shifr: value, disciplineId: undefined as string | undefined };
+    const split = splitShifrDiscipline(value, dicts.disciplines.map((x) => x.code));
+    const tail = split.disciplineCode
+      ? dicts.disciplines.find((x) => shifrLookupKey(x.code) === shifrLookupKey(split.disciplineCode!))
+      : undefined;
+    if (!tail) return { shifr: value, disciplineId: undefined };
+    return { shifr: split.shifr, disciplineId: tail.id };
+  };
+
+  function setCommonShifr(value: string) {
+    setCls((cur) => {
+      const split = splitShifrInput(value);
+      return {
+        ...cur,
+        shifr: split.shifr,
+        ...(split.disciplineId ? { disciplineId: split.disciplineId } : {}),
+        planDeliverableId: "",
+      };
+    });
+  }
+
+  function setFileShifr(f: File, value: string) {
+    const key = keyOf(f);
+    const split = splitShifrInput(value);
+    setFileCls((cur) => ({
+      ...cur,
+      [key]: {
+        ...cur[key],
+        shifr: split.shifr,
+        ...(split.disciplineId ? { disciplineId: split.disciplineId } : {}),
+        planDeliverableId: "",
+      },
+    }));
+  }
+
+  function applySuggestion(f: File, sug: { value: string; disciplineId?: string }) {
+    if (perFileClassification) {
+      setFileCls((cur) => ({
+        ...cur,
+        [keyOf(f)]: {
+          ...cur[keyOf(f)],
+          shifr: sug.value,
+          ...(sug.disciplineId ? { disciplineId: sug.disciplineId } : {}),
+          planDeliverableId: "",
+        },
+      }));
+    } else {
+      setCls((cur) => ({
+        ...cur,
+        shifr: sug.value,
+        ...(sug.disciplineId ? { disciplineId: sug.disciplineId } : {}),
+        planDeliverableId: "",
+      }));
+    }
+  }
+
   async function upload() {
     setTouched(true);
-    if (attrErrors.length || planAttrErrors.length || codeErrors.length || (needsClassification && !classificationValid)) return;
+    if (attrErrors.length || planAttrErrors.length || codeErrors.length || (needsClassification && !classificationValidAll)) return;
     setBusy(true);
     setError(null);
     setFailed({});
@@ -361,36 +500,31 @@ export function UploadDialog({
         }
       }
       const folderOf = (f: File) => targets.get(dirOf(f).join("/")) ?? folder.id;
-      const classification = needsClassification
-        ? {
-            category: cls.category || undefined,
-            docTypeId: cls.docTypeId || undefined,
-            disciplineId: cls.disciplineId || undefined,
-            stageId: effectiveStageId || undefined,
-            shifrId: cls.shifrId || undefined,
-            sheetNo: cls.sheetNo.trim() || undefined,
-            planDeliverableId: cls.planDeliverableId || undefined,
-          }
-        : undefined;
-      const send = async (target: string, list: File[], attrs: Record<string, string>, codes = codeCheck?.codes) => {
+      const send = async (
+        target: string,
+        list: File[],
+        attrs: Record<string, string>,
+        codes: { suitabilityCode?: string | null; revisionCode?: string | null } | undefined,
+        classification:
+          | {
+              category?: string;
+              shifr?: string;
+              disciplineId?: string;
+              docTypeId?: string;
+              stageId?: string;
+              sheetNo?: string;
+              planDeliverableId?: string;
+            }
+          | undefined,
+      ) => {
         const r = await documentsApi.upload(projectId, target, list, comment || undefined, attrs, codes, classification);
         std = r.standard;
         return r.results ?? [];
       };
       const own = (f: File) => Object.fromEntries(Object.entries(fileAttrs[keyOf(f)] ?? {}).filter(([, v]) => v.trim()));
-      const edited = (f: File) => !!planOf(f) || !!renames[keyOf(f)] || Object.keys(own(f)).length > 0;
-      // Files without changes of their own go in one request per folder.
-      const groups = new Map<string, File[]>();
-      for (const f of valid.filter((x) => !edited(x))) {
-        const k = folderOf(f);
-        groups.set(k, [...(groups.get(k) ?? []), f]);
-      }
-      for (const [target, list] of groups) {
-        const results = await send(target, list, filled);
-        for (const x of results) all.push({ ...x, key: list.find((f) => f.name === x.name) ? keyOf(list.find((f) => f.name === x.name)!) : undefined });
-      }
-      // Files with an accepted suggestion or a fix of their own are sent one by one: own name and own attributes.
-      for (const f of valid.filter(edited)) {
+      // One request per file: classification (shifr, discipline, plan link), name and attributes
+      // can differ between files of the same upload.
+      for (const f of valid) {
         const p = planOf(f);
         const name = effectiveName(f);
         const planAttrs = p ? Object.fromEntries(Object.entries(p.attrs).filter(([, v]) => v.trim())) : {};
@@ -399,7 +533,20 @@ export function UploadDialog({
         // With several files the common code fields cannot hold each file's revision: an accepted
         // suggestion's codes go with its own file.
         const codes = files.length > 1 && codeCheck ? { ...codeCheck.codes, ...planCodesOf(f) } : codeCheck?.codes;
-        const results = await send(folderOf(f), [renamed], { ...planAttrs, ...filled, ...own(f) }, codes);
+        const effective = effectiveCls(f);
+        const meta = metaFor(effective);
+        const classification = needsClassificationOf(f)
+          ? {
+              category: effective.category || undefined,
+              docTypeId: effective.docTypeId || undefined,
+              disciplineId: effective.disciplineId || undefined,
+              stageId: meta.stageId || undefined,
+              shifr: effective.shifr.trim() || undefined,
+              sheetNo: effective.sheetNo.trim() || undefined,
+              planDeliverableId: effective.planDeliverableId || undefined,
+            }
+          : undefined;
+        const results = await send(folderOf(f), [renamed], { ...planAttrs, ...filled, ...own(f) }, codes, classification);
         for (const x of results) all.push({ ...x, key: keyOf(f) });
       }
       if (all.some((x) => x.ok)) {
@@ -419,6 +566,9 @@ export function UploadDialog({
       setBusy(false);
     }
   }
+
+  const singleRequiredFile = classificationFiles.length === 1 ? classificationFiles[0]! : null;
+  const singleShifrSuggestion = singleRequiredFile ? suggestionOf(singleRequiredFile) : null;
 
   return (
     <Dialog title={t("upload.title", { folder: folder.name })} onClose={onClose} wide>
@@ -630,6 +780,16 @@ export function UploadDialog({
           <p className="muted small" style={{ marginTop: 0 }}>
             {t("documentClassification.help")}
           </p>
+          {singleRequiredFile && singleShifrSuggestion && (
+            <div className="row wrap small" style={{ marginBottom: 8 }}>
+              <span className="muted">
+                {t("documentClassification.shifrSuggested", { value: singleShifrSuggestion.display })}
+              </span>
+              <button type="button" className="small" onClick={() => applySuggestion(singleRequiredFile, singleShifrSuggestion)}>
+                {t("common:actions.apply")}
+              </button>
+            </div>
+          )}
           {dictsError ? (
             <p className="error small">{t("documentClassification.loadError")}</p>
           ) : !dicts ? (
@@ -652,7 +812,7 @@ export function UploadDialog({
                         category,
                         docTypeId: "",
                         stageId: category === "executive" ? (dicts.stages.find((s) => s.code === "ИД")?.id ?? "") : "",
-                        shifrId: "",
+                        shifr: "",
                         planDeliverableId: "",
                       }));
                     }}
@@ -724,18 +884,27 @@ export function UploadDialog({
                     {t("documentClassification.shifr")}
                     {shifrRequired && <span style={{ color: "var(--danger)" }}> *</span>}
                   </label>
-                  <select
+                  <input
                     id="upload-doc-shifr"
-                    value={cls.shifrId}
-                    onChange={(e) => setCls((c) => ({ ...c, shifrId: e.target.value, planDeliverableId: "" }))}
-                  >
-                    <option value="">{t("documentClassification.chooseShifr")}</option>
+                    list="upload-doc-shifr-list"
+                    value={cls.shifr}
+                    maxLength={120}
+                    placeholder={t("documentClassification.shifrPlaceholder")}
+                    autoComplete="off"
+                    onChange={(e) => setCommonShifr(e.target.value)}
+                  />
+                  <datalist id="upload-doc-shifr-list">
                     {dicts.shifrs.map((x) => (
-                      <option key={x.id} value={x.id}>
-                        {x.code}
+                      <option key={x.id} value={x.code}>
+                        {x.name && x.name !== x.code ? `${x.code} — ${x.name}` : x.code}
                       </option>
                     ))}
-                  </select>
+                  </datalist>
+                  <span className="muted small">
+                    {dicts.shifrs.length === 0
+                      ? t("documentClassification.shifrsEmpty")
+                      : t("documentClassification.shifrFreeHint")}
+                  </span>
                 </div>
                 <div>
                   <label htmlFor="upload-doc-sheet">{t("documentClassification.sheetNo")}</label>
@@ -747,11 +916,113 @@ export function UploadDialog({
                   />
                 </div>
               </div>
+              {perFileClassification && (
+                <>
+                  <h4 style={{ marginBottom: 4 }}>{t("documentClassification.perFileHeading")}</h4>
+                  <p className="muted small" style={{ marginTop: 0 }}>
+                    {t("documentClassification.perFileHint")}
+                  </p>
+                  {classificationFiles.map((f, idx) => {
+                    const key = keyOf(f);
+                    const c = effectiveCls(f);
+                    const meta = metaFor(c);
+                    const sug = suggestionOf(f);
+                    const candidates = planCandidatesFor(c);
+                    return (
+                      <div key={key} className="card" style={{ padding: 8, marginTop: 8 }}>
+                        <div className="row wrap">
+                          <strong>{effectiveName(f)}</strong>
+                        </div>
+                        {sug && (
+                          <div className="row wrap small">
+                            <span className="muted">{t("documentClassification.shifrSuggested", { value: sug.display })}</span>
+                            <button type="button" className="small" onClick={() => applySuggestion(f, sug)}>
+                              {t("common:actions.apply")}
+                            </button>
+                          </div>
+                        )}
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: "0 12px" }}>
+                          <div>
+                            <label htmlFor={`upload-file-shifr-${idx}`}>
+                              {t("documentClassification.shifr")}
+                              {meta.shifrRequired && <span style={{ color: "var(--danger)" }}> *</span>}
+                            </label>
+                            <input
+                              id={`upload-file-shifr-${idx}`}
+                              list="upload-doc-shifr-list"
+                              value={c.shifr}
+                              maxLength={120}
+                              placeholder={t("documentClassification.shifrPlaceholder")}
+                              autoComplete="off"
+                              onChange={(e) => setFileShifr(f, e.target.value)}
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor={`upload-file-discipline-${idx}`}>
+                              {t("documentClassification.discipline")}
+                              {meta.disciplineRequired && <span style={{ color: "var(--danger)" }}> *</span>}
+                            </label>
+                            <select
+                              id={`upload-file-discipline-${idx}`}
+                              value={c.disciplineId}
+                              onChange={(e) =>
+                                setFileCls((cur) => ({
+                                  ...cur,
+                                  [key]: { ...cur[key], disciplineId: e.target.value, planDeliverableId: "" },
+                                }))
+                              }
+                            >
+                              <option value="">{t("documentClassification.chooseDiscipline")}</option>
+                              {dicts.disciplines.map((x) => (
+                                <option key={x.id} value={x.id}>
+                                  {x.code} — {x.name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label htmlFor={`upload-file-plan-${idx}`}>{t("documentClassification.planPosition")}</label>
+                            {planLoadError ? (
+                              <p className="muted small">{t("documentClassification.planLoadError")}</p>
+                            ) : planRows === null ? (
+                              <p className="muted small">{t("documentClassification.planLoading")}</p>
+                            ) : meta.valid ? (
+                              candidates.length ? (
+                                <select
+                                  id={`upload-file-plan-${idx}`}
+                                  value={c.planDeliverableId}
+                                  onChange={(e) =>
+                                    setFileCls((cur) => ({
+                                      ...cur,
+                                      [key]: { ...cur[key], planDeliverableId: e.target.value },
+                                    }))
+                                  }
+                                >
+                                  <option value="">{t("documentClassification.noPlanPosition")}</option>
+                                  {candidates.map((p) => (
+                                    <option key={p.id} value={p.id}>
+                                      {p.code} — {p.title}
+                                    </option>
+                                  ))}
+                                </select>
+                              ) : (
+                                <p className="muted small">{t("documentClassification.noCandidates")}</p>
+                              )
+                            ) : (
+                              <p className="muted small">{t("documentClassification.planAfterFields")}</p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </>
+              )}
               {shifrRequired && <p className="small muted">{t("documentClassification.shifrRequired")}</p>}
               {cls.category === "executive" && (
                 <p className="small muted">{t("documentClassification.executiveStageHint")}</p>
               )}
-              {touched && !classificationValid && (
+              {touched && !classificationValidAll && (
                 <p className="error small">{t("documentClassification.required")}</p>
               )}
               <div style={{ marginTop: 10 }}>
@@ -838,7 +1109,7 @@ export function UploadDialog({
                 attrErrors.length > 0 ||
                 planAttrErrors.length > 0 ||
                 codeErrors.length > 0 ||
-                (needsClassification && !classificationValid)
+                (needsClassification && !classificationValidAll)
               }
               onClick={() => void upload()}
             >

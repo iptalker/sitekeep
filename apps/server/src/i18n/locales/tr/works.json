@@ -92,7 +92,10 @@
     "notMeeting": "Bu iş bir toplantı değil.",
     "attendeeIdentityRequired": "Katılımcı için proje üyesi veya ad gerekli.",
     "nextMeetingExists": "Sonraki toplantı zaten oluşturulmuş.",
-    "actionTypeMissing": "Eylem iş türü yapılandırılmamış."
+    "actionTypeMissing": "Eylem iş türü yapılandırılmamış.",
+    "notSubmittalPackage": "Bu iş bir teknik onay paketi değil.",
+    "notSubmittalItem": "Pakete yalnızca teknik onay kalemleri eklenebilir.",
+    "itemNotInPackage": "Kalem bu pakete ait değil."
   },
   "intake": {
     "wordUnreadable": "Word dosyası okunamadı.",
@@ -304,6 +307,7 @@
       "stageUnknown": "Seçilen aşama proje sözlüğünde yok.",
       "shifrRequired": "Bu aşama için proje kodu gerekli.",
       "shifrUnknown": "Seçilen proje kodu sözlükte yok.",
+      "shifrInvalid": "Proje kodu yalnızca harf, rakam ve - / . ayırıcılarından oluşabilir.",
       "planNotFound": "Seçilen teslim planı pozisyonu bulunamadı.",
       "planMismatch": "Teslim planı pozisyonu tür, aşama veya disiplin bakımından uyuşmuyor.",
       "bad": "Belge sınıflandırması geçersiz.",

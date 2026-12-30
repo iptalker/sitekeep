@@ -525,6 +525,14 @@
     "preflight": {
       "emptyAssignees": "Some route steps have no assignees. Assign them in the settings, otherwise submission will be rejected.",
       "openRoutes": "Open task routes"
+    },
+    "package": {
+      "title": "Package items",
+      "hint": "Add submittal items to the package and remove the ones you no longer need.",
+      "empty": "No items in the package yet.",
+      "add": "Add selected",
+      "availableEmpty": "No available items to add.",
+      "choose": "Choose submittal items"
     }
   },
   "meeting": {
@@ -588,6 +596,32 @@
       "title": "Carried Over from Previous Meetings"
     }
   },
+  "submittalImport": {
+    "title": "Import submittal register",
+    "hint": "Upload a CSV or XLSX with section, type, discipline and description columns, or import rows from specification analysis.",
+    "chooseFile": "Choose CSV or XLSX",
+    "fileType": "Only CSV and XLSX files are supported.",
+    "fileError": "The file could not be read.",
+    "packages": "Packages",
+    "packagesNone": "No packages",
+    "packagesSection": "By specification section",
+    "packagesKind": "By submittal type",
+    "recipients": "Recipients",
+    "preview": "Preview",
+    "import": "Import",
+    "valid": "Rows ready: {{count}}",
+    "invalid": "Rows with errors: {{count}}",
+    "noValid": "There are no rows to import.",
+    "previewTitle": "Preview",
+    "columns": {
+      "row": "Row",
+      "title": "Subject",
+      "kind": "Type",
+      "discipline": "Discipline",
+      "package": "Package",
+      "problems": "Problems"
+    }
+  },
   "register": {
     "rfi": {
       "title": "RFI Log",
@@ -611,12 +645,19 @@
       "status": "Status",
       "category": "Category",
       "discipline": "Discipline",
+      "section": "Section",
+      "sectionTitle": "Section title",
+      "kind": "Type",
+      "kindLabel": "Submittal type",
       "priority": "Priority",
       "from": "From",
       "to": "To",
       "ballInCourt": "Ball in Court",
       "due": "Due",
       "daysOpen": "Days Open",
+      "rev": "Revision",
+      "decided": "Decided",
+      "outcome": "Outcome",
       "submitted": "Submitted",
       "answered": "Answered",
       "response": "Official response",

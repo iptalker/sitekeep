@@ -525,6 +525,14 @@
     "preflight": {
       "emptyAssignees": "Rotada atanmamış adımlar var. Ayarlardan atayın; aksi halde gönderim reddedilir.",
       "openRoutes": "Görev rotalarını aç"
+    },
+    "package": {
+      "title": "Paket kalemleri",
+      "hint": "Pakete teknik onay kalemleri ekleyin, gerek olmayanları çıkarın.",
+      "empty": "Pakette henüz kalem yok.",
+      "add": "Seçilenleri ekle",
+      "availableEmpty": "Eklenecek uygun kalem yok.",
+      "choose": "Teknik onay kalemlerini seçin"
     }
   },
   "meeting": {
@@ -588,6 +596,32 @@
       "title": "Önceki Toplantılardan Devreden"
     }
   },
+  "submittalImport": {
+    "title": "Teknik onay listesini içe aktar",
+    "hint": "Bölüm, tür, disiplin ve açıklama sütunları olan bir CSV veya XLSX yükleyin ya da şartname analizindeki satırları içe aktarın.",
+    "chooseFile": "CSV veya XLSX seçin",
+    "fileType": "Yalnızca CSV ve XLSX dosyaları desteklenir.",
+    "fileError": "Dosya okunamadı.",
+    "packages": "Paketler",
+    "packagesNone": "Paketsiz",
+    "packagesSection": "Şartname bölümüne göre",
+    "packagesKind": "Teknik onay türüne göre",
+    "recipients": "Alıcılar",
+    "preview": "Önizle",
+    "import": "İçe Aktar",
+    "valid": "Hazır satır: {{count}}",
+    "invalid": "Hatalı satır: {{count}}",
+    "noValid": "İçe aktarılacak satır yok.",
+    "previewTitle": "Önizleme",
+    "columns": {
+      "row": "Satır",
+      "title": "Konu",
+      "kind": "Tür",
+      "discipline": "Disiplin",
+      "package": "Paket",
+      "problems": "Sorunlar"
+    }
+  },
   "register": {
     "rfi": {
       "title": "Bilgi Talebi Listesi",
@@ -611,12 +645,19 @@
       "status": "Durum",
       "category": "Kategori",
       "discipline": "Disiplin",
+      "section": "Bölüm",
+      "sectionTitle": "Bölüm adı",
+      "kind": "Tür",
+      "kindLabel": "Onay türü",
       "priority": "Öncelik",
       "from": "Gönderen",
       "to": "Alıcı",
       "ballInCourt": "Sıradaki Taraf",
       "due": "Termin",
       "daysOpen": "Açık Gün",
+      "rev": "Revizyon",
+      "decided": "Karar",
+      "outcome": "Sonuç",
       "submitted": "Gönderim",
       "answered": "Cevap",
       "response": "Resmi Cevap",

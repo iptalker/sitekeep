@@ -20,6 +20,7 @@ import { Dialog } from "../../../shared/ui/Dialog";
 import { LoadingIndicator } from "../../../shared/ui/LoadingIndicator";
 import { MoreMenu } from "../../../shared/ui/MoreMenu";
 import { usePhoneWidth } from "../../../shared/ui/RecordCards";
+import { SubmittalImportDialog } from "../../works/components/SubmittalImportDialog";
 
 
 /** "Şartname analizi": draft submittal registers built from specification PDFs. */
@@ -227,7 +228,7 @@ function RegisterView({ rid }: { rid: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
-  // Importing the register as submittal works is Manage's.
+  // Manage may provide its own import dialog; the core dialog is the Community fallback.
   const ImportDialog = webCapability("manage.ui")?.ImportDialog;
 
   useEffect(() => {
@@ -392,16 +393,18 @@ function RegisterView({ rid }: { rid: string }) {
       </div>
 
       {msg && <p className="error">{msg}</p>}
-      {importing && ImportDialog && (
-        <ImportDialog
-          items={items.filter((i) => !i.excluded).map((i) => ({ ...i, sourceFileVersionId: reg.versionId }))}
-          onClose={() => setImporting(false)}
-          onDone={() => {
-            setImporting(false);
-            navigate(`/projects/${project.id}/works`);
-          }}
-        />
-      )}
+      {importing &&
+        (() => {
+          const shared = {
+            items: items.filter((i) => !i.excluded).map((i) => ({ ...i, sourceFileVersionId: reg.versionId })),
+            onClose: () => setImporting(false),
+            onDone: () => {
+              setImporting(false);
+              navigate(`/projects/${project.id}/works`);
+            },
+          };
+          return ImportDialog ? <ImportDialog {...shared} /> : <SubmittalImportDialog {...shared} />;
+        })()}
       <div className="card" style={{ padding: 0, overflowX: "auto" }}>
         <table className="phone-cards spec-items">
           <thead>
